@@ -12,7 +12,8 @@ try {
 	await build({ build: { outDir }, logLevel: 'error' });
 	const server = await preview({ build: { outDir }, preview: { host: '127.0.0.1', port: 0 } });
 	try {
-		const browser = await chromium.launch({ channel: 'chrome' });
+		// The app follows the browser language, and Chrome on Linux takes it from the environment, not `--lang`.
+		const browser = await chromium.launch({ channel: 'chrome', env: { ...process.env, LANG: 'en_US.UTF-8', LANGUAGE: 'en', LC_ALL: 'en_US.UTF-8' } });
 		try {
 			const page = await browser.newPage();
 			const failedAssets: string[] = [];
@@ -27,7 +28,7 @@ try {
 				await caches.open(name);
 				await caches.open('zen-type:books');
 			}, oldShell);
-			await page.goto(app + '#/book/pride-and-prejudice');
+			await page.goto(app + '#/book/jane-austen-pride-and-prejudice');
 			await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
 			assert.equal(await page.evaluate(name => caches.has(name), oldShell), false);
 			assert.equal(await page.evaluate(() => caches.has('zen-type:books')), true);
@@ -59,7 +60,7 @@ try {
 			const client = await page.context().newCDPSession(page);
 			await client.send('Network.clearBrowserCache');
 			await page.context().setOffline(true);
-			const offline = await page.goto(app + '?offline#/book/pride-and-prejudice/1');
+			const offline = await page.goto(app + '?offline#/book/jane-austen-pride-and-prejudice/1');
 			assert.ok(offline && offline.fromServiceWorker());
 			assert.equal(await offline.headerValue('X-Online'), null);
 			await page.locator('#typing-setup header button').click();

@@ -68,6 +68,10 @@ async function device(page: Page, url: string, seed = true) {
 		}
 		if (path.endsWith('/files')) return route.fulfill({ json: { files: Array.from(files.values(), ({ id, version, name }) => ({ id, version, name })) } });
 		const id = path.split('/').at(-1)!;
+		if (request.method() === 'DELETE') {
+			files.delete(id);
+			return route.fulfill({ status: 204 });
+		}
 		if (request.method() === 'PUT' || uploadType === 'media') {
 			const version = String(Number(files.get(id)?.version ?? 0) + 1);
 			files.set(id, { id, version, name: names.get(id)!, data: request.postDataBuffer()! });
@@ -121,10 +125,12 @@ async function history(page: Page) {
 	});
 }
 
+// The app follows the browser language, and Chrome on Linux takes it from the environment, not `--lang`.
+const englishBrowser = { ...process.env, LANG: 'en_US.UTF-8', LANGUAGE: 'en', LC_ALL: 'en_US.UTF-8' };
 const server = await createServer({ server: { host: '127.0.0.1', port: 0 } });
 try {
 	await server.listen();
-	const browser = await chromium.launch({ channel: 'chrome' });
+	const browser = await chromium.launch({ channel: 'chrome', env: englishBrowser });
 	try {
 		const first = await browser.newPage();
 		const second = await browser.newPage({ viewport: { width: 375, height: 760 }, colorScheme: 'dark' });
@@ -250,7 +256,7 @@ try {
 		const profile = await mkdtemp(join(tmpdir(), 'zen-type-drive-'));
 		try {
 			for (const restart of [false, true]) {
-				const context = await chromium.launchPersistentContext(profile, { channel: 'chrome' });
+				const context = await chromium.launchPersistentContext(profile, { channel: 'chrome', env: englishBrowser });
 				try {
 					const page = context.pages()[0]!;
 					await device(page, url, false);
@@ -274,7 +280,18 @@ try {
 		finally {
 			await rm(profile, { recursive: true, force: true });
 		}
-		await Promise.all([first.close(), second.close(), third.close()]);
+		// Other connected devices would upload again during the deletion check.
+		await Promise.all([second.close(), third.close()]);
+		await first.getByRole('button', { name: 'Delete Drive data' }).click();
+		await first.getByRole('alertdialog').getByRole('button', { name: 'Cancel' }).click();
+		assert.ok(files.size > 0, 'Cancel kept the Drive files');
+		await first.getByRole('button', { name: 'Delete Drive data' }).click();
+		await first.getByRole('alertdialog').getByRole('button', { name: 'Delete Drive data' }).click();
+		await first.locator('dialog[open] .status').filter({ hasText: 'Deleted your data' }).waitFor();
+		await first.getByRole('button', { name: 'Log in with Google' }).waitFor();
+		assert.equal(files.size, 0);
+		assert.equal((await first.context().cookies(url)).length, 0);
+		await first.close();
 		files.clear();
 		const sendingBrowser = await browser.newContext();
 		const sender = await sendingBrowser.newPage();
@@ -354,7 +371,7 @@ try {
 			await receivingBrowser.close();
 			await sendingBrowser.close();
 		}
-		console.log('Cross-browser typing and close, offline practice, sync, settings, book opt-in, restart, refresh, reconnect, account change, logout and expiry passed.');
+		console.log('Cross-browser typing and close, offline practice, sync, settings, book opt-in, restart, refresh, reconnect, account change, logout, expiry and Drive data deletion passed.');
 	}
 	finally {
 		await browser.close();

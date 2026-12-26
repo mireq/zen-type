@@ -526,6 +526,7 @@ msgstr "Gardez le fichier d’origine ou une sauvegarde pour pouvoir l’importe
 msgid "The book will stay in the catalog. You can download it again."
 msgstr "Le livre restera dans le catalogue. Vous pourrez le télécharger à nouveau."
 
+#: src/ui/GoogleSync.svelte
 #: src/ui/LibraryPage.svelte
 #: src/ui/LibraryPage.svelte
 #: src/ui/SettingsPanel.svelte
@@ -2108,3 +2109,32 @@ msgstr "Régularité"
 #: src/ui/SessionDialog.svelte
 msgid "<0/>{0} min typed"
 msgstr "<0/>{0} min de frappe"
+
+#: src/ui/GoogleSync.svelte
+msgid "Wait for the sync to finish, then delete again."
+msgstr "Attendez la fin de la synchronisation, puis supprimez à nouveau."
+
+#: src/ui/GoogleSync.svelte
+msgid "Deleting your data from Google Drive…"
+msgstr "Suppression de vos données de Google Drive…"
+
+#: src/ui/GoogleSync.svelte
+msgid "Deleted your data from Google Drive. Data on this device stays."
+msgstr "Vos données ont été supprimées de Google Drive. Les données de cet appareil sont conservées."
+
+#: src/ui/GoogleSync.svelte
+#: src/ui/GoogleSync.svelte
+msgid "Delete Drive data"
+msgstr "Supprimer les données Drive"
+
+#: src/ui/GoogleSync.svelte
+msgid "This permanently deletes the progress, typing history, statistics, settings and books this app saved in your Google Drive, for all your devices."
+msgstr "Cette action supprime définitivement la progression, l’historique de frappe, les statistiques, les réglages et les livres que cette application a enregistrés dans votre Google Drive, pour tous vos appareils."
+
+#: src/ui/GoogleSync.svelte
+msgid "Data on this device stays. This device logs out afterwards. Log out on other devices first, or their next sync uploads their data again."
+msgstr "Les données de cet appareil sont conservées. Cet appareil sera ensuite déconnecté. Déconnectez-vous d’abord sur vos autres appareils, sinon leur prochaine synchronisation renverra leurs données."
+
+#: src/ui/GoogleSync.svelte
+msgid "Delete Drive data?"
+msgstr "Supprimer les données Drive ?"

@@ -407,7 +407,7 @@ img { display: block; max-width: 100%; height: auto; }
 .segmented__option { min-height: 34px; padding: var(--space-1) var(--space-4); border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--color-ink-muted); font: 500 var(--text-sm)/1 var(--font-sans); cursor: pointer; transition: background-color var(--duration-fast) ease-out, color var(--duration-fast) ease-out; }
 .segmented__option:hover { color: var(--color-ink); background: var(--color-wash); }
 .segmented__option[aria-pressed="true"] { background: var(--color-primary); color: var(--color-on-primary); }
-.segmented__count { margin-left: var(--space-1); font-variant-numeric: tabular-nums; opacity: .7; }
+.segmented__count { margin-left: var(--space-1); font-variant-numeric: tabular-nums; font-weight: 400; }
 
 /* Search input. */
 .search { position: relative; display: block; max-width: 18rem; }

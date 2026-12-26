@@ -67,6 +67,14 @@ export class Drive {
 		return files;
 	}
 
+	/** Permanently deletes every file of this app in the user's Drive, from all installations (S6.12). */
+	async deleteAll(): Promise<void> {
+		for (const file of await this.list()) await this.request(DRIVE + '/files/' + encodeURIComponent(file.id), { method: 'DELETE' });
+		this.versions.clear();
+		this.positionFile = undefined;
+		this.historyFile = undefined;
+	}
+
 	// A closing tab cannot wait for IndexedDB, a file listing and a resumable upload.
 	async savePosition(record: ProgressRecord): Promise<void> {
 		const { context, ...progress } = record;

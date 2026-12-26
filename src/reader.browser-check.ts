@@ -30,7 +30,7 @@ const progressStore = (mode: IDBTransactionMode, action: (store: IDBObjectStore)
 
 async function run(): Promise<void> {
 	frame.srcdoc = `<div id="shell"></div><div id="app" hidden></div><p class="session-line"></p>
-		<script>delete CSS.highlights; location.hash = '#/book/pride-and-prejudice/1';</script>
+		<script>delete CSS.highlights; location.hash = '#/book/jane-austen-pride-and-prejudice/1';</script>
 		<script type="module" src="./src/main.ts"></script>`;
 	await until(() => frame.contentDocument!.querySelector('#app:not([hidden]) [role="alert"]'));
 	const unsupported = frame.contentDocument!;
@@ -42,7 +42,7 @@ async function run(): Promise<void> {
 	for (const [key] of backup) localStorage.removeItem(key);
 	const records = await progressStore('readwrite', (store) => { const request = store.getAll(); store.clear(); return request; }) as unknown[];
 	try {
-		frame.src = './app/#/book/pride-and-prejudice/1';
+		frame.src = './app/#/book/jane-austen-pride-and-prejudice/1';
 		await check();
 	}
 	finally {
@@ -157,7 +157,7 @@ async function check(): Promise<void> {
 		assert(highlight && win.CSS.highlights.get(name) === highlight, `Missing or replaced highlight: ${name}`);
 	}
 	assert(!send('insertFromPaste', 'paste'), 'Paste was not blocked');
-	win.location.hash = '#/book/pride-and-prejudice/2';
+	win.location.hash = '#/book/jane-austen-pride-and-prejudice/2';
 	await until(() => ranges('correct') === '');
 	input.dispatchEvent(new win.CompositionEvent('compositionstart', { bubbles: true }));
 	send('insertText', 'ignored');
@@ -250,21 +250,21 @@ async function check(): Promise<void> {
 	await doc.fonts.ready;
 	await new Promise(win.requestAnimationFrame.bind(win));
 	assertResume(expected.getBoundingClientRect());
-	win.location.hash = '#/book/pride-and-prejudice/2';
+	win.location.hash = '#/book/jane-austen-pride-and-prejudice/2';
 	await until(() => ranges('correct') === 'Chapter');
 	assert(ranges('correct') === 'Chapter', 'Book switch did not resume the chapter');
 	const resumedHeading = [...win.CSS.highlights.get('correct')!].at(-1)!;
 	expected.setStart(resumedHeading.endContainer, resumedHeading.endOffset);
 	expected.setEnd(resumedHeading.endContainer, resumedHeading.endOffset + 1);
 	assertResume(expected.getBoundingClientRect());
-	win.location.hash = '#/book/pride-and-prejudice/1';
+	win.location.hash = '#/book/jane-austen-pride-and-prejudice/1';
 	await until(() => ranges('correct') === preface);
 	assert(ranges('correct') === preface, 'Other chapter did not resume its own progress');
 	// Book page (U6.3): the last opened chapter is current and both typed chapters show progress.
-	win.location.hash = '#/book/pride-and-prejudice';
+	win.location.hash = '#/book/jane-austen-pride-and-prejudice';
 	await until(() => doc.querySelector('.chapter-list__item--current'));
 	const chapterLinks = [...doc.querySelectorAll<HTMLAnchorElement>('.chapter-list__item[href]')];
-	assert(doc.querySelector('.chapter-list__item--current')?.getAttribute('href') === '#/book/pride-and-prejudice/1', 'Book page did not mark the last chapter');
+	assert(doc.querySelector('.chapter-list__item--current')?.getAttribute('href') === '#/book/jane-austen-pride-and-prejudice/1', 'Book page did not mark the last chapter');
 	assert(chapterLinks.slice(0, 2).every(link => !link.textContent!.includes('Not started')) && chapterLinks[2]!.textContent!.includes('Not started'), 'Book page progress is wrong');
 	chapterLinks[0]!.click();
 	await until(() => !doc.querySelector<HTMLElement>('#app')!.hidden && ranges('correct') === preface);

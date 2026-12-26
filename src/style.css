@@ -613,7 +613,7 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 .search::before { content: ""; position: absolute; left: .8rem; top: calc(50% - .42rem); width: .7rem; height: .7rem; border: 1.5px solid var(--color-ink-muted); border-radius: 50%; }
 .search::after { content: ""; position: absolute; left: 1.36rem; top: calc(50% + .17rem); width: .36rem; height: 1.5px; border-radius: 1px; background: var(--color-ink-muted); transform: rotate(45deg); transform-origin: left center; }
 .segmented .segmented__option[aria-pressed="true"] { background: var(--color-primary); color: var(--color-on-primary); }
-.segmented__count { margin-left: var(--space-1); font-variant-numeric: tabular-nums; opacity: .7; }
+.segmented__count { margin-left: var(--space-1); font-variant-numeric: tabular-nums; font-weight: 400; }
 .library__shelves { flex-wrap: wrap; margin-bottom: var(--space-8); }
 .library__status { margin: 0 0 var(--space-6); }
 .home__shelf + .home__shelf { margin-top: var(--space-16); }

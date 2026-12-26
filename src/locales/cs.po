@@ -526,6 +526,7 @@ msgstr "Ponech si původní soubor nebo zálohu, abys knihu mohl znovu importova
 msgid "The book will stay in the catalog. You can download it again."
 msgstr "Kniha zůstane v katalogu. Můžeš si ji stáhnout znovu."
 
+#: src/ui/GoogleSync.svelte
 #: src/ui/LibraryPage.svelte
 #: src/ui/LibraryPage.svelte
 #: src/ui/SettingsPanel.svelte
@@ -2111,3 +2112,32 @@ msgstr "Konzistence"
 #: src/ui/SessionDialog.svelte
 msgid "<0/>{0} min typed"
 msgstr "<0/>Napsáno {0} min"
+
+#: src/ui/GoogleSync.svelte
+msgid "Wait for the sync to finish, then delete again."
+msgstr "Počkej, až synchronizace skončí, a pak mazání zopakuj."
+
+#: src/ui/GoogleSync.svelte
+msgid "Deleting your data from Google Drive…"
+msgstr "Mažu tvá data z Google Drive…"
+
+#: src/ui/GoogleSync.svelte
+msgid "Deleted your data from Google Drive. Data on this device stays."
+msgstr "Tvá data z Google Drive jsou smazaná. Data v tomto zařízení zůstávají."
+
+#: src/ui/GoogleSync.svelte
+#: src/ui/GoogleSync.svelte
+msgid "Delete Drive data"
+msgstr "Smazat data na Drive"
+
+#: src/ui/GoogleSync.svelte
+msgid "This permanently deletes the progress, typing history, statistics, settings and books this app saved in your Google Drive, for all your devices."
+msgstr "Tímto natrvalo smažeš pokrok, historii psaní, statistiky, nastavení a knihy, které tato aplikace uložila do tvého Google Drive, pro všechna tvá zařízení."
+
+#: src/ui/GoogleSync.svelte
+msgid "Data on this device stays. This device logs out afterwards. Log out on other devices first, or their next sync uploads their data again."
+msgstr "Data v tomto zařízení zůstanou. Toto zařízení se potom odhlásí. Nejdřív se odhlas na ostatních zařízeních, jinak jejich další synchronizace jejich data znovu nahraje."
+
+#: src/ui/GoogleSync.svelte
+msgid "Delete Drive data?"
+msgstr "Smazat data na Drive?"

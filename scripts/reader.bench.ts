@@ -13,7 +13,7 @@ const mainThreadBudgetMs = 8;
 const inputToPaintLimitMs = 33;
 const batchSize = 500;
 const traceDrainMs = 150;
-const bookId = 'pride-and-prejudice';
+const bookId = 'jane-austen-pride-and-prejudice';
 const source = readFileSync(new URL(`../public/books/${bookId}.html`, import.meta.url), 'utf8');
 const book = await parseBook(source, new DOMParser() as unknown as globalThis.DOMParser);
 const chapterIndex = book.chapters.findIndex(chapter => chapter.end - chapter.start >= keyCount);
@@ -90,7 +90,8 @@ function p95(samples: number[]) {
 const server = await createServer({ server: { host: '127.0.0.1', port: 0 } });
 try {
 	await server.listen();
-	const browser = await chromium.launch({ channel: 'chrome' });
+	// The app follows the browser language, and Chrome on Linux takes it from the environment, not `--lang`.
+	const browser = await chromium.launch({ channel: 'chrome', env: { ...process.env, LANG: 'en_US.UTF-8', LANGUAGE: 'en', LC_ALL: 'en_US.UTF-8' } });
 	try {
 		const page = await browser.newPage();
 		const client = await page.context().newCDPSession(page);
@@ -111,7 +112,7 @@ try {
 			}
 		});
 		await page.goto(`${server.resolvedUrls!.local[0]}app/?perf#/book/${bookId}/${chapterIndex + 1}`);
-		await page.locator('.setup-presets [value="shown"]').click();
+		await page.getByRole('button', { name: 'With errors' }).click();
 		await page.locator('#typing-setup header button').click();
 		await page.waitForSelector('#input:focus:read-write');
 		await page.evaluate(() => document.fonts.ready.then(() => undefined));

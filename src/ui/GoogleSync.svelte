@@ -14,6 +14,7 @@
 	const RETURN_ROUTE = 'zen-type:drive-return';
 	const sessionKey = $derived('zen-type:drive-session:' + clientId);
 	let dialog: HTMLDialogElement;
+	let deletion: HTMLDialogElement;
 	let active = $state(false);
 	let drive = $state.raw<Drive>();
 	let account = $state('');
@@ -69,6 +70,34 @@
 		}
 		finally {
 			busy = false;
+		}
+	}
+
+	async function deleteDriveData() {
+		if (deletion.returnValue !== 'delete') return;
+		// A running sync could upload again after the deletion.
+		if (busy) {
+			status = 'Wait for the sync to finish, then delete again.';
+			return;
+		}
+		const current = generation;
+		busy = true;
+		failed = false;
+		status = 'Deleting your data from Google Drive…';
+		try {
+			if (!drive || Date.now() + RENEW_AHEAD_MS >= expiresAt) await renew(current, false);
+			if (current !== generation || !drive) return;
+			await drive.deleteAll();
+			// Staying connected would upload this device's data again on the next sync.
+			disconnect();
+			status = 'Deleted your data from Google Drive. Data on this device stays.';
+			await logout();
+		}
+		catch (error) {
+			report(error);
+		}
+		finally {
+			if (current === generation) busy = false;
 		}
 	}
 
@@ -300,6 +329,21 @@
 	{:else}
 		<button class="button button--ghost" onclick={() => dialog.close()}>Continue offline</button>
 	{/if}
+	{#if active}
+		<button class="button button--small button--ghost delete" disabled={busy} aria-haspopup="dialog" onclick={() => { deletion.returnValue = 'cancel'; deletion.showModal(); }}>Delete Drive data</button>
+	{/if}
+</dialog>
+<dialog bind:this={deletion} role="alertdialog" aria-labelledby="delete-title" aria-describedby="delete-description delete-detail" onclose={deleteDriveData}>
+	<h2 id="delete-title">Delete Drive data?</h2>
+	<div class="notice notice--error">
+		<span class="notice__icon" aria-hidden="true">!</span>
+		<p class="notice__title" id="delete-description">This permanently deletes the progress, typing history, statistics, settings and books this app saved in your Google Drive, for all your devices.</p>
+		<p class="notice__text" id="delete-detail">Data on this device stays. This device logs out afterwards. Log out on other devices first, or their next sync uploads their data again.</p>
+	</div>
+	<form method="dialog">
+		<button value="cancel" class="button button--ghost">Cancel</button>
+		<button value="delete" class="button danger">Delete Drive data</button>
+	</form>
 </dialog>
 
 <style>
@@ -319,4 +363,8 @@
 	.status:empty { display: none; }
 	.failed { color: var(--color-accent); }
 	.button:not(.button--ghost) { --color-primary: var(--color-cta); --color-primary-strong: var(--color-cta-strong); }
+	.delete { align-self: center; color: var(--color-accent); }
+	.button.danger { --color-primary: var(--color-accent); --color-primary-strong: var(--color-accent); }
+	.notice { text-align: start; }
+	form { display: flex; justify-content: center; gap: var(--space-2); }
 </style>

@@ -6,7 +6,8 @@ import { createServer } from 'vite';
 const server = await createServer({ server: { host: '127.0.0.1', port: 0 } });
 try {
 	await server.listen();
-	const browser = await chromium.launch({ channel: 'chrome' });
+	// The app follows the browser language, and Chrome on Linux takes it from the environment, not `--lang`.
+	const browser = await chromium.launch({ channel: 'chrome', env: { ...process.env, LANG: 'en_US.UTF-8', LANGUAGE: 'en', LC_ALL: 'en_US.UTF-8' } });
 	try {
 		const page = await browser.newPage();
 		await page.goto(server.resolvedUrls!.local[0]!);
@@ -157,20 +158,21 @@ try {
 		await page.keyboard.press('Backspace');
 		await waitForPage(0);
 
-		await page.goto(server.resolvedUrls!.local[0]! + 'app/#/book/pride-and-prejudice/1');
+		await page.goto(server.resolvedUrls!.local[0]! + 'app/#/book/jane-austen-pride-and-prejudice/1');
 		const setup = page.locator('#typing-setup');
 		await setup.waitFor();
 		const setupPage = setup.locator('.setup-page');
-		const withErrors = setup.locator('.setup-presets [value="shown"]');
-		await setup.locator('[data-visibility="showLiveErrors"][value="shown"]').click();
-		await setup.locator('[data-visibility="wordPraise"][value="shown"]').click();
+		const withErrors = setup.getByRole('button', { name: 'With errors' });
+		const wordPraise = setup.getByRole('group', { name: 'Word speed praise' });
+		await setup.getByRole('group', { name: 'Error count' }).getByRole('button', { name: 'Show' }).click();
+		await wordPraise.getByRole('button', { name: 'Show' }).click();
 		await withErrors.click();
 		assert.equal(await withErrors.getAttribute('aria-pressed'), 'true');
 		assert.deepEqual(await setupPage.evaluate(element => ({ ...(element as HTMLElement).dataset })), {
 			errorDisplay: 'shown', wordPraise: 'hidden', showLiveStats: 'true', showLiveErrors: 'false', showChapterProgress: 'true',
 		});
 		assert.equal(await page.locator('html').getAttribute('data-error-display'), 'shown');
-		const lastWord = setup.locator('[data-visibility="wordPraise"][value="last"]');
+		const lastWord = wordPraise.getByRole('button', { name: 'Last word' });
 		await lastWord.hover();
 		assert.equal(await setupPage.getAttribute('data-word-praise'), 'last');
 		assert.equal(await page.locator('html').getAttribute('data-word-praise'), 'hidden');
@@ -189,7 +191,7 @@ try {
 		await page.goto(server.resolvedUrls!.local[0]! + 'app/#/');
 		const settingsLink = page.getByRole('link', { name: 'Settings' });
 		await settingsLink.click();
-		await page.waitForURL('**/#/book/pride-and-prejudice/1');
+		await page.waitForURL('**/#/book/jane-austen-pride-and-prejudice/1');
 		assert.ok(await page.isVisible('#settings'));
 		await page.click('#settings-close');
 		await page.waitForSelector('#text p');
@@ -207,18 +209,24 @@ try {
 		await page.locator('#lineWidth').press('ArrowRight');
 		assert.equal(await page.inputValue('#lineWidth'), '67');
 		await page.locator('#lineWidth').press('ArrowLeft');
-		await page.click('[data-colors="custom"]');
+		const settingsPanel = page.locator('#settings');
+		const choice = (group: string, button: string) => settingsPanel.getByRole('group', { name: group, exact: true }).getByRole('button', { name: button, exact: true });
+		// Hidden fields still resolve, so visibility asserts check the field itself.
+		const ghostPace = settingsPanel.getByRole('spinbutton', { name: 'Ghost pace', includeHidden: true });
+		const tempo = settingsPanel.getByRole('spinbutton', { name: 'Tempo', includeHidden: true });
+		const wpmWindow = settingsPanel.getByRole('combobox', { name: 'WPM', includeHidden: true });
+		await choice('Palette', 'Custom colors').click();
 		const background = await page.inputValue('#backgroundColor');
 		await page.fill('#backgroundColor', '#123456');
 		await page.click('[data-reset="backgroundColor"]');
 		assert.equal(await page.inputValue('#backgroundColor'), background);
-		await page.click('[data-colors="scheme"]');
+		await choice('Palette', 'Color scheme').click();
 		await page.locator('#tab-appearance').press('ArrowDown');
 		assert.ok(await page.isVisible('#panel-typing'));
 		await page.keyboard.press('ArrowDown');
-		assert.ok(await page.isVisible('#hide-position[aria-pressed=true]'));
-		await page.click('#show-position');
-		assert.ok(await page.isVisible('#show-position[aria-pressed=true]'));
+		assert.equal(await choice('Page and chapter', 'Hide').getAttribute('aria-pressed'), 'true');
+		await choice('Page and chapter', 'Show').click();
+		assert.equal(await choice('Page and chapter', 'Show').getAttribute('aria-pressed'), 'true');
 		await page.click('#settings-close');
 		await page.waitForFunction(() => /\d/.test(document.querySelector('#page-number')!.textContent!));
 		const position = () => page.locator('#page-number').evaluate(label => label.textContent!.match(/\d+/g)?.map(Number));
@@ -289,16 +297,16 @@ try {
 		assert.ok(await page.locator('#input').evaluate(input => input === document.activeElement));
 		await page.click('#settings-toggle');
 		await page.click('#tab-progress');
-		await page.click('#hide-position');
+		await choice('Page and chapter', 'Hide').click();
 		assert.ok(await page.isHidden('#book-position'));
-		assert.ok(await page.isVisible('#hide-position[aria-pressed=true]'));
+		assert.equal(await choice('Page and chapter', 'Hide').getAttribute('aria-pressed'), 'true');
 		assert.ok(await page.isHidden('#live-aids'));
-		await page.click('[data-visibility="showChapterProgress"][value="hidden"]');
+		await choice('Chapter progress', 'Hide').click();
 		assert.ok(await page.isHidden('#chapter-progress'));
 		assert.ok(await page.isVisible('#chapter-number'));
-		assert.ok(await page.isHidden('[data-pace="ghostPace"]'));
-		await page.click('[data-visibility="showLiveStats"][value="hidden"]');
-		assert.ok(await page.isHidden('[data-choice="wpmWindow"]'));
+		assert.ok(await ghostPace.isHidden());
+		await choice('WPM and accuracy', 'Hide').click();
+		assert.ok(await wpmWindow.isHidden());
 		await page.click('#tab-appearance');
 		await page.click('#font-face');
 		const previews = page.locator('#fonts button span');
@@ -308,11 +316,11 @@ try {
 		await page.click('#fonts [data-reader-font="mono"]');
 		assert.equal(await page.getAttribute('html', 'data-reader-font'), 'mono');
 		await page.click('#tab-progress');
-		for (const key of ['showLiveStats', 'showLiveErrors', 'showGhost']) {
-			await page.click(`[data-visibility="${key}"][value="shown"]`);
+		for (const label of ['WPM and accuracy', 'Error count', 'Ghost cursor']) {
+			await choice(label, 'Show').click();
 		}
-		assert.ok(await page.isVisible('[data-pace="ghostPace"]'));
-		await page.selectOption('[data-choice="wpmWindow"]', 'last-minute');
+		assert.ok(await ghostPace.isVisible());
+		await wpmWindow.selectOption('last-minute');
 		await page.evaluate(() => {
 			const start = AudioBufferSourceNode.prototype.start;
 			AudioBufferSourceNode.prototype.start = function (...args) {
@@ -326,11 +334,11 @@ try {
 			};
 		});
 		await page.click('#tab-sound');
-		await page.fill('[data-pace="metronomeTempo"]', '90');
-		await page.click('[data-visibility="showMetronome"][value="shown"]');
+		await tempo.fill('90');
+		await choice('Metronome', 'On').click();
 		assert.ok(Number(await page.getAttribute('body', 'data-beat-peak')) > 0);
 		assert.ok(await page.isHidden('#live-aids'));
-		await page.click('[data-visibility="keySound"][value="shown"]');
+		await choice('Key sound', 'On').click();
 		await page.click('#settings-close');
 		await page.keyboard.type((await page.locator('#text').textContent())!.slice(2, 3));
 		await page.keyboard.type('x');
@@ -349,8 +357,8 @@ try {
 		await page.reload();
 		await page.waitForSelector('#text p');
 		await page.click('#settings-toggle');
-		assert.equal(await page.inputValue('[data-pace="metronomeTempo"]'), '90');
-		assert.equal(await page.inputValue('[data-choice="wpmWindow"]'), 'last-minute');
+		assert.equal(await tempo.inputValue(), '90');
+		assert.equal(await wpmWindow.inputValue(), 'last-minute');
 		assert.ok(await page.isHidden('#chapter-progress'));
 		await page.click('#settings-close');
 		await page.goto(server.resolvedUrls!.local[0]! + 'app/#/book/pride-and-prejudice-demo/3');
@@ -362,7 +370,7 @@ try {
 		const backgroundOf = (selector: string) => page.locator(selector).evaluate(element => getComputedStyle(element).backgroundColor);
 		await page.emulateMedia({ colorScheme: 'light' });
 		const light = await backgroundOf('body');
-		await page.click('[data-mode="dark"]');
+		await choice('Theme', 'Dark').click();
 		const dark = await backgroundOf('body');
 		assert.notEqual(dark, light);
 		await page.click('.typing__menu a[href="#/library"]');
@@ -370,11 +378,11 @@ try {
 		await page.reload();
 		assert.equal(await backgroundOf('.app-page'), dark);
 		await settingsLink.click();
-		await page.waitForSelector('[data-mode="dark"][aria-pressed="true"]');
+		await choice('Theme', 'Dark').and(page.locator('[aria-pressed="true"]')).waitFor();
 		await page.emulateMedia({ colorScheme: 'dark' });
-		await page.click('[data-mode="light"]');
+		await choice('Theme', 'Light').click();
 		assert.equal(await backgroundOf('body'), light);
-		await page.click('[data-mode="system"]');
+		await choice('Theme', 'Auto').click();
 		assert.equal(await backgroundOf('body'), dark);
 		await page.emulateMedia({ colorScheme: 'light' });
 		assert.equal(await backgroundOf('body'), light);

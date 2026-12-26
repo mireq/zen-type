@@ -129,7 +129,8 @@ try {
 	await server.listen();
 	const root = server.resolvedUrls!.local[0]!;
 	const app = root + 'app/';
-	const browser = await chromium.launch({ channel: 'chrome' });
+	// The site follows the browser language, and Chrome on Linux takes it from the environment, not `--lang`.
+	const browser = await chromium.launch({ channel: 'chrome', env: { ...process.env, LANG: 'en_US.UTF-8', LANGUAGE: 'en', LC_ALL: 'en_US.UTF-8' } });
 	try {
 		const page = await browser.newPage();
 		page.setDefaultTimeout(15000);
