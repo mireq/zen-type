@@ -95,7 +95,7 @@
 
 	const progressOptions: ChartOptions = (library, color, font) => ({
 		scales: { x: { time: true }, y: fromZero(library), accuracy: { range: [0, 100] } },
-		axes: [axis(color, font, { grid: { show: false } }), axis(color, font, { label: 'wpm' }), axis(color, font, { scale: 'accuracy', side: 1, label: 'accuracy %', grid: { show: false } })],
+		axes: [axis(color, font, { grid: { show: false } }), axis(color, font, { label: /* @wc-include */ 'wpm' }), axis(color, font, { scale: 'accuracy', side: 1, label: /* @wc-include */ 'accuracy %', grid: { show: false } })],
 		series: [
 			{ label: 'Date' },
 			{ label: 'Session', stroke: color('--color-primary'), paths: () => null, points: { show: true, size: 5, fill: color('--color-primary') }, value: (_chart, value) => round(value) },

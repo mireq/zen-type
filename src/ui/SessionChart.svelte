@@ -21,8 +21,8 @@
 					incrs: [1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 900, 1800, 3600, 7200, 14400, 28800, 86400],
 					values: (_chart, splits) => splits.map(elapsed),
 				}),
-				axis(color, font, { label: 'WPM', size: 44 }),
-				axis(color, font, { scale: 'slips', side: 1, label: 'Slips', size: 36, grid: { show: false }, incrs: [1, 2, 5, 10, 20, 50, 100] }),
+				axis(color, font, { label: /* @wc-include */ 'WPM', size: 44 }),
+				axis(color, font, { scale: 'slips', side: 1, label: /* @wc-include */ 'Slips', size: 36, grid: { show: false }, incrs: [1, 2, 5, 10, 20, 50, 100] }),
 			],
 			hooks: {
 				drawAxes: [chart => {

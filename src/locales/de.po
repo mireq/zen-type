@@ -1291,6 +1291,7 @@ msgstr "Kapitelfortschritt"
 msgid "WPM and accuracy"
 msgstr "WPM und Genauigkeit"
 
+#: src/ui/SessionChart.svelte
 #: src/ui/SettingsPanel.svelte
 msgid "WPM"
 msgstr "WPM"
@@ -1409,6 +1410,7 @@ msgstr "Nur letztes Wort"
 msgid "Page 3 of 12"
 msgstr "Seite 3 von 12"
 
+#: src/ui/StatsPage.svelte
 #: src/ui/VisibilityField.svelte
 #: src/ui/typing.ts
 msgid "wpm"
@@ -2147,3 +2149,7 @@ msgstr "Deine Google-Drive-Daten wurden heruntergeladen."
 #: src/ui/GoogleSync.svelte
 msgid "Download Drive data"
 msgstr "Drive-Daten herunterladen"
+
+#: src/ui/StatsPage.svelte
+msgid "accuracy %"
+msgstr "Genauigkeit %"

@@ -1291,6 +1291,7 @@ msgstr "Postup kapitolou"
 msgid "WPM and accuracy"
 msgstr "WPM a přesnost"
 
+#: src/ui/SessionChart.svelte
 #: src/ui/SettingsPanel.svelte
 msgid "WPM"
 msgstr "WPM"
@@ -1409,6 +1410,7 @@ msgstr "Jen poslední slovo"
 msgid "Page 3 of 12"
 msgstr "Strana 3 z 12"
 
+#: src/ui/StatsPage.svelte
 #: src/ui/VisibilityField.svelte
 #: src/ui/typing.ts
 msgid "wpm"
@@ -2153,3 +2155,7 @@ msgstr "Tvá data z Google Drive jsou stažena."
 #: src/ui/GoogleSync.svelte
 msgid "Download Drive data"
 msgstr "Stáhnout data z Drive"
+
+#: src/ui/StatsPage.svelte
+msgid "accuracy %"
+msgstr "přesnost %"
