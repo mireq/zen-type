@@ -225,10 +225,12 @@ msgstr "Précision"
 #. 0: row.wpm
 #. 0: round(point.wpm)
 #. 0: Math.round(chapter.totals.wpm)
+#. 0: Math.round(totals.wpm)
 #. 0: round(point.wpm)
 #. 0: round(point.trendWpm)
 #: src/ui/BookPage.svelte
 #: src/ui/SessionChart.svelte
+#: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
@@ -2156,3 +2158,40 @@ msgstr "Télécharger les données Drive"
 #: src/ui/StatsPage.svelte
 msgid "accuracy %"
 msgstr "précision %"
+
+#: src/ui/StatsPage.svelte
+msgid "Totals for the date range"
+msgstr "Totaux de la période"
+
+#: src/ui/StatsPage.svelte
+msgid "Average speed"
+msgstr "Vitesse moyenne"
+
+#~ msgid "min"
+#~ msgstr "min"
+
+#~ msgid "Time typed"
+#~ msgstr "Temps de frappe"
+
+#~ msgid "Sessions"
+#~ msgstr "Séances"
+
+#: src/ui/StatsPage.svelte
+msgid "Characters typed"
+msgstr "Caractères tapés"
+
+#: src/ui/StatsPage.svelte
+msgid "Your keys at a glance"
+msgstr "Vos touches en un coup d'œil"
+
+#: src/ui/StatsPage.svelte
+msgid "Characters per day"
+msgstr "Caractères par jour"
+
+#: src/ui/StatsPage.svelte
+msgid "Average accuracy"
+msgstr "Précision moyenne"
+
+#: src/ui/StatsPage.svelte
+msgid "Active days"
+msgstr "Jours actifs"

@@ -225,10 +225,12 @@ msgstr "Přesnost"
 #. 0: row.wpm
 #. 0: round(point.wpm)
 #. 0: Math.round(chapter.totals.wpm)
+#. 0: Math.round(totals.wpm)
 #. 0: round(point.wpm)
 #. 0: round(point.trendWpm)
 #: src/ui/BookPage.svelte
 #: src/ui/SessionChart.svelte
+#: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
@@ -2159,3 +2161,40 @@ msgstr "Stáhnout data z Drive"
 #: src/ui/StatsPage.svelte
 msgid "accuracy %"
 msgstr "přesnost %"
+
+#: src/ui/StatsPage.svelte
+msgid "Totals for the date range"
+msgstr "Souhrn za období"
+
+#: src/ui/StatsPage.svelte
+msgid "Average speed"
+msgstr "Průměrná rychlost"
+
+#~ msgid "min"
+#~ msgstr "min"
+
+#~ msgid "Time typed"
+#~ msgstr "Čas psaní"
+
+#~ msgid "Sessions"
+#~ msgstr "Sezení"
+
+#: src/ui/StatsPage.svelte
+msgid "Characters typed"
+msgstr "Napsané znaky"
+
+#: src/ui/StatsPage.svelte
+msgid "Your keys at a glance"
+msgstr "Tvoje klávesy na první pohled"
+
+#: src/ui/StatsPage.svelte
+msgid "Characters per day"
+msgstr "Znaky za den"
+
+#: src/ui/StatsPage.svelte
+msgid "Average accuracy"
+msgstr "Průměrná přesnost"
+
+#: src/ui/StatsPage.svelte
+msgid "Active days"
+msgstr "Aktivní dny"

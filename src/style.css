@@ -672,6 +672,36 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 .stats__date input { min-height: 40px; padding: var(--space-2) var(--space-3); border: var(--rule-strong); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-ink); font: inherit; font-size: var(--text-sm); }
 .stats__date input:focus-visible { border-color: var(--color-primary); }
 .stats__section { margin-block: var(--space-12); }
+.stats__card, .stats__tile { border: var(--rule); border-radius: var(--radius); background: var(--color-surface); }
+.stats__card { --card-padding: var(--space-5); padding: var(--card-padding); }
+.stats__activity { display: flex; gap: var(--space-6); }
+.stats__activity .activity { flex: 1; }
+.activity__legend { display: grid; align-content: center; gap: var(--space-2); flex: none; margin: 0; padding: 0 0 0 var(--space-6); border-left: var(--rule); list-style: none; font-size: var(--text-xs); color: var(--color-ink-muted); font-variant-numeric: tabular-nums; }
+.activity__legend li { display: flex; align-items: center; gap: var(--space-3); }
+.activity__legend .activity__day { width: 14px; }
+.stats__tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--space-4); margin: 0 0 var(--space-5); padding: 0; list-style: none; }
+.stats__tile { display: grid; grid-template-columns: auto 1fr; align-content: center; gap: var(--space-1) var(--space-4); padding: var(--space-4) var(--space-5); }
+.stats__tile-value { font: 500 var(--text-xl)/1.1 var(--font-serif); font-variant-numeric: tabular-nums; }
+.stats__tile-label { font-size: var(--text-xs); letter-spacing: .09em; text-transform: uppercase; color: var(--color-ink-muted); }
+.stats__tile .icon { grid-row: span 2; align-self: center; width: var(--space-8); height: var(--space-8); color: var(--color-primary); opacity: 1; }
+.stats__tile--moss .icon { color: var(--color-cta); }
+.stats__keyboard { display: grid; grid-template-columns: minmax(0, 46rem) minmax(12rem, 1fr); align-items: center; gap: var(--space-6) var(--space-10); }
+.stats__keyboard .keymap__key { box-shadow: 0 1px 0 var(--color-rule-strong); }
+.stats__aside { padding-left: var(--space-8); border-left: var(--rule); }
+.stats__aside-title { margin: 0; font: italic 400 var(--text-xl)/1.2 var(--font-serif); color: var(--color-leaf); }
+.stats__card > .stats__table { grid-column: 1 / -1; margin: var(--space-4) calc(-1 * var(--card-padding)) calc(-1 * var(--card-padding)); padding: var(--space-3) var(--card-padding); border-top: var(--rule); }
+@media (max-width: 800px) {
+	.stats__keyboard { grid-template-columns: minmax(0, 1fr); }
+	.stats__aside { padding-left: 0; border-left: 0; }
+}
+@media (max-width: 36rem) {
+	.stats__card { --card-padding: var(--space-3); }
+	/* The legend would squeeze the year bar; the note under the card explains the shades. */
+	.activity__legend { display: none; }
+	.stats__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+	.stats__tile { grid-template-columns: 1fr; align-content: start; padding-inline: var(--space-4); }
+	.stats__tile .icon { grid-row: auto; width: var(--space-6); height: var(--space-6); }
+}
 .stats__session { margin-bottom: var(--space-4); }
 .stats__note { margin-top: var(--space-3); font-size: var(--text-sm); }
 .stats__summary { display: flex; flex-wrap: wrap; gap: var(--space-6) var(--space-10); margin-block: var(--space-8); }
@@ -679,14 +709,14 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 .stat { display: grid; justify-items: center; gap: 2px; }
 .stat__value { font: var(--text-xl)/1 var(--font-serif); font-variant-numeric: tabular-nums; color: var(--color-ink); }
 .stat__label { font-size: var(--text-xs); letter-spacing: .09em; text-transform: uppercase; color: var(--color-ink-muted); }
-/* Daily activity bar: one column per week, Monday on top. */
-.activity { display: grid; grid-template-rows: repeat(7, auto); grid-auto-flow: column; grid-auto-columns: minmax(8px, 1fr); gap: 2px; overflow-x: auto; padding: 2px; }
+/* Daily activity bar: one column per week, Monday on top. Days keep their size; a narrow bar scrolls, and `safe` starts it at the left edge then, so every week stays reachable. */
+.activity { display: grid; grid-template-rows: repeat(7, auto); grid-auto-flow: column; grid-auto-columns: 16px; justify-content: safe end; gap: 2px; overflow-x: auto; padding: 2px; }
 /* Prefixed to win over the global button:not(.button) style. */
-.activity .activity__day { aspect-ratio: 1; padding: 0; border: 0; border-radius: 2px; background: color-mix(in srgb, var(--color-rule) 60%, var(--color-surface)); }
-.activity .activity__day--level-1 { background: color-mix(in srgb, var(--color-primary) 35%, var(--color-surface)); }
-.activity .activity__day--level-2 { background: color-mix(in srgb, var(--color-primary) 55%, var(--color-surface)); }
-.activity .activity__day--level-3 { background: color-mix(in srgb, var(--color-primary) 80%, var(--color-surface)); }
-.activity .activity__day--level-4 { background: var(--color-primary); }
+:is(.activity, .activity__legend) .activity__day { aspect-ratio: 1; padding: 0; border: 0; border-radius: 2px; background: color-mix(in srgb, var(--color-rule) 60%, var(--color-surface)); }
+:is(.activity, .activity__legend) .activity__day--level-1 { background: color-mix(in srgb, var(--color-primary) 35%, var(--color-surface)); }
+:is(.activity, .activity__legend) .activity__day--level-2 { background: color-mix(in srgb, var(--color-primary) 55%, var(--color-surface)); }
+:is(.activity, .activity__legend) .activity__day--level-3 { background: color-mix(in srgb, var(--color-primary) 80%, var(--color-surface)); }
+:is(.activity, .activity__legend) .activity__day--level-4 { background: var(--color-primary); }
 .activity .activity__day[aria-pressed="true"] { outline: 2px solid var(--color-ink); outline-offset: 1px; }
 .stats__combo-facts { margin-left: var(--space-2); font-size: var(--text-xs); color: var(--color-ink-muted); }
 .stats__table { margin-top: var(--space-4); font-size: var(--text-sm); }

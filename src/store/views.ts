@@ -193,7 +193,7 @@ export function dayTotals(dailyRecords: readonly DailyRecord[]): DayTotal[] {
 	})).filter(total => total.chars > 0 || total.activeMs > 0).sort((a, b) => a.day.localeCompare(b.day));
 }
 
-const ACTIVITY_LEVELS = 4;
+export const ACTIVITY_LEVELS = 4;
 
 export interface ActivityDay {
 	day: string;

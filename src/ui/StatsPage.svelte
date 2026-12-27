@@ -3,7 +3,7 @@
 	import { defaultBookId, loadBook, loadRemaps } from '../book/books.ts';
 	import { PHYSICAL_KEY_ORDER, speed } from '../store/stats.ts';
 	import { loadBookSessions, loadChapterResets, loadChapterStats, loadDaily, loadDayUnits, loadSessions, loadTrainingNeeds } from '../store/storage.ts';
-	import { activityDays, chapterRecordsSinceReset, combinations, dayTotals, defaultRange, keyboardMap, progressPoints, sessionInChapter, type ActivityDay, type DayRange } from '../store/views.ts';
+	import { ACTIVITY_LEVELS, activityDays, chapterRecordsSinceReset, combinations, dayTotals, defaultRange, keyboardMap, progressPoints, sessionInChapter, type ActivityDay, type DayRange } from '../store/views.ts';
 	import Chart, { axis, fromZero, round, speedFill, type ChartOptions } from './Chart.svelte';
 	import SessionChart from './SessionChart.svelte';
 	import { heatLevel, KEYBOARD_ROWS, layoutLabels } from './keyboard.ts';
@@ -122,17 +122,27 @@
 </div>
 
 {#if activity.some(entry => entry.chars > 0)}
-	<!-- A narrow screen scrolls the bar; it opens on the latest weeks. -->
-	<div class="activity" {@attach (node) => { node.scrollLeft = node.scrollWidth; }} role="group" aria-label="Characters typed per day; pick a day to show only that day">
-		{#each activity as entry, index (entry.day)}
-			{@const style = index === 0 ? `grid-row-start: ${entry.weekday + 1}` : undefined}
-			{@const label = `${date.format(new Date(`${entry.day}T00:00`))}: ${entry.chars.toLocaleString()} characters`}
-			{#if entry.chars > 0}
-				<button class={['activity__day', `activity__day--level-${entry.level}`]} type="button" {style} title={label} aria-label={label} aria-pressed={range.from === entry.day && range.to === entry.day} onclick={() => pickDay(entry.day)}></button>
-			{:else}
-				<span class="activity__day" {style} title={label} aria-hidden="true"></span>
-			{/if}
-		{/each}
+	{@const busiest = Math.max(...activity.map(entry => entry.chars))}
+	<div class="stats__card stats__activity">
+		<!-- A narrow screen scrolls the bar; it shows the latest weeks on load and after every resize. -->
+		<div class="activity" {@attach (node) => { const observer = new ResizeObserver(() => { node.scrollLeft = node.scrollWidth; }); observer.observe(node); return () => observer.disconnect(); }} role="group" aria-label="Characters typed per day; pick a day to show only that day">
+			{#each activity as entry, index (entry.day)}
+				{@const style = index === 0 ? `grid-row-start: ${entry.weekday + 1}` : undefined}
+				{@const label = `${date.format(new Date(`${entry.day}T00:00`))}: ${entry.chars.toLocaleString()} characters`}
+				{#if entry.chars > 0}
+					<button class={['activity__day', `activity__day--level-${entry.level}`]} type="button" {style} title={label} aria-label={label} aria-pressed={range.from === entry.day && range.to === entry.day} onclick={() => pickDay(entry.day)}></button>
+				{:else}
+					<span class="activity__day" {style} title={label} aria-hidden="true"></span>
+				{/if}
+			{/each}
+		</div>
+		<!-- Levels are shares of the busiest day, so the legend shows each level's upper bound. -->
+		<ul class="activity__legend" aria-label="Characters per day">
+			{#each Array.from({ length: ACTIVITY_LEVELS }, (_, index) => ACTIVITY_LEVELS - index) as level (level)}
+				<li><span class={['activity__day', `activity__day--level-${level}`]}></span>≤ {Math.round(busiest * level / ACTIVITY_LEVELS).toLocaleString()}</li>
+			{/each}
+			<li><span class="activity__day"></span>0</li>
+		</ul>
 	</div>
 	<p class="stats__note muted">Darker days have more characters typed. Pick a day to show only that day; pick it again for the whole year.</p>
 {/if}
@@ -148,20 +158,32 @@
 		<div class="empty-state"><span class="empty-state__mark" aria-hidden="true">§</span><h2 class="empty-state__title">{scope ? 'No typing in this chapter' : 'No typing in this range'}</h2><p class="empty-state__text">Type a page or two, or choose a wider date range.</p>{#if scope}<a class="button" href={routeHash({ screen: 'typing', bookId: scope.bookId, chapter: scope.chapter })}>Type this chapter</a>{:else}<a class="button" href={routeHash({ screen: 'home' })}>Choose a book</a>{/if}</div>
 	{:else}
 		{@const session = sessions.find(entry => entry.sessionId === sessionId) ?? sessions[0]!}
+		{@const totals = speed(sessions)}
+		{@const matchedChars = sessions.reduce((sum, entry) => sum + entry.matchedChars, 0)}
+		<!-- Same accuracy as one session in progressPoints, over all sessions of the range. -->
+		{@const errors = sessions.reduce((sum, entry) => sum + entry.series.errors.reduce((count, bucket) => count + bucket, 0), 0)}
 		<section class="stats__section" aria-labelledby="stats-progress">
 			<h2 class="running-head" id="stats-progress"><span class="running-head__number">§ 1</span><span class="running-head__title">Progress</span></h2>
-			<Chart label="Speed per session with its trend, and the accuracy trend" options={progressOptions} data={[progress.map(point => point.startedAt / 1000), progress.map(point => point.wpm), progress.map(point => point.trendWpm), progress.map(point => point.trendAccuracy * 100)]} />
-			<details class="stats__table">
-				<summary>Show as a table</summary>
-				<table>
-					<thead><tr><th scope="col">Session</th><th scope="col">Speed</th><th scope="col">Accuracy</th><th scope="col">Consistency</th><th scope="col">Speed trend</th><th scope="col">Accuracy trend</th></tr></thead>
-					<tbody>
-						{#each progress.toReversed() as point (point.sessionId)}
-							<tr><th scope="row">{dateTime.format(point.startedAt)}</th><td>{round(point.wpm)} wpm</td><td>{percent(point.accuracy)}</td><td>{point.consistency === undefined ? '·' : percent(point.consistency)}</td><td>{round(point.trendWpm)} wpm</td><td>{percent(point.trendAccuracy)}</td></tr>
-						{/each}
-					</tbody>
-				</table>
-			</details>
+			<ul class="stats__tiles" aria-label="Totals for the date range">
+				<li class="stats__tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="stats__tile-label">Average speed</span><span class="stats__tile-value">{Math.round(totals.wpm)} wpm</span></li>
+				<li class="stats__tile stats__tile--moss"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M18 12a6 6 0 1 1-12 0 6 6 0 1 1 12 0M14 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0"/></svg><span class="stats__tile-label">Average accuracy</span><span class="stats__tile-value">{percent(matchedChars + errors ? matchedChars / (matchedChars + errors) : 1)}</span></li>
+				<li class="stats__tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M7 2v4m10-4v4M3 9h18"/></svg><span class="stats__tile-label">Active days</span><span class="stats__tile-value">{new Set(sessions.map(entry => entry.day)).size}</span></li>
+				<li class="stats__tile stats__tile--moss"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg><span class="stats__tile-label">Characters typed</span><span class="stats__tile-value">{matchedChars.toLocaleString()}</span></li>
+			</ul>
+			<div class="stats__card">
+				<Chart label="Speed per session with its trend, and the accuracy trend" options={progressOptions} data={[progress.map(point => point.startedAt / 1000), progress.map(point => point.wpm), progress.map(point => point.trendWpm), progress.map(point => point.trendAccuracy * 100)]} />
+				<details class="stats__table">
+					<summary>Show as a table</summary>
+					<table>
+						<thead><tr><th scope="col">Session</th><th scope="col">Speed</th><th scope="col">Accuracy</th><th scope="col">Consistency</th><th scope="col">Speed trend</th><th scope="col">Accuracy trend</th></tr></thead>
+						<tbody>
+							{#each progress.toReversed() as point (point.sessionId)}
+								<tr><th scope="row">{dateTime.format(point.startedAt)}</th><td>{round(point.wpm)} wpm</td><td>{percent(point.accuracy)}</td><td>{point.consistency === undefined ? '·' : percent(point.consistency)}</td><td>{round(point.trendWpm)} wpm</td><td>{percent(point.trendAccuracy)}</td></tr>
+							{/each}
+						</tbody>
+					</table>
+				</details>
+			</div>
 		</section>
 
 		<section class="stats__section" aria-labelledby="stats-session">
@@ -172,7 +194,9 @@
 				</select>
 			</label>
 			<p class="stats__note"><button class="button button--ghost" type="button" aria-haspopup="dialog" onclick={() => dispatchEvent(new CustomEvent(SESSION_STATS_EVENT, { detail: session.sessionId }))}>Session details</button></p>
-			<SessionChart {session} />
+			<div class="stats__card">
+				<SessionChart {session} />
+			</div>
 		</section>
 
 		{#if scope}
@@ -180,35 +204,42 @@
 		{:else}
 		<section class="stats__section" aria-labelledby="stats-keys">
 			<h2 class="running-head" id="stats-keys"><span class="running-head__number">§ 3</span><span class="running-head__title">Keyboard</span></h2>
-			<div class="segmented" role="group" aria-label="Shade keys by">
-				<button class="segmented__option" type="button" aria-pressed={keyShade === 'speed'} onclick={() => (keyShade = 'speed')}>Speed</button>
-				<button class="segmented__option" type="button" aria-pressed={keyShade === 'slips'} onclick={() => (keyShade = 'slips')}>Slips</button>
-			</div>
-			{#await labels then layout}
-				<div class="keymap keymap--full" aria-hidden="true">
-					{#each KEYBOARD_ROWS as row, rowIndex (rowIndex)}
-						<div class="keymap__row">
-							{#each row as [code, usLabel] (code)}
-								{@const key = keys.get(code)}
-								{@const heat = heatLevel(keyShade === 'speed' ? key?.speedShade : key?.errorShade)}
-								<i class={['keymap__key', heat && `keymap__key--heat-${heat}`, (code === 'Enter' || code === 'Space') && `keymap__key--${code.toLowerCase()}`]}>{layout.get(code) ?? usLabel}</i>
+			<div class="stats__card stats__keyboard">
+				<div>
+					<div class="segmented" role="group" aria-label="Shade keys by">
+						<button class="segmented__option" type="button" aria-pressed={keyShade === 'speed'} onclick={() => (keyShade = 'speed')}>Speed</button>
+						<button class="segmented__option" type="button" aria-pressed={keyShade === 'slips'} onclick={() => (keyShade = 'slips')}>Slips</button>
+					</div>
+					{#await labels then layout}
+						<div class="keymap keymap--full" aria-hidden="true">
+							{#each KEYBOARD_ROWS as row, rowIndex (rowIndex)}
+								<div class="keymap__row">
+									{#each row as [code, usLabel] (code)}
+										{@const key = keys.get(code)}
+										{@const heat = heatLevel(keyShade === 'speed' ? key?.speedShade : key?.errorShade)}
+										<i class={['keymap__key', heat && `keymap__key--heat-${heat}`, (code === 'Enter' || code === 'Space') && `keymap__key--${code.toLowerCase()}`]}>{layout.get(code) ?? usLabel}</i>
+									{/each}
+								</div>
 							{/each}
 						</div>
-					{/each}
+					{/await}
 				</div>
-			{/await}
-			<p class="stats__note muted">{keyShade === 'speed' ? 'Darker keys are slower.' : 'Darker keys slipped more often.'} Keys with fewer than 20 presses stay plain.</p>
-			<details class="stats__table">
-				<summary>Show as a table</summary>
-				<table>
-					<thead><tr><th scope="col">Key</th><th scope="col">Presses</th><th scope="col">Median time</th><th scope="col">Slips</th></tr></thead>
-					<tbody>
-						{#each Array.from(keys.values()) as key (key.code)}
-							<tr><th scope="row">{key.code}</th><td>{key.n}</td><td>{key.medianMs === undefined ? '·' : `${Math.round(key.medianMs)} ms`}</td><td>{percent(key.errorRate)}</td></tr>
-						{/each}
-					</tbody>
-				</table>
-			</details>
+				<aside class="stats__aside">
+					<h3 class="stats__aside-title">Your keys at a glance</h3>
+					<p class="stats__note">{keyShade === 'speed' ? 'Darker keys are slower.' : 'Darker keys slipped more often.'} Keys with fewer than 20 presses stay plain.</p>
+				</aside>
+				<details class="stats__table">
+					<summary>Show as a table</summary>
+					<table>
+						<thead><tr><th scope="col">Key</th><th scope="col">Presses</th><th scope="col">Median time</th><th scope="col">Slips</th></tr></thead>
+						<tbody>
+							{#each Array.from(keys.values()) as key (key.code)}
+								<tr><th scope="row">{key.code}</th><td>{key.n}</td><td>{key.medianMs === undefined ? '·' : `${Math.round(key.medianMs)} ms`}</td><td>{percent(key.errorRate)}</td></tr>
+							{/each}
+						</tbody>
+					</table>
+				</details>
+			</div>
 		</section>
 
 		<section class="stats__section" aria-labelledby="stats-combos">
