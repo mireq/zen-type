@@ -45,7 +45,7 @@
 			},
 			series: [
 				{ label: 'Time', value: (_chart, value) => value === null ? '' : elapsed(value) },
-				{ label: 'Speed', stroke: color('--color-primary-strong'), fill: speedFill(color('--color-primary')), width: 3, paths: library.paths.spline!(), points: { show: points.length === 1 }, value: (_chart, value) => round(value) },
+				{ label: 'Speed', stroke: color('--color-primary-strong'), fill: speedFill(color('--color-primary')), width: 3, paths: library.paths.spline!(), points: { show: points.length === 1 }, value: (_chart, value) => `${round(value)} wpm` },
 				{ label: 'Slips', scale: 'slips', stroke: slipColor, paths: () => null, points: { show: true, size: 11, width: 1.5, stroke: color('--color-surface'), fill: slipColor } },
 			],
 		};

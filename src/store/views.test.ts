@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { LATENCY_BUCKETS, latencyBucket, PHYSICAL_KEY_ORDER, WORD_ORDER, type ChapterRecord, type DailyRecord, type DayUnitRecord } from './stats.ts';
 import type { SessionHeader } from './storage.ts';
-import { activityDays, chapterRecordsSinceReset, combinations, dayTotals, defaultRange, errorTypeBreakdown, hesitationPoints, joinSessions, keyboardMap, MIN_WORD_ATTEMPTS, PAGE_CHARS, problemWords, warmUpCurve, MIN_KEY_SAMPLES, progressPoints, sampleWords, sessionChart, sessionInChapter } from './views.ts';
+import { ACTIVITY_LEVELS, activityCuts, activityDays, chapterRecordsSinceReset, combinations, dayTotals, defaultRange, errorTypeBreakdown, hesitationPoints, joinSessions, keyboardMap, MIN_WORD_ATTEMPTS, niceFloor, PAGE_CHARS, problemWords, warmUpCurve, MIN_KEY_SAMPLES, progressPoints, sampleWords, sessionChart, sessionInChapter, sortProgress } from './views.ts';
 import type { TrainingNeeds } from './weakKeys.ts';
 
 test('session chart smooths speed over the trailing 30 s and keeps errors per bucket', () => {
@@ -100,6 +100,14 @@ test('activity days fill the range and shade days against the busiest one', () =
 	assert.deepEqual(days.map(({ day, weekday, chars, level }) => [day, weekday, chars, level]), [['2026-12-20', 6, 0, 0], ['2026-12-21', 0, 100, 1], ['2026-12-22', 1, 400, 4]]);
 });
 
+test('activity cuts are log-spaced nice numbers and keep the busiest day on top', () => {
+	assert.deepEqual([1, 11, 377, 1150, 2499, 99_999].map(niceFloor), [1, 11, 350, 1100, 2000, 90_000]);
+	assert.deepEqual(activityCuts([0, 100, 10_000]), [300, 1000, 3000]);
+	assert.deepEqual(activityCuts([]), []);
+	const [only] = activityDays(dayTotals([daily('2026-12-21', 'a', 377, 0, {})]), { from: '2026-12-21', to: '2026-12-21' });
+	assert.equal(only!.level, ACTIVITY_LEVELS);
+});
+
 test('error-type breakdown sums the range, most common first', () => {
 	assert.deepEqual(errorTypeBreakdown([daily('2026-12-21', 'a', 100, 3, { substitution: 2, omission: 1 }), daily('2026-12-22', 'a', 100, 1, { omission: 1 })]),
 		[{ type: 'omission', count: 2, share: 0.5 }, { type: 'substitution', count: 2, share: 0.5 }]);
@@ -165,4 +173,12 @@ test('joined sessions sum in start order and put their series end to end', () =>
 	assert.equal(joined.beatPhaseHistogram, undefined);
 	assert.deepEqual(earlier.series.chars, [40, 10], 'the input is not changed');
 	assert.equal(joinSessions([]), undefined);
+});
+
+test('the sessions table sorts by any column, sessions without a value last', () => {
+	const point = (sessionId: string, wpm: number, consistency: number | undefined) => ({ sessionId, startedAt: 0, day: '', wpm, accuracy: 1, activeMs: 0, trendWpm: 0, trendAccuracy: 1, consistency });
+	const points = [point('a', 50, 0.5), point('b', 70, undefined), point('c', 60, 0.9)];
+	assert.deepEqual(sortProgress(points, 'wpm', true).map(entry => entry.sessionId), ['b', 'c', 'a']);
+	assert.deepEqual(sortProgress(points, 'consistency', true).map(entry => entry.sessionId), ['c', 'a', 'b']);
+	assert.deepEqual(sortProgress(points, 'consistency', false).map(entry => entry.sessionId), ['a', 'c', 'b']);
 });

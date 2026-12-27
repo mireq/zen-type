@@ -64,6 +64,19 @@ export interface ProgressPoint {
 	consistency: number | undefined; // 0 to 1, higher is steadier keystroke rhythm (S9.5, U12.11)
 }
 
+export type ProgressColumn = 'startedAt' | 'activeMs' | 'wpm' | 'accuracy' | 'consistency';
+
+/** Sessions table order; sessions without a value (no consistency yet) go last in both directions. */
+export function sortProgress(points: readonly ProgressPoint[], column: ProgressColumn, descending: boolean): ProgressPoint[] {
+	const direction = descending ? -1 : 1;
+	return points.toSorted((a, b) => {
+		const left = a[column];
+		const right = b[column];
+		if (left === undefined || right === undefined) return Number(left === undefined) - Number(right === undefined);
+		return direction * (left - right);
+	});
+}
+
 /** Progress chart (S9.2): one point per session with active time, oldest first, with an EWMA trend. */
 // shortcut: EWMA only; the spec allows LOESS over 30+ points, add it if the trend looks too jumpy.
 export function progressPoints(sessions: readonly SessionHeader[]): ProgressPoint[] {
@@ -199,18 +212,39 @@ export interface ActivityDay {
 	day: string;
 	weekday: number; // 0 Monday to 6 Sunday
 	chars: number;
-	level: number; // 0 without typing, then 1 to ACTIVITY_LEVELS relative to the busiest day
+	level: number; // 0 without typing, then 1 to ACTIVITY_LEVELS on a log scale from the quietest to the busiest day
+	total: DayTotal | undefined; // time, speed and accuracy of the day; undefined without typing
+}
+
+const NICE_STEPS = [1, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2, 2.5, 3, 3.5, 4, 4.5, 5, 6, 7, 8, 9];
+
+/** Largest 10^n × a nice step at or below the value (value ≥ 1), so legend bounds read as round numbers. */
+export function niceFloor(value: number): number {
+	const magnitude = 10 ** Math.floor(Math.log10(value));
+	const step = NICE_STEPS.findLast(candidate => candidate * magnitude <= value * (1 + 1e-9)) ?? 1;
+	// Rounds away float noise such as 1.1 × 10 = 11.000000000000002.
+	return Math.round(step * magnitude * 10) / 10;
+}
+
+/** Lower bounds of levels 2 to ACTIVITY_LEVELS: log-spaced between the quietest and the busiest typing day, floored to nice numbers, so the busiest day always gets the top level. */
+export function activityCuts(dayChars: readonly number[]): number[] {
+	const typed = dayChars.filter(chars => chars > 0);
+	if (!typed.length) return [];
+	const quietest = Math.min(...typed);
+	const busiest = Math.max(...typed);
+	return Array.from({ length: ACTIVITY_LEVELS - 1 }, (_, index) => niceFloor(quietest * (busiest / quietest) ** ((index + 1) / ACTIVITY_LEVELS)));
 }
 
 /** Every day of the range for the daily activity bar, oldest first, including days without typing. */
 export function activityDays(totals: readonly DayTotal[], { from, to }: DayRange): ActivityDay[] {
-	const chars = new Map(totals.map(total => [total.day, total.chars]));
-	const busiest = Math.max(0, ...chars.values());
+	const byDay = new Map(totals.map(total => [total.day, total]));
+	const cuts = activityCuts(totals.map(total => total.chars));
 	const days: ActivityDay[] = [];
 	for (const date = new Date(`${from}T00:00`); localDay(date.getTime()) <= to; date.setDate(date.getDate() + 1)) {
 		const day = localDay(date.getTime());
-		const dayChars = chars.get(day) ?? 0;
-		days.push({ day, weekday: (date.getDay() + 6) % 7, chars: dayChars, level: dayChars > 0 ? Math.ceil(dayChars / busiest * ACTIVITY_LEVELS) : 0 });
+		const total = byDay.get(day);
+		const dayChars = total?.chars ?? 0;
+		days.push({ day, weekday: (date.getDay() + 6) % 7, chars: dayChars, level: dayChars > 0 ? 1 + cuts.filter(cut => dayChars >= cut).length : 0, total });
 	}
 	return days;
 }

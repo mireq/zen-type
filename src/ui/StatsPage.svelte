@@ -3,7 +3,7 @@
 	import { defaultBookId, loadBook, loadRemaps } from '../book/books.ts';
 	import { PHYSICAL_KEY_ORDER, speed } from '../store/stats.ts';
 	import { loadBookSessions, loadChapterResets, loadChapterStats, loadDaily, loadDayUnits, loadSessions, loadTrainingNeeds } from '../store/storage.ts';
-	import { ACTIVITY_LEVELS, activityDays, chapterRecordsSinceReset, combinations, dayTotals, defaultRange, keyboardMap, progressPoints, sessionInChapter, type ActivityDay, type DayRange } from '../store/views.ts';
+	import { ACTIVITY_LEVELS, activityCuts, activityDays, chapterRecordsSinceReset, combinations, dayTotals, defaultRange, keyboardMap, progressPoints, sessionInChapter, sortProgress, type ActivityDay, type DayRange, type ProgressColumn } from '../store/views.ts';
 	import Chart, { axis, fromZero, round, speedFill, type ChartOptions } from './Chart.svelte';
 	import SessionChart from './SessionChart.svelte';
 	import { heatLevel, KEYBOARD_ROWS, layoutLabels } from './keyboard.ts';
@@ -15,6 +15,33 @@
 	let range = $state<DayRange>(defaultRange(Date.now()));
 	let keyShade = $state<'speed' | 'slips'>('speed');
 	let sessionId = $state<string | undefined>();
+	// The sessions table can hold thousands of rows, so it shows one page at a time.
+	const TABLE_PAGE_SIZE = 20;
+	let tableSort = $state<{ column: ProgressColumn; descending: boolean }>({ column: 'startedAt', descending: true });
+	let tablePage = $state(0);
+	// Derived, so the labels read their translation after the locale loads.
+	const sessionColumns = $derived<{ column: ProgressColumn; label: string }[]>([
+		{ column: 'startedAt', label: 'Session' },
+		{ column: 'activeMs', label: 'Duration' },
+		{ column: 'wpm', label: 'Speed' },
+		{ column: 'accuracy', label: 'Accuracy' },
+		{ column: 'consistency', label: 'Consistency' },
+	]);
+
+	function openSession(sessionId: string) {
+		dispatchEvent(new CustomEvent(SESSION_STATS_EVENT, { detail: sessionId }));
+	}
+
+	/** Active typing time as m:ss, the same style as the session chart's time axis. */
+	function duration(activeMs: number): string {
+		const seconds = Math.round(activeMs / 1000);
+		return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+	}
+
+	function sortTable(column: ProgressColumn) {
+		tableSort = { column, descending: tableSort.column === column ? !tableSort.descending : true };
+		tablePage = 0;
+	}
 	const labels = layoutLabels();
 
 	/** Sample words come from the last opened book, so the combinations show words the user will meet. */
@@ -78,6 +105,20 @@
 		loadDaily(year.from, year.to).then(records => { activity = activityDays(dayTotals(records), year); }, console.error);
 	});
 
+	let tip: HTMLElement | undefined;
+	// Raw, so the day stays the same object as in `activity` and the anchor check by identity works.
+	let tipDay = $state.raw<ActivityDay>();
+
+	function showTip(entry: ActivityDay) {
+		tipDay = entry;
+		if (!tip?.matches(':popover-open')) tip?.showPopover();
+	}
+
+	function hideTip() {
+		tip?.hidePopover();
+		tipDay = undefined;
+	}
+
 	function pickDay(day: string) {
 		range = range.from === day && range.to === day ? defaultRange(Date.now()) : { from: day, to: day };
 	}
@@ -91,19 +132,27 @@
 	// Month names follow the app language set in main.ts, not the browser's.
 	const dateTime = new Intl.DateTimeFormat(document.documentElement.lang, { dateStyle: 'medium', timeStyle: 'short' });
 	const date = new Intl.DateTimeFormat(document.documentElement.lang, { dateStyle: 'medium' });
+	const longDate = new Intl.DateTimeFormat(document.documentElement.lang, { dateStyle: 'full' });
 	const percent = (share: number): string => `${(share * 100).toFixed(1)}%`;
 
 	const progressOptions: ChartOptions = (library, color, font) => ({
 		scales: { x: { time: true }, y: fromZero(library), accuracy: { range: [0, 100] } },
 		axes: [axis(color, font, { grid: { show: false } }), axis(color, font, { label: /* @wc-include */ 'wpm' }), axis(color, font, { scale: 'accuracy', side: 1, label: /* @wc-include */ 'accuracy %', grid: { show: false } })],
 		series: [
-			{ label: 'Date' },
-			{ label: 'Session', stroke: color('--color-primary'), paths: () => null, points: { show: true, size: 5, fill: color('--color-primary') }, value: (_chart, value) => round(value) },
-			{ label: 'Speed trend', stroke: color('--color-primary-strong'), fill: speedFill(color('--color-primary')), width: 3, paths: library.paths.spline!(), points: { show: false }, value: (_chart, value) => round(value) },
+			{ label: 'Date', value: (_chart, value) => value === null ? '' : dateTime.format(value * 1000) },
+			{ label: 'Session', stroke: color('--color-primary'), paths: () => null, points: { show: true, size: 5, fill: color('--color-primary') }, value: (_chart, value) => `${round(value)} wpm` },
+			{ label: 'Speed trend', stroke: color('--color-primary-strong'), fill: speedFill(color('--color-primary')), width: 3, paths: library.paths.spline!(), points: { show: false }, value: (_chart, value) => `${round(value)} wpm` },
 			{ label: 'Accuracy trend', scale: 'accuracy', stroke: color('--color-cta'), width: 2, paths: library.paths.spline!(), points: { show: false }, value: (_chart, value) => value === null ? '·' : `${value.toFixed(1)}%` },
 		],
 	});
 </script>
+
+{#snippet sortHeader(column: ProgressColumn, text: string)}
+	{@const sorted = tableSort.column === column}
+	<th scope="col" aria-sort={sorted ? (tableSort.descending ? 'descending' : 'ascending') : undefined}>
+		<button class="stats__sort" type="button" onclick={() => sortTable(column)}>{text}<span class="stats__sort-mark" aria-hidden="true">{sorted ? (tableSort.descending ? '↓' : '↑') : '↕'}</span></button>
+	</th>
+{/snippet}
 
 <div class="page-head">
 	<div>
@@ -122,7 +171,7 @@
 </div>
 
 {#if activity.some(entry => entry.chars > 0)}
-	{@const busiest = Math.max(...activity.map(entry => entry.chars))}
+	{@const cuts = activityCuts(activity.map(entry => entry.chars))}
 	<div class="stats__card stats__activity">
 		<!-- A narrow screen scrolls the bar; it shows the latest weeks on load and after every resize. -->
 		<div class="activity" {@attach (node) => { const observer = new ResizeObserver(() => { node.scrollLeft = node.scrollWidth; }); observer.observe(node); return () => observer.disconnect(); }} role="group" aria-label="Characters typed per day; pick a day to show only that day">
@@ -130,16 +179,36 @@
 				{@const style = index === 0 ? `grid-row-start: ${entry.weekday + 1}` : undefined}
 				{@const label = `${date.format(new Date(`${entry.day}T00:00`))}: ${entry.chars.toLocaleString()} characters`}
 				{#if entry.chars > 0}
-					<button class={['activity__day', `activity__day--level-${entry.level}`]} type="button" {style} title={label} aria-label={label} aria-pressed={range.from === entry.day && range.to === entry.day} onclick={() => pickDay(entry.day)}></button>
+					<button class={['activity__day', `activity__day--level-${entry.level}`]} type="button" {style} style:anchor-name={tipDay === entry ? '--activity-tip' : undefined} aria-label={label} aria-pressed={range.from === entry.day && range.to === entry.day} onclick={() => pickDay(entry.day)} onpointerenter={() => showTip(entry)} onpointerleave={hideTip} onfocus={() => showTip(entry)} onblur={hideTip}></button>
 				{:else}
-					<span class="activity__day" {style} title={label} aria-hidden="true"></span>
+					<span class="activity__day" {style} style:anchor-name={tipDay === entry ? '--activity-tip' : undefined} aria-hidden="true" onpointerenter={() => showTip(entry)} onpointerleave={hideTip}></span>
 				{/if}
 			{/each}
 		</div>
-		<!-- Levels are shares of the busiest day, so the legend shows each level's upper bound. -->
+		<!-- One shared tooltip in the top layer, so the scrolling bar does not clip it; CSS anchor positioning places it at the day. -->
+		<div class="tip" popover="manual" role="tooltip" style:position-anchor="--activity-tip" {@attach (node) => { tip = node; }}>
+			{#if tipDay}
+				<strong class="tip__title">{longDate.format(new Date(`${tipDay.day}T00:00`))}</strong>
+				{#if tipDay.total}
+					<dl>
+						<dt>Characters typed</dt><dd>{tipDay.total.chars.toLocaleString()}</dd>
+						<dt>Time typed</dt><dd>{Math.ceil(tipDay.total.activeMs / 60_000)} min</dd>
+						<dt>Speed</dt><dd>{Math.round(tipDay.total.wpm)} wpm</dd>
+						<dt>Accuracy</dt><dd>{percent(tipDay.total.accuracy)}</dd>
+					</dl>
+				{:else}
+					<p>No typing</p>
+				{/if}
+			{/if}
+		</div>
 		<ul class="activity__legend" aria-label="Characters per day">
 			{#each Array.from({ length: ACTIVITY_LEVELS }, (_, index) => ACTIVITY_LEVELS - index) as level (level)}
-				<li><span class={['activity__day', `activity__day--level-${level}`]}></span>≤ {Math.round(busiest * level / ACTIVITY_LEVELS).toLocaleString()}</li>
+				{@const lower = cuts[level - 2]}
+				{@const upper = cuts[level - 1]}
+				<!-- Close days can floor two cuts to one number; that level holds no day then. -->
+				{#if lower !== upper}
+					<li><span class={['activity__day', `activity__day--level-${level}`]}></span>{lower === undefined ? `< ${upper?.toLocaleString()}` : upper === undefined ? `≥ ${lower.toLocaleString()}` : `${lower.toLocaleString()} – ${upper.toLocaleString()}`}</li>
+				{/if}
 			{/each}
 			<li><span class="activity__day"></span>0</li>
 		</ul>
@@ -159,6 +228,9 @@
 	{:else}
 		{@const session = sessions.find(entry => entry.sessionId === sessionId) ?? sessions[0]!}
 		{@const totals = speed(sessions)}
+		{@const pageCount = Math.max(1, Math.ceil(progress.length / TABLE_PAGE_SIZE))}
+		<!-- A narrower range can leave the stored page past the end. -->
+		{@const currentPage = Math.min(tablePage, pageCount - 1)}
 		{@const matchedChars = sessions.reduce((sum, entry) => sum + entry.matchedChars, 0)}
 		<!-- Same accuracy as one session in progressPoints, over all sessions of the range. -->
 		{@const errors = sessions.reduce((sum, entry) => sum + entry.series.errors.reduce((count, bucket) => count + bucket, 0), 0)}
@@ -173,15 +245,25 @@
 			<div class="stats__card">
 				<Chart label="Speed per session with its trend, and the accuracy trend" options={progressOptions} data={[progress.map(point => point.startedAt / 1000), progress.map(point => point.wpm), progress.map(point => point.trendWpm), progress.map(point => point.trendAccuracy * 100)]} />
 				<details class="stats__table">
-					<summary>Show as a table</summary>
-					<table>
-						<thead><tr><th scope="col">Session</th><th scope="col">Speed</th><th scope="col">Accuracy</th><th scope="col">Consistency</th><th scope="col">Speed trend</th><th scope="col">Accuracy trend</th></tr></thead>
+					<summary>Show all sessions</summary>
+					<table class="stats__sessions">
+						<thead><tr>{#each sessionColumns as header (header.column)}{@render sortHeader(header.column, header.label)}{/each}</tr></thead>
 						<tbody>
-							{#each progress.toReversed() as point (point.sessionId)}
-								<tr><th scope="row">{dateTime.format(point.startedAt)}</th><td>{round(point.wpm)} wpm</td><td>{percent(point.accuracy)}</td><td>{point.consistency === undefined ? '·' : percent(point.consistency)}</td><td>{round(point.trendWpm)} wpm</td><td>{percent(point.trendAccuracy)}</td></tr>
+							{#each sortProgress(progress, tableSort.column, tableSort.descending).slice(currentPage * TABLE_PAGE_SIZE, (currentPage + 1) * TABLE_PAGE_SIZE) as point (point.sessionId)}
+								<!-- The date button stretches over the row, so the whole row opens the session and keyboards reach it as one button. -->
+								<tr><th scope="row"><button class="stats__session-link" type="button" aria-haspopup="dialog" onclick={() => openSession(point.sessionId)}>{dateTime.format(point.startedAt)}</button></th><td>{duration(point.activeMs)}</td><td>{round(point.wpm)} wpm</td><td>{percent(point.accuracy)}</td><td>{point.consistency === undefined ? '·' : percent(point.consistency)}</td></tr>
 							{/each}
 						</tbody>
 					</table>
+					{#if pageCount > 1}
+						<nav class="stats__pager" aria-label="Sessions table pages">
+							<button class="button button--ghost button--small" type="button" disabled={currentPage === 0} onclick={() => (tablePage = 0)}>First</button>
+							<button class="button button--ghost button--small" type="button" disabled={currentPage === 0} onclick={() => (tablePage = currentPage - 1)}>Previous</button>
+							<span class="stats__pager-status" aria-live="polite">Page {currentPage + 1} of {pageCount}</span>
+							<button class="button button--ghost button--small" type="button" disabled={currentPage === pageCount - 1} onclick={() => (tablePage = currentPage + 1)}>Next</button>
+							<button class="button button--ghost button--small" type="button" disabled={currentPage === pageCount - 1} onclick={() => (tablePage = pageCount - 1)}>Last</button>
+						</nav>
+					{/if}
 				</details>
 			</div>
 		</section>

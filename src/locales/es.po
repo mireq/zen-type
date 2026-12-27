@@ -213,23 +213,31 @@ msgstr "Progreso"
 #: src/ui/SessionChart.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
 msgid "Speed"
 msgstr "Velocidad"
 
 #: src/ui/BookPage.svelte
 #: src/ui/SessionDialog.svelte
 #: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
 msgid "Accuracy"
 msgstr "Precisión"
 
 #. 0: row.wpm
+#. 0: round(value)
 #. 0: round(point.wpm)
+#. 0: round(value)
+#. 0: round(value)
+#. 0: Math.round(tipDay.total.wpm)
 #. 0: Math.round(chapter.totals.wpm)
 #. 0: Math.round(totals.wpm)
 #. 0: round(point.wpm)
-#. 0: round(point.trendWpm)
 #: src/ui/BookPage.svelte
 #: src/ui/SessionChart.svelte
+#: src/ui/SessionChart.svelte
+#: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
@@ -446,7 +454,6 @@ msgid "Slips"
 msgstr "Deslices"
 
 #: src/ui/SessionChart.svelte
-#: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 msgid "Show as a table"
 msgstr "Mostrar como tabla"
@@ -720,11 +727,9 @@ msgid "Could not load the session: {0}"
 msgstr "No se pudo cargar la sesión: {0}"
 
 #: src/ui/StatsPage.svelte
-#: src/ui/StatsPage.svelte
 msgid "Speed trend"
 msgstr "Tendencia de velocidad"
 
-#: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 msgid "Accuracy trend"
 msgstr "Tendencia de precisión"
@@ -1492,7 +1497,9 @@ msgstr "No se pudo guardar el progreso: {0}"
 msgid "Storage full. Progress saved. Free space to save statistics."
 msgstr "Almacenamiento lleno. Progreso guardado. Libera espacio para guardar las estadísticas."
 
+#. 0: currentPage + 1; 1: pageCount
 #. 0: reader.currentPage(); 1: totalPages
+#: src/ui/StatsPage.svelte
 #: src/ui/typing.ts
 msgid "Page {0} of {1}"
 msgstr "Página {0} de {1}"
@@ -2170,12 +2177,14 @@ msgstr "Velocidad media"
 #~ msgid "min"
 #~ msgstr "min"
 
-#~ msgid "Time typed"
-#~ msgstr "Tiempo escribiendo"
+#: src/ui/StatsPage.svelte
+msgid "Time typed"
+msgstr "Tiempo escribiendo"
 
 #~ msgid "Sessions"
 #~ msgstr "Sesiones"
 
+#: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 msgid "Characters typed"
 msgstr "Caracteres escritos"
@@ -2195,3 +2204,40 @@ msgstr "Precisión media"
 #: src/ui/StatsPage.svelte
 msgid "Active days"
 msgstr "Días activos"
+
+#. 0: Math.ceil(tipDay.total.activeMs / 60_000)
+#: src/ui/StatsPage.svelte
+msgid "{0} min"
+msgstr "{0} min"
+
+#: src/ui/StatsPage.svelte
+msgid "No typing"
+msgstr "Sin escribir"
+
+#: src/ui/StatsPage.svelte
+msgid "Sessions table pages"
+msgstr "Páginas de la tabla de sesiones"
+
+#: src/ui/StatsPage.svelte
+msgid "First"
+msgstr "Primera"
+
+#: src/ui/StatsPage.svelte
+msgid "Previous"
+msgstr "Anterior"
+
+#: src/ui/StatsPage.svelte
+msgid "Next"
+msgstr "Siguiente"
+
+#: src/ui/StatsPage.svelte
+msgid "Last"
+msgstr "Última"
+
+#: src/ui/StatsPage.svelte
+msgid "Duration"
+msgstr "Duración"
+
+#: src/ui/StatsPage.svelte
+msgid "Show all sessions"
+msgstr "Mostrar todas las sesiones"
