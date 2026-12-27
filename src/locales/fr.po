@@ -450,11 +450,12 @@ msgstr "Vitesse sur les 30 dernières secondes et fautes pendant la séance"
 #: src/ui/SessionDialog.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
 msgid "Slips"
 msgstr "Fautes"
 
 #: src/ui/SessionChart.svelte
-#: src/ui/StatsPage.svelte
 msgid "Show as a table"
 msgstr "Afficher sous forme de tableau"
 
@@ -796,22 +797,17 @@ msgstr "Vitesse par séance avec sa tendance, et la tendance de la précision"
 
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
-#: src/ui/StatsPage.svelte
 msgid "Session"
 msgstr "Séance"
 
-#: src/ui/StatsPage.svelte
-msgid "One session"
-msgstr "Une séance"
+#~ msgid "One session"
+#~ msgstr "Une séance"
 
-#. 0: dateTime.format(entry.startedAt); 1: Math.round(entry.activeMs / 60_000)
-#: src/ui/StatsPage.svelte
-msgid "{0} · {1} min"
-msgstr "{0} · {1} min"
+#~ msgid "{0} · {1} min"
+#~ msgstr "{0} · {1} min"
 
-#: src/ui/StatsPage.svelte
-msgid "Session details"
-msgstr "Détails de la séance"
+#~ msgid "Session details"
+#~ msgstr "Détails de la séance"
 
 #: src/ui/StatsPage.svelte
 msgid "Sessions count in the chapter where they started. Keys and combinations cover all books: see <0>all statistics</0>."
@@ -830,14 +826,22 @@ msgid "Key"
 msgstr "Touche"
 
 #: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
 msgid "Presses"
 msgstr "Frappes"
 
+#: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 msgid "Median time"
 msgstr "Temps médian"
 
 #. 0: Math.round(key.medianMs)
+#. 0: Math.round(key.medianMs)
+#. 0: Math.round(combo.medianMs)
+#: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 msgid "{0} ms"
 msgstr "{0} ms"
@@ -846,14 +850,11 @@ msgstr "{0} ms"
 msgid "Tricky combinations"
 msgstr "Combinaisons difficiles"
 
-#: src/ui/StatsPage.svelte
-msgid "Letter combinations that trip you up most"
-msgstr "Les combinaisons de lettres qui vous font le plus trébucher"
+#~ msgid "Letter combinations that trip you up most"
+#~ msgstr "Les combinaisons de lettres qui vous font le plus trébucher"
 
-#. 0: percent(combo.errorRate); 1: combo.medianMs === undefined ? '' \\: `, ${Math.round(combo.medianMs)} ms`
-#: src/ui/StatsPage.svelte
-msgid "{0} slips{1}"
-msgstr "{0} de fautes{1}"
+#~ msgid "{0} slips{1}"
+#~ msgstr "{0} de fautes{1}"
 
 #: src/ui/StatsPage.svelte
 msgid "Type a few more pages to find the letter pairs that slow you down."
@@ -2244,3 +2245,23 @@ msgstr "Afficher toutes les séances"
 #: src/ui/StatsPage.svelte
 msgid "Darker days mean more typing. Click a day to see only that day."
 msgstr "Plus un jour est foncé, plus vous avez tapé. Cliquez sur un jour pour ne voir que ce jour."
+
+#: src/ui/StatsPage.svelte
+msgid "Not typed yet"
+msgstr "Pas encore tapée"
+
+#: src/ui/StatsPage.svelte
+msgid "Three letters"
+msgstr "Trois lettres"
+
+#: src/ui/StatsPage.svelte
+msgid "Two letters"
+msgstr "Deux lettres"
+
+#: src/ui/StatsPage.svelte
+msgid "Keys"
+msgstr "Touches"
+
+#: src/ui/StatsPage.svelte
+msgid "In words"
+msgstr "Dans les mots"

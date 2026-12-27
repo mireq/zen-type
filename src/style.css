@@ -668,7 +668,7 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 
 /* ---------- Statistics (U6.5, U12) ---------- */
 .stats__range { align-items: end; }
-.stats__date, .stats__session { display: grid; gap: var(--space-1); }
+.stats__date { display: grid; gap: var(--space-1); }
 .stats__date input { min-height: 40px; padding: var(--space-2) var(--space-3); border: var(--rule-strong); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-ink); font: inherit; font-size: var(--text-sm); }
 .stats__date input:focus-visible { border-color: var(--color-primary); }
 .stats__section { margin-block: var(--space-12); }
@@ -714,7 +714,6 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 	.stats__tile { grid-template-columns: 1fr; align-content: start; padding-inline: var(--space-4); }
 	.stats__tile .icon { grid-row: auto; width: var(--space-6); height: var(--space-6); }
 }
-.stats__session { margin-bottom: var(--space-4); }
 .stats__note { margin-top: var(--space-3); font-size: var(--text-sm); }
 .stats__summary { display: flex; flex-wrap: wrap; gap: var(--space-6) var(--space-10); margin-block: var(--space-8); }
 /* Stat figure from presentation/styles.css. */
@@ -730,7 +729,10 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 :is(.activity, .activity__legend) .activity__day--level-3 { background: color-mix(in srgb, var(--color-primary) 80%, var(--color-surface)); }
 :is(.activity, .activity__legend) .activity__day--level-4 { background: var(--color-primary); }
 .activity .activity__day[aria-pressed="true"] { outline: 2px solid var(--color-ink); outline-offset: 1px; }
-.stats__combo-facts { margin-left: var(--space-2); font-size: var(--text-xs); color: var(--color-ink-muted); }
+.stats__combos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); align-items: start; gap: var(--space-4); }
+.stats__combos .stats__table { margin: 0; overflow-x: auto; }
+.stats__combo-keys { display: inline-flex; gap: 2px; }
+.stats__combo-words { color: var(--color-ink-muted); }
 .stats__table { margin-top: var(--space-4); font-size: var(--text-sm); }
 .stats__table summary { cursor: pointer; color: var(--color-ink-muted); }
 .stats__table table { width: 100%; margin-top: var(--space-3); border-collapse: collapse; font-variant-numeric: tabular-nums; }
@@ -770,9 +772,6 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 .keymap__key--heat-2 { --key-color: var(--color-heat-2); color: var(--color-on-heat); }
 .keymap__key--heat-3 { --key-color: var(--color-heat-3); color: var(--color-on-heat); }
 .keymap__key--heat-4 { --key-color: var(--color-heat-4); color: var(--color-on-heat-strong); }
-.combo-list { margin: 0; padding: 0; list-style: none; }
-.combo-list__item { display: grid; grid-template-columns: 4.5rem 1fr; gap: var(--space-4); padding: var(--space-2) 0; border-top: var(--rule); font-size: var(--text-sm); color: var(--color-ink-muted); }
-.combo-list__item .mono { color: var(--color-ink); font-weight: 600; }
 @media (max-width: 650px) { .keymap { --key-gap: 3px; } .keymap__key { font-size: .625rem; } }
 
 /* ---------- Button and link ---------- */

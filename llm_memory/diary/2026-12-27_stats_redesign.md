@@ -50,3 +50,12 @@ User disliked the dark wave bands. New reference: `Zen-type štatistiky v krémo
   - es: Recarga, consulta, Retoma, escribe, Libera, Llevas, Puedes.
   - de: "Öffne oder importiere".
 - New check: list every word that opens a sentence, a clause or a markup tag (Unicode-aware Python), then read the list by eye. The final scan of sk and cs for words ending in -š finds only "príliš". `npx wuchale` extraction finished.
+
+## Section cleanup (later the same day)
+- Removed "One session" section: the session dialog opens from the sessions table. Sections renumbered §1 Progress (band), §2 Keyboard (plain), §3 Tricky combinations (band). Removed unused `.stats__session` CSS.
+- Keyboard: "Show as a table" removed. Keys show a shared popover tooltip on hover (`.tip`, anchor `--key-tip`): key label, presses, median time, slips, or "Not typed yet". The table stays as `visually-hidden` for screen readers, because the keymap is `aria-hidden`.
+- Combinations: two cards, "Three letters" and "Two letters", each a table (Keys as `.kbd` caps, Presses, Slips, Median time, In words). Replaced `.combo-list` CSS with `.stats__combos`.
+- Translations: 5 new strings in 5 locales. svelte-check 0 errors, 0 warnings.
+- Browser check (dev server, Chromium): stripes alternate correctly; key tooltip shows above the key with the right numbers.
+- Unchecked: combinations tables in the browser. The test profile had too little typing (needs 20 attempts per pair).
+- Limit: key tooltips are pointer only; keyboard users get no tooltip, screen readers use the hidden table.

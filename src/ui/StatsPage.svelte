@@ -5,7 +5,6 @@
 	import { loadBookSessions, loadChapterResets, loadChapterStats, loadDaily, loadDayUnits, loadSessions, loadTrainingNeeds } from '../store/storage.ts';
 	import { ACTIVITY_LEVELS, activityCuts, activityDays, chapterRecordsSinceReset, combinations, dayTotals, defaultRange, keyboardMap, progressPoints, sessionInChapter, sortProgress, type ActivityDay, type DayRange, type ProgressColumn } from '../store/views.ts';
 	import Chart, { axis, fromZero, round, speedFill, type ChartOptions } from './Chart.svelte';
-	import SessionChart from './SessionChart.svelte';
 	import { heatLevel, KEYBOARD_ROWS, layoutLabels } from './keyboard.ts';
 	import { routeHash } from './router.ts';
 	import { SESSION_STATS_EVENT } from './typing.ts';
@@ -14,7 +13,6 @@
 	let { revision, scope }: { revision: number; scope?: { bookId: string; chapter: number } | undefined } = $props();
 	let range = $state<DayRange>(defaultRange(Date.now()));
 	let keyShade = $state<'speed' | 'slips'>('speed');
-	let sessionId = $state<string | undefined>();
 	// The sessions table can hold thousands of rows, so it shows one page at a time.
 	const TABLE_PAGE_SIZE = 20;
 	let tableSort = $state<{ column: ProgressColumn; descending: boolean }>({ column: 'startedAt', descending: true });
@@ -117,6 +115,19 @@
 	function hideTip() {
 		tip?.hidePopover();
 		tipDay = undefined;
+	}
+
+	let keyTip: HTMLElement | undefined;
+	let tipKey = $state<{ code: string; label: string }>();
+
+	function showKeyTip(code: string, label: string) {
+		tipKey = { code, label };
+		if (!keyTip?.matches(':popover-open')) keyTip?.showPopover();
+	}
+
+	function hideKeyTip() {
+		keyTip?.hidePopover();
+		tipKey = undefined;
 	}
 
 	function pickDay(day: string) {
@@ -226,7 +237,6 @@
 	{#if !sessions.length}
 		<div class="empty-state"><span class="empty-state__mark" aria-hidden="true">§</span><h2 class="empty-state__title">{scope ? 'No typing in this chapter' : 'No typing in this range'}</h2><p class="empty-state__text">Type a page or two, or choose a wider date range.</p>{#if scope}<a class="button" href={routeHash({ screen: 'typing', bookId: scope.bookId, chapter: scope.chapter })}>Type this chapter</a>{:else}<a class="button" href={routeHash({ screen: 'home' })}>Choose a book</a>{/if}</div>
 	{:else}
-		{@const session = sessions.find(entry => entry.sessionId === sessionId) ?? sessions[0]!}
 		{@const totals = speed(sessions)}
 		{@const pageCount = Math.max(1, Math.ceil(progress.length / TABLE_PAGE_SIZE))}
 		<!-- A narrower range can leave the stored page past the end. -->
@@ -268,24 +278,11 @@
 			</div>
 		</section>
 
-		<section class="stats__section" aria-labelledby="stats-session">
-			<h2 class="running-head" id="stats-session"><span class="running-head__number">§ 2</span><span class="running-head__title">One session</span></h2>
-			<label class="stats__session"><span class="label">Session</span>
-				<select value={session.sessionId} onchange={(event) => (sessionId = event.currentTarget.value)}>
-					{#each sessions as entry (entry.sessionId)}<option value={entry.sessionId}>{dateTime.format(entry.startedAt)} · {Math.round(entry.activeMs / 60_000)} min</option>{/each}
-				</select>
-			</label>
-			<p class="stats__note"><button class="button button--ghost" type="button" aria-haspopup="dialog" onclick={() => dispatchEvent(new CustomEvent(SESSION_STATS_EVENT, { detail: session.sessionId }))}>Session details</button></p>
-			<div class="stats__card">
-				<SessionChart {session} />
-			</div>
-		</section>
-
 		{#if scope}
 			<p class="stats__note muted">Sessions count in the chapter where they started. Keys and combinations cover all books: see <a href={routeHash({ screen: 'stats' })}>all statistics</a>.</p>
 		{:else}
-		<section class="stats__section stats__wash wave-band" aria-labelledby="stats-keys">
-			<h2 class="running-head" id="stats-keys"><span class="running-head__number">§ 3</span><span class="running-head__title">Keyboard</span></h2>
+		<section class="stats__section" aria-labelledby="stats-keys">
+			<h2 class="running-head" id="stats-keys"><span class="running-head__number">§ 2</span><span class="running-head__title">Keyboard</span></h2>
 			<div class="stats__card stats__keyboard">
 				<div>
 					<div class="segmented" role="group" aria-label="Shade keys by">
@@ -299,10 +296,26 @@
 									{#each row as [code, usLabel] (code)}
 										{@const key = keys.get(code)}
 										{@const heat = heatLevel(keyShade === 'speed' ? key?.speedShade : key?.errorShade)}
-										<i class={['keymap__key', heat && `keymap__key--heat-${heat}`, (code === 'Enter' || code === 'Space') && `keymap__key--${code.toLowerCase()}`]}>{layout.get(code) ?? usLabel}</i>
+										<i class={['keymap__key', heat && `keymap__key--heat-${heat}`, (code === 'Enter' || code === 'Space') && `keymap__key--${code.toLowerCase()}`]} style:anchor-name={tipKey?.code === code ? '--key-tip' : undefined} aria-hidden="true" onpointerenter={() => showKeyTip(code, layout.get(code) || usLabel || code)} onpointerleave={hideKeyTip}>{layout.get(code) ?? usLabel}</i>
 									{/each}
 								</div>
 							{/each}
+						</div>
+						<!-- Pointer only: screen readers get the same numbers from the hidden table below. -->
+						<div class="tip" popover="manual" aria-hidden="true" style:position-anchor="--key-tip" {@attach (node) => { keyTip = node; }}>
+							{#if tipKey}
+								{@const key = keys.get(tipKey.code)}
+								<strong class="tip__title">{tipKey.label.toLocaleUpperCase()}</strong>
+								{#if key?.n}
+									<dl>
+										<dt>Presses</dt><dd>{key.n.toLocaleString()}</dd>
+										<dt>Median time</dt><dd>{key.medianMs === undefined ? '·' : `${Math.round(key.medianMs)} ms`}</dd>
+										<dt>Slips</dt><dd>{percent(key.errorRate)}</dd>
+									</dl>
+								{:else}
+									<p>Not typed yet</p>
+								{/if}
+							{/if}
 						</div>
 					{/await}
 				</div>
@@ -310,28 +323,43 @@
 					<h3 class="stats__aside-title">Your keys at a glance</h3>
 					<p class="stats__note">{keyShade === 'speed' ? 'Darker keys are slower.' : 'Darker keys slipped more often.'} Keys with fewer than 20 presses stay plain.</p>
 				</aside>
-				<details class="stats__table">
-					<summary>Show as a table</summary>
-					<table>
-						<thead><tr><th scope="col">Key</th><th scope="col">Presses</th><th scope="col">Median time</th><th scope="col">Slips</th></tr></thead>
-						<tbody>
-							{#each Array.from(keys.values()) as key (key.code)}
-								<tr><th scope="row">{key.code}</th><td>{key.n}</td><td>{key.medianMs === undefined ? '·' : `${Math.round(key.medianMs)} ms`}</td><td>{percent(key.errorRate)}</td></tr>
-							{/each}
-						</tbody>
-					</table>
-				</details>
+				<table class="visually-hidden">
+					<thead><tr><th scope="col">Key</th><th scope="col">Presses</th><th scope="col">Median time</th><th scope="col">Slips</th></tr></thead>
+					<tbody>
+						{#each Array.from(keys.values()) as key (key.code)}
+							<tr><th scope="row">{key.code}</th><td>{key.n}</td><td>{key.medianMs === undefined ? '·' : `${Math.round(key.medianMs)} ms`}</td><td>{percent(key.errorRate)}</td></tr>
+						{/each}
+					</tbody>
+				</table>
 			</div>
 		</section>
 
-		<section class="stats__section" aria-labelledby="stats-combos">
-			<h2 class="running-head" id="stats-combos"><span class="running-head__number">§ 4</span><span class="running-head__title">Tricky combinations</span></h2>
+		<section class="stats__section stats__wash wave-band" aria-labelledby="stats-combos">
+			<h2 class="running-head" id="stats-combos"><span class="running-head__number">§ 3</span><span class="running-head__title">Tricky combinations</span></h2>
 			{#if combos.bigrams.length || combos.trigrams.length}
-				<ul class="combo-list" aria-label="Letter combinations that trip you up most">
-					{#each [...combos.trigrams, ...combos.bigrams] as combo (combo.gram)}
-						<li class="combo-list__item"><span class="mono">{combo.gram.replaceAll(' ', '␣')}</span><span>{combo.examples.join(', ') || '·'} <span class="stats__combo-facts">{percent(combo.errorRate)} slips{combo.medianMs === undefined ? '' : `, ${Math.round(combo.medianMs)} ms`}</span></span></li>
+				<div class="stats__combos">
+					{#each [{ title: 'Three letters', list: combos.trigrams }, { title: 'Two letters', list: combos.bigrams }] as group (group.title)}
+						{#if group.list.length}
+							<div class="stats__card stats__table">
+								<h3 class="stats__aside-title">{group.title}</h3>
+								<table>
+									<thead><tr><th scope="col">Keys</th><th scope="col">Presses</th><th scope="col">Slips</th><th scope="col">Median time</th><th scope="col">In words</th></tr></thead>
+									<tbody>
+										{#each group.list as combo (combo.gram)}
+											<tr>
+												<th scope="row"><span class="visually-hidden">{combo.gram}</span><span class="stats__combo-keys" aria-hidden="true">{#each [...combo.gram] as character, index (index)}<kbd class="kbd">{character === ' ' ? '␣' : character}</kbd>{/each}</span></th>
+												<td>{combo.n.toLocaleString()}</td>
+												<td>{percent(combo.errorRate)}</td>
+												<td>{combo.medianMs === undefined ? '·' : `${Math.round(combo.medianMs)} ms`}</td>
+												<td class="stats__combo-words">{combo.examples.join(', ') || '·'}</td>
+											</tr>
+										{/each}
+									</tbody>
+								</table>
+							</div>
+						{/if}
 					{/each}
-				</ul>
+				</div>
 			{:else}
 				<p class="muted">Type a few more pages to find the letter pairs that slow you down.</p>
 			{/if}

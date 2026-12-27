@@ -450,11 +450,12 @@ msgstr "Rýchlosť za posledných 30 sekúnd a chyby počas sedenia"
 #: src/ui/SessionDialog.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
 msgid "Slips"
 msgstr "Chyby"
 
 #: src/ui/SessionChart.svelte
-#: src/ui/StatsPage.svelte
 msgid "Show as a table"
 msgstr "Zobraziť ako tabuľku"
 
@@ -796,22 +797,17 @@ msgstr "Rýchlosť za sedenie s trendom a trend presnosti"
 
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
-#: src/ui/StatsPage.svelte
 msgid "Session"
 msgstr "Sedenie"
 
-#: src/ui/StatsPage.svelte
-msgid "One session"
-msgstr "Jedno sedenie"
+#~ msgid "One session"
+#~ msgstr "Jedno sedenie"
 
-#. 0: dateTime.format(entry.startedAt); 1: Math.round(entry.activeMs / 60_000)
-#: src/ui/StatsPage.svelte
-msgid "{0} · {1} min"
-msgstr "{0} · {1} min"
+#~ msgid "{0} · {1} min"
+#~ msgstr "{0} · {1} min"
 
-#: src/ui/StatsPage.svelte
-msgid "Session details"
-msgstr "Podrobnosti sedenia"
+#~ msgid "Session details"
+#~ msgstr "Podrobnosti sedenia"
 
 #: src/ui/StatsPage.svelte
 msgid "Sessions count in the chapter where they started. Keys and combinations cover all books: see <0>all statistics</0>."
@@ -830,14 +826,22 @@ msgid "Key"
 msgstr "Kláves"
 
 #: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
 msgid "Presses"
 msgstr "Stlačenia"
 
+#: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 msgid "Median time"
 msgstr "Medián času"
 
 #. 0: Math.round(key.medianMs)
+#. 0: Math.round(key.medianMs)
+#. 0: Math.round(combo.medianMs)
+#: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 msgid "{0} ms"
 msgstr "{0} ms"
@@ -846,14 +850,11 @@ msgstr "{0} ms"
 msgid "Tricky combinations"
 msgstr "Záludné kombinácie"
 
-#: src/ui/StatsPage.svelte
-msgid "Letter combinations that trip you up most"
-msgstr "Kombinácie písmen, o ktoré najčastejšie zakopnete"
+#~ msgid "Letter combinations that trip you up most"
+#~ msgstr "Kombinácie písmen, o ktoré najčastejšie zakopnete"
 
-#. 0: percent(combo.errorRate); 1: combo.medianMs === undefined ? '' \\: `, ${Math.round(combo.medianMs)} ms`
-#: src/ui/StatsPage.svelte
-msgid "{0} slips{1}"
-msgstr "Chyby {0}{1}"
+#~ msgid "{0} slips{1}"
+#~ msgstr "Chyby {0}{1}"
 
 #: src/ui/StatsPage.svelte
 msgid "Type a few more pages to find the letter pairs that slow you down."
@@ -2247,3 +2248,23 @@ msgstr "Zobraziť všetky sedenia"
 #: src/ui/StatsPage.svelte
 msgid "Darker days mean more typing. Click a day to see only that day."
 msgstr "Tmavšie dni znamenajú viac písania. Kliknutím na deň sa zobrazí len ten deň."
+
+#: src/ui/StatsPage.svelte
+msgid "Not typed yet"
+msgstr "Zatiaľ nestlačené"
+
+#: src/ui/StatsPage.svelte
+msgid "Three letters"
+msgstr "Tri písmená"
+
+#: src/ui/StatsPage.svelte
+msgid "Two letters"
+msgstr "Dve písmená"
+
+#: src/ui/StatsPage.svelte
+msgid "Keys"
+msgstr "Klávesy"
+
+#: src/ui/StatsPage.svelte
+msgid "In words"
+msgstr "V slovách"

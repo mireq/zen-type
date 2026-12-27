@@ -5,3 +5,4 @@
 - [Statistics and storage](roadmap/statistics-storage.md) — Recorded events, weak keys, IndexedDB, backups, Google Drive sync and its optional authorization backend.
 - [Book pipeline](roadmap/book-pipeline.md) — EPUB cleaner, agent-driven hardening, chapters, user uploads (EPUB, TXT, Markdown, PDF).
 - [Reader UI and input](roadmap/reader-ui.md) — Rendering, input, settings, reader mode, charts, mobile, offline.
+- [Visibility](roadmap/visibility.md) — Search titles, sitemap, README, search consoles, launch posts.
