@@ -39,6 +39,10 @@ const appShell: Plugin = {
 // Landing page at the site root, typing app under `app/`.
 export default defineConfig({
 	base: './',
+	// Unknown paths such as /api/ return 404 like Nginx; the SPA fallback served the landing page there, whose relative resume redirect looped.
+	appType: 'mpa',
+	// Same port as gunicorn in INSTALL.md; `npm run dev:drive` starts Flask there.
+	server: { proxy: { '/api': 'http://127.0.0.1:8000' } },
 	plugins: [wuchale(), svelte(), preloadBookFont, appShell],
 	build: { rollupOptions: { input: {
 		landing: 'index.html',

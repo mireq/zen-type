@@ -41,6 +41,28 @@ GOOGLE_REDIRECT_URI=https://zen-type.com/api/oauth/callback
 SECRET_KEY=...
 ```
 
+## Local development
+
+`npm run dev:drive` starts Flask on port 8000 and Vite on port 5173. Vite forwards `/api` to Flask. The script applies `schema.sql` on every start.
+
+```sh
+python3 -m venv backend/.venv
+backend/.venv/bin/pip install -r backend/requirements.txt
+createdb zentype
+```
+
+Add `http://localhost:5173/api/oauth/callback` as a redirect URI in Google Cloud. Export the same keys as on the server, for example in `.envrc`:
+
+```sh
+export DATABASE_URL=postgresql:///zentype
+export GOOGLE_CLIENT_ID=...
+export GOOGLE_CLIENT_SECRET=...
+export GOOGLE_REDIRECT_URI=http://localhost:5173/api/oauth/callback
+export SECRET_KEY=...
+```
+
+Open `http://localhost:5173/app/`, not `127.0.0.1`: the session cookie needs the same host as the redirect URI.
+
 ## systemd
 
 `/etc/systemd/system/zen-type.service`

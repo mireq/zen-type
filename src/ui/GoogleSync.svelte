@@ -12,6 +12,7 @@
 	const SAVE_DELAY_MS = 100;
 	const RENEW_AHEAD_MS = 60_000;
 	const RETURN_ROUTE = 'zen-type:drive-return';
+	const LOGOUT_KEY = 'zen-type:drive-logout';
 	const sessionKey = $derived('zen-type:drive-session:' + clientId);
 	let dialog: HTMLDialogElement;
 	let deletion: HTMLDialogElement;
@@ -59,18 +60,20 @@
 		status = expired ? 'Reconnect Google Drive to resume sync. Your changes are saved on this device.' : '';
 	}
 
-	async function signOut() {
-		busy = true;
+	// Logging out on this device never waits for the server; a failed server logout retries on load and when online.
+	async function endServerSession() {
 		try {
 			await logout();
-			disconnect();
+			localStorage.removeItem(LOGOUT_KEY);
 		}
-		catch (error) {
-			report(error);
+		catch {
+			localStorage.setItem(LOGOUT_KEY, '1');
 		}
-		finally {
-			busy = false;
-		}
+	}
+
+	function signOut() {
+		disconnect();
+		void endServerSession();
 	}
 
 	async function deleteDriveData() {
@@ -91,7 +94,7 @@
 			// Staying connected would upload this device's data again on the next sync.
 			disconnect();
 			status = 'Deleted your data from Google Drive. Data on this device stays.';
-			await logout();
+			void endServerSession();
 		}
 		catch (error) {
 			report(error);
@@ -194,6 +197,8 @@
 	}
 
 	function login() {
+		// A pending retry would end the new session.
+		localStorage.removeItem(LOGOUT_KEY);
 		sessionStorage.setItem(RETURN_ROUTE, location.hash);
 		location.assign('/api/oauth/login');
 	}
@@ -287,6 +292,7 @@
 		if (!typing) untrack(() => void sync());
 	});
 	onMount(() => {
+		if (localStorage.getItem(LOGOUT_KEY)) void endServerSession();
 		const result = new URLSearchParams(location.search).get('drive');
 		if (result === 'connected' || result === 'cancelled') {
 			history.replaceState(history.state, '', location.pathname + location.hash);
@@ -310,7 +316,10 @@
 </script>
 
 <svelte:document onvisibilitychange={() => document.hidden ? leaving() : void sync()} />
-<svelte:window onpagehide={leaving} onfocus={() => void sync()} ononline={() => void sync()} onstorage={event => {
+<svelte:window onpagehide={leaving} onfocus={() => void sync()} ononline={() => {
+	if (localStorage.getItem(LOGOUT_KEY)) void endServerSession();
+	void sync();
+}} onstorage={event => {
 	if (event.key === SETTINGS_UPDATED_KEY) saved();
 	if (event.key === sessionKey || event.key === null) restoreSession();
 }} />
@@ -352,7 +361,7 @@
 		<button class="button" disabled={busy} onclick={login}>{account ? 'Reconnect Google Drive' : 'Log in with Google'}</button>
 	{/if}
 	{#if account || active}
-		<button class="button button--ghost" disabled={busy} onclick={signOut}>Log out</button>
+		<button class="button button--ghost" onclick={signOut}>Log out</button>
 	{:else}
 		<button class="button button--ghost" onclick={() => dialog.close()}>Continue offline</button>
 	{/if}

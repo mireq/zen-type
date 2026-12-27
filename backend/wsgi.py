@@ -18,8 +18,10 @@ client_id = os.environ["GOOGLE_CLIENT_ID"]
 client_secret = os.environ["GOOGLE_CLIENT_SECRET"]
 redirect_uri = os.environ["GOOGLE_REDIRECT_URI"]
 origin = urlsplit(redirect_uri)
-if origin.scheme != "https" or not origin.netloc or redirect_uri != f"https://{origin.netloc}/api/oauth/callback":
-	raise ValueError("GOOGLE_REDIRECT_URI must be the HTTPS callback URL")
+# Browsers accept Secure cookies on http://localhost, so local development needs no TLS.
+scheme = "http" if origin.hostname == "localhost" else "https"
+if origin.scheme != scheme or not origin.netloc or redirect_uri != f"{scheme}://{origin.netloc}/api/oauth/callback":
+	raise ValueError("GOOGLE_REDIRECT_URI must be the HTTPS callback URL, or HTTP on localhost")
 encryption = Fernet(os.environ["SECRET_KEY"])
 pool = ConnectionPool(database_url, min_size=1, max_size=4, num_workers=1, timeout=5, open=True)
 atexit.register(pool.close)
