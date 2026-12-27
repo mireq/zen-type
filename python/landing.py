@@ -123,6 +123,17 @@ def render_all(environment: Environment, messages: list[str]) -> None:
 			print(path.relative_to(PROJECT_ROOT))
 
 
+def write_sitemap() -> None:
+	# The typing app has one English page outside the landing templates.
+	urls = [SITE_URL + locale_prefix(locale) + page for page, _template_name in PAGES for locale, _name, _og_locale in LOCALES] + [SITE_URL + 'app/']
+	lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+	lines += [f'\t<url><loc>{url}</loc></url>' for url in urls]
+	lines.append('</urlset>')
+	path = PROJECT_ROOT / 'public' / 'sitemap.xml'
+	path.write_text('\n'.join(lines) + '\n', encoding='utf-8')
+	print(path.relative_to(PROJECT_ROOT))
+
+
 def main() -> None:
 	parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
 	parser.add_argument('--update', action='store_true', help='add new template strings to every catalog before rendering')
@@ -132,6 +143,7 @@ def main() -> None:
 	if arguments.update:
 		update_catalogs(messages)
 	render_all(environment, messages)
+	write_sitemap()
 
 
 if __name__ == '__main__':

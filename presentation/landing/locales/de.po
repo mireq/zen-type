@@ -52,6 +52,9 @@ msgstr "Startseite"
 msgid "Zen-type turns whole books into calm typing practice. Forgiving by design, private by default, and it works offline."
 msgstr "Zen-type macht aus ganzen Büchern ruhiges Tipptraining. Nachsichtig bei Fehlern, privat von Anfang an und auch offline nutzbar."
 
+msgid "Typing practice with classic books"
+msgstr "Tippen üben mit klassischen Büchern"
+
 msgid "Zen-type: type your way through a good book"
 msgstr "Zen-type: Tippen Sie sich durch ein gutes Buch"
 
@@ -346,6 +349,9 @@ msgstr "Tippen üben mit Büchern, im eigenen Tempo."
 msgid "Play animation"
 msgstr "Animation abspielen"
 
+msgid "How Zen-type handles your data: books and practice stay in your browser unless you sync them with Google Drive. No advertising or analytics cookies."
+msgstr "Wie Zen-type mit Ihren Daten umgeht: Bücher und Übungen bleiben in Ihrem Browser, sofern Sie sie nicht mit Google Drive synchronisieren. Keine Werbe- oder Analyse-Cookies."
+
 #, python-format
 msgid "Updated <time datetime=\"%(updated)s\">%(date)s</time>"
 msgstr "Aktualisiert am <time datetime=\"%(updated)s\">%(date)s</time>"
@@ -428,6 +434,9 @@ msgstr "Änderungen veröffentlichen wir hier, und bevor wir Google-Daten für e
 
 msgid "Legal"
 msgstr "Rechtliches"
+
+msgid "Terms of service for Zen-type, a free typing trainer that works with whole books in the browser."
+msgstr "Nutzungsbedingungen für Zen-type, einen kostenlosen Tipptrainer für ganze Bücher im Browser."
 
 msgid "Zen-type lets you practise typing with books. You can start without an account and choose whether to sync across devices."
 msgstr "Mit Zen-type üben Sie Tippen mit Büchern. Sie können ohne Konto loslegen und selbst entscheiden, ob Sie zwischen Geräten synchronisieren."

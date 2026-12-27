@@ -12,7 +12,6 @@
 	<url><loc>https://zen-type.com/es/about/</loc></url>
 	<url><loc>https://zen-type.com/cs/about/</loc></url>
 	<url><loc>https://zen-type.com/sk/about/</loc></url>
-	<url><loc>https://zen-type.com/app/</loc></url>
 	<url><loc>https://zen-type.com/privacy/</loc></url>
 	<url><loc>https://zen-type.com/de/privacy/</loc></url>
 	<url><loc>https://zen-type.com/fr/privacy/</loc></url>
@@ -25,4 +24,5 @@
 	<url><loc>https://zen-type.com/es/terms/</loc></url>
 	<url><loc>https://zen-type.com/cs/terms/</loc></url>
 	<url><loc>https://zen-type.com/sk/terms/</loc></url>
+	<url><loc>https://zen-type.com/app/</loc></url>
 </urlset>
