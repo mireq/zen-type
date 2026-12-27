@@ -1434,6 +1434,7 @@ msgstr "chyby"
 msgid "About ASCII stand-ins"
 msgstr "O náhradách v ASCII"
 
+#: src/ui/SettingsPanel.svelte
 #: src/ui/VisibilityField.svelte
 msgid "Help"
 msgstr "Nápověda"
@@ -2277,3 +2278,43 @@ msgstr "Příliš málo stisků pro hodnocení. Do {0} stisků se zobrazuje jako
 msgid "{0} Keys with fewer than {1} presses show as ideal."
 msgstr "{0} Klávesy s méně než {1} stisky se zobrazují jako ideální."
 
+#: src/ui/SettingsPanel.svelte
+#: src/ui/SettingsPanel.svelte
+msgid "Accents"
+msgstr "Diakritika"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Not required"
+msgstr "Nevyžadovat"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Always required"
+msgstr "Vždy vyžadovat"
+
+#: src/ui/SettingsPanel.svelte
+msgid "App language only"
+msgstr "Jen jazyk aplikace"
+
+#: src/ui/SettingsPanel.svelte
+msgid "About accents"
+msgstr "O diakritice"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Accented letters of the app language: <0/>"
+msgstr "Písmena s diakritikou v jazyce aplikace: <0/>"
+
+#: src/ui/SettingsPanel.svelte
+msgid "The app language has no accented letters, so no accent is required."
+msgstr "Jazyk aplikace nemá písmena s diakritikou, proto se diakritika nevyžaduje."
+
+#: src/ui/SettingsPanel.svelte
+msgid "App language only: letters with accents of the app language need their accent. Other accented letters count without it, such as o for ø."
+msgstr "Jen jazyk aplikace: písmena s diakritikou z jazyka aplikace je třeba psát s diakritikou. Ostatní písmena s diakritikou platí i bez ní, například o za ø."
+
+#: src/ui/SettingsPanel.svelte
+msgid "Not required: every accented letter counts without its accent."
+msgstr "Nevyžadovat: každé písmeno s diakritikou platí i bez ní."
+
+#: src/ui/SettingsPanel.svelte
+msgid "Always required: type each accented letter exactly."
+msgstr "Vždy vyžadovat: každé písmeno s diakritikou je třeba napsat přesně."

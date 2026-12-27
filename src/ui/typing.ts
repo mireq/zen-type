@@ -8,6 +8,7 @@ import { MARKER, PAUSE_REASON_BY_MARKER, type PauseMarker } from '../store/rawlo
 import { recordFlush, Recorder } from '../store/recorder.ts';
 import { CharStats, speed } from '../store/stats.ts';
 import typingMap from '../engine/typing-map.json';
+import { type AccentMode, withAccents } from '../engine/accents.ts';
 import { InputAdapter } from '../reader/input.ts';
 import { announce, createReader } from '../reader/reader.ts';
 import { lastMinuteWpm, minuteMs, sessionSummary } from './session.ts';
@@ -183,13 +184,15 @@ settings.subscribe((values) => {
 	inputAdapter.allowWordDelete = values.allowWordDelete;
 	keySound.enabled = values.keySound;
 });
-// Stand-ins switch live; keys already typed keep their verdicts. Recompile only on a real change.
+// Stand-ins and accents switch live; keys already typed keep their verdicts. Recompile only on a real change.
 const NO_ALTERNATIVES: Alternatives = {};
 let alternatives: Alternatives = typingMap;
+let alternativesChoice = '';
 settings.subscribe((values) => {
-	const chosen = values.allowStandIns ? typingMap : NO_ALTERNATIVES;
-	if (chosen === alternatives) return;
-	alternatives = chosen;
+	const choice = `${values.allowStandIns} ${values.accents}`;
+	if (choice === alternativesChoice) return;
+	alternativesChoice = choice;
+	alternatives = withAccents(values.allowStandIns ? typingMap : NO_ALTERNATIVES, values.accents as AccentMode, locale);
 	engine?.setAlternatives(alternatives);
 });
 settings.subscribe(values => {

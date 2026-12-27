@@ -8,8 +8,7 @@ Emits committed per-character events that the statistics layer (S) stores.
 ## Suggested order
 Complete: E1 alignment, E2 commit and backspace, E3 recovery, E6 integration and snapshots. — [diary](../diary/2026-12-23_roadmap.md)
 1. E5.3 Measure changes to already-passed characters so recovery regressions are visible.
-2. E4.6 Define the country language and accent set before adding the middle mode.
-3. E5.5 Measure on the target laptop and Android phone. Desktop harness results alone cannot close this task.
+2. E5.5 Measure on the target laptop and Android phone. Desktop harness results alone cannot close this task.
 
 ## E1. Core incremental alignment
 - [x] E1.1 Banded semi-global OSA-Damerau DP, one row per typed char (spec below) — [diary](../diary/2026-12-09_poc.md)
@@ -38,7 +37,7 @@ Complete: E1 alignment, E2 commit and backspace, E3 recovery, E6 integration and
 
 ## E4. Input contract
 - [x] E4.1 Alternatives: the original char, or any alternative from the shared typing map, 1:1 (`"` for „) or 1:N (`ae` for æ, `...` for …). The book shows the original. Accent matching follows E4.6. (needs B1.2) — [diary](../diary/2026-12-09_poc.md)
-- [ ] E4.6 Accent setting: ignore all accents; ignore accents outside the user's country language; or require accents. Preserve original book text. Decision: define how the country language is selected and which accented characters belong to it before implementing the middle mode.
+- [x] E4.6 Accent setting: ignore all accents; ignore accents outside the user's country language; or require accents. Preserve original book text. Decision: country language = app language; accented letters = that language's standard keyboard letters; default = ignore foreign accents. — [diary](../diary/2026-12-27_accent_setting.md)
 - [x] E4.5 DP transition for 1:N alternatives (spec below); bench that it keeps p99 under 10 us. [diary](../diary/2026-12-09_poc.md)
 - [x] E4.2 Enter matches only "\n"; space at a paragraph end is a substitution, the cursor still moves on. Decision (user, 2026-12-08). — [diary](../diary/2026-12-09_poc.md)
 - [x] E4.3 Input filter: accept printable chars, Enter, Backspace; ignore modifiers, dead keys, IME composition (needs U2) — [diary](../diary/2026-12-14_input_capture.md)

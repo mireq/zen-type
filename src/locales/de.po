@@ -1434,6 +1434,7 @@ msgstr "Fehler"
 msgid "About ASCII stand-ins"
 msgstr "Über ASCII-Ersatzzeichen"
 
+#: src/ui/SettingsPanel.svelte
 #: src/ui/VisibilityField.svelte
 msgid "Help"
 msgstr "Hilfe"
@@ -2271,3 +2272,43 @@ msgstr "Zu wenige Anschläge für eine Bewertung. Bis {0} Anschläge als ideal a
 msgid "{0} Keys with fewer than {1} presses show as ideal."
 msgstr "{0} Tasten mit weniger als {1} Anschlägen gelten als ideal."
 
+#: src/ui/SettingsPanel.svelte
+#: src/ui/SettingsPanel.svelte
+msgid "Accents"
+msgstr "Akzente"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Not required"
+msgstr "Nicht verlangen"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Always required"
+msgstr "Immer verlangen"
+
+#: src/ui/SettingsPanel.svelte
+msgid "App language only"
+msgstr "Nur App-Sprache"
+
+#: src/ui/SettingsPanel.svelte
+msgid "About accents"
+msgstr "Über Akzente"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Accented letters of the app language: <0/>"
+msgstr "Buchstaben mit Akzent in der App-Sprache: <0/>"
+
+#: src/ui/SettingsPanel.svelte
+msgid "The app language has no accented letters, so no accent is required."
+msgstr "Die App-Sprache hat keine Buchstaben mit Akzent, daher ist kein Akzent nötig."
+
+#: src/ui/SettingsPanel.svelte
+msgid "App language only: letters with accents of the app language need their accent. Other accented letters count without it, such as o for ø."
+msgstr "Nur App-Sprache: Buchstaben mit Akzent aus der App-Sprache brauchen ihren Akzent. Andere Buchstaben mit Akzent zählen auch ohne ihn, etwa o für ø."
+
+#: src/ui/SettingsPanel.svelte
+msgid "Not required: every accented letter counts without its accent."
+msgstr "Nicht verlangen: Jeder Buchstabe mit Akzent zählt auch ohne seinen Akzent."
+
+#: src/ui/SettingsPanel.svelte
+msgid "Always required: type each accented letter exactly."
+msgstr "Immer verlangen: Jeder Buchstabe mit Akzent muss genau getippt werden."

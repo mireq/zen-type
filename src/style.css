@@ -888,6 +888,7 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 .stand-ins dt { min-width: 1.2em; font: var(--text-lg)/1.3 var(--reader-font-family); text-align: center; }
 .stand-ins dd { margin: 0; color: var(--color-ink-muted); }
 .stand-ins kbd { padding: 0 .3em; border: var(--rule-strong); border-radius: var(--radius-sm); color: var(--color-ink); font: var(--text-xs)/1.5 var(--font-mono); }
+.accent-letters { color: var(--color-ink); font: var(--text-lg)/1.3 var(--reader-font-family); letter-spacing: .1em; }
 .sample { display: block; min-width: 0; padding: var(--space-1) var(--space-3); border-radius: var(--radius-sm); background: var(--color-paper); color: var(--color-pending); font: 1.0625rem/2.1 var(--reader-font-family); white-space: nowrap; overflow: hidden; }
 .sample__typed { color: var(--typed-text-color); }
 .sample__mark { color: var(--typed-text-color); font-size: .75em; opacity: .4; }

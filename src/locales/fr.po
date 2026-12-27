@@ -1434,6 +1434,7 @@ msgstr "erreurs"
 msgid "About ASCII stand-ins"
 msgstr "À propos des substituts ASCII"
 
+#: src/ui/SettingsPanel.svelte
 #: src/ui/VisibilityField.svelte
 msgid "Help"
 msgstr "Aide"
@@ -2274,3 +2275,43 @@ msgstr "Trop peu de frappes pour l’évaluer. Affichée comme idéale jusqu’�
 msgid "{0} Keys with fewer than {1} presses show as ideal."
 msgstr "{0} Les touches frappées moins de {1} fois s’affichent comme idéales."
 
+#: src/ui/SettingsPanel.svelte
+#: src/ui/SettingsPanel.svelte
+msgid "Accents"
+msgstr "Accents"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Not required"
+msgstr "Ne pas exiger"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Always required"
+msgstr "Toujours exiger"
+
+#: src/ui/SettingsPanel.svelte
+msgid "App language only"
+msgstr "Seulement la langue de l'application"
+
+#: src/ui/SettingsPanel.svelte
+msgid "About accents"
+msgstr "À propos des accents"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Accented letters of the app language: <0/>"
+msgstr "Lettres accentuées de la langue de l'application : <0/>"
+
+#: src/ui/SettingsPanel.svelte
+msgid "The app language has no accented letters, so no accent is required."
+msgstr "La langue de l'application n'a pas de lettres accentuées, aucun accent n'est donc exigé."
+
+#: src/ui/SettingsPanel.svelte
+msgid "App language only: letters with accents of the app language need their accent. Other accented letters count without it, such as o for ø."
+msgstr "Seulement la langue de l'application : les lettres accentuées de la langue de l'application exigent leur accent. Les autres lettres accentuées comptent sans accent, par exemple o pour ø."
+
+#: src/ui/SettingsPanel.svelte
+msgid "Not required: every accented letter counts without its accent."
+msgstr "Ne pas exiger : toute lettre accentuée compte sans son accent."
+
+#: src/ui/SettingsPanel.svelte
+msgid "Always required: type each accented letter exactly."
+msgstr "Toujours exiger : chaque lettre accentuée doit être tapée exactement."

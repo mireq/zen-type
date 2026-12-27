@@ -112,6 +112,8 @@ export const SETTINGS = {
 	allowWordDelete: { type: 'boolean', group: 'input', label: 'Ctrl+Backspace deletes a word', default: true },
 	// Off: typographic chars (`„`, `—`, `æ`) need the exact char, no ASCII stand-in.
 	allowStandIns: { type: 'boolean', group: 'input', label: 'ASCII stand-ins', default: true },
+	// `ignore-foreign` requires only the accents of the app language's keyboard.
+	accents: { type: 'choice', group: 'input', label: 'Accents', default: 'ignore-foreign', choices: ['ignore-foreign', 'ignore', 'require'] },
 	// Off by default (U5.6); sounds only on correct keys, never on errors.
 	keySound: { type: 'boolean', group: 'input', label: 'Key sound', default: false },
 	// `system` follows `prefers-reduced-motion`.
