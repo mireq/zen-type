@@ -672,6 +672,9 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 .stats__date input { min-height: 40px; padding: var(--space-2) var(--space-3); border: var(--rule-strong); border-radius: var(--radius-sm); background: var(--color-surface); color: var(--color-ink); font: inherit; font-size: var(--text-sm); }
 .stats__date input:focus-visible { border-color: var(--color-primary); }
 .stats__section { margin-block: var(--space-12); }
+/* Wash sections alternate with paper like the landing's "Your data" section: two close light tones, not a dark band. */
+.stats__wash { --band: var(--color-wash); --band-ink: var(--color-ink); --band-number: var(--color-leaf); --band-rule: var(--color-rule-strong); margin-block: calc(var(--wave-height) + var(--space-8)); }
+.stats__wash .running-head::after { opacity: .5; }
 .stats__card, .stats__tile { border: var(--rule); border-radius: var(--radius); background: var(--color-surface); }
 .stats__card { --card-padding: var(--space-5); padding: var(--card-padding); }
 .stats__activity { display: flex; gap: var(--space-6); }

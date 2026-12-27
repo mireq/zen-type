@@ -162,7 +162,7 @@
 		{@const matchedChars = sessions.reduce((sum, entry) => sum + entry.matchedChars, 0)}
 		<!-- Same accuracy as one session in progressPoints, over all sessions of the range. -->
 		{@const errors = sessions.reduce((sum, entry) => sum + entry.series.errors.reduce((count, bucket) => count + bucket, 0), 0)}
-		<section class="stats__section" aria-labelledby="stats-progress">
+		<section class="stats__section stats__wash wave-band" aria-labelledby="stats-progress">
 			<h2 class="running-head" id="stats-progress"><span class="running-head__number">§ 1</span><span class="running-head__title">Progress</span></h2>
 			<ul class="stats__tiles" aria-label="Totals for the date range">
 				<li class="stats__tile"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span class="stats__tile-label">Average speed</span><span class="stats__tile-value">{Math.round(totals.wpm)} wpm</span></li>
@@ -202,7 +202,7 @@
 		{#if scope}
 			<p class="stats__note muted">Sessions count in the chapter where they started. Keys and combinations cover all books: see <a href={routeHash({ screen: 'stats' })}>all statistics</a>.</p>
 		{:else}
-		<section class="stats__section" aria-labelledby="stats-keys">
+		<section class="stats__section stats__wash wave-band" aria-labelledby="stats-keys">
 			<h2 class="running-head" id="stats-keys"><span class="running-head__number">§ 3</span><span class="running-head__title">Keyboard</span></h2>
 			<div class="stats__card stats__keyboard">
 				<div>

@@ -23,6 +23,8 @@ User disliked the dark wave bands. New reference: `Zen-type štatistiky v krémo
 - Tiles moved into § 1: speed (bolt), accuracy (target), active days (calendar), characters (keyboard). Label in uppercase above the value; icons alternate rust and moss. Accuracy = matched / (matched + series errors) over the range, the same formula as one session in `progressPoints`.
 - Checked light and dark at 1280 px and light at 390 px; svelte-check 0 errors.
 - Activity bar: fixed 16 px day columns with `justify-content: safe end`; a ResizeObserver in the attach keeps it scrolled to the latest week after load and every resize (checked 390, 800, 1280 px). Tiles: min 15rem, so 800 px gives 2 × 2, not 3 + 1.
+- Section alternation: § 1 and § 3 are `.wave-band.stats__wash` (band = `--color-wash`, ink and leaf kept), so paper and wash alternate like the landing "Your data" section; footer wash follows § 4 paper. Checked light and dark at 1280 px.
+- Pre-existing: `Chart.svelte` resolves colors once, so a live system theme switch leaves charts in old colors until reload.
 - Not done: chart legend from the reference (Chart has `legend: { show: false }`).
 
 ## Tile icons (follow-up, before the cream redesign)
