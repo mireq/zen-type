@@ -24,8 +24,8 @@ def replace_once(html, replacements):
 
 def clean(input_path, output_dir, override_path=None, sources=None):
 	options = json.loads(Path(override_path).read_text()) if override_path else {}
-	if not isinstance(options, dict) or ('skip' in options and (not isinstance(options['skip'], list) or any(not isinstance(item, str) or not item.strip() for item in options['skip']))) or ('chapters' in options and options['chapters'] not in CHAPTER_MODES):
-		raise ValueError(f'Override must be {{"skip": ["<CSS selector>", ...], "chapters": one of {", ".join(CHAPTER_MODES)}}}, both optional')
+	if not isinstance(options, dict) or ('skip' in options and (not isinstance(options['skip'], list) or any(not isinstance(item, str) or not item.strip() for item in options['skip']))) or ('chapters' in options and options['chapters'] not in CHAPTER_MODES) or ('chapterSelector' in options and (not isinstance(options['chapterSelector'], str) or not options['chapterSelector'].strip())):
+		raise ValueError(f'Override must be {{"skip": ["<CSS selector>", ...], "chapters": one of {", ".join(CHAPTER_MODES)}, "chapterSelector": "<CSS selector of chapter starts, replaces chapters>"}}, all optional')
 	replacements = options.get('replace', [])
 	if not isinstance(replacements, list) or any(not isinstance(item, dict) or not isinstance(item.get('find'), str) or not item['find'] or not isinstance(item.get('replace'), str) for item in replacements):
 		raise ValueError('Override "replace" must be [{"find": "<book HTML>", "replace": "<book HTML>"}, ...]')

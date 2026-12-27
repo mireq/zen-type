@@ -654,7 +654,7 @@ class Handler(BaseHTTPRequestHandler):
 					raise ValueError('The book is approved; withdraw the approval to edit it')
 				elif match[2] == 'resplit':
 					try:
-						add_book.resplit(directory.name, request.get('chapters'))
+						add_book.resplit(directory.name, request.get('chapters'), request.get('selector'))
 					except ValueError:
 						raise
 					except Exception as error:

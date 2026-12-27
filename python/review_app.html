@@ -48,7 +48,9 @@ header .group { display: flex; gap: 8px; align-items: center; }
 .file-button:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
 .file-button input { position: absolute; width: 1px; height: 1px; opacity: 0; }
 .muted { color: var(--muted); }
-#split-advice { flex: 1 1 100%; }
+#split-advice, #split-attempts { flex: 1 1 100%; }
+#split-attempts { margin: 0; }
+#split-attempts:empty { display: none; }
 #split-preview { flex: 1 1 100%; max-height: 40vh; overflow: auto; margin: 0; padding: 8px 8px 8px 40px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; font-variant-numeric: tabular-nums; }
 #split-preview .size { margin-left: 8px; color: var(--muted); }
 #split-preview .cut { color: #a40e26; }
@@ -161,9 +163,10 @@ aside a { color: var(--accent); text-decoration: none; }
 	<strong>Chapters</strong>
 	<label>Split by <select id="split-mode"></select></label>
 	<button class="primary" id="resplit">Re-split</button>
-	<button type="button" id="ask-agent" title="The codex agent compares every mode with the EPUB structure">Ask agent</button>
+	<button type="button" id="ask-agent" title="The codex agent compares every mode with the EPUB structure and tests up to 3 splits, CSS selectors included">Ask agent</button>
 	<button type="button" id="close-split">Close</button>
 	<span id="split-advice" class="muted"></span>
+	<ol id="split-attempts" class="muted" aria-label="Splits the agent tested"></ol>
 	<ol id="split-preview"></ol>
 </form>
 <div id="message" role="status" hidden></div>
@@ -602,19 +605,26 @@ $('publish-form').addEventListener('submit', (event) => act(async () => {
 	renderHeader();
 	show(`${result.replaced ? 'Replaced' : 'Added'} ${result.published} in public/books/ ${result.cover ? 'with its cover' : 'without a cover (none in the EPUB)'} and in src/book/catalog.json. Run npm run build to ship it.`, true);
 }));
-const modeLabels = { auto: 'Automatic', toc: 'Top-level contents', nested: 'Nested contents', headings: 'Chapter headings', files: 'Spine files' };
+const modeLabels = { auto: 'Automatic', toc: 'Top-level contents', nested: 'Nested contents', headings: 'Chapter headings', files: 'Spine files', selector: 'Current selector', agent: 'Agent selector' };
 let split = null;
 
 async function showSplit() {
 	split = await api(`/api/books/${model.id}/chapters`);
+	const advice = split.advice;
+	// The agent's selector split exists only in its attempts until a re-split applies it.
+	const tested = advice?.chapters === 'selector' ? advice.attempts.find((attempt) => attempt.selector === advice.selector) : null;
+	if (tested) split.outlines.agent = tested.outline;
 	$('split-mode').replaceChildren(...Object.entries(split.outlines).map(([mode, outline]) => {
 		const count = outline.error ? 'no chapters' : `${outline.chapters.length} chapters`;
 		const cuts = outline.error ? 0 : outline.chapters.filter((chapter) => sizeCut.test(chapter.title)).length;
-		return element('option', { value: mode }, `${modeLabels[mode]}: ${count}${cuts ? `, ${cuts} cut by size` : ''}${mode === split.mode ? ' (current)' : ''}`);
+		const rule = mode === 'selector' ? ` ${split.selector}` : mode === 'agent' ? ` ${advice.selector}` : '';
+		return element('option', { value: mode }, `${modeLabels[mode]}${rule}: ${count}${cuts ? `, ${cuts} cut by size` : ''}${mode === split.mode ? ' (current)' : ''}`);
 	}));
-	$('split-mode').value = split.advice?.chapters ?? split.mode ?? 'auto';
+	$('split-mode').value = tested ? 'agent' : advice?.chapters ?? split.mode ?? 'auto';
 	const older = split.mode ? '' : 'An older cleaner split this book; it may match no mode. ';
-	$('split-advice').textContent = older + (split.advice ? `Agent suggests ${modeLabels[split.advice.chapters]}: ${split.advice.reason}` : 'No agent suggestion yet. Pick a mode to preview its chapters.');
+	const suggestion = advice ? `Agent suggests ${tested ? `selector ${advice.selector}` : modeLabels[advice.chapters]}: ${advice.reason}` : 'No agent suggestion yet. Pick a mode to preview its chapters.';
+	$('split-advice').textContent = older + suggestion;
+	$('split-attempts').replaceChildren(...(advice?.attempts ?? []).map((attempt) => element('li', {}, `${attempt.chapters === 'selector' ? `selector ${attempt.selector}` : modeLabels[attempt.chapters]}: ${attempt.outline.error ? 'no chapters' : `${attempt.outline.chapters.length} chapters`}; ${attempt.problems.length ? attempt.problems.join(' ') : 'code checks passed'}`)));
 	$('split').hidden = false;
 	renderSplit();
 }
@@ -638,9 +648,10 @@ $('ask-agent').addEventListener('click', () => act(async () => {
 $('split').addEventListener('submit', (event) => act(async () => {
 	event.preventDefault();
 	const mode = $('split-mode').value;
-	if (!confirm(`Re-split ${model.id} by ${modeLabels[mode]}? The agent review, its proposals and every decision of this book are deleted.`)) return;
+	const request = mode === 'agent' ? { chapters: 'selector', selector: split.advice.selector } : mode === 'selector' ? { chapters: 'selector', selector: split.selector } : { chapters: mode };
+	if (!confirm(`Re-split ${model.id} by ${modeLabels[mode]}${request.selector ? ` ${request.selector}` : ''}? The agent review, its proposals and every decision of this book are deleted.`)) return;
 	show('Cleaning…', true);
-	await api(`/api/books/${model.id}/resplit`, { chapters: mode });
+	await api(`/api/books/${model.id}/resplit`, request);
 	await load(model.id);
 	show(`Re-split ${model.id}: ${model.chapters.length} chapters. Next: run the agent review (step 2).`, true);
 }));

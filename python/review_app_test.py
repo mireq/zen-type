@@ -190,7 +190,20 @@ class ReviewAppTest(unittest.TestCase):
 		self.assertEqual(add_book.outlines(self.directory)['mode'], 'files')
 		self.assertEqual(review_app.books(), ['book'])
 		(self.directory / add_book.STRUCTURE).write_text(json.dumps({'chapters': 'headings', 'reason': 'Two numbered chapters.'}))
+		# Only a tested pick counts.
+		self.assertIsNone(add_book.structure_advice(self.directory))
+		self.assertIn('Attempt 1 of 3: mode headings, 2 chapters', add_book.try_split(self.directory, 'headings'))
 		self.assertEqual(add_book.structure_advice(self.directory)['chapters'], 'headings')
+		report = add_book.try_split(self.directory, 'selector', 'h2')
+		self.assertIn('2 chapters', report)
+		self.assertIn('Code checks:\n- none failed', report)
+		self.assertIn('Fewer than 2 chapters.', add_book.try_split(self.directory, 'files'))
+		with self.assertRaisesRegex(ValueError, 'All 3 attempts'):
+			add_book.try_split(self.directory, 'auto')
+		(self.directory / add_book.STRUCTURE).write_text(json.dumps({'chapters': 'selector', 'selector': ' h2 ', 'reason': 'Chapter headings.'}))
+		self.assertEqual(add_book.structure_advice(self.directory)['selector'], 'h2')
+		add_book.resplit('book', 'selector', 'h2')
+		self.assertEqual((add_book.outlines(self.directory)['mode'], len(self.model()[0]['chapters'])), ('selector', 2))
 		(self.directory / add_book.STRUCTURE).write_text(json.dumps({'chapters': 'pages', 'reason': 'x'}))
 		self.assertIsNone(add_book.structure_advice(self.directory))
 

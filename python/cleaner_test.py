@@ -67,6 +67,18 @@ class CleanerSourcesTest(unittest.TestCase):
 			# Kept: margin-left 0 after the .m shorthand, upright on <i>.
 			self.assertEqual(sources, ['<body>\n<style>\nh2 { margin-left: 0 }\np { margin-left: 0; text-indent: 1em }\n.margin-0-0-0-20pct { margin: 0 0 0 20% }\n.hidden { display: none }\n.margin-1em-auto { margin: 1em auto }\n.center { text-align: center }\n.first-letter-font-size-200pct::first-letter { font-size: 200% }\n.italic { font-style: italic }\n.upright { font-style: normal }\n.font-weight-700 { font-weight: 700 }\n.margin-left-0 { margin-left: 0 }\n</style>\n<!-- book/p0.xhtml -->\n<h2>Chapter I</h2><p class="center first-letter-font-size-200pct">A <i>b</i>.</p><div class="margin-0-0-0-20pct italic"><p class="first-letter-font-size-200pct">One <i class="upright">two</i></p></div><p class="font-weight-700 first-letter-font-size-200pct">C<span class="hidden">D</span>.</p><p class="margin-1em-auto margin-left-0 first-letter-font-size-200pct">E.</p>\n</body>\n'])
 
+	def test_chapter_selector_matches_headings_or_wrappers(self):
+		with tempfile.TemporaryDirectory() as directory:
+			book = Path(directory) / 'book.epub'
+			chapter = lambda title: f'<div class="chapter"><h3>{title}</h3><p>{title} text that is long enough to read.</p></div>'
+			write_epub(book, ['<h3>Contents</h3><p>Front matter.</p><h3 class="part">Part</h3>' + chapter('One') + chapter('Two')])
+			for selector in ('h3:not(.part)', 'div.chapter'):
+				html = clean_epub(book, {'chapterSelector': selector})
+				self.assertEqual(re.findall(r'aria-label="([^"]*)"', html), ['One', 'Two'], selector)
+				self.assertNotIn('Front matter', html)
+			with self.assertRaisesRegex(ValueError, 'not valid CSS'):
+				clean_epub(book, {'chapterSelector': 'h3['})
+
 	def test_discarded_text_leaves_no_blocks(self):
 		with tempfile.TemporaryDirectory() as directory:
 			book = Path(directory) / 'book.epub'

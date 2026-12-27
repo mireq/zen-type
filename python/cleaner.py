@@ -439,11 +439,16 @@ def clean_epub(path, options=None, sources=None):
 	paths = {node: doc.getroottree().getpath(node) for doc in docs for node in doc.iter()} if sources is not None else {}
 	note_ids = {node.get('id') for doc in docs for node in doc.iter() if node.get('id') and closest(node, lambda n: 'footnote' in (n.get('class') or '').split()) is not None}
 	skip = ', '.join(options.get('skip', []))
-	if skip:
+	chapter_selector = options.get('chapterSelector')
+	if skip or chapter_selector:
 		# lxml's unprefixed CSS tag selectors only match elements without a namespace.
 		for doc in docs:
 			for node in doc.iter(f'{{{XHTML}}}*'):
 				node.tag = local(node)
+	try:
+		chapter_starts = {node for doc in docs for node in doc.cssselect(chapter_selector)} if chapter_selector else set()
+	except SelectorError as error:
+		raise ValueError(f'Chapter selector is not valid CSS: {error}') from error
 
 	def toc_entries(nested=False):
 		try:
@@ -488,6 +493,7 @@ def clean_epub(path, options=None, sources=None):
 		new_file = False
 		pending = None
 		stanza = None
+		used_starts = set()
 
 		def start_chapter(title, metadata_title=False):
 			nonlocal new_file, prose, stanza
@@ -552,7 +558,12 @@ def clean_epub(path, options=None, sources=None):
 				if re.match(r'^\*{3}\s*END OF (?:THE|THIS) PROJECT GUTENBERG', value, re.I):
 					finished = True
 					break
-				if heading and mode == 'headings' and CHAPTER.search(value):
+				# A selector can match a wrapper of the chapter; its first block with text starts the chapter.
+				start = next((element for element in (node, *node.iterancestors()) if element in chapter_starts), None) if mode == 'selector' and value and not CONTENTS.fullmatch(value) else None
+				selector_start = start is not None and start not in used_starts
+				if selector_start:
+					used_starts.add(start)
+				if selector_start or (heading and mode == 'headings' and CHAPTER.search(value)):
 					if chapters and not prose:
 						chapters[-1]['title'] += ', ' + value
 					else:
@@ -613,8 +624,8 @@ def clean_epub(path, options=None, sources=None):
 			return []
 		return chapters
 
-	forced = options.get('chapters')
-	collected = collect('toc') if forced == 'toc' or (forced is None and len(toc) > 1) else []
+	forced = 'selector' if chapter_selector else options.get('chapters')
+	collected = collect('selector') if chapter_selector else collect('toc') if forced == 'toc' or (forced is None and len(toc) > 1) else []
 	# Top-level entries can be parts that hold the real chapters one level down; size splits would cut them blindly.
 	if forced == 'nested' or (forced is None and toc and (not collected or any(chapter_length(chapter['blocks']) > MAX_CHAPTER for chapter in collected))):
 		nested = toc_entries(nested=True)
