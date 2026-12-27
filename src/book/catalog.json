@@ -88,5 +88,11 @@
 		"title": "Bartleby, the Scrivener: A Story of Wall-Street",
 		"author": "Herman Melville",
 		"language": "en"
+	},
+	{
+		"id": "anna-sewell-black-beauty",
+		"title": "Black Beauty",
+		"author": "Anna Sewell",
+		"language": "en"
 	}
 ]
