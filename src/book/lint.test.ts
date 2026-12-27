@@ -31,6 +31,11 @@ test('reports unmapped letters separately for language review', () => {
 	assert.deepEqual(new Set(findUnmappedLetters(book('tête-à-tête')).map((item) => item.char)), new Set(['ê', 'à']));
 });
 
+test('letters on the book language keyboard are not unmapped', () => {
+	assert.deepEqual(findUnmappedLetters({ ...book('Tête-À-tête, Ørsted'), language: 'fr-FR' }).map((item) => item.char), ['Ø']);
+	assert.deepEqual(findUnmappedSymbols(book('¿Qué? ¡Sí! ‹a›')), []);
+});
+
 test('lint separates errors from warnings and counts chapters and chars', async () => {
 	const text = 'Title\nA “quote” and "straight"  twice.\n\nProject Gutenberg eBook ‽\n12\nFOUR LOUD CAPITAL WORDS here, tête';
 	const report = await lintBook(book(text, [{ title: 'One', start: 0, end: 5 }, { title: 'Two', start: 6, end: text.length }]));

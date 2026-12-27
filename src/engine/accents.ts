@@ -1,18 +1,11 @@
 // Accent setting (E4.6): accented letters accept their base letter as an alternative, so the book text stays unchanged.
 import type { Alternatives } from './engine.ts';
+// Lowercase accented letters on each language's standard keyboard; uppercase forms are added below. The Python lint reads it too.
+import keyboardLetters from './keyboard-letters.json' with { type: 'json' };
 
 export type AccentMode = 'require' | 'ignore-foreign' | 'ignore';
 
-// shortcut: the keyboard language is the app language, upgrade to its own setting when users ask to type with another keyboard.
-// Lowercase accented letters on each language's standard keyboard; uppercase forms are added below.
-export const KEYBOARD_ACCENTS: Record<string, string> = {
-	en: '',
-	cs: 'áčďéěíňóřšťúůýž',
-	sk: 'áäčďéíĺľňóôŕšťúýž',
-	de: 'äöü',
-	fr: 'àâçéèêëîïôùûüÿ',
-	es: 'áéíñóúü',
-};
+export const KEYBOARD_ACCENTS: Record<string, string> = keyboardLetters;
 
 // Latin, Greek, Cyrillic and Latin/Greek extended blocks hold the letters that decompose into a base letter and marks.
 const ACCENT_RANGES: [number, number][] = [[0x00c0, 0x024f], [0x0370, 0x04ff], [0x1e00, 0x1fff]];

@@ -137,6 +137,7 @@ class RefineTest(unittest.TestCase):
 			(root / 'scripts').mkdir()
 			(root / 'python').symlink_to(ROOT / 'python')
 			(root / 'src' / 'engine' / 'typing-map.json').symlink_to(ROOT / 'src' / 'engine' / 'typing-map.json')
+			(root / 'src' / 'engine' / 'keyboard-letters.json').symlink_to(ROOT / 'src' / 'engine' / 'keyboard-letters.json')
 			(root / 'scripts' / 'review-prompt.md').symlink_to(ROOT / 'scripts' / 'review-prompt.md')
 			epub = root / 'source.epub'
 			with ZipFile(epub, 'w') as archive:

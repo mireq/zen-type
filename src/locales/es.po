@@ -2288,25 +2288,21 @@ msgstr "No exigir"
 msgid "Always required"
 msgstr "Exigir siempre"
 
-#: src/ui/SettingsPanel.svelte
-msgid "App language only"
-msgstr "Solo el idioma de la aplicación"
+#~ msgid "App language only"
+#~ msgstr "Solo el idioma de la aplicación"
 
 #: src/ui/SettingsPanel.svelte
 msgid "About accents"
 msgstr "Acerca de los acentos"
 
-#: src/ui/SettingsPanel.svelte
-msgid "Accented letters of the app language: <0/>"
-msgstr "Letras con acento del idioma de la aplicación: <0/>"
+#~ msgid "Accented letters of the app language: <0/>"
+#~ msgstr "Letras con acento del idioma de la aplicación: <0/>"
 
-#: src/ui/SettingsPanel.svelte
-msgid "The app language has no accented letters, so no accent is required."
-msgstr "El idioma de la aplicación no tiene letras con acento, así que no se exige ningún acento."
+#~ msgid "The app language has no accented letters, so no accent is required."
+#~ msgstr "El idioma de la aplicación no tiene letras con acento, así que no se exige ningún acento."
 
-#: src/ui/SettingsPanel.svelte
-msgid "App language only: letters with accents of the app language need their accent. Other accented letters count without it, such as o for ø."
-msgstr "Solo el idioma de la aplicación: las letras con acento del idioma de la aplicación necesitan su acento. Las demás letras con acento cuentan sin él, como o por ø."
+#~ msgid "App language only: letters with accents of the app language need their accent. Other accented letters count without it, such as o for ø."
+#~ msgstr "Solo el idioma de la aplicación: las letras con acento del idioma de la aplicación necesitan su acento. Las demás letras con acento cuentan sin él, como o por ø."
 
 #: src/ui/SettingsPanel.svelte
 msgid "Not required: every accented letter counts without its accent."
@@ -2375,3 +2371,23 @@ msgstr "F2 envía al lector de pantalla el texto aún no escrito desde el cursor
 #: src/ui/SettingsPanel.svelte
 msgid "Screen reader"
 msgstr "Lector de pantalla"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Keyboard language only"
+msgstr "Solo el idioma del teclado"
+
+#: src/ui/SettingsPanel.svelte
+msgid "App language"
+msgstr "Idioma de la aplicación"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Accented letters of the keyboard language: <0/>"
+msgstr "Letras con acento del idioma del teclado: <0/>"
+
+#: src/ui/SettingsPanel.svelte
+msgid "The keyboard language has no accented letters, so no accent is required."
+msgstr "El idioma del teclado no tiene letras con acento, así que no se exige ningún acento."
+
+#: src/ui/SettingsPanel.svelte
+msgid "Keyboard language only: letters with accents of the keyboard language need their accent. Other accented letters count without it, such as o for ø."
+msgstr "Solo el idioma del teclado: las letras con acento del idioma del teclado necesitan su acento. Las demás letras con acento cuentan sin él, como o por ø."

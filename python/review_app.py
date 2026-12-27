@@ -29,7 +29,7 @@ import add_book
 from book_html import parse_book, parse_chapter, serialize_markup
 from cleaner import local, read_blocks
 from remap import write_remap
-from lint import ERRORS, SYMBOL_CATEGORIES, TYPING_MAP, WARNINGS
+from lint import ERRORS, SYMBOL_CATEGORIES, TYPING_MAP, WARNINGS, typable_letters
 from refine import apply_html_review, export_html_review, validate_text
 
 
@@ -120,8 +120,8 @@ def locate(base, needle):
 	return None
 
 
-def line_lint(text, curly):
-	"""Lint findings of one line; `line` and `match` let the page point at the exact text."""
+def line_lint(text, curly, typable=frozenset()):
+	"""Lint findings of one line; `line` and `match` let the page point at the exact text. `typable` letters are exact, never unmapped."""
 	items = []
 	for severity, rules in (('lint error', ERRORS), ('lint warning', WARNINGS)):
 		for rule, pattern in rules:
@@ -131,13 +131,13 @@ def line_lint(text, curly):
 		if curly[quote] and quote in text:
 			items.append({'type': f'lint warning: {rule}', 'note': 'Found in:', 'line': text, 'match': quote})
 	for kind, category in (('unmapped symbol', SYMBOL_CATEGORIES), ('unmapped letter', r'\p{L}')):
-		chars = sorted({char for char in text if (ord(char) > 127 or ord(char) < 32 or ord(char) == 127) and regex.fullmatch(category, char) and char not in TYPING_MAP})
+		chars = sorted({char for char in text if (ord(char) > 127 or ord(char) < 32 or ord(char) == 127) and regex.fullmatch(category, char) and char not in TYPING_MAP and char not in typable})
 		if chars:
 			items.append({'type': kind, 'note': f"No typing map entry: {', '.join(f'{char} U+{ord(char):04X}' for char in chars)}", 'line': text, 'match': chars[0]})
 	return items
 
 
-def chapter_hunks(index, title, base, source_markup, proposal, curly):
+def chapter_hunks(index, title, base, source_markup, proposal, curly, typable=frozenset()):
 	"""Every change and flag in one chapter, grouped into non-overlapping line ranges of the cleaned chapter."""
 	pieces = []
 	notes = []
@@ -201,7 +201,7 @@ def chapter_hunks(index, title, base, source_markup, proposal, curly):
 			note = {'cleaner change': 'Cleaner output differs from the source', 'cleaner addition': 'Text not found in the source', 'cleaner removal': 'Cleaner dropped source text'}[kind]
 			pieces.append({'start': first, 'end': last, 'kind': 'cleaner', 'lines': [line for _, line in blocks[source_start:source_end]], 'items': [{'type': kind, 'note': note, 'source': '\n'.join(removed) or None}]})
 	for line, origin in zip(final, origins):
-		items = line_lint(line_text(line), curly)
+		items = line_lint(line_text(line), curly, typable)
 		if items:
 			pieces.append({'start': origin[0], 'end': origin[1], 'kind': 'flag', 'items': items})
 
@@ -253,15 +253,16 @@ def build_model(directory):
 	book = parse_book(source)
 	proposals = read_proposals(directory)
 	curly = {'"': any(char in book['text'] for char in '“”'), "'": any(char in book['text'] for char in '‘’')}
+	typable = typable_letters(book['article'].get('lang'))
 	chapters = []
 	for index, chapter in enumerate(book['chapters']):
 		source_path = directory / 'chapters' / f'chapter-{index}.html'
 		source_markup = source_path.read_text(encoding='utf-8') if source_path.exists() else None
 		base = chapter['html'].split('\n')
-		chapters.append({'index': index, 'title': chapter['title'], 'text': chapter['text'], 'base': base, 'hunks': chapter_hunks(index, chapter['title'], base, source_markup, proposals.get(index), curly)})
+		chapters.append({'index': index, 'title': chapter['title'], 'text': chapter['text'], 'base': base, 'hunks': chapter_hunks(index, chapter['title'], base, source_markup, proposals.get(index), curly, typable)})
 	# The catalog keeps only the primary subtag, so a library language filter needs no region matching.
 	language = (book['article'].get('lang') or '').split('-')[0].lower()
-	return {'id': directory.name, 'title': book['article'].get('data-title'), 'author': book['article'].get('data-author'), 'language': language, 'mapped': ''.join(TYPING_MAP), 'chapters': chapters}
+	return {'id': directory.name, 'title': book['article'].get('data-title'), 'author': book['article'].get('data-author'), 'language': language, 'mapped': ''.join(TYPING_MAP) + ''.join(typable), 'chapters': chapters}
 
 
 def model_for(directory):

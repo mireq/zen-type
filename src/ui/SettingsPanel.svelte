@@ -32,7 +32,7 @@
 		beam: /* @wc-include */ 'I-beam', block: /* @wc-include */ 'Block', underline: /* @wc-include */ 'Underline',
 		smooth: /* @wc-include */ 'Smooth', jump: /* @wc-include */ 'Jumping', steady: /* @wc-include */ 'Steady', blink: /* @wc-include */ 'Blinking',
 		average: /* @wc-include */ 'Average', 'last-minute': 'Last minute',
-		'ignore-foreign': 'App language only', ignore: 'Not required', require: 'Always required',
+		'ignore-foreign': 'Keyboard language only', app: 'App language', ignore: 'Not required', require: 'Always required',
 		serif: 'Literata (default)', sans: 'Sans serif', mono: /* @wc-include */ 'Monospace',
 		'dejavu-sans': /* @wc-ignore */ 'DejaVu Sans', 'eb-garamond': /* @wc-ignore */ 'EB Garamond', 'ibm-plex-mono': /* @wc-ignore */ 'IBM Plex Mono',
 		opendyslexic: /* @wc-ignore */ 'OpenDyslexic', 'pt-sans': /* @wc-ignore */ 'PT Sans', 'pt-serif': /* @wc-ignore */ 'PT Serif',
@@ -42,7 +42,10 @@
 		crimson: /* @wc-include */ 'Crimson', neon: /* @wc-include */ 'Neon', pastel: /* @wc-include */ 'Pastel',
 	};
 	const choiceLabel = (value: string) => choiceLabels[value] ?? value.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
-	const appAccents = KEYBOARD_ACCENTS[document.documentElement.lang] ?? '';
+	const appLanguage = document.documentElement.lang;
+	const languageNames = new Intl.DisplayNames([appLanguage], { type: 'language' });
+	const keyboardLabel = (value: string) => (value === 'app' ? choiceLabel(value) : languageNames.of(value) ?? value);
+	const keyboardAccents = $derived(KEYBOARD_ACCENTS[$settings.keyboard === 'app' ? appLanguage : $settings.keyboard] ?? '');
 
 	// Reader colors first, then the progress and live stats around the text.
 	const colorLabels = {
@@ -371,17 +374,24 @@
 			<VisibilityField {settings} key="wordPraise" label="Word speed praise" />
 			<VisibilityField {settings} key="errorDisplay" label="Errors" />
 			<VisibilityField {settings} key="allowStandIns" label="ASCII stand-ins" />
+			<div class="field"><span class="field__label" id="keyboard-label">Keyboard</span>
+				<div class="field__control">
+					<span class="navigation-select"><select aria-labelledby="keyboard-label" value={$settings.keyboard} onchange={event => settings.set('keyboard', SETTINGS.keyboard.choices[event.currentTarget.selectedIndex]!)}>
+						{#each SETTINGS.keyboard.choices as value (value)}<option {value}>{keyboardLabel(value)}</option>{/each}
+					</select></span>
+				</div>
+			</div>
 			<div class="field"><span class="field__label" id="accents-label">Accents</span>
 				<div class="field__control">
 					<span class="navigation-select"><select aria-labelledby="accents-label" value={$settings.accents} onchange={event => settings.set('accents', SETTINGS.accents.choices[event.currentTarget.selectedIndex]!)}>
 						{#each SETTINGS.accents.choices as value (value)}<option {value}>{choiceLabel(value)}</option>{/each}
 					</select></span>
 					<PreviewToggle id="help-accents" label="About accents" title="Help" popoverLabel="Accents" help>
-						<p>App language only: letters with accents of the app language need their accent. Other accented letters count without it, such as o for ø.</p>
-						{#if appAccents}
-							<p>Accented letters of the app language: <span class="accent-letters">{appAccents}</span></p>
+						<p>Keyboard language only: letters with accents of the keyboard language need their accent. Other accented letters count without it, such as o for ø.</p>
+						{#if keyboardAccents}
+							<p>Accented letters of the keyboard language: <span class="accent-letters">{keyboardAccents}</span></p>
 						{:else}
-							<p>The app language has no accented letters, so no accent is required.</p>
+							<p>The keyboard language has no accented letters, so no accent is required.</p>
 						{/if}
 						<p>Not required: every accented letter counts without its accent.</p>
 						<p>Always required: type each accented letter exactly.</p>

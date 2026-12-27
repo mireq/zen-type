@@ -1,4 +1,5 @@
 import typingMap from '../engine/typing-map.json' with { type: 'json' };
+import { KEYBOARD_ACCENTS } from '../engine/accents.ts';
 import { maxChapter, sha256, type CleanBook, type ReaderBook } from './html.ts';
 
 type LintBook = ReaderBook | CleanBook;
@@ -27,12 +28,12 @@ export interface LintReport {
 
 const context = (text: string, at: number, length: number) => text.slice(Math.max(0, at - 30), Math.min(text.length, at + length + 30));
 
-function findUnmapped(book: LintBook, category: RegExp): UnmappedCharacter[] {
+function findUnmapped(book: LintBook, category: RegExp, typable = new Set<string>()): UnmappedCharacter[] {
 	const chars = new Map<string, { count: number; contexts: string[] }>();
 	for (let i = 0; i < book.text.length;) {
 		const cp = book.text.codePointAt(i)!;
 		const char = String.fromCodePoint(cp);
-		if ((cp > 0x7f || (cp < 0x20 && cp !== 0x0a) || cp === 0x7f) && category.test(char) && !(char in typingMap)) {
+		if ((cp > 0x7f || (cp < 0x20 && cp !== 0x0a) || cp === 0x7f) && category.test(char) && !(char in typingMap) && !typable.has(char)) {
 			const entry = chars.get(char) ?? { count: 0, contexts: [] };
 			entry.count++;
 			if (entry.contexts.length < 3) {
@@ -53,8 +54,10 @@ export function findUnmappedSymbols(book: LintBook): UnmappedCharacter[] {
 	return findUnmapped(book, /[\p{S}\p{P}\p{C}\p{M}\p{N}]/u);
 }
 
+/** Letters on the book language's keyboard are typed exactly, so only other letters need a language review. */
 export function findUnmappedLetters(book: LintBook): UnmappedCharacter[] {
-	return findUnmapped(book, /\p{L}/u);
+	const letters = KEYBOARD_ACCENTS[book.language.toLowerCase().split('-')[0]!] ?? '';
+	return findUnmapped(book, /\p{L}/u, new Set([...letters, ...letters.toUpperCase()]));
 }
 
 // Checks from the cleaned book format spec. Errors block a release; warnings need a look.

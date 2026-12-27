@@ -11,7 +11,7 @@ Done for now: B1–B4, B6, B11, B12, B5 except B5.3, B9.4, B9.8–B9.9, B10 exce
 3. B10.3 upload quick fixes — B6 remap is ready, direct user value.
 4. B5.3 size fallback — only books without a usable TOC or headings need it.
 5. B7.1, B7.6, B7.7 scale and curation — explicitly late.
-6. B8 Non-English books — per-language typable-char tables.
+6. ~~B8 Non-English books~~ — done 2026-12-28.
 
 ## B1. Format spec and typing map
 - [x] B1.1 Offset unit: index into the book text (chapter texts joined by "\n"), UTF-16 code units, no astral chars. Decision. — [diary](../diary/2026-12-09_cleaner.md).
@@ -81,8 +81,8 @@ Done for now: B1–B4, B6, B11, B12, B5 except B5.3, B9.4, B9.8–B9.9, B10 exce
 - [ ] B7.7 Offer short typing practice texts alongside full books.
 
 ## B8. Non-English books
-- [ ] B8.1 Per-language typable-char table and stand-ins (« » to `"`).
-- [ ] B8.2 Typable set per keyboard layout. U10 settings are ready.
+- [x] B8.1 Per-language typable-char table and stand-ins (« » to `"`). Decision: book-language keyboard letters are exact, no lint warning. — [diary](../diary/2026-12-28_non_english_books.md)
+- [x] B8.2 Typable set per keyboard layout. Decision: `keyboard` setting, default app language. Unchecked: browser. — [diary](../diary/2026-12-28_non_english_books.md)
 
 ## B9. Agent-assisted cleaning and cleaner development
 - [x] B9.1 Corpus: about 30 diverse EPUBs (novels, verse, plays, footnote-heavy, old PG files, Standard Ebooks) under `~/temp/<project>/epub-corpus/` — [diary](../diary/2026-12-09_cleaner.md).
@@ -160,6 +160,7 @@ The book always shows the original char. Typing accepts the original or a listed
 |---|---|---|
 | ’ ‘ ‛ ′ | `'` | 1:1 |
 | “ ” „ ″ « » | `"` | 1:1 |
+| ‹ › ¡ ¿ ª | `'`, `!`, `?`, `a` | 1:1 |
 | — ― – ‐ ‑ ‒ − | `-`, also `--` for — | 1:1, 1:N |
 | … | `...` | 1:N |
 | ½ ¼ ¾ | `1/2` `1/4` `3/4` | 1:N |

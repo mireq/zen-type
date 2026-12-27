@@ -2285,25 +2285,21 @@ msgstr "Nicht verlangen"
 msgid "Always required"
 msgstr "Immer verlangen"
 
-#: src/ui/SettingsPanel.svelte
-msgid "App language only"
-msgstr "Nur App-Sprache"
+#~ msgid "App language only"
+#~ msgstr "Nur App-Sprache"
 
 #: src/ui/SettingsPanel.svelte
 msgid "About accents"
 msgstr "Über Akzente"
 
-#: src/ui/SettingsPanel.svelte
-msgid "Accented letters of the app language: <0/>"
-msgstr "Buchstaben mit Akzent in der App-Sprache: <0/>"
+#~ msgid "Accented letters of the app language: <0/>"
+#~ msgstr "Buchstaben mit Akzent in der App-Sprache: <0/>"
 
-#: src/ui/SettingsPanel.svelte
-msgid "The app language has no accented letters, so no accent is required."
-msgstr "Die App-Sprache hat keine Buchstaben mit Akzent, daher ist kein Akzent nötig."
+#~ msgid "The app language has no accented letters, so no accent is required."
+#~ msgstr "Die App-Sprache hat keine Buchstaben mit Akzent, daher ist kein Akzent nötig."
 
-#: src/ui/SettingsPanel.svelte
-msgid "App language only: letters with accents of the app language need their accent. Other accented letters count without it, such as o for ø."
-msgstr "Nur App-Sprache: Buchstaben mit Akzent aus der App-Sprache brauchen ihren Akzent. Andere Buchstaben mit Akzent zählen auch ohne ihn, etwa o für ø."
+#~ msgid "App language only: letters with accents of the app language need their accent. Other accented letters count without it, such as o for ø."
+#~ msgstr "Nur App-Sprache: Buchstaben mit Akzent aus der App-Sprache brauchen ihren Akzent. Andere Buchstaben mit Akzent zählen auch ohne ihn, etwa o für ø."
 
 #: src/ui/SettingsPanel.svelte
 msgid "Not required: every accented letter counts without its accent."
@@ -2371,3 +2367,23 @@ msgstr "F2 sendet den noch nicht getippten Text ab dem Cursor an den Screenreade
 #: src/ui/SettingsPanel.svelte
 msgid "Screen reader"
 msgstr "Screenreader"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Keyboard language only"
+msgstr "Nur Tastatursprache"
+
+#: src/ui/SettingsPanel.svelte
+msgid "App language"
+msgstr "App-Sprache"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Accented letters of the keyboard language: <0/>"
+msgstr "Buchstaben mit Akzent in der Tastatursprache: <0/>"
+
+#: src/ui/SettingsPanel.svelte
+msgid "The keyboard language has no accented letters, so no accent is required."
+msgstr "Die Tastatursprache hat keine Buchstaben mit Akzent, daher ist kein Akzent nötig."
+
+#: src/ui/SettingsPanel.svelte
+msgid "Keyboard language only: letters with accents of the keyboard language need their accent. Other accented letters count without it, such as o for ø."
+msgstr "Nur Tastatursprache: Buchstaben mit Akzent aus der Tastatursprache brauchen ihren Akzent. Andere Buchstaben mit Akzent zählen auch ohne ihn, etwa o für ø."

@@ -12,6 +12,7 @@ from cleaner import MAX_CHAPTER, length
 
 
 TYPING_MAP = json.loads((Path(__file__).parent.parent / 'src' / 'engine' / 'typing-map.json').read_text())
+KEYBOARD_LETTERS = json.loads((Path(__file__).parent.parent / 'src' / 'engine' / 'keyboard-letters.json').read_text())
 SYMBOL_CATEGORIES = r'[\p{S}\p{P}\p{C}\p{M}\p{N}]'
 COLLATOR = icu.Collator.createInstance(icu.Locale('en_US'))
 ERRORS = [
@@ -32,8 +33,15 @@ WARNINGS = [
 ]
 
 
+def typable_letters(language):
+	"""Letters on the language's keyboard are typed exactly, so only other letters need a language review."""
+	letters = KEYBOARD_LETTERS.get((language or '').split('-')[0].lower(), '')
+	return set(letters + letters.upper())
+
+
 def lint_book(book):
 	text = book['text']
+	typable = typable_letters(book['language'] if 'language' in book else book['article'].get('lang'))
 	chapters = book['chapters']
 	utf16 = text.encode('utf-16-le', 'surrogatepass')
 
@@ -50,11 +58,11 @@ def lint_book(book):
 			result.extend(issue(rule, hits))
 		return result
 
-	def unmapped(prefix, category):
+	def unmapped(prefix, category, letters=frozenset()):
 		found = {}
 		pos = 0
 		for char in text:
-			if (ord(char) > 127 or ord(char) < 32 and char != '\n' or ord(char) == 127) and regex.fullmatch(category, char) and char not in TYPING_MAP:
+			if (ord(char) > 127 or ord(char) < 32 and char != '\n' or ord(char) == 127) and regex.fullmatch(category, char) and char not in TYPING_MAP and char not in letters:
 				entry = found.setdefault(char, {'count': 0, 'contexts': []})
 				entry['count'] += 1
 				if len(entry['contexts']) < 3:
@@ -87,6 +95,6 @@ def lint_book(book):
 			warnings += issue(rule, [(length(text[:i]), 1) for i, char in enumerate(text) if char == straight])
 	for rule, test in [('chapter under 500 chars', lambda n: n < 500), ('chapter over 60K chars', lambda n: n > MAX_CHAPTER)]:
 		warnings += broken(rule, [chapter['title'] for chapter in chapters if test(chapter['end'] - chapter['start'])])
-	warnings += unmapped('unmapped letter', r'\p{L}')
+	warnings += unmapped('unmapped letter', r'\p{L}', typable)
 	histogram = Counter(text)
 	return {'errors': errors, 'warnings': warnings, 'histogram': sorted(([char, count] for char, count in histogram.items()), key=lambda pair: (-pair[1], COLLATOR.getSortKey(pair[0]))), 'chapters': [{'title': c['title'], 'chars': c['end'] - c['start']} for c in chapters]}

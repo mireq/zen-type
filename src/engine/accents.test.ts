@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { withAccents } from './accents.ts';
+import { SETTINGS } from '../settings/settings.ts';
+import { KEYBOARD_ACCENTS, withAccents } from './accents.ts';
 import { Engine, OP } from './engine.ts';
 import typingMap from './typing-map.json' with { type: 'json' };
 
@@ -23,4 +24,8 @@ test('ignore-foreign requires the keyboard language accents only', () => {
 	const alternatives = withAccents({}, 'ignore-foreign', 'cs');
 	assert.deepEqual(verdicts('čéäÄ', 'ceaA', alternatives), [OP.SUB, OP.SUB, OP.MATCH, OP.MATCH]);
 	assert.deepEqual(withAccents({}, 'ignore-foreign', 'en'), withAccents({}, 'ignore', 'en'));
+});
+
+test('every keyboard setting choice has a letter table', () => {
+	assert.deepEqual(SETTINGS.keyboard.choices.filter(choice => choice !== 'app'), Object.keys(KEYBOARD_ACCENTS));
 });

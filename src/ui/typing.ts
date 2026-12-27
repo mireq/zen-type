@@ -187,15 +187,15 @@ settings.subscribe((values) => {
 	inputAdapter.allowWordDelete = values.allowWordDelete;
 	keySound.enabled = values.keySound;
 });
-// Stand-ins and accents switch live; keys already typed keep their verdicts. Recompile only on a real change.
+// Stand-ins, accents and keyboard switch live; keys already typed keep their verdicts. Recompile only on a real change.
 const NO_ALTERNATIVES: Alternatives = {};
 let alternatives: Alternatives = typingMap;
 let alternativesChoice = '';
 settings.subscribe((values) => {
-	const choice = `${values.allowStandIns} ${values.accents}`;
+	const choice = `${values.allowStandIns} ${values.accents} ${values.keyboard}`;
 	if (choice === alternativesChoice) return;
 	alternativesChoice = choice;
-	alternatives = withAccents(values.allowStandIns ? typingMap : NO_ALTERNATIVES, values.accents as AccentMode, locale);
+	alternatives = withAccents(values.allowStandIns ? typingMap : NO_ALTERNATIVES, values.accents as AccentMode, values.keyboard === 'app' ? locale : values.keyboard);
 	engine?.setAlternatives(alternatives);
 });
 settings.subscribe(values => {

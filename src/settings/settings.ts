@@ -112,8 +112,10 @@ export const SETTINGS = {
 	allowWordDelete: { type: 'boolean', group: 'input', label: 'Ctrl+Backspace deletes a word', default: true },
 	// Off: typographic chars (`„`, `—`, `æ`) need the exact char, no ASCII stand-in.
 	allowStandIns: { type: 'boolean', group: 'input', label: 'ASCII stand-ins', default: true },
-	// `ignore-foreign` requires only the accents of the app language's keyboard.
+	// `ignore-foreign` requires only the accents of the keyboard language.
 	accents: { type: 'choice', group: 'input', label: 'Accents', default: 'ignore-foreign', choices: ['ignore-foreign', 'ignore', 'require'] },
+	// `app` follows the app language; the others match the languages of `keyboard-letters.json`.
+	keyboard: { type: 'choice', group: 'input', label: 'Keyboard', default: 'app', choices: ['app', 'en', 'cs', 'sk', 'de', 'fr', 'es'] },
 	// Off by default (U5.6); sounds only on correct keys, never on errors.
 	keySound: { type: 'boolean', group: 'input', label: 'Key sound', default: false },
 	readAhead: { type: 'choice', group: 'text', label: 'F2 reads', default: 'sentence', choices: ['sentence', '1', '2', '3', '5', '10'] },

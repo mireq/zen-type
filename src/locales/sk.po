@@ -2291,25 +2291,21 @@ msgstr "Nevyžadovať"
 msgid "Always required"
 msgstr "Vždy vyžadovať"
 
-#: src/ui/SettingsPanel.svelte
-msgid "App language only"
-msgstr "Len jazyk aplikácie"
+#~ msgid "App language only"
+#~ msgstr "Len jazyk aplikácie"
 
 #: src/ui/SettingsPanel.svelte
 msgid "About accents"
 msgstr "O diakritike"
 
-#: src/ui/SettingsPanel.svelte
-msgid "Accented letters of the app language: <0/>"
-msgstr "Písmená s diakritikou v jazyku aplikácie: <0/>"
+#~ msgid "Accented letters of the app language: <0/>"
+#~ msgstr "Písmená s diakritikou v jazyku aplikácie: <0/>"
 
-#: src/ui/SettingsPanel.svelte
-msgid "The app language has no accented letters, so no accent is required."
-msgstr "Jazyk aplikácie nemá písmená s diakritikou, preto sa diakritika nevyžaduje."
+#~ msgid "The app language has no accented letters, so no accent is required."
+#~ msgstr "Jazyk aplikácie nemá písmená s diakritikou, preto sa diakritika nevyžaduje."
 
-#: src/ui/SettingsPanel.svelte
-msgid "App language only: letters with accents of the app language need their accent. Other accented letters count without it, such as o for ø."
-msgstr "Len jazyk aplikácie: písmená s diakritikou z jazyka aplikácie treba písať s diakritikou. Ostatné písmená s diakritikou platia aj bez nej, napríklad o za ø."
+#~ msgid "App language only: letters with accents of the app language need their accent. Other accented letters count without it, such as o for ø."
+#~ msgstr "Len jazyk aplikácie: písmená s diakritikou z jazyka aplikácie treba písať s diakritikou. Ostatné písmená s diakritikou platia aj bez nej, napríklad o za ø."
 
 #: src/ui/SettingsPanel.svelte
 msgid "Not required: every accented letter counts without its accent."
@@ -2379,3 +2375,23 @@ msgstr "F2 pošle čítačke obrazovky nenapísaný text od kurzora, od začiatk
 #: src/ui/SettingsPanel.svelte
 msgid "Screen reader"
 msgstr "Čítačka obrazovky"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Keyboard language only"
+msgstr "Len jazyk klávesnice"
+
+#: src/ui/SettingsPanel.svelte
+msgid "App language"
+msgstr "Jazyk aplikácie"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Accented letters of the keyboard language: <0/>"
+msgstr "Písmená s diakritikou v jazyku klávesnice: <0/>"
+
+#: src/ui/SettingsPanel.svelte
+msgid "The keyboard language has no accented letters, so no accent is required."
+msgstr "Jazyk klávesnice nemá písmená s diakritikou, preto sa diakritika nevyžaduje."
+
+#: src/ui/SettingsPanel.svelte
+msgid "Keyboard language only: letters with accents of the keyboard language need their accent. Other accented letters count without it, such as o for ø."
+msgstr "Len jazyk klávesnice: písmená s diakritikou z jazyka klávesnice treba písať s diakritikou. Ostatné písmená s diakritikou platia aj bez nej, napríklad o za ø."

@@ -24,6 +24,7 @@ class ReviewAppTest(unittest.TestCase):
 		(self.root / 'src' / 'engine').mkdir(parents=True)
 		(self.root / 'scripts').mkdir()
 		(self.root / 'src' / 'engine' / 'typing-map.json').symlink_to(ROOT / 'src' / 'engine' / 'typing-map.json')
+		(self.root / 'src' / 'engine' / 'keyboard-letters.json').symlink_to(ROOT / 'src' / 'engine' / 'keyboard-letters.json')
 		(self.root / 'scripts' / 'review-prompt.md').symlink_to(ROOT / 'scripts' / 'review-prompt.md')
 		self.epub = self.root / 'source.epub'
 		with ZipFile(self.epub, 'w') as archive:
