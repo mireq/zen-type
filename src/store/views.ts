@@ -13,6 +13,10 @@ export const TREND_HALF_LIFE_SESSIONS = 10;
 export const MIN_KEY_SAMPLES = 20;
 export const DEFAULT_RANGE_DAYS = 365;
 const SAMPLE_WORDS = 3;
+// A drill is about one minute of typing at 40 WPM.
+export const DRILL_CHARS = 240;
+// Shorter pieces are headings or abbreviation fragments; longer ones would fill the drill alone.
+const DRILL_SENTENCE_CHARS: [number, number] = [20, 160];
 
 /** Inclusive range of local days YYYY-MM-DD. */
 export interface DayRange {
@@ -161,6 +165,37 @@ export function sampleWords(text: string, gram: string, limit = SAMPLE_WORDS): s
 		words.add(text.slice(start, end));
 	}
 	return [...words];
+}
+
+function occurrences(text: string, gram: string): number {
+	let count = 0;
+	for (let at = text.indexOf(gram); at >= 0; at = text.indexOf(gram, at + 1)) count++;
+	return count;
+}
+
+// A piece cut out of dialogue starts lowercase or leaves a quote open; it reads badly on its own.
+function readsAsSentence(sentence: string): boolean {
+	return /^[“"‘«(]?\p{Lu}/u.test(sentence) && occurrences(sentence, '“') === occurrences(sentence, '”') && occurrences(sentence, '"') % 2 === 0;
+}
+
+/** Drill text (U12.5): the book sentences densest in `grams`, kept in book order, up to about `limit` chars. */
+export function drillText(text: string, grams: readonly string[], limit = DRILL_CHARS): string {
+	const [shortest, longest] = DRILL_SENTENCE_CHARS;
+	// No split after a short capitalized word with a period: "Mr. Darcy", "St. Paul".
+	// shortcut: also joins sentences after "No." or "So.", upgrade to Intl.Segmenter if drills read badly.
+	const candidates = [...new Set(text.split(/(?<=[.!?…][”"’»)]*)(?<!\b\p{Lu}\p{Ll}{0,2}\.)\s+|\n+/u).map(sentence => sentence.trim()))]
+		.map((sentence, index) => ({ sentence, index, hits: grams.reduce((sum, gram) => sum + occurrences(sentence, gram), 0) }))
+		.filter(({ sentence, hits }) => hits > 0 && sentence.length >= shortest && sentence.length <= longest && readsAsSentence(sentence))
+		.sort((a, b) => b.hits / b.sentence.length - a.hits / a.sentence.length || a.index - b.index);
+	const picked: typeof candidates = [];
+	let length = 0;
+	for (const candidate of candidates) {
+		if (length >= limit) break;
+		if (length + candidate.sentence.length > limit + longest / 2) continue;
+		picked.push(candidate);
+		length += candidate.sentence.length + 1;
+	}
+	return picked.sort((a, b) => a.index - b.index).map(({ sentence }) => sentence).join(' ');
 }
 
 export interface Combination {

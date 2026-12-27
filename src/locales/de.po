@@ -2312,3 +2312,31 @@ msgstr "Nicht verlangen: Jeder Buchstabe mit Akzent zählt auch ohne seinen Akze
 #: src/ui/SettingsPanel.svelte
 msgid "Always required: type each accented letter exactly."
 msgstr "Immer verlangen: Jeder Buchstabe mit Akzent muss genau getippt werden."
+
+#. 0: combo.gram
+#: src/ui/StatsPage.svelte
+msgid "Practice: {0}"
+msgstr "Übung: {0}"
+
+#: src/ui/typing.ts
+msgid "Back to statistics"
+msgstr "Zurück zur Statistik"
+
+#. 0: wpm; 1: accuracy
+#: src/ui/typing.ts
+msgid "Practice done: {0} WPM, {1}% accuracy."
+msgstr "Übung fertig: {0} WPM, Genauigkeit {1} %."
+
+#: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
+msgid "Practice"
+msgstr "Üben"
+
+#. 0: gramName(combo.gram)
+#: src/ui/StatsPage.svelte
+msgid "Practice {0}"
+msgstr "{0} üben"
+
+#: src/ui/StatsPage.svelte
+msgid "space"
+msgstr "Leerzeichen"

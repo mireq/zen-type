@@ -2315,3 +2315,31 @@ msgstr "Ne pas exiger : toute lettre accentuée compte sans son accent."
 #: src/ui/SettingsPanel.svelte
 msgid "Always required: type each accented letter exactly."
 msgstr "Toujours exiger : chaque lettre accentuée doit être tapée exactement."
+
+#. 0: combo.gram
+#: src/ui/StatsPage.svelte
+msgid "Practice: {0}"
+msgstr "Exercice : {0}"
+
+#: src/ui/typing.ts
+msgid "Back to statistics"
+msgstr "Retour aux statistiques"
+
+#. 0: wpm; 1: accuracy
+#: src/ui/typing.ts
+msgid "Practice done: {0} WPM, {1}% accuracy."
+msgstr "Exercice terminé : {0} mpm, précision {1} %."
+
+#: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
+msgid "Practice"
+msgstr "S'exercer"
+
+#. 0: gramName(combo.gram)
+#: src/ui/StatsPage.svelte
+msgid "Practice {0}"
+msgstr "S'exercer sur {0}"
+
+#: src/ui/StatsPage.svelte
+msgid "space"
+msgstr "espace"

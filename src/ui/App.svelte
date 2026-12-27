@@ -124,7 +124,7 @@
 <svelte:window onhashchange={() => (route = parseRoute(location.hash))} />
 
 <!-- The landing palette follows the app's color mode. Custom reader colors apply to the typing screen only. -->
-<div class="app-page" hidden={route.screen === 'typing'}>
+<div class="app-page" hidden={route.screen === 'typing' || route.screen === 'drill'}>
 	<header class="site-header">
 		<div class="wrap site-header__inner">
 			<a class="brand" href="../?home"><span class="brand__logo" aria-hidden="true">{@html logo}</span><span class="brand__name">zen-type</span></a>
@@ -146,7 +146,7 @@
 			</nav>
 		</div>
 	</header>
-	{#if route.screen !== 'typing'}
+	{#if route.screen !== 'typing' && route.screen !== 'drill'}
 	<main class="wrap">
 		{#if waitingWorker}
 			<div class="notice library__status" role="status">

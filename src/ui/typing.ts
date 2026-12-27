@@ -2,7 +2,7 @@ import { loadBook as fetchBook, loadRemaps, uploadPrefix } from '../book/books.t
 import type { PdfView } from './pdf-view.ts';
 import { remapOffset } from '../book/remap.ts';
 import { type Alternatives, Engine, ENGINE_VERSION, OP } from '../engine/engine.ts';
-import type { ReaderBook } from '../book/html.ts';
+import { bookHtml, parseBook, type ReaderBook } from '../book/html.ts';
 import { databaseEvents, flagsFromRecord, fromRecord, loadLastChapter, loadProgress, loadStoredPdf, localDay, mirrorJson, PROGRESS_CONTEXT_CHARS, PROGRESS_MIRROR_KEY, pruneRawChunks, quotaExceeded, rebuildAggregates, remapProgress, requestPersistence, resetChapter, restartChapterAt, saveFlush, saveLastChapter, saveProgressOnly, SessionClock, skippedState, stateFromMirror, toRecord, WriteBuffer, type ProgressRecord } from '../store/storage.ts';
 import { MARKER, PAUSE_REASON_BY_MARKER, type PauseMarker } from '../store/rawlog.ts';
 import { recordFlush, Recorder } from '../store/recorder.ts';
@@ -133,6 +133,9 @@ const typingPage = app;
 let typingShown = false;
 // Chapter shown in reader mode (U11); the engine stays on the typing chapter, so reading never moves progress.
 let readChapter: number | undefined;
+// A drill (U12.5) types a practice text: no progress, sessions or statistics are saved.
+let drilling = false;
+let pendingDrill: ReaderBook | undefined;
 let outdated = false;
 let book: ReaderBook;
 let bookId = '';
@@ -455,9 +458,9 @@ let lastInput = 0;
 let pacingTimer: number | undefined;
 
 function recordInput(batch: ReturnType<Engine['drain']>): void {
-	buffer.add(batch);
+	if (!drilling) buffer.add(batch);
 	pdfView?.follow(engine.cursor());
-	if (syncInterval !== undefined) {
+	if (!drilling && syncInterval !== undefined) {
 		clearTimeout(syncIdle);
 		syncIdle = window.setTimeout(save, SYNC_IDLE_MS);
 	}
@@ -470,6 +473,10 @@ function recordInput(batch: ReturnType<Engine['drain']>): void {
 	}
 	recentWpm = lastMinuteWpm(recentMatches, sessions.current!.activeMs);
 	updateLiveAids();
+	if (drilling) {
+		if (engine.cursor() === engine.chapterEnd && batch.keys.some(key => key.verdict !== OP.NONE)) finishDrill();
+		return;
+	}
 	if (engine.cursor() === engine.chapterEnd && !chapterReport && batch.keys.some(key => key.verdict !== OP.NONE)) {
 		let saved!: { resolve: () => void; reject: (error: Error) => void };
 		// The report reads the chapter's sessions once the flush below has saved the last keys.
@@ -559,7 +566,7 @@ function touchSession(): void {
 	if (!typedSincePause) sessionLine.textContent = '';
 	if (header) recorder = new Recorder(header);
 	// A new session starts at its first key; a resume before it would shift its replayed key times.
-	else if (resumedAt !== undefined) buffer.add({ ops: [], keys: [{ t: resumedAt, key: MARKER.RESUME, pos: engine.cursor(), verdict: OP.NONE }] });
+	else if (resumedAt !== undefined && !drilling) buffer.add({ ops: [], keys: [{ t: resumedAt, key: MARKER.RESUME, pos: engine.cursor(), verdict: OP.NONE }] });
 	typedSincePause = true;
 	pauseWritten = false;
 	resumedAt = undefined;
@@ -683,6 +690,8 @@ async function openChapter(next: ReaderBook, nextId: string, index: number, sync
 	book = next;
 	bookId = nextId;
 	chapterIndex = index;
+	drilling = false;
+	showBookControls(true);
 	localStorage.setItem('zen-type:book', bookId);
 	// replaceState fires no hashchange, so the shell does not route again.
 	if (typingShown) {
@@ -722,6 +731,61 @@ async function openChapter(next: ReaderBook, nextId: string, index: number, sync
 	updateNavigation();
 	if (readChapter !== undefined) startReading(readChapter);
 	else input.focus({ preventScroll: true });
+}
+
+const sessionStatsButton = document.querySelector<HTMLButtonElement>('#session-stats')!;
+const moreToggle = document.querySelector<HTMLButtonElement>('#more-toggle')!;
+// A drill saves no session and has no chapter to start over.
+function showBookControls(shown: boolean): void {
+	sessionStatsButton.hidden = moreToggle.hidden = !shown;
+}
+
+/** Opens a practice text on the typing screen; it stays in memory until a book opens or the page reloads. */
+export async function startDrill(source: { title: string; author: string; language: string }, text: string): Promise<void> {
+	pendingDrill = await parseBook(bookHtml({ ...source, text, textHash: '', chapters: [{ title: source.title, start: 0, end: text.length }], splits: [], marks: [] }));
+	location.hash = routeHash({ screen: 'drill' });
+}
+
+function openDrill(next: ReaderBook): void {
+	// A book still loading or opening would replace the drill.
+	++openVersion;
+	++loadVersion;
+	closeChapterReport();
+	// Saves the book's pending keys while `engine` and `bookId` still belong to it.
+	save();
+	sessions.current = undefined;
+	typedSincePause = false;
+	sessionStartKeys = undefined;
+	pauseWritten = false;
+	sessionLine.textContent = '';
+	book = next;
+	// No book has an empty id, so the next book route loads its book again.
+	bookId = '';
+	chapterIndex = 0;
+	drilling = true;
+	showBookControls(false);
+	engine = new Engine(book.text, { chapter: [0, book.text.length], alternatives });
+	updateLiveAids();
+	bookTitle.textContent = `${book.title} · ${book.author}`;
+	bookTitle.title = bookTitle.textContent;
+	typingHeading.textContent = book.title;
+	status.replaceChildren(bookTitle);
+	reader.openChapter(book.chapters[0]!, engine, book.chapters);
+	void showPdfView();
+	chapterNumber.disabled = true;
+	updateNavigation();
+	input.focus({ preventScroll: true });
+}
+
+function finishDrill(): void {
+	const matchedChars = attempts - errors;
+	const wpm = Math.round(speed([{ matchedChars, activeMs: sessions.current!.activeMs }]).wpm);
+	const accuracy = attempts ? Math.round(100 * matchedChars / attempts) : 100;
+	const back = document.createElement('a');
+	back.href = routeHash({ screen: 'stats' });
+	back.textContent = 'Back to statistics';
+	status.replaceChildren(`Practice done: ${wpm} WPM, ${accuracy}% accuracy.`, ' ', back);
+	input.blur();
 }
 
 input.addEventListener('focus', () => {
@@ -781,7 +845,7 @@ function pause(reason: PauseMarker): void {
 	sessions.pause();
 	const startKeys = typedSincePause ? sessionStartKeys : undefined;
 	// The marker sits after the keys before the pause, so stats and replay exclude the next latency.
-	if (typedSincePause) {
+	if (typedSincePause && !drilling) {
 		buffer.add({ ops: [], keys: [{ t: now(), key: reason, pos: engine.cursor(), verdict: OP.NONE }] });
 		pauseWritten = true;
 	}
@@ -789,7 +853,7 @@ function pause(reason: PauseMarker): void {
 	resumedAt = undefined;
 	updateLiveAids();
 	save();
-	if (startKeys !== undefined) sessionLine.textContent = sessionSummary(engine.state(), startKeys, chapterIndex, locale)!;
+	if (startKeys !== undefined && !drilling) sessionLine.textContent = sessionSummary(engine.state(), startKeys, chapterIndex, locale)!;
 }
 document.addEventListener('visibilitychange', () => {
 	if (document.visibilityState === 'hidden') pause(MARKER.PAUSE_HIDDEN);
@@ -804,7 +868,7 @@ takeover.addEventListener('click', async () => {
 	if (!await claimWriter(true)) return;
 	setWriter(true);
 	// shortcut: the old writer's last unsaved second may land after this reload and be lost; confirm the handoff over BroadcastChannel in S2.8.
-	if (engine) await openChapter(book, bookId, chapterIndex);
+	if (engine && !drilling) await openChapter(book, bookId, chapterIndex);
 });
 databaseEvents.addEventListener('versionchange', () => {
 	outdated = true;
@@ -836,7 +900,7 @@ export function canSync(): boolean {
 export function syncedHistory(): void {
 	refreshAfterSync = true;
 	settings.replaceAll(loadSettings(settingsStorage));
-	if (typingShown && engine && canSync()) void openChapter(book, bookId, chapterIndex, true);
+	if (typingShown && engine && canSync() && !drilling) void openChapter(book, bookId, chapterIndex, true);
 }
 
 // Resets the chapter's progress and chapter statistics; typing statistics keep every session.
@@ -913,7 +977,7 @@ startHere.onclick = async () => {
 
 export function showRoute(route: Route): void {
 	if (!typingShown || route.screen === 'typing') sessionLine.textContent = '';
-	typingShown = route.screen === 'typing' && !!CSS.highlights;
+	typingShown = (route.screen === 'typing' || route.screen === 'drill') && !!CSS.highlights;
 	// Blur pauses the session before the typing page hides.
 	if (!typingShown) {
 		previewBeat = false;
@@ -923,7 +987,18 @@ export function showRoute(route: Route): void {
 		closeChapterReport();
 		input.blur();
 	}
-	typingPage.hidden = route.screen !== 'typing';
+	typingPage.hidden = route.screen !== 'typing' && route.screen !== 'drill';
+	if (route.screen === 'drill' && typingShown) {
+		showSettings(false);
+		readChapter = undefined;
+		typingHint.hidden = false;
+		if (pendingDrill) openDrill(pendingDrill);
+		else if (drilling) input.focus({ preventScroll: true });
+		// After a reload the drill text is gone.
+		else location.replace(routeHash({ screen: 'stats' }));
+		pendingDrill = undefined;
+		return;
+	}
 	if (route.screen !== 'typing' || !typingShown) return;
 	showSettings(!!route.settings);
 	readChapter = 'read' in route ? route.chapter : undefined;

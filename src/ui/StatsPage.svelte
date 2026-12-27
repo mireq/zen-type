@@ -3,11 +3,11 @@
 	import { defaultBookId, loadBook, loadRemaps } from '../book/books.ts';
 	import { PHYSICAL_KEY_ORDER, speed } from '../store/stats.ts';
 	import { loadBookSessions, loadChapterResets, loadChapterStats, loadDaily, loadDayUnits, loadSessions, loadTrainingNeeds } from '../store/storage.ts';
-	import { ACTIVITY_LEVELS, activityCuts, activityDays, chapterRecordsSinceReset, combinations, dayTotals, defaultRange, keyboardMap, MIN_KEY_SAMPLES, progressPoints, sessionInChapter, sortProgress, type ActivityDay, type DayRange, type ProgressColumn } from '../store/views.ts';
+	import { ACTIVITY_LEVELS, activityCuts, activityDays, chapterRecordsSinceReset, combinations, dayTotals, defaultRange, drillText, keyboardMap, MIN_KEY_SAMPLES, progressPoints, sessionInChapter, sortProgress, type ActivityDay, type Combination, type DayRange, type ProgressColumn } from '../store/views.ts';
 	import Chart, { axis, fromZero, round, speedFill, type ChartOptions } from './Chart.svelte';
 	import { heatLevel, KEYBOARD_ROWS, layoutLabels } from './keyboard.ts';
 	import { routeHash } from './router.ts';
-	import { SESSION_STATS_EVENT } from './typing.ts';
+	import { SESSION_STATS_EVENT, startDrill } from './typing.ts';
 
 	// With a scope the page shows one chapter; the shell remounts the page when the scope changes.
 	let { revision, scope }: { revision: number; scope?: { bookId: string; chapter: number } | undefined } = $props();
@@ -43,15 +43,25 @@
 	const labels = layoutLabels();
 
 	/** Sample words come from the last opened book, so the combinations show words the user will meet. */
+	let sampleBook: Awaited<ReturnType<typeof loadBook>> | undefined;
 	async function sampleText(): Promise<string> {
 		try {
-			return (await loadBook(localStorage.getItem('zen-type:book') ?? defaultBookId)).text;
+			sampleBook = await loadBook(localStorage.getItem('zen-type:book') ?? defaultBookId);
+			return sampleBook.text;
 		}
 		catch (error) {
 			// Without a book the combinations show no sample words.
 			console.error(error);
 			return '';
 		}
+	}
+	// A lone space reads as nothing to a screen reader.
+	const gramName = (gram: string) => gram === ' ' ? /* @wc-include */ 'space' : gram;
+	/** Practice text (U12.5) from the sample book's sentences with the combination; the example words stand in when no sentence fits. */
+	function practice(combo: Combination): void {
+		if (!sampleBook) return;
+		const text = drillText(sampleBook.text, [combo.gram]) || combo.examples.join(' ');
+		void startDrill({ title: `Practice: ${combo.gram}`, author: sampleBook.title, language: sampleBook.language }, text);
 	}
 
 	async function load({ from, to }: DayRange) {
@@ -326,7 +336,7 @@
 							<div class="stats__card stats__table">
 								<h3 class="stats__aside-title">{group.title}</h3>
 								<table>
-									<thead><tr><th scope="col">Keys</th><th scope="col">Presses</th><th scope="col">Slips</th><th scope="col">Median time</th><th scope="col">In words</th></tr></thead>
+									<thead><tr><th scope="col">Keys</th><th scope="col">Presses</th><th scope="col">Slips</th><th scope="col">Median time</th><th scope="col">In words</th><th scope="col"><span class="visually-hidden">Practice</span></th></tr></thead>
 									<tbody>
 										{#each group.list as combo (combo.gram)}
 											<tr>
@@ -335,6 +345,7 @@
 												<td>{percent(combo.errorRate)}</td>
 												<td>{combo.medianMs === undefined ? '·' : `${Math.round(combo.medianMs)} ms`}</td>
 												<td class="stats__combo-words">{combo.examples.join(', ') || '·'}</td>
+												<td><button class="button button--quiet button--small" type="button" aria-label="Practice {gramName(combo.gram)}" disabled={!combo.examples.length} onclick={() => practice(combo)}>Practice</button></td>
 											</tr>
 										{/each}
 									</tbody>

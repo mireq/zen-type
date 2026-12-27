@@ -7,11 +7,13 @@ export type Route =
 	| { screen: 'typing'; bookId: string; chapter: number; settings?: true; read?: true }
 	| { screen: 'typing'; bookId: string; settings: true; chapter?: undefined }
 	| { screen: 'stats'; scope?: { bookId: string; chapter: number } }
+	// A practice text kept in memory only (U12.5); after a reload there is nothing to show.
+	| { screen: 'drill' }
 	| { screen: 'about' }
 	| { screen: 'missing' };
 
 // Settings are a panel beside the book, not a screen.
-const SINGLE_SCREENS = new Set(['library', 'stats', 'about']);
+const SINGLE_SCREENS = new Set(['library', 'stats', 'drill', 'about']);
 
 export function parseRoute(hash: string): Route {
 	let parts: string[];
@@ -23,7 +25,7 @@ export function parseRoute(hash: string): Route {
 	}
 	const [first, bookId, chapter, ...rest] = parts;
 	if (first === undefined) return { screen: 'home' };
-	if (SINGLE_SCREENS.has(first) && bookId === undefined) return { screen: first as 'library' | 'stats' | 'about' };
+	if (SINGLE_SCREENS.has(first) && bookId === undefined) return { screen: first as 'library' | 'stats' | 'drill' | 'about' };
 	if (first === 'stats' && chapter !== undefined && /^[1-9]\d*$/.test(chapter) && !rest.length) return { screen: 'stats', scope: { bookId: bookId!, chapter: Number(chapter) - 1 } };
 	if (first !== 'book' || bookId === undefined || rest.length) return { screen: 'missing' };
 	const query = new URLSearchParams(hash.split('?')[1]);

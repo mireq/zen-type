@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { LATENCY_BUCKETS, latencyBucket, PHYSICAL_KEY_ORDER, WORD_ORDER, type ChapterRecord, type DailyRecord, type DayUnitRecord } from './stats.ts';
 import type { SessionHeader } from './storage.ts';
-import { ACTIVITY_LEVELS, activityCuts, activityDays, chapterRecordsSinceReset, combinations, dayTotals, defaultRange, errorTypeBreakdown, hesitationPoints, joinSessions, keyboardMap, MIN_WORD_ATTEMPTS, niceFloor, PAGE_CHARS, problemWords, warmUpCurve, MIN_KEY_SAMPLES, progressPoints, sampleWords, sessionChart, sessionInChapter, sortProgress } from './views.ts';
+import { ACTIVITY_LEVELS, activityCuts, activityDays, chapterRecordsSinceReset, combinations, dayTotals, drillText, defaultRange, errorTypeBreakdown, hesitationPoints, joinSessions, keyboardMap, MIN_WORD_ATTEMPTS, niceFloor, PAGE_CHARS, problemWords, warmUpCurve, MIN_KEY_SAMPLES, progressPoints, sampleWords, sessionChart, sessionInChapter, sortProgress } from './views.ts';
 import type { TrainingNeeds } from './weakKeys.ts';
 
 test('session chart smooths speed over the trailing 30 s and keeps errors per bucket', () => {
@@ -77,6 +77,20 @@ test('sample words take whole words around the gram, distinct, across a space', 
 	assert.deepEqual(sampleWords(text, 'e t', 5), ['The theory,']);
 	assert.deepEqual(sampleWords(text, 'ta'), ['table']);
 	assert.deepEqual(sampleWords(text, 'xyz'), []);
+});
+
+test('drill text keeps the sentences densest in the grams, in book order, within the length', () => {
+	const text = 'Chapter One\nThe thin thief thought of the theatre. A dog ran across a yard today. Then the three went home together!\nShort the.';
+	assert.equal(drillText(text, ['th'], 80), 'The thin thief thought of the theatre. Then the three went home together!');
+	assert.equal(drillText(text, ['th'], 30), 'The thin thief thought of the theatre.');
+	assert.equal(drillText(text, ['zz']), '');
+	assert.equal(drillText(text, []), '');
+});
+
+test('drill text skips dialogue pieces that start lowercase or leave a quote open', () => {
+	const text = '“How so? how can it affect them with this?” “I think that is the thing, the truth.” You must know that I think of them.” “Is that the truth?” said he.';
+	assert.equal(drillText(text, ['th'], 200), '“I think that is the thing, the truth.” “Is that the truth?”');
+	assert.equal(drillText('He went home. Then Mr. Smith thought of the theatre. Bye.', ['th']), 'Then Mr. Smith thought of the theatre.');
 });
 
 test('combinations add sample words and rates to the weak grams', () => {

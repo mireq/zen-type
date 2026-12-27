@@ -21,7 +21,7 @@ Ticks show finished epics. Counts include tasks and subtasks (2026-12-23).
 14. [x] U11 Reader mode (2 of 2) — cheap once the text surface and U16 pagination exist.
 15. [x] U13 Live aids (10 of 10)
 16. [x] U15 Word speed praise (7 of 7) — [diary](../diary/2026-12-22_word_praise.md)
-17. [ ] U12 Statistics charts (11 of 13) — only the suggested U12.5 drill remains. — [diary](../diary/2026-12-23_roadmap.md)
+17. [x] U12 Statistics charts — complete with the U12.5 drill. — [diary](../diary/2026-12-27_drill_text.md)
 18. [x] U14 Mobile layout (4 of 4) — — [diary](../diary/2026-12-24_touch_reader.md)
 19. [ ] U9 Test automation (0 of 7) — grows with each epic; the full cross-browser matrix is last.
 20. [ ] U19 Translation support (1 of 3) — Wuchale chosen for the app.
@@ -175,6 +175,7 @@ Ticks show finished epics. Counts include tasks and subtasks (2026-12-23).
     - [x] Offer Atkinson Hyperlegible Next. — [diary](../diary/2026-12-23_roadmap.md)
 - [x] U7.8 axe-core scan in Playwright on every screen. — [diary](../diary/2026-12-23_accessibility.md)
 - [x] U7.9 Audit the landing page and app against WCAG 2.2 Level AA and record failures by success criterion. — [diary](../diary/2026-12-23_accessibility.md)
+- [ ] U7.10 Configurable F2 read-aloud: a setting for the number of words, read from the cursor, so only untyped text is spoken (user feedback, 2026-12-27). (needs U7.3)
 
 ## U8. Offline / PWA
 - [x] U8.1 Web app manifest, icons, `display: standalone`. — [diary](../diary/2026-12-23_offline_shell.md)
@@ -225,9 +226,10 @@ Ticks show finished epics. Counts include tasks and subtasks (2026-12-23).
 - [x] U12.2 Session chart: smoothed speed line and errors on a second axis (S9.1). — [diary](../diary/2026-12-22_stats_page.md)
 - [x] U12.3 Progress chart: session points plus a trend line, date-range picker with a default of the last 365 days (S9.2). — [diary](../diary/2026-12-22_stats_page.md)
 - [x] U12.4 Keyboard map: toggle between speed shades and error shades. Decision: HTML keys, not SVG; no layout setting exists, so labels come from the browser layout map (Chromium) with US labels elsewhere. — [diary](../diary/2026-12-22_stats_page.md)
-- [ ] U12.5 Combinations list with sample words; click starts typing a short drill text built from book sentences that contain them. Suggestion.
+- [x] U12.5 Combinations list with sample words; click starts typing a short drill text built from book sentences that contain them. Decision: a drill saves nothing (no key or combination statistics, no session) and is gone after reload (user, 2026-12-27).
     - [x] List with sample words from the last opened book. — [diary](../diary/2026-12-22_stats_page.md)
-    - [ ] Drill on click. Blocker: the typing screen only types book chapters, not an ad-hoc text.
+    - [x] Drill text from book sentences densest in the chosen combinations (`drillText`). — [diary](../diary/2026-12-27_drill_text.md)
+    - [x] Drill on click: Practice button opens the text on the typing screen. — [diary](../diary/2026-12-27_drill_text.md)
 - [x] U12.6 Each chart has a data-table alternative for screen readers. — [diary](../diary/2026-12-22_stats_page.md)
 - [x] U12.7 Chapter statistics: progress and session charts plus chapter totals for the open chapter, from a link in the typing bar (user, 2026-12-22). Decision: a session counts in the chapter where it started; keys and combinations stay book-wide. — [diary](../diary/2026-12-22_stats_page.md)
 - [x] U12.8 Current session statistics from a button in the typing bar: totals, speed and slips chart, kinds of slips (user, 2026-12-22). Decision: a popup over the current screen, not a page; no route (user, 2026-12-22).
@@ -369,3 +371,6 @@ Decision: no iOS-specific work.
 ## Suggestions
 - Colorize typed words by their speed relative to the user (user idea, 2026-12-09, "maybe in future").
 - Raise error text contrast to 4.5:1 on the error background in all schemes; 18 variants fail WCAG 1.4.3 (U7.9 audit).
+
+## Open questions
+- U7.10: does "rest of the sentence" stay as a choice next to a word count, and which is the default?

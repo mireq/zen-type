@@ -2318,3 +2318,31 @@ msgstr "Nevyžadovat: každé písmeno s diakritikou platí i bez ní."
 #: src/ui/SettingsPanel.svelte
 msgid "Always required: type each accented letter exactly."
 msgstr "Vždy vyžadovat: každé písmeno s diakritikou je třeba napsat přesně."
+
+#. 0: combo.gram
+#: src/ui/StatsPage.svelte
+msgid "Practice: {0}"
+msgstr "Procvičování: {0}"
+
+#: src/ui/typing.ts
+msgid "Back to statistics"
+msgstr "Zpět na statistiky"
+
+#. 0: wpm; 1: accuracy
+#: src/ui/typing.ts
+msgid "Practice done: {0} WPM, {1}% accuracy."
+msgstr "Procvičování hotovo: {0} WPM, přesnost {1} %."
+
+#: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
+msgid "Practice"
+msgstr "Procvičit"
+
+#. 0: gramName(combo.gram)
+#: src/ui/StatsPage.svelte
+msgid "Practice {0}"
+msgstr "Procvičit {0}"
+
+#: src/ui/StatsPage.svelte
+msgid "space"
+msgstr "mezera"
