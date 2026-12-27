@@ -213,7 +213,7 @@
 			<li><span class="activity__day"></span>0</li>
 		</ul>
 	</div>
-	<p class="stats__note muted">Darker days have more characters typed. Pick a day to show only that day; pick it again for the whole year.</p>
+	<p class="stats__note muted">Darker days mean more typing. Click a day to see only that day.</p>
 {/if}
 
 {#await page}

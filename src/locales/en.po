@@ -769,9 +769,8 @@ msgstr "Characters typed per day; pick a day to show only that day"
 msgid "{0}: {1} characters"
 msgstr "{0}: {1} characters"
 
-#: src/ui/StatsPage.svelte
-msgid "Darker days have more characters typed. Pick a day to show only that day; pick it again for the whole year."
-msgstr "Darker days have more characters typed. Pick a day to show only that day; pick it again for the whole year."
+#~ msgid "Darker days have more characters typed. Pick a day to show only that day; pick it again for the whole year."
+#~ msgstr "Darker days have more characters typed. Pick a day to show only that day; pick it again for the whole year."
 
 #. 0: percent(chapter.totals.accuracy)
 #: src/ui/StatsPage.svelte
@@ -2238,3 +2237,7 @@ msgstr "Duration"
 #: src/ui/StatsPage.svelte
 msgid "Show all sessions"
 msgstr "Show all sessions"
+
+#: src/ui/StatsPage.svelte
+msgid "Darker days mean more typing. Click a day to see only that day."
+msgstr "Darker days mean more typing. Click a day to see only that day."

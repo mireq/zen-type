@@ -31,9 +31,22 @@ User disliked the dark wave bands. New reference: `Zen-type štatistiky v krémo
 - Sessions table (§ 1): sortable headers (`sortHeader` snippet, `aria-sort`, ↓ ↑ ↕ marks) via pure `sortProgress` in views.ts (missing values last; test added, 17/17 pass); 20 rows per page with First / Previous / "Page X of Y" / Next / Last; re-sorting returns to page 1; page clamps when the range shrinks. Checked with 45 temporary sessions in the devtools profile (removed after).
   - Gotcha: `/* @wc-include */` on a string argument in a markup expression is not extracted; one-word labels went through a `$derived` array with `label` properties instead.
 - Sessions table as a user list, not chart data: trend columns removed; Duration column (`activeMs` as m:ss, sortable); summary "Show all sessions"; the date cell is a button stretched over the row (`::after`, tr `position: relative`) that dispatches `SESSION_STATS_EVENT`, so a click anywhere in the row opens the session dialog. `ProgressColumn` now `startedAt | activeMs | wpm | accuracy | consistency`. Checked: click on the accuracy cell opens "Štatistiky sedenia".
+- Activity note simplified: "Darker days mean more typing. Click a day to see only that day." User asked: no tykanie in translations. Fixed my entries to neutral wording (sk/cs reflexive "sa/se zobrazí", de "Ein Klick … zeigt", es "Al hacer clic … se muestra"; "Your keys at a glance" without "your"). Older app strings still use informal forms (e.g. "Vyber deň"), not changed.
 - Pre-existing: daily record chars (378, attempts) differ from tile characters (377, matched).
 - Pre-existing: `Chart.svelte` resolves colors once, so a live system theme switch leaves charts in old colors until reload.
 - Not done: chart legend from the reference (Chart has `legend: { show: false }`).
 
 ## Tile icons (follow-up, before the cream redesign)
 - Tiles got stroke icons like the chapter-end dialog (`SessionDialog.svelte` stat snippet): gauge and clock paths copied, calendar copied from the dialog metadata, keyboard new. Icon spans two rows beside the value; below 36rem it sits above the value, content aligned to top. Checked light desktop and dark mobile.
+
+## Formal address in all app translations
+- User asked to drop informal address ("tykanie") in the whole app. Decision: buttons and labels use the infinitive ("Vybrať knihu", "Buch wählen", "Elegir un libro"); sentences use the formal form (Vy / Sie / usted) or neutral wording. French already used "vous".
+- sk.po and cs.po rewritten by hand. de.po (48 entries) and es.po (56 entries) changed by exact-match scripts in `~/temp/-home-mirec-Documents-Praca-python-marathype-web/tykanie/` (`fix_de.py`, `fix_es.py`, scanner `find_informal.py`). "Go to" became "Springen zu" in German.
+- Checks: rescan finds no du/dein/tu/tus/tú; `msgfmt -c` reports only the existing missing `plural=` header; `npx wuchale` extraction finished.
+- Landing page catalogs (`presentation/landing/locales/*.po`) changed too, at the user's request: sk 90, cs 90, de 79, es 89 entries, using the same rule. CTA buttons and feature titles use the infinitive ("Začať písať, je to zadarmo", "Buch wählen", "Ver cómo funciona"); the stats example "You typed 3 pages" became impersonal ("Napísané 3 strany kapitoly 4."). Applied with `apply_lines.py` plus `landing_<lang>.tsv` in the scratch dir, which checks each old msgstr start. Pages regenerated with `python3 python/landing.py`. A scan of the generated sk, cs, de and es pages finds no informal words. `msgfmt -c` fails on every landing catalog, French too, because they have no PO header.
+- Risk: the scan is regex-based, so informal forms mid-sentence without a pronoun can remain.
+- Follow-up: the user still saw "Vitaj späť". The earlier regex scans missed greetings and imperatives. Fixed in the app catalogs:
+  - sk and cs: Vitaj/Vítej, Zlúč/Slouč, "Znova načítaj … použi", "exportuj", "vyber deň", "pozri", "odhlás", and cs "Přepiš".
+  - es: Recarga, consulta, Retoma, escribe, Libera, Llevas, Puedes.
+  - de: "Öffne oder importiere".
+- New check: list every word that opens a sentence, a clause or a markup tag (Unicode-aware Python), then read the list by eye. The final scan of sk and cs for words ending in -š finds only "príliš". `npx wuchale` extraction finished.

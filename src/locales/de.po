@@ -78,12 +78,12 @@ msgstr "Auf diesem Gerät gab es seit mindestens 14 Tagen keine Sicherung."
 
 #: src/ui/App.svelte
 msgid "Your browser may clear local data."
-msgstr "Dein Browser kann lokale Daten löschen."
+msgstr "Ihr Browser kann lokale Daten löschen."
 
 #. 0: storageLow ? /* @wc-include */ ' before removing local copies' \\: ''
 #: src/ui/App.svelte
 msgid "<0/> Export a backup from <1>Books</1>{0}."
-msgstr "<0/> Exportiere eine Sicherung unter <1>Bücher</1>{0}."
+msgstr "<0/> Exportieren Sie eine Sicherung unter <1>Bücher</1>{0}."
 
 #: src/ui/App.svelte
 msgid "Coming soon"
@@ -95,12 +95,12 @@ msgstr "Hier ist nichts"
 
 #: src/ui/App.svelte
 msgid "Choose a book to type in the meantime."
-msgstr "Wähle in der Zwischenzeit ein Buch zum Tippen."
+msgstr "Wählen Sie in der Zwischenzeit ein Buch zum Tippen."
 
 #: src/ui/App.svelte
 #: src/ui/StatsPage.svelte
 msgid "Choose a book"
-msgstr "Wähle ein Buch"
+msgstr "Buch wählen"
 
 #: src/ui/App.svelte
 msgid "No tracking. No account required. Just words."
@@ -155,7 +155,7 @@ msgstr "Buch entfernen"
 
 #: src/ui/Chart.svelte
 msgid "The chart could not load. Check the connection and reload the page."
-msgstr "Das Diagramm konnte nicht geladen werden. Prüfe die Verbindung und lade die Seite neu."
+msgstr "Das Diagramm konnte nicht geladen werden. Prüfen Sie die Verbindung und laden Sie die Seite neu."
 
 #. 0: book.chapters.length
 #. 0: book.chapters.length
@@ -185,7 +185,7 @@ msgstr "Lesen"
 #. 0: left
 #: src/ui/BookPage.svelte
 msgid "{0} at your pace"
-msgstr "{0} in deinem Tempo"
+msgstr "{0} in Ihrem Tempo"
 
 #. 0: characters.toLocaleString()
 #: src/ui/BookPage.svelte
@@ -274,7 +274,7 @@ msgstr "Erneut herunterladen"
 
 #: src/ui/GoogleSync.svelte
 msgid "Reconnect Google Drive to resume sync. Your changes are saved on this device."
-msgstr "Verbinde Google Drive erneut, um die Synchronisierung fortzusetzen. Deine Änderungen sind auf diesem Gerät gespeichert."
+msgstr "Verbinden Sie Google Drive erneut, um die Synchronisierung fortzusetzen. Ihre Änderungen sind auf diesem Gerät gespeichert."
 
 #: src/ui/GoogleSync.svelte
 #: src/ui/GoogleSync.svelte
@@ -287,15 +287,15 @@ msgstr "Synchronisierung mit Google Drive fehlgeschlagen."
 
 #: src/ui/GoogleSync.svelte
 msgid "Offline. Sync will resume when you reconnect."
-msgstr "Offline. Die Synchronisierung läuft weiter, sobald du wieder verbunden bist."
+msgstr "Offline. Die Synchronisierung läuft weiter, sobald Sie wieder verbunden sind."
 
 #: src/ui/GoogleSync.svelte
 msgid "History saved. Open or import missing books to rebuild detailed statistics."
-msgstr "Verlauf gespeichert. Öffne oder importiere fehlende Bücher, um detaillierte Statistiken neu aufzubauen."
+msgstr "Verlauf gespeichert. Öffnen oder importieren Sie fehlende Bücher, um detaillierte Statistiken neu aufzubauen."
 
 #: src/ui/GoogleSync.svelte
 msgid "Incoming changes will load when you pause."
-msgstr "Eingehende Änderungen werden geladen, wenn du pausierst."
+msgstr "Eingehende Änderungen werden bei der nächsten Pause geladen."
 
 #: src/ui/GoogleSync.svelte
 msgid "Last synced at "
@@ -349,15 +349,15 @@ msgstr "Beide synchronisieren Tippverlauf, Statistiken und Einstellungen. {0}"
 
 #: src/ui/GoogleSync.svelte
 msgid "Merge this device’s progress, typing history (including keystrokes), stats and settings with your Google Drive."
-msgstr "Führe Fortschritt, Tippverlauf (einschließlich Tastenanschlägen), Statistiken und Einstellungen dieses Geräts mit deinem Google Drive zusammen."
+msgstr "Fortschritt, Tippverlauf (einschließlich Tastenanschlägen), Statistiken und Einstellungen dieses Geräts mit Ihrem Google Drive zusammenführen."
 
 #: src/ui/GoogleSync.svelte
 msgid "Books stay on this device unless you enable book sync. You can keep typing offline."
-msgstr "Bücher bleiben auf diesem Gerät, solange du die Buchsynchronisierung nicht einschaltest. Du kannst offline weitertippen."
+msgstr "Bücher bleiben auf diesem Gerät, solange Sie die Buchsynchronisierung nicht einschalten. Sie können offline weitertippen."
 
 #: src/ui/GoogleSync.svelte
 msgid "We show your Google name and email and store encrypted tokens to keep Drive sync connected. <0>Privacy policy</0> · <1>Terms of service</1>"
-msgstr "Wir zeigen deinen Google-Namen und deine E-Mail-Adresse an und speichern verschlüsselte Tokens, damit die Drive-Synchronisierung verbunden bleibt. <0>Datenschutzerklärung</0> · <1>Nutzungsbedingungen</1>"
+msgstr "Wir zeigen Ihren Google-Namen und Ihre E-Mail-Adresse an und speichern verschlüsselte Tokens, damit die Drive-Synchronisierung verbunden bleibt. <0>Datenschutzerklärung</0> · <1>Nutzungsbedingungen</1>"
 
 #: src/ui/GoogleSync.svelte
 msgid "Sync now"
@@ -386,7 +386,7 @@ msgstr "{0} konnte nicht geöffnet werden: {1}"
 
 #: src/ui/EpubImport.svelte
 msgid "Drop an EPUB, PDF, TXT or Markdown file here<0/>or choose a file"
-msgstr "Lege hier eine EPUB-, PDF-, TXT- oder Markdown-Datei ab<0/>oder wähle eine Datei"
+msgstr "Legen Sie hier eine EPUB-, PDF-, TXT- oder Markdown-Datei ab<0/>oder wählen Sie eine Datei"
 
 #: src/ui/EpubImport.svelte
 msgid "Import book<0/>"
@@ -398,15 +398,15 @@ msgstr "Willkommen <0>zurück</0>"
 
 #: src/ui/HomePage.svelte
 msgid "Choose a <0>book</0>"
-msgstr "Wähle ein <0>Buch</0>"
+msgstr "Wählen Sie ein <0>Buch</0>"
 
 #: src/ui/HomePage.svelte
 msgid "Pick up where you left off, or start another book."
-msgstr "Mach dort weiter, wo du aufgehört hast, oder beginne ein anderes Buch."
+msgstr "Machen Sie dort weiter, wo Sie aufgehört haben, oder beginnen Sie ein anderes Buch."
 
 #: src/ui/HomePage.svelte
 msgid "Type through a whole book, one chapter at a time."
-msgstr "Tippe ein ganzes Buch, Kapitel für Kapitel."
+msgstr "Tippen Sie ein ganzes Buch, Kapitel für Kapitel."
 
 #: src/ui/HomePage.svelte
 msgid "All books"
@@ -521,19 +521,19 @@ msgstr "Sicherung wiederherstellen<0/>"
 
 #: src/ui/LibraryPage.svelte
 msgid "To open zen-type from your home screen or Dock, install it. In Safari on iPhone or iPad, tap Share, then Add to Home Screen. In Safari on Mac, choose File, then Add to Dock. In Firefox for Android, open the menu, then Add to Home screen."
-msgstr "Installiere zen-type, um es vom Startbildschirm oder Dock aus zu öffnen. In Safari auf iPhone oder iPad tippe auf „Teilen“ und dann auf „Zum Home-Bildschirm“. In Safari auf dem Mac wähle „Ablage“ und dann „Zum Dock hinzufügen“. In Firefox für Android öffne das Menü und dann „Zum Startbildschirm hinzufügen“."
+msgstr "Installieren Sie zen-type, um es vom Startbildschirm oder Dock aus zu öffnen. In Safari auf iPhone oder iPad tippen Sie auf „Teilen“ und dann auf „Zum Home-Bildschirm“. In Safari auf dem Mac wählen Sie „Ablage“ und dann „Zum Dock hinzufügen“. In Firefox für Android öffnen Sie das Menü und dann „Zum Startbildschirm hinzufügen“."
 
 #: src/ui/LibraryPage.svelte
 msgid "Clearing site data deletes local books, progress, statistics and settings. Private windows can lose them on close. Export a backup first.<0/>"
-msgstr "Beim Löschen der Websitedaten gehen lokale Bücher, Fortschritt, Statistiken und Einstellungen verloren. Private Fenster können sie beim Schließen verlieren. Exportiere vorher eine Sicherung.<0/>"
+msgstr "Beim Löschen der Websitedaten gehen lokale Bücher, Fortschritt, Statistiken und Einstellungen verloren. Private Fenster können sie beim Schließen verlieren. Exportieren Sie vorher eine Sicherung.<0/>"
 
 #: src/ui/LibraryPage.svelte
 msgid "Keep the original file or a backup to import it again. Book sync may restore this copy."
-msgstr "Bewahre die Originaldatei oder eine Sicherung auf, um das Buch erneut zu importieren. Die Buchsynchronisierung kann diese Kopie wiederherstellen."
+msgstr "Bewahren Sie die Originaldatei oder eine Sicherung auf, um das Buch erneut zu importieren. Die Buchsynchronisierung kann diese Kopie wiederherstellen."
 
 #: src/ui/LibraryPage.svelte
 msgid "The book will stay in the catalog. You can download it again."
-msgstr "Das Buch bleibt im Katalog. Du kannst es erneut herunterladen."
+msgstr "Das Buch bleibt im Katalog. Sie können es erneut herunterladen."
 
 #: src/ui/GoogleSync.svelte
 #: src/ui/LibraryPage.svelte
@@ -551,7 +551,7 @@ msgstr "Buch entfernen?"
 #. 0: selected?.title
 #: src/ui/LibraryPage.svelte
 msgid "Remove “{0}” from this device? Your progress and statistics will stay."
-msgstr "„{0}“ von diesem Gerät entfernen? Dein Fortschritt und deine Statistiken bleiben erhalten."
+msgstr "„{0}“ von diesem Gerät entfernen? Ihr Fortschritt und Ihre Statistiken bleiben erhalten."
 
 #: src/ui/LibraryPage.svelte
 msgid "Uploaded books"
@@ -567,11 +567,11 @@ msgstr "Tippsitzungen"
 
 #: src/ui/LibraryPage.svelte
 msgid "It also replaces your settings."
-msgstr "Auch deine Einstellungen werden ersetzt."
+msgstr "Auch Ihre Einstellungen werden ersetzt."
 
 #: src/ui/LibraryPage.svelte
 msgid "Your settings stay unchanged."
-msgstr "Deine Einstellungen bleiben unverändert."
+msgstr "Ihre Einstellungen bleiben unverändert."
 
 #. 0: new Intl.DateTimeFormat(document.documentElement.lang, { dateStyle\\: 'medium', timeStyle\\: 'short' }).format(preview.exportedAt)
 #: src/ui/LibraryPage.svelte
@@ -580,12 +580,12 @@ msgstr "Gespeichert am {0}"
 
 #: src/ui/LibraryPage.svelte
 msgid "<0>Merge</0> combines books and history. It keeps the latest save per chapter and your current settings."
-msgstr "<0>Zusammenführen</0> verbindet Bücher und Verlauf. Es behält den neuesten Stand je Kapitel und deine aktuellen Einstellungen."
+msgstr "<0>Zusammenführen</0> verbindet Bücher und Verlauf. Es behält den neuesten Stand je Kapitel und Ihre aktuellen Einstellungen."
 
 #. 0: preview.hasSettings ? 'It also replaces your settings.' \\: 'Your settings stay unchanged.'
 #: src/ui/LibraryPage.svelte
 msgid "<0>Replace</0> overwrites your uploaded books, progress and statistics. {0}"
-msgstr "<0>Ersetzen</0> überschreibt deine hochgeladenen Bücher, deinen Fortschritt und deine Statistiken. {0}"
+msgstr "<0>Ersetzen</0> überschreibt Ihre hochgeladenen Bücher, Ihren Fortschritt und Ihre Statistiken. {0}"
 
 #: src/ui/LibraryPage.svelte
 msgid "Replace"
@@ -617,15 +617,15 @@ msgstr "Hier sind keine Bücher"
 
 #: src/ui/LibraryPage.svelte
 msgid "Try another title or author."
-msgstr "Versuche einen anderen Titel oder Autor."
+msgstr "Versuchen Sie einen anderen Titel oder Autor."
 
 #: src/ui/LibraryPage.svelte
 msgid "Try another language."
-msgstr "Versuche eine andere Sprache."
+msgstr "Versuchen Sie eine andere Sprache."
 
 #: src/ui/LibraryPage.svelte
 msgid "Books you type appear here, newest first."
-msgstr "Bücher, die du tippst, erscheinen hier, die neuesten zuerst."
+msgstr "Bücher, die Sie tippen, erscheinen hier, die neuesten zuerst."
 
 #: src/ui/SessionDialog.svelte
 msgid "Wrong letter"
@@ -677,7 +677,7 @@ msgstr "Sitzungsstatistik"
 
 #: src/ui/SessionDialog.svelte
 msgid "No session yet. Type a line or two, then open this again."
-msgstr "Noch keine Sitzung. Tippe ein, zwei Zeilen und öffne dies dann erneut."
+msgstr "Noch keine Sitzung. Tippen Sie ein, zwei Zeilen und öffnen Sie dies dann erneut."
 
 #: src/ui/SessionDialog.svelte
 msgid "Summary"
@@ -745,7 +745,7 @@ msgstr "Zurück zum Kapitel"
 
 #: src/ui/StatsPage.svelte
 msgid "Your <0>statistics</0>"
-msgstr "Deine <0>Statistik</0>"
+msgstr "Ihre <0>Statistik</0>"
 
 #. 0: scope ? '' \\: /* @wc-include */ ' and keys'; 1: date.format(new Date(`${range.from}T00:00`)); 2: date.format(new Date(`${range.to}T00:00`))
 #: src/ui/StatsPage.svelte
@@ -762,16 +762,15 @@ msgstr "Bis"
 
 #: src/ui/StatsPage.svelte
 msgid "Characters typed per day; pick a day to show only that day"
-msgstr "Getippte Zeichen pro Tag; wähle einen Tag, um nur diesen Tag anzuzeigen"
+msgstr "Getippte Zeichen pro Tag; wählen Sie einen Tag, um nur diesen Tag anzuzeigen"
 
 #. 0: date.format(new Date(`${entry.day}T00:00`)); 1: entry.chars.toLocaleString()
 #: src/ui/StatsPage.svelte
 msgid "{0}: {1} characters"
 msgstr "{0}: {1} Zeichen"
 
-#: src/ui/StatsPage.svelte
-msgid "Darker days have more characters typed. Pick a day to show only that day; pick it again for the whole year."
-msgstr "An dunkleren Tagen wurden mehr Zeichen getippt. Wähle einen Tag, um nur diesen Tag anzuzeigen; wähle ihn erneut für das ganze Jahr."
+#~ msgid "Darker days have more characters typed. Pick a day to show only that day; pick it again for the whole year."
+#~ msgstr "An dunkleren Tagen wurden mehr Zeichen getippt. Wähle einen Tag, um nur diesen Tag anzuzeigen; wähle ihn erneut für das ganze Jahr."
 
 #. 0: percent(chapter.totals.accuracy)
 #: src/ui/StatsPage.svelte
@@ -789,7 +788,7 @@ msgstr "Dieses Kapitel tippen"
 
 #: src/ui/StatsPage.svelte
 msgid "Type a page or two, or choose a wider date range."
-msgstr "Tippe ein, zwei Seiten oder wähle einen größeren Zeitraum."
+msgstr "Tippen Sie ein, zwei Seiten oder wählen Sie einen größeren Zeitraum."
 
 #: src/ui/StatsPage.svelte
 msgid "Speed per session with its trend, and the accuracy trend"
@@ -849,7 +848,7 @@ msgstr "Knifflige Kombinationen"
 
 #: src/ui/StatsPage.svelte
 msgid "Letter combinations that trip you up most"
-msgstr "Buchstabenfolgen, über die du am häufigsten stolperst"
+msgstr "Buchstabenfolgen, über die Sie am häufigsten stolpern"
 
 #. 0: percent(combo.errorRate); 1: combo.medianMs === undefined ? '' \\: `, ${Math.round(combo.medianMs)} ms`
 #: src/ui/StatsPage.svelte
@@ -858,11 +857,11 @@ msgstr "{0} Vertipper{1}"
 
 #: src/ui/StatsPage.svelte
 msgid "Type a few more pages to find the letter pairs that slow you down."
-msgstr "Tippe noch ein paar Seiten, um die Buchstabenpaare zu finden, die dich bremsen."
+msgstr "Tippen Sie noch ein paar Seiten, um die Buchstabenpaare zu finden, die Sie bremsen."
 
 #: src/ui/StatsPage.svelte
 msgid "Combinations cover all your typing, not only this date range."
-msgstr "Kombinationen umfassen dein gesamtes Tippen, nicht nur diesen Zeitraum."
+msgstr "Kombinationen umfassen Ihr gesamtes Tippen, nicht nur diesen Zeitraum."
 
 #: src/ui/StatsPage.svelte
 msgid "Loading statistics…"
@@ -924,7 +923,7 @@ msgstr "Über"
 
 #: src/ui/App.svelte
 msgid " before removing local copies"
-msgstr ", bevor du lokale Kopien entfernst"
+msgstr ", bevor Sie lokale Kopien entfernen"
 
 #: src/ui/StatsPage.svelte
 msgid " and keys"
@@ -1734,7 +1733,7 @@ msgstr "Weiter ›"
 
 #: src/ui/typing.ts
 msgid "Go to"
-msgstr "Gehe zu"
+msgstr "Springen zu"
 
 #~ msgid "Press any key or click to continue."
 #~ msgstr "Drücken Sie eine beliebige Taste oder klicken Sie, um fortzufahren."
@@ -2120,15 +2119,15 @@ msgstr "<0/>{0} Min. getippt"
 
 #: src/ui/GoogleSync.svelte
 msgid "Wait for the sync to finish, then delete again."
-msgstr "Warte, bis die Synchronisierung fertig ist, und lösche dann erneut."
+msgstr "Warten Sie, bis die Synchronisierung fertig ist, und löschen Sie dann erneut."
 
 #: src/ui/GoogleSync.svelte
 msgid "Deleting your data from Google Drive…"
-msgstr "Deine Daten werden aus Google Drive gelöscht…"
+msgstr "Ihre Daten werden aus Google Drive gelöscht…"
 
 #: src/ui/GoogleSync.svelte
 msgid "Deleted your data from Google Drive. Data on this device stays."
-msgstr "Deine Daten wurden aus Google Drive gelöscht. Die Daten auf diesem Gerät bleiben erhalten."
+msgstr "Ihre Daten wurden aus Google Drive gelöscht. Die Daten auf diesem Gerät bleiben erhalten."
 
 #: src/ui/GoogleSync.svelte
 #: src/ui/GoogleSync.svelte
@@ -2137,11 +2136,11 @@ msgstr "Drive-Daten löschen"
 
 #: src/ui/GoogleSync.svelte
 msgid "This permanently deletes the progress, typing history, statistics, settings and books this app saved in your Google Drive, for all your devices."
-msgstr "Damit werden Fortschritt, Tippverlauf, Statistiken, Einstellungen und Bücher, die diese App in deinem Google Drive gespeichert hat, für alle deine Geräte endgültig gelöscht."
+msgstr "Damit werden Fortschritt, Tippverlauf, Statistiken, Einstellungen und Bücher, die diese App in Ihrem Google Drive gespeichert hat, für alle Ihre Geräte endgültig gelöscht."
 
 #: src/ui/GoogleSync.svelte
 msgid "Data on this device stays. This device logs out afterwards. Log out on other devices first, or their next sync uploads their data again."
-msgstr "Die Daten auf diesem Gerät bleiben erhalten. Dieses Gerät wird danach abgemeldet. Melde dich zuerst auf anderen Geräten ab, sonst lädt deren nächste Synchronisierung ihre Daten erneut hoch."
+msgstr "Die Daten auf diesem Gerät bleiben erhalten. Dieses Gerät wird danach abgemeldet. Melden Sie sich zuerst auf anderen Geräten ab, sonst lädt deren nächste Synchronisierung ihre Daten erneut hoch."
 
 #: src/ui/GoogleSync.svelte
 msgid "Delete Drive data?"
@@ -2149,11 +2148,11 @@ msgstr "Drive-Daten löschen?"
 
 #: src/ui/GoogleSync.svelte
 msgid "Preparing your Google Drive data…"
-msgstr "Deine Google-Drive-Daten werden vorbereitet…"
+msgstr "Ihre Google-Drive-Daten werden vorbereitet…"
 
 #: src/ui/GoogleSync.svelte
 msgid "Downloaded your Google Drive data."
-msgstr "Deine Google-Drive-Daten wurden heruntergeladen."
+msgstr "Ihre Google-Drive-Daten wurden heruntergeladen."
 
 #: src/ui/GoogleSync.svelte
 msgid "Download Drive data"
@@ -2188,7 +2187,7 @@ msgstr "Getippte Zeichen"
 
 #: src/ui/StatsPage.svelte
 msgid "Your keys at a glance"
-msgstr "Deine Tasten auf einen Blick"
+msgstr "Tasten auf einen Blick"
 
 #: src/ui/StatsPage.svelte
 msgid "Characters per day"
@@ -2238,3 +2237,7 @@ msgstr "Dauer"
 #: src/ui/StatsPage.svelte
 msgid "Show all sessions"
 msgstr "Alle Sitzungen anzeigen"
+
+#: src/ui/StatsPage.svelte
+msgid "Darker days mean more typing. Click a day to see only that day."
+msgstr "Dunklere Tage bedeuten mehr Tippen. Ein Klick auf einen Tag zeigt nur diesen Tag."

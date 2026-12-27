@@ -769,9 +769,8 @@ msgstr "Caractères tapés par jour ; choisissez un jour pour n’afficher que 
 msgid "{0}: {1} characters"
 msgstr "{0} : {1} caractères"
 
-#: src/ui/StatsPage.svelte
-msgid "Darker days have more characters typed. Pick a day to show only that day; pick it again for the whole year."
-msgstr "Les jours plus foncés comptent plus de caractères tapés. Choisissez un jour pour n’afficher que ce jour ; choisissez-le à nouveau pour toute l’année."
+#~ msgid "Darker days have more characters typed. Pick a day to show only that day; pick it again for the whole year."
+#~ msgstr "Les jours plus foncés comptent plus de caractères tapés. Choisissez un jour pour n’afficher que ce jour ; choisissez-le à nouveau pour toute l’année."
 
 #. 0: percent(chapter.totals.accuracy)
 #: src/ui/StatsPage.svelte
@@ -2241,3 +2240,7 @@ msgstr "Durée"
 #: src/ui/StatsPage.svelte
 msgid "Show all sessions"
 msgstr "Afficher toutes les séances"
+
+#: src/ui/StatsPage.svelte
+msgid "Darker days mean more typing. Click a day to see only that day."
+msgstr "Plus un jour est foncé, plus vous avez tapé. Cliquez sur un jour pour ne voir que ce jour."

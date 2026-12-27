@@ -2,7 +2,7 @@ msgid "Language"
 msgstr "Idioma"
 
 msgid "Learn how Zen-type works and contact Miroslav Bendík, who operates this free typing trainer."
-msgstr "Descubre cómo funciona Zen-type y contacta con Miroslav Bendík, que gestiona este entrenador de mecanografía gratuito."
+msgstr "Descubra cómo funciona Zen-type y contacte con Miroslav Bendík, que gestiona este entrenador de mecanografía gratuito."
 
 msgid "About and contact"
 msgstr "Acerca de y contacto"
@@ -29,19 +29,19 @@ msgid "About Zen-type"
 msgstr "Acerca de Zen-type"
 
 msgid "Zen-type is a free typing trainer. Pick a book from the library or import your own EPUB and type it one chapter at a time."
-msgstr "Zen-type es un entrenador de mecanografía gratuito. Elige un libro de la biblioteca o importa tu propio EPUB y escríbelo capítulo a capítulo."
+msgstr "Zen-type es un entrenador de mecanografía gratuito. Elija un libro de la biblioteca o importe su propio EPUB y escríbalo capítulo a capítulo."
 
 msgid "Who runs Zen-type?"
 msgstr "¿Quién gestiona Zen-type?"
 
 msgid "Miroslav Bendík operates Zen-type. You can find him on <a href=\"https://github.com/mireq/\" rel=\"me\">GitHub</a> and <a href=\"https://www.linkedin.com/in/miroslavbendik/\" rel=\"me\">LinkedIn</a>."
-msgstr "Miroslav Bendík gestiona Zen-type. Puedes encontrarlo en <a href=\"https://github.com/mireq/\" rel=\"me\">GitHub</a> y <a href=\"https://www.linkedin.com/in/miroslavbendik/\" rel=\"me\">LinkedIn</a>."
+msgstr "Miroslav Bendík gestiona Zen-type. Puede encontrarlo en <a href=\"https://github.com/mireq/\" rel=\"me\">GitHub</a> y <a href=\"https://www.linkedin.com/in/miroslavbendik/\" rel=\"me\">LinkedIn</a>."
 
 msgid "Contact"
 msgstr "Contacto"
 
 msgid "For questions, feedback or privacy requests, email <a href=\"mailto:miroslav.bendik@gmail.com\">miroslav.bendik@gmail.com</a>. Please keep private books and practice data out of your message."
-msgstr "Para preguntas, comentarios o solicitudes de privacidad, escribe a <a href=\"mailto:miroslav.bendik@gmail.com\">miroslav.bendik@gmail.com</a>. No incluyas libros privados ni datos de práctica en tu mensaje."
+msgstr "Para preguntas, comentarios o solicitudes de privacidad, escriba a <a href=\"mailto:miroslav.bendik@gmail.com\">miroslav.bendik@gmail.com</a>. No incluya libros privados ni datos de práctica en su mensaje."
 
 msgid "Site information"
 msgstr "Información del sitio"
@@ -53,13 +53,13 @@ msgid "Zen-type turns whole books into calm typing practice. Forgiving by design
 msgstr "Zen-type convierte libros enteros en una práctica de mecanografía tranquila. Tolerante por diseño, privado por defecto y funciona sin conexión."
 
 msgid "Zen-type: type your way through a good book"
-msgstr "Zen-type: recorre un buen libro tecleando"
+msgstr "Zen-type: recorra un buen libro tecleando"
 
 msgid "zen-type.com and its tree logo beside the words “Type your way through a good book.”"
 msgstr "zen-type.com y su logotipo de un árbol junto a las palabras «Type your way through a good book.»"
 
 msgid "Practice typing whole books in your browser. Choose a built-in book or import an EPUB, PDF, TXT or Markdown file."
-msgstr "Practica mecanografía con libros enteros en tu navegador. Elige un libro incluido o importa un archivo EPUB, PDF, TXT o Markdown."
+msgstr "Practique mecanografía con libros enteros en su navegador. Elija un libro incluido o importe un archivo EPUB, PDF, TXT o Markdown."
 
 msgid "How it works"
 msgstr "Cómo funciona"
@@ -71,19 +71,19 @@ msgid "Progress"
 msgstr "Progreso"
 
 msgid "Your data"
-msgstr "Tus datos"
+msgstr "Sus datos"
 
 msgid "Practice typing by retyping a <em>good book.</em>"
-msgstr "Practica mecanografía copiando un <em>buen libro.</em>"
+msgstr "Practique mecanografía copiando un <em>buen libro.</em>"
 
 msgid "Choose a classic novel or import your own EPUB, PDF, TXT or Markdown file. Type at your own pace, keep going even when you make mistakes, and pick up where you left off. Zen-type tracks your progress and creates practice exercises using words you find difficult. Type to relax or try to beat your personal best."
-msgstr "Elige una novela clásica o importa tu propio archivo EPUB, PDF, TXT o Markdown. Escribe a tu ritmo, sigue adelante aunque te equivoques y retoma donde lo dejaste. Zen-type sigue tu progreso y crea ejercicios con las palabras que te cuestan. Escribe para relajarte o intenta superar tu mejor marca."
+msgstr "Elija una novela clásica o importe su propio archivo EPUB, PDF, TXT o Markdown. Escriba a su ritmo, siga adelante aunque se equivoque y retome donde lo dejó. Zen-type sigue su progreso y crea ejercicios con las palabras que le cuestan. Escriba para relajarse o intente superar su mejor marca."
 
 msgid "Start typing, it’s free"
-msgstr "Empieza a escribir, es gratis"
+msgstr "Empezar a escribir, es gratis"
 
 msgid "See how it works"
-msgstr "Mira cómo funciona"
+msgstr "Ver cómo funciona"
 
 msgid "No account required. No install. Works offline once loaded."
 msgstr "Sin cuenta. Sin instalación. Funciona sin conexión una vez cargado."
@@ -95,43 +95,43 @@ msgid "Demonstration"
 msgstr "Demostración"
 
 msgid "Your place is saved as you type"
-msgstr "Tu posición se guarda mientras escribes"
+msgstr "Su posición se guarda mientras escribe"
 
 msgid "An animated demonstration of typing the opening line of Pride and Prejudice. Typed letters turn to full ink, and a slip gets a soft wavy underline while the cursor keeps going. Your place is saved as you type."
-msgstr "Una demostración animada de cómo se escribe la primera frase de Pride and Prejudice. Las letras escritas se tiñen de tinta plena, un desliz recibe un suave subrayado ondulado y el cursor sigue avanzando. Tu posición se guarda mientras escribes."
+msgstr "Una demostración animada de cómo se escribe la primera frase de Pride and Prejudice. Las letras escritas se tiñen de tinta plena, un desliz recibe un suave subrayado ondulado y el cursor sigue avanzando. Su posición se guarda mientras escribe."
 
 msgid "Pause animation"
 msgstr "Pausar animación"
 
 msgid "Select a book and <em>start your training.</em>"
-msgstr "Elige un libro y <em>empieza a entrenar.</em>"
+msgstr "Elija un libro y <em>empiece a entrenar.</em>"
 
 msgid "The text appears on screen, and you start typing. Read at a leisurely pace or challenge yourself to type faster."
-msgstr "El texto aparece en pantalla y empiezas a escribir. Lee con calma o desafíate a escribir más rápido."
+msgstr "El texto aparece en pantalla y usted empieza a escribir. Lea con calma o desafíese a escribir más rápido."
 
 msgid "Choose a book"
-msgstr "Elige un libro"
+msgstr "Elegir un libro"
 
 msgid "Choose from the preloaded classics or import your own book. You control where your books are stored. We don’t track you."
-msgstr "Elige entre los clásicos incluidos o importa tu propio libro. Tú decides dónde se guardan tus libros. No te rastreamos."
+msgstr "Elija entre los clásicos incluidos o importe su propio libro. Usted decide dónde se guardan sus libros. No le rastreamos."
 
 msgid "Open any chapter"
-msgstr "Abre cualquier capítulo"
+msgstr "Abrir cualquier capítulo"
 
 msgid "Select the chapter where you want to start. Each chapter has its own statistics. You can switch between chapters at any time."
-msgstr "Elige el capítulo por el que quieres empezar. Cada capítulo tiene sus propias estadísticas. Puedes cambiar de capítulo en cualquier momento."
+msgstr "Elija el capítulo por el que quiere empezar. Cada capítulo tiene sus propias estadísticas. Puede cambiar de capítulo en cualquier momento."
 
 msgid "Just type"
-msgstr "Solo escribe"
+msgstr "Solo escribir"
 
 msgid "The timer starts with your first keystroke and pauses on its own when you stop. Try to beat your own best speed or relax and enjoy typing."
-msgstr "El cronómetro arranca con la primera pulsación y se pausa solo cuando te detienes. Intenta superar tu mejor velocidad o relájate y disfruta escribiendo."
+msgstr "El cronómetro arranca con la primera pulsación y se pausa solo cuando se detiene. Intente superar su mejor velocidad o relájese y disfrute escribiendo."
 
 msgid "One typo <em>won’t stop you.</em>"
-msgstr "Una errata <em>no te detendrá.</em>"
+msgstr "Una errata <em>no le detendrá.</em>"
 
 msgid "You can type without watching the cursor. If you skip a letter or type an extra one, Zen-type counts it as one mistake and lets you keep typing."
-msgstr "Puedes escribir sin mirar el cursor. Si te saltas una letra o escribes una de más, Zen-type lo cuenta como un solo error y te deja seguir escribiendo."
+msgstr "Puede escribir sin mirar el cursor. Si se salta una letra o escribe una de más, Zen-type lo cuenta como un solo error y le deja seguir escribiendo."
 
 msgid "Extra letter"
 msgstr "Letra de más"
@@ -155,43 +155,43 @@ msgid "There is no space between “good” and “fortune”."
 msgstr "No hay espacio entre «good» y «fortune»."
 
 msgid "Lost your place entirely? It finds you again a few words later, and the skipped part is never counted against you."
-msgstr "¿Te has perdido por completo? Zen-type te vuelve a encontrar unas palabras más adelante, y la parte saltada nunca cuenta en tu contra."
+msgstr "¿Se ha perdido por completo? Zen-type le vuelve a encontrar unas palabras más adelante, y la parte saltada nunca cuenta en su contra."
 
 msgid "No need to type special characters"
 msgstr "Sin necesidad de escribir caracteres especiales"
 
 msgid "Type what looks closest on your keyboard."
-msgstr "Escribe lo que más se parezca en tu teclado."
+msgstr "Escriba lo que más se parezca en su teclado."
 
 msgid "Try <span class=\"kbd\">-</span> for —, <span class=\"kbd\">...</span> for …, or <span class=\"kbd\">ae</span> for æ."
-msgstr "Prueba <span class=\"kbd\">-</span> para —, <span class=\"kbd\">...</span> para … o <span class=\"kbd\">ae</span> para æ."
+msgstr "Pruebe <span class=\"kbd\">-</span> para —, <span class=\"kbd\">...</span> para … o <span class=\"kbd\">ae</span> para æ."
 
 msgid "Try a hyphen for a long dash, three periods for an ellipsis, or A then E for the AE ligature."
-msgstr "Prueba un guion para una raya, tres puntos para los puntos suspensivos o A y luego E para la ligadura AE."
+msgstr "Pruebe un guion para una raya, tres puntos para los puntos suspensivos o A y luego E para la ligadura AE."
 
 msgid "Which accents do you want to type?"
-msgstr "¿Qué tildes quieres escribir?"
+msgstr "¿Qué tildes quiere escribir?"
 
 msgid "Choose all accents, just the ones in your native language, or none at all."
-msgstr "Elige todas las tildes y diacríticos, solo los de tu lengua materna o ninguno."
+msgstr "Elija todas las tildes y diacríticos, solo los de su lengua materna o ninguno."
 
 msgid "Your choice, your rules"
-msgstr "Tu elección, tus reglas"
+msgstr "Su elección, sus reglas"
 
 msgid "Made a mistake? Press <span class=\"kbd\">Backspace</span> to fix it or let it go and keep typing."
-msgstr "¿Te has equivocado? Pulsa <span class=\"kbd\">Retroceso</span> para corregirlo o déjalo pasar y sigue escribiendo."
+msgstr "¿Se ha equivocado? Pulse <span class=\"kbd\">Retroceso</span> para corregirlo o déjelo pasar y siga escribiendo."
 
 msgid "Progress and personalized practice"
 msgstr "Progreso y práctica personalizada"
 
 msgid "Track your progress over time."
-msgstr "Sigue tu progreso a lo largo del tiempo."
+msgstr "Siga su progreso a lo largo del tiempo."
 
 msgid "Zen-type saves your stats even when they’re hidden. You can check them later or see them as you type."
-msgstr "Zen-type guarda tus estadísticas aunque estén ocultas. Puedes consultarlas después o verlas mientras escribes."
+msgstr "Zen-type guarda sus estadísticas aunque estén ocultas. Puede consultarlas después o verlas mientras escribe."
 
 msgid "You typed 3 pages of Chapter 4."
-msgstr "Has escrito 3 páginas del capítulo 4."
+msgstr "3 páginas escritas del capítulo 4."
 
 msgid "How a session ends. No score, no grade."
 msgstr "Así termina una sesión. Sin puntuación, sin nota."
@@ -218,34 +218,34 @@ msgid "E I in"
 msgstr "E I en"
 
 msgid "An illustrative keyboard map: darker keys are slower or more error-prone. Below, the letter combinations that trip you up most, with words from your book."
-msgstr "Un mapa del teclado de ejemplo: las teclas más oscuras son más lentas o propensas a errores. Debajo, las combinaciones de letras con las que más tropiezas, con palabras de tu libro."
+msgstr "Un mapa del teclado de ejemplo: las teclas más oscuras son más lentas o propensas a errores. Debajo, las combinaciones de letras con las que más tropieza, con palabras de su libro."
 
 msgid "Every keystroke is measured"
 msgstr "Cada pulsación se mide"
 
 msgid "A keyboard map shows your slow and slippery keys. The trickiest letter pairs and triplets come with a short drill built from sentences in your own book."
-msgstr "Un mapa del teclado muestra tus teclas lentas y resbaladizas. Los pares y tríos de letras más difíciles vienen con un breve ejercicio hecho con frases de tu propio libro."
+msgstr "Un mapa del teclado muestra sus teclas lentas y resbaladizas. Los pares y tríos de letras más difíciles vienen con un breve ejercicio hecho con frases de su propio libro."
 
 msgid "Typing charts"
 msgstr "Gráficos de escritura"
 
 msgid "See how fast you typed and where you made mistakes during a session. Choose any date range to see your progress over time."
-msgstr "Mira lo rápido que escribiste y dónde te equivocaste durante una sesión. Elige cualquier intervalo de fechas para ver tu progreso a lo largo del tiempo."
+msgstr "Vea lo rápido que escribió y dónde se equivocó durante una sesión. Elija cualquier intervalo de fechas para ver su progreso a lo largo del tiempo."
 
 msgid "Every chapter, its own record"
 msgstr "Cada capítulo, su propio registro"
 
 msgid "The chapter list shows how far you got, your speed and your accuracy in each one."
-msgstr "La lista de capítulos muestra hasta dónde llegaste, tu velocidad y tu precisión en cada uno."
+msgstr "La lista de capítulos muestra hasta dónde llegó, su velocidad y su precisión en cada uno."
 
 msgid "Views and settings"
 msgstr "Vistas y ajustes"
 
 msgid "Read it, type it, shape it."
-msgstr "Léelo, escríbelo, dale forma."
+msgstr "Leer, escribir, dar forma."
 
 msgid "Choose how your book looks and how typing feels and sounds. Change the font, text size, spacing, and colors. Turn key sounds on or off."
-msgstr "Elige cómo se ve tu libro y cómo se siente y suena al escribir. Cambia la fuente, el tamaño del texto, el espaciado y los colores. Activa o desactiva el sonido de las teclas."
+msgstr "Elija cómo se ve su libro y cómo se siente y suena al escribir. Cambie la fuente, el tamaño del texto, el espaciado y los colores. Active o desactive el sonido de las teclas."
 
 msgid "Continuous"
 msgstr "Continuo"
@@ -257,7 +257,7 @@ msgid "Pages"
 msgstr "Páginas"
 
 msgid "The page turns when you reach the end."
-msgstr "La página pasa cuando llegas al final."
+msgstr "La página pasa al llegar al final."
 
 msgid "Fragment"
 msgstr "Fragmento"
@@ -269,7 +269,7 @@ msgid "Reader"
 msgstr "Lectura"
 
 msgid "Read a book without typing it."
-msgstr "Lee un libro sin escribirlo."
+msgstr "Leer un libro sin escribirlo."
 
 msgid "The same passage appears in light, sepia and dark themes."
 msgstr "El mismo pasaje en tema claro, sepia y oscuro."
@@ -284,55 +284,55 @@ msgid "Dark"
 msgstr "Oscuro"
 
 msgid "Change colors"
-msgstr "Cambia los colores"
+msgstr "Cambiar los colores"
 
 msgid "Choose a preset color scheme or pick your own colors. You can switch between dark, light, and auto modes."
-msgstr "Elige una combinación de colores predefinida o tus propios colores. Puedes cambiar entre modo oscuro, claro y automático."
+msgstr "Elija una combinación de colores predefinida o sus propios colores. Puede cambiar entre modo oscuro, claro y automático."
 
 msgid "Choose your cursor"
-msgstr "Elige tu cursor"
+msgstr "Elegir el cursor"
 
 msgid "I-beam, block or underline. Blinking or steady. Gliding smoothly or jumping from letter to letter. Optional <span aria-hidden=\"true\">↵ and ·</span><span class=\"visually-hidden\">return arrow and middle dot</span> marks show every Enter and space."
 msgstr "Barra, bloque o subrayado. Parpadeante o fijo. Deslizándose suavemente o saltando de letra en letra. Las marcas opcionales <span aria-hidden=\"true\">↵ y ·</span><span class=\"visually-hidden\">flecha de retorno y punto medio</span> muestran cada Intro y cada espacio."
 
 msgid "See your progress"
-msgstr "Mira tu progreso"
+msgstr "Ver el progreso"
 
 msgid "Live speed and accuracy, a ghost cursor that keeps a pace, a metronome, soft key sounds, and small praise on words you type faster than usual. All off until you want them."
-msgstr "Velocidad y precisión en directo, un cursor fantasma que marca el ritmo, un metrónomo, suaves sonidos de teclas y pequeños elogios por las palabras que escribes más rápido de lo habitual. Todo desactivado hasta que lo quieras."
+msgstr "Velocidad y precisión en directo, un cursor fantasma que marca el ritmo, un metrónomo, suaves sonidos de teclas y pequeños elogios por las palabras que escribe más rápido de lo habitual. Todo desactivado hasta que lo quiera."
 
 msgid "Your books. Your progress. Your rules."
-msgstr "Tus libros. Tu progreso. Tus reglas."
+msgstr "Sus libros. Su progreso. Sus reglas."
 
 msgid "No account required. No telemetry. Everything stays in your browser by default. If you connect Google Drive, our server stores a session and an encrypted token to keep you signed in. Your browser syncs directly with Drive."
-msgstr "Sin cuenta. Sin telemetría. Por defecto, todo se queda en tu navegador. Si conectas Google Drive, nuestro servidor guarda una sesión y un token cifrado para mantener tu sesión iniciada. Tu navegador se sincroniza directamente con Drive."
+msgstr "Sin cuenta. Sin telemetría. Por defecto, todo se queda en su navegador. Si conecta Google Drive, nuestro servidor guarda una sesión y un token cifrado para mantener su sesión iniciada. Su navegador se sincroniza directamente con Drive."
 
 msgid "Install it, take it offline"
-msgstr "Instálalo y llévalo sin conexión"
+msgstr "Instalar y llevar sin conexión"
 
 msgid "Add Zen-type to your home screen or dock. Once a book is downloaded, it works on a train, a plane or a cabin with no signal."
-msgstr "Añade Zen-type a tu pantalla de inicio o al Dock. Una vez descargado un libro, funciona en un tren, un avión o una cabaña sin cobertura."
+msgstr "Añada Zen-type a su pantalla de inicio o al Dock. Una vez descargado un libro, funciona en un tren, un avión o una cabaña sin cobertura."
 
 msgid "Your books stay yours"
-msgstr "Tus libros siguen siendo tuyos"
+msgstr "Sus libros siguen siendo suyos"
 
 msgid "Imported books are prepared right in your browser. They stay on your device unless you turn on book sync."
-msgstr "Los libros importados se preparan directamente en tu navegador. Se quedan en tu dispositivo a menos que actives la sincronización de libros."
+msgstr "Los libros importados se preparan directamente en su navegador. Se quedan en su dispositivo a menos que active la sincronización de libros."
 
 msgid "Back up, move, merge"
-msgstr "Copia, traslada, combina"
+msgstr "Copiar, trasladar, combinar"
 
 msgid "Export everything to one file and restore it on another device. Google Drive sync merges your histories and keeps your latest position in each book."
-msgstr "Exporta todo a un archivo y restáuralo en otro dispositivo. La sincronización con Google Drive combina tus historiales y conserva tu última posición en cada libro."
+msgstr "Exporte todo a un archivo y restáurelo en otro dispositivo. La sincronización con Google Drive combina sus historiales y conserva su última posición en cada libro."
 
 msgid "Typing on a tablet or phone? Pair a Bluetooth keyboard and the page follows you there too."
-msgstr "¿Escribes en una tableta o un móvil? Empareja un teclado Bluetooth y la página te acompaña también allí."
+msgstr "¿Escribe en una tableta o un móvil? Empareje un teclado Bluetooth y la página le acompaña también allí."
 
 msgid "Your next chapter is waiting."
-msgstr "Tu próximo capítulo te espera."
+msgstr "Su próximo capítulo le espera."
 
 msgid "Open a book, put your hands on the keys, and find out how far one evening takes you."
-msgstr "Abre un libro, pon las manos sobre el teclado y descubre hasta dónde te lleva una tarde."
+msgstr "Abra un libro, ponga las manos sobre el teclado y descubra hasta dónde le lleva una tarde."
 
 msgid "About"
 msgstr "Acerca de"
@@ -341,7 +341,7 @@ msgid "Miroslav Bendík’s profiles"
 msgstr "Perfiles de Miroslav Bendík"
 
 msgid "Practice typing with books at your own pace."
-msgstr "Practica mecanografía con libros, a tu ritmo."
+msgstr "Practique mecanografía con libros, a su ritmo."
 
 msgid "Play animation"
 msgstr "Reproducir animación"
@@ -351,25 +351,25 @@ msgid "Updated <time datetime=\"%(updated)s\">%(date)s</time>"
 msgstr "Actualizado el <time datetime=\"%(updated)s\">%(date)s</time>"
 
 msgid "Your books and typing practice stay in this browser by default. If you connect Google Drive, your browser syncs directly with your Drive."
-msgstr "Por defecto, tus libros y tu práctica de mecanografía se quedan en este navegador. Si conectas Google Drive, tu navegador se sincroniza directamente con tu Drive."
+msgstr "Por defecto, sus libros y su práctica de mecanografía se quedan en este navegador. Si conecta Google Drive, su navegador se sincroniza directamente con su Drive."
 
 msgid "What stays on your device"
-msgstr "Lo que se queda en tu dispositivo"
+msgstr "Lo que se queda en su dispositivo"
 
 msgid "Zen-type uses browser storage for imported books and covers, reading positions, practice sessions, statistics and settings. Practice history includes the keys you press during exercises, their timing and mistakes. It can reveal what you typed."
-msgstr "Zen-type usa el almacenamiento del navegador para los libros importados y sus portadas, las posiciones de lectura, las sesiones de práctica, las estadísticas y los ajustes. El historial de práctica incluye las teclas que pulsas durante los ejercicios, sus tiempos y tus errores. Puede revelar lo que escribiste."
+msgstr "Zen-type usa el almacenamiento del navegador para los libros importados y sus portadas, las posiciones de lectura, las sesiones de práctica, las estadísticas y los ajustes. El historial de práctica incluye las teclas que pulsa durante los ejercicios, sus tiempos y sus errores. Puede revelar lo que escribió."
 
 msgid "We use this history to resume chapters and calculate your results. Zen-type doesn’t track typing outside its exercises or use advertising or analytics cookies."
-msgstr "Usamos este historial para retomar capítulos y calcular tus resultados. Zen-type no registra lo que escribes fuera de sus ejercicios ni usa cookies de publicidad o analítica."
+msgstr "Usamos este historial para retomar capítulos y calcular sus resultados. Zen-type no registra lo que escribe fuera de sus ejercicios ni usa cookies de publicidad o analítica."
 
 msgid "What Google Drive syncs"
 msgstr "Lo que sincroniza Google Drive"
 
 msgid "When you choose <strong>Log in with Google</strong>, Zen-type requests access to its own hidden application data folder in Drive. It reads, creates and updates sync files there. This permission doesn’t give Zen-type access to unrelated Drive files."
-msgstr "Cuando eliges <strong>Iniciar sesión con Google</strong>, Zen-type solicita acceso a su propia carpeta oculta de datos de aplicación en Drive. Allí lee, crea y actualiza archivos de sincronización. Este permiso no da a Zen-type acceso a otros archivos de Drive."
+msgstr "Cuando elige <strong>Iniciar sesión con Google</strong>, Zen-type solicita acceso a su propia carpeta oculta de datos de aplicación en Drive. Allí lee, crea y actualiza archivos de sincronización. Este permiso no da a Zen-type acceso a otros archivos de Drive."
 
 msgid "Your browser reads your Google display name and email address to show the connected account. It remembers the account and sync choice locally. A random identifier distinguishes this browser’s sync files from other devices’ files."
-msgstr "Tu navegador lee tu nombre visible de Google y tu dirección de correo para mostrar la cuenta conectada. Recuerda localmente la cuenta y la opción de sincronización. Un identificador aleatorio distingue los archivos de sincronización de este navegador de los de otros dispositivos."
+msgstr "Su navegador lee su nombre visible de Google y su dirección de correo para mostrar la cuenta conectada. Recuerda localmente la cuenta y la opción de sincronización. Un identificador aleatorio distingue los archivos de sincronización de este navegador de los de otros dispositivos."
 
 msgid "<strong>Progress</strong> syncs chapter positions, practice history including keystrokes, statistics and settings. <strong>Progress + books</strong> also syncs imported books and covers. Switching back to Progress leaves existing copies in Drive."
 msgstr "<strong>Progreso</strong> sincroniza las posiciones en los capítulos, el historial de práctica con las pulsaciones, las estadísticas y los ajustes. <strong>Progreso + libros</strong> sincroniza además los libros importados y sus portadas. Volver a Progreso deja las copias existentes en Drive."
@@ -378,7 +378,7 @@ msgid "How sign-in works"
 msgstr "Cómo funciona el inicio de sesión"
 
 msgid "Google handles your password. Our server exchanges a temporary code for Google access and refresh tokens. It stores those tokens encrypted alongside a hash of the session identifier and expiry times. Your browser holds the active access token in memory."
-msgstr "Google gestiona tu contraseña. Nuestro servidor intercambia un código temporal por tokens de acceso y de actualización de Google. Guarda esos tokens cifrados junto con un hash del identificador de sesión y las fechas de caducidad. Tu navegador mantiene el token de acceso activo en memoria."
+msgstr "Google gestiona su contraseña. Nuestro servidor intercambia un código temporal por tokens de acceso y de actualización de Google. Guarda esos tokens cifrados junto con un hash del identificador de sesión y las fechas de caducidad. Su navegador mantiene el token de acceso activo en memoria."
 
 msgid "A secure sign-in cookie lasts up to ten minutes. A separate secure session cookie expires six months after sign-in or the last successful token renewal. We use these cookies only for sign-in and sync. Logging out deletes the current server session. Expired sessions stop working immediately and are scheduled for daily deletion."
 msgstr "Una cookie segura de inicio de sesión dura hasta diez minutos. Una cookie de sesión segura independiente caduca seis meses después del inicio de sesión o de la última renovación correcta del token. Usamos estas cookies solo para el inicio de sesión y la sincronización. Cerrar sesión elimina la sesión actual del servidor. Las sesiones caducadas dejan de funcionar de inmediato y se eliminan en una limpieza diaria."
@@ -387,41 +387,41 @@ msgid "Who receives data"
 msgstr "Quién recibe datos"
 
 msgid "Google processes sign-in and stores your sync files under its <a href=\"https://policies.google.com/privacy\">privacy policy</a>. Our server handles authorisation. It doesn’t receive your synced practice files or imported books."
-msgstr "Google procesa el inicio de sesión y guarda tus archivos de sincronización conforme a su <a href=\"https://policies.google.com/privacy\">política de privacidad</a>. Nuestro servidor gestiona la autorización. No recibe tus archivos de práctica sincronizados ni tus libros importados."
+msgstr "Google procesa el inicio de sesión y guarda sus archivos de sincronización conforme a su <a href=\"https://policies.google.com/privacy\">política de privacidad</a>. Nuestro servidor gestiona la autorización. No recibe sus archivos de práctica sincronizados ni sus libros importados."
 
 msgid "Our hosting provider processes requests to deliver and protect the site. These requests include your IP address, requested path, time and browser information. This can include the title of a built-in book in its download path."
-msgstr "Nuestro proveedor de alojamiento procesa las solicitudes para servir y proteger el sitio. Estas solicitudes incluyen tu dirección IP, la ruta solicitada, la hora y datos del navegador. Esto puede incluir el título de un libro incluido en su ruta de descarga."
+msgstr "Nuestro proveedor de alojamiento procesa las solicitudes para servir y proteger el sitio. Estas solicitudes incluyen su dirección IP, la ruta solicitada, la hora y datos del navegador. Esto puede incluir el título de un libro incluido en su ruta de descarga."
 
 msgid "We don’t sell Google data, use it for advertising or train AI models with it. We share it only as needed to provide the sync you request, protect the service or comply with law. Our use and transfer of Google data follow the <a href=\"https://developers.google.com/terms/api-services-user-data-policy\">Google API Services User Data Policy</a>, including its Limited Use requirements."
-msgstr "No vendemos los datos de Google, no los usamos para publicidad ni entrenamos modelos de IA con ellos. Solo los compartimos en la medida necesaria para ofrecer la sincronización que solicitas, proteger el servicio o cumplir la ley. Nuestro uso y transferencia de los datos de Google siguen la <a href=\"https://developers.google.com/terms/api-services-user-data-policy\">Google API Services User Data Policy</a>, incluidos sus requisitos de uso limitado (Limited Use)."
+msgstr "No vendemos los datos de Google, no los usamos para publicidad ni entrenamos modelos de IA con ellos. Solo los compartimos en la medida necesaria para ofrecer la sincronización que solicita, proteger el servicio o cumplir la ley. Nuestro uso y transferencia de los datos de Google siguen la <a href=\"https://developers.google.com/terms/api-services-user-data-policy\">Google API Services User Data Policy</a>, incluidos sus requisitos de uso limitado (Limited Use)."
 
 msgid "How to stop sync and delete data"
 msgstr "Cómo detener la sincronización y eliminar los datos"
 
 msgid "<strong>First, log out on each device.</strong> In the app, select your account and choose <strong>Log out</strong>. To revoke Google access, remove Zen-type from your <a href=\"https://myaccount.google.com/connections\">Google Account connections</a>. Revoking permission alone doesn’t erase saved copies."
-msgstr "<strong>Primero, cierra sesión en cada dispositivo.</strong> En la aplicación, selecciona tu cuenta y elige <strong>Cerrar sesión</strong>. Para revocar el acceso de Google, quita Zen-type de las <a href=\"https://myaccount.google.com/connections\">conexiones de tu cuenta de Google</a>. Revocar el permiso no borra por sí solo las copias guardadas."
+msgstr "<strong>Primero, cierre sesión en cada dispositivo.</strong> En la aplicación, seleccione su cuenta y elija <strong>Cerrar sesión</strong>. Para revocar el acceso de Google, quite Zen-type de las <a href=\"https://myaccount.google.com/connections\">conexiones de su cuenta de Google</a>. Revocar el permiso no borra por sí solo las copias guardadas."
 
 msgid "<strong>In Drive,</strong> open Settings on a computer, select Manage apps, find Zen-type and choose Options, then Delete hidden app data. A device still syncing can upload its local copy again."
-msgstr "<strong>En Drive,</strong> abre Configuración en un ordenador, selecciona «Gestionar aplicaciones», busca Zen-type y elige «Opciones» y luego «Eliminar datos ocultos de la aplicación». Un dispositivo que siga sincronizando puede volver a subir su copia local."
+msgstr "<strong>En Drive,</strong> abra Configuración en un ordenador, seleccione «Gestionar aplicaciones», busque Zen-type y elija «Opciones» y luego «Eliminar datos ocultos de la aplicación». Un dispositivo que siga sincronizando puede volver a subir su copia local."
 
 msgid "<strong>On each device,</strong> use <strong>Export backup</strong> in the library if you want a copy. Then clear site data for zen-type.com in each browser profile. Delete exported backups separately. Local data and Drive copies can remain until you remove them."
-msgstr "<strong>En cada dispositivo,</strong> usa <strong>Exportar copia de seguridad</strong> en la biblioteca si quieres una copia. Después borra los datos del sitio zen-type.com en cada perfil del navegador. Elimina por separado las copias de seguridad exportadas. Los datos locales y las copias en Drive pueden permanecer hasta que los elimines."
+msgstr "<strong>En cada dispositivo,</strong> use <strong>Exportar copia de seguridad</strong> en la biblioteca si quiere una copia. Después borre los datos del sitio zen-type.com en cada perfil del navegador. Elimine por separado las copias de seguridad exportadas. Los datos locales y las copias en Drive pueden permanecer hasta que los elimine."
 
 msgid "Your choices and rights"
-msgstr "Tus opciones y derechos"
+msgstr "Sus opciones y derechos"
 
 #, python-format
 msgid "We process requests to deliver the service under our <a href=\"%(terms_url)s\">terms of service</a>. We rely on your consent for optional Google sync. You can withdraw consent at any time without affecting earlier lawful processing. We also have a legitimate interest in protecting the service against abuse."
-msgstr "Tratamos las solicitudes necesarias para prestar el servicio conforme a nuestras <a href=\"%(terms_url)s\">condiciones del servicio</a>. Para la sincronización opcional con Google nos basamos en tu consentimiento. Puedes retirarlo en cualquier momento sin que ello afecte a la licitud del tratamiento anterior. También tenemos un interés legítimo en proteger el servicio frente a abusos."
+msgstr "Tratamos las solicitudes necesarias para prestar el servicio conforme a nuestras <a href=\"%(terms_url)s\">condiciones del servicio</a>. Para la sincronización opcional con Google nos basamos en su consentimiento. Puede retirarlo en cualquier momento sin que ello afecte a la licitud del tratamiento anterior. También tenemos un interés legítimo en proteger el servicio frente a abusos."
 
 msgid "Depending on where you live, you may ask for access, correction, deletion, restriction or a portable copy of your data. You may also object to processing or complain to your local data protection authority."
-msgstr "Según dónde vivas, puedes solicitar el acceso, la rectificación, la supresión, la limitación o una copia portable de tus datos. También puedes oponerte al tratamiento o presentar una reclamación ante tu autoridad de protección de datos."
+msgstr "Según dónde viva, puede solicitar el acceso, la rectificación, la supresión, la limitación o una copia portable de sus datos. También puede oponerse al tratamiento o presentar una reclamación ante su autoridad de protección de datos."
 
 msgid "Contact and updates"
 msgstr "Contacto y actualizaciones"
 
 msgid "Miroslav Bendík operates Zen-type and controls the personal data processed by the service. Send privacy requests to <a href=\"mailto:miroslav.bendik@gmail.com\">miroslav.bendik@gmail.com</a>. Never send passwords, tokens or private books."
-msgstr "Miroslav Bendík gestiona Zen-type y es el responsable de los datos personales que trata el servicio. Envía las solicitudes de privacidad a <a href=\"mailto:miroslav.bendik@gmail.com\">miroslav.bendik@gmail.com</a>. Nunca envíes contraseñas, tokens ni libros privados."
+msgstr "Miroslav Bendík gestiona Zen-type y es el responsable de los datos personales que trata el servicio. Envíe las solicitudes de privacidad a <a href=\"mailto:miroslav.bendik@gmail.com\">miroslav.bendik@gmail.com</a>. Nunca envíe contraseñas, tokens ni libros privados."
 
 msgid "We’ll post updates here and ask for fresh consent before using Google data for a new purpose."
 msgstr "Publicaremos las actualizaciones aquí y pediremos un nuevo consentimiento antes de usar los datos de Google para un fin nuevo."
@@ -430,54 +430,54 @@ msgid "Legal"
 msgstr "Información legal"
 
 msgid "Zen-type lets you practise typing with books. You can start without an account and choose whether to sync across devices."
-msgstr "Zen-type te permite practicar mecanografía con libros. Puedes empezar sin cuenta y elegir si sincronizas entre dispositivos."
+msgstr "Zen-type le permite practicar mecanografía con libros. Puede empezar sin cuenta y elegir si sincroniza entre dispositivos."
 
 msgid "Using Zen-type"
 msgstr "Uso de Zen-type"
 
 #, python-format
 msgid "These terms cover your use of zen-type.com, operated by Miroslav Bendík. By using Zen-type, you agree to these terms. If you don’t agree, please stop using the site. Read the <a href=\"%(privacy_url)s\">privacy policy</a> for details about your data."
-msgstr "Estas condiciones regulan tu uso de zen-type.com, gestionado por Miroslav Bendík. Al usar Zen-type, aceptas estas condiciones. Si no estás de acuerdo, deja de usar el sitio. Consulta la <a href=\"%(privacy_url)s\">política de privacidad</a> para conocer los detalles sobre tus datos."
+msgstr "Estas condiciones regulan su uso de zen-type.com, gestionado por Miroslav Bendík. Al usar Zen-type, acepta estas condiciones. Si no está de acuerdo, deje de usar el sitio. Consulte la <a href=\"%(privacy_url)s\">política de privacidad</a> para conocer los detalles sobre sus datos."
 
 msgid "Books and your rights"
-msgstr "Los libros y tus derechos"
+msgstr "Los libros y sus derechos"
 
 msgid "Use books you have permission to read, copy and, if you enable book sync, store in Google Drive. Copyright rules differ by country. Check the rules where you live before using a book."
-msgstr "Usa libros que tengas permiso para leer, copiar y, si activas la sincronización de libros, guardar en Google Drive. Las normas de derechos de autor varían según el país. Consulta las normas de tu lugar de residencia antes de usar un libro."
+msgstr "Use libros que tenga permiso para leer, copiar y, si activa la sincronización de libros, guardar en Google Drive. Las normas de derechos de autor varían según el país. Consulte las normas de su lugar de residencia antes de usar un libro."
 
 msgid "You keep your rights to your material. Importing a book gives Zen-type no right to publish or sell it. Any licence or attribution that comes with a book still applies."
-msgstr "Conservas tus derechos sobre tu material. Importar un libro no da a Zen-type ningún derecho a publicarlo o venderlo. Cualquier licencia o atribución que acompañe a un libro sigue siendo aplicable."
+msgstr "Conserva sus derechos sobre su material. Importar un libro no da a Zen-type ningún derecho a publicarlo o venderlo. Cualquier licencia o atribución que acompañe a un libro sigue siendo aplicable."
 
 msgid "Your progress and backups"
-msgstr "Tu progreso y tus copias de seguridad"
+msgstr "Su progreso y sus copias de seguridad"
 
 msgid "Zen-type saves practice on this device. Clearing site data, changing browser profiles or losing a device can erase your work. Use <strong>Export backup</strong> in the library to keep a separate copy. Restoring a backup replaces the local library, progress, statistics and settings."
-msgstr "Zen-type guarda la práctica en este dispositivo. Borrar los datos del sitio, cambiar de perfil del navegador o perder un dispositivo puede borrar tu trabajo. Usa <strong>Exportar copia de seguridad</strong> en la biblioteca para guardar una copia aparte. Restaurar una copia de seguridad reemplaza la biblioteca local, el progreso, las estadísticas y los ajustes."
+msgstr "Zen-type guarda la práctica en este dispositivo. Borrar los datos del sitio, cambiar de perfil del navegador o perder un dispositivo puede borrar su trabajo. Use <strong>Exportar copia de seguridad</strong> en la biblioteca para guardar una copia aparte. Restaurar una copia de seguridad reemplaza la biblioteca local, el progreso, las estadísticas y los ajustes."
 
 msgid "Optional Google Drive sync"
 msgstr "Sincronización opcional con Google Drive"
 
 msgid "Only connect an account you’re authorised to use. Sync merges practice history across devices and can update your settings. Choose the account carefully, especially on a shared device. Logging out leaves local data on that device."
-msgstr "Conecta solo una cuenta que estés autorizado a usar. La sincronización combina el historial de práctica entre dispositivos y puede actualizar tus ajustes. Elige la cuenta con cuidado, sobre todo en un dispositivo compartido. Cerrar sesión deja los datos locales en ese dispositivo."
+msgstr "Conecte solo una cuenta que esté autorizado a usar. La sincronización combina el historial de práctica entre dispositivos y puede actualizar sus ajustes. Elija la cuenta con cuidado, sobre todo en un dispositivo compartido. Cerrar sesión deja los datos locales en ese dispositivo."
 
 msgid "Google provides Drive under its <a href=\"https://policies.google.com/terms\">own terms</a>. Changes to your permissions, storage limits or Google’s services can interrupt sync. Keep a separate backup of anything you need."
-msgstr "Google ofrece Drive conforme a sus <a href=\"https://policies.google.com/terms\">propias condiciones</a>. Los cambios en tus permisos, en tus límites de almacenamiento o en los servicios de Google pueden interrumpir la sincronización. Guarda una copia aparte de todo lo que necesites."
+msgstr "Google ofrece Drive conforme a sus <a href=\"https://policies.google.com/terms\">propias condiciones</a>. Los cambios en sus permisos, en sus límites de almacenamiento o en los servicios de Google pueden interrumpir la sincronización. Guarde una copia aparte de todo lo que necesite."
 
 msgid "Fair use"
 msgstr "Uso responsable"
 
 msgid "Don’t try to access someone else’s data, bypass access controls or disrupt the service. We may restrict access when necessary to stop abuse, protect users or comply with the law."
-msgstr "No intentes acceder a datos de otras personas, eludir los controles de acceso ni interrumpir el servicio. Podemos restringir el acceso cuando sea necesario para frenar abusos, proteger a los usuarios o cumplir la ley."
+msgstr "No intente acceder a datos de otras personas, eludir los controles de acceso ni interrumpir el servicio. Podemos restringir el acceso cuando sea necesario para frenar abusos, proteger a los usuarios o cumplir la ley."
 
 msgid "Availability and changes"
 msgstr "Disponibilidad y cambios"
 
 msgid "We may update Zen-type or interrupt it for maintenance. We can’t guarantee uninterrupted access, error-free statistics or recovery of lost data. Nothing here limits rights or remedies you have under applicable law."
-msgstr "Podemos actualizar Zen-type o interrumpirlo por mantenimiento. No podemos garantizar un acceso ininterrumpido, estadísticas sin errores ni la recuperación de datos perdidos. Nada de lo aquí dispuesto limita los derechos o recursos que te reconozca la ley aplicable."
+msgstr "Podemos actualizar Zen-type o interrumpirlo por mantenimiento. No podemos garantizar un acceso ininterrumpido, estadísticas sin errores ni la recuperación de datos perdidos. Nada de lo aquí dispuesto limita los derechos o recursos que le reconozca la ley aplicable."
 
 msgid "We’ll post revised terms here with an updated date and give advance notice on the site of material changes. You can stop using Zen-type at any time."
-msgstr "Publicaremos aquí las condiciones revisadas con una fecha actualizada y avisaremos con antelación en el sitio de los cambios importantes. Puedes dejar de usar Zen-type en cualquier momento."
+msgstr "Publicaremos aquí las condiciones revisadas con una fecha actualizada y avisaremos con antelación en el sitio de los cambios importantes. Puede dejar de usar Zen-type en cualquier momento."
 
 msgid "For questions or copyright concerns, email <a href=\"mailto:miroslav.bendik@gmail.com\">Miroslav Bendík</a>. Please identify the book or page involved without sending private practice data."
-msgstr "Para preguntas o asuntos de derechos de autor, escribe a <a href=\"mailto:miroslav.bendik@gmail.com\">Miroslav Bendík</a>. Indica el libro o la página en cuestión sin enviar datos de práctica privados."
+msgstr "Para preguntas o asuntos de derechos de autor, escriba a <a href=\"mailto:miroslav.bendik@gmail.com\">Miroslav Bendík</a>. Indique el libro o la página en cuestión sin enviar datos de práctica privados."
 

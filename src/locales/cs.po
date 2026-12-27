@@ -58,7 +58,7 @@ msgstr "K dispozici je aktualizace"
 
 #: src/ui/App.svelte
 msgid "A new version of zen-type is ready. <0>Reload</0> to use it."
-msgstr "Nová verze zen-type je připravená. <0>Znovu načti</0> stránku a použij ji."
+msgstr "Nová verze zen-type je připravená. <0>Znovu načtěte</0> stránku a použijte ji."
 
 #: src/ui/App.svelte
 msgid "Storage over 80% full"
@@ -78,12 +78,12 @@ msgstr "Na tomto zařízení už nejméně 14 dní chybí záloha."
 
 #: src/ui/App.svelte
 msgid "Your browser may clear local data."
-msgstr "Tvůj prohlížeč může smazat lokální data."
+msgstr "Prohlížeč může lokální data smazat."
 
 #. 0: storageLow ? /* @wc-include */ ' before removing local copies' \\: ''
 #: src/ui/App.svelte
 msgid "<0/> Export a backup from <1>Books</1>{0}."
-msgstr "<0/> Exportuj zálohu v sekci <1>Knihy</1>{0}."
+msgstr "<0/> Exportujte zálohu v sekci <1>Knihy</1>{0}."
 
 #: src/ui/App.svelte
 msgid "Coming soon"
@@ -95,12 +95,12 @@ msgstr "Nic tu není"
 
 #: src/ui/App.svelte
 msgid "Choose a book to type in the meantime."
-msgstr "Mezitím si vyber knihu k psaní."
+msgstr "Mezitím si vyberte knihu k psaní."
 
 #: src/ui/App.svelte
 #: src/ui/StatsPage.svelte
 msgid "Choose a book"
-msgstr "Vyber knihu"
+msgstr "Vybrat knihu"
 
 #: src/ui/App.svelte
 msgid "No tracking. No account required. Just words."
@@ -155,7 +155,7 @@ msgstr "Odebrat knihu"
 
 #: src/ui/Chart.svelte
 msgid "The chart could not load. Check the connection and reload the page."
-msgstr "Graf se nepodařilo načíst. Zkontroluj připojení a načti stránku znovu."
+msgstr "Graf se nepodařilo načíst. Zkontrolujte připojení a načtěte stránku znovu."
 
 #. 0: book.chapters.length
 #. 0: book.chapters.length
@@ -274,7 +274,7 @@ msgstr "Stáhnout znovu"
 
 #: src/ui/GoogleSync.svelte
 msgid "Reconnect Google Drive to resume sync. Your changes are saved on this device."
-msgstr "Znovu připoj Google Drive, aby synchronizace pokračovala. Tvé změny jsou uložené v tomto zařízení."
+msgstr "Znovu připojte Google Drive, aby synchronizace pokračovala. Vaše změny jsou uložené v tomto zařízení."
 
 #: src/ui/GoogleSync.svelte
 #: src/ui/GoogleSync.svelte
@@ -291,11 +291,11 @@ msgstr "Offline. Synchronizace bude pokračovat po opětovném připojení."
 
 #: src/ui/GoogleSync.svelte
 msgid "History saved. Open or import missing books to rebuild detailed statistics."
-msgstr "Historie uložena. Otevři nebo importuj chybějící knihy a podrobné statistiky se obnoví."
+msgstr "Historie uložena. Otevřete nebo importujte chybějící knihy a podrobné statistiky se obnoví."
 
 #: src/ui/GoogleSync.svelte
 msgid "Incoming changes will load when you pause."
-msgstr "Příchozí změny se načtou, až uděláš pauzu."
+msgstr "Příchozí změny se načtou při nejbližší pauze."
 
 #: src/ui/GoogleSync.svelte
 msgid "Last synced at "
@@ -349,15 +349,15 @@ msgstr "Obě možnosti synchronizují historii psaní, statistiky a nastavení. 
 
 #: src/ui/GoogleSync.svelte
 msgid "Merge this device’s progress, typing history (including keystrokes), stats and settings with your Google Drive."
-msgstr "Slouč pokrok, historii psaní (včetně úhozů), statistiky a nastavení tohoto zařízení se svým Google Drive."
+msgstr "Sloučit pokrok, historii psaní (včetně úhozů), statistiky a nastavení tohoto zařízení se svým Google Drive."
 
 #: src/ui/GoogleSync.svelte
 msgid "Books stay on this device unless you enable book sync. You can keep typing offline."
-msgstr "Knihy zůstávají v tomto zařízení, dokud nezapneš synchronizaci knih. Psát můžeš dál i offline."
+msgstr "Knihy zůstávají v tomto zařízení, dokud nezapnete synchronizaci knih. Psát můžete dál i offline."
 
 #: src/ui/GoogleSync.svelte
 msgid "We show your Google name and email and store encrypted tokens to keep Drive sync connected. <0>Privacy policy</0> · <1>Terms of service</1>"
-msgstr "Zobrazujeme tvé jméno a e-mail z Google a ukládáme šifrované tokeny, aby synchronizace s Drive zůstala připojená. <0>Zásady ochrany osobních údajů</0> · <1>Podmínky používání</1>"
+msgstr "Zobrazujeme vaše jméno a e-mail z Google a ukládáme šifrované tokeny, aby synchronizace s Drive zůstala připojená. <0>Zásady ochrany osobních údajů</0> · <1>Podmínky používání</1>"
 
 #: src/ui/GoogleSync.svelte
 msgid "Sync now"
@@ -386,7 +386,7 @@ msgstr "{0} se nepodařilo otevřít: {1}"
 
 #: src/ui/EpubImport.svelte
 msgid "Drop an EPUB, PDF, TXT or Markdown file here<0/>or choose a file"
-msgstr "Přetáhni sem soubor EPUB, PDF, TXT nebo Markdown<0/>nebo vyber soubor"
+msgstr "Přetáhněte sem soubor EPUB, PDF, TXT nebo Markdown<0/>nebo vyberte soubor"
 
 #: src/ui/EpubImport.svelte
 msgid "Import book<0/>"
@@ -394,19 +394,19 @@ msgstr "Importovat knihu<0/>"
 
 #: src/ui/HomePage.svelte
 msgid "Welcome <0>back</0>"
-msgstr "Vítej <0>zpět</0>"
+msgstr "Vítejte <0>zpět</0>"
 
 #: src/ui/HomePage.svelte
 msgid "Choose a <0>book</0>"
-msgstr "Vyber si <0>knihu</0>"
+msgstr "Vyberte si <0>knihu</0>"
 
 #: src/ui/HomePage.svelte
 msgid "Pick up where you left off, or start another book."
-msgstr "Pokračuj tam, kde jsi skončil, nebo začni jinou knihu."
+msgstr "Pokračujte tam, kde jste skončili, nebo začněte jinou knihu."
 
 #: src/ui/HomePage.svelte
 msgid "Type through a whole book, one chapter at a time."
-msgstr "Přepiš celou knihu, kapitolu po kapitole."
+msgstr "Přepište celou knihu, kapitolu po kapitole."
 
 #: src/ui/HomePage.svelte
 msgid "All books"
@@ -521,19 +521,19 @@ msgstr "Obnovit zálohu<0/>"
 
 #: src/ui/LibraryPage.svelte
 msgid "To open zen-type from your home screen or Dock, install it. In Safari on iPhone or iPad, tap Share, then Add to Home Screen. In Safari on Mac, choose File, then Add to Dock. In Firefox for Android, open the menu, then Add to Home screen."
-msgstr "Pokud chceš zen-type otevírat z plochy nebo z Docku, nainstaluj ho. V Safari na iPhonu nebo iPadu klepni na Sdílet a pak na Přidat na plochu. V Safari na Macu zvol Soubor a pak Přidat do Docku. Ve Firefoxu pro Android otevři nabídku a pak Přidat na plochu."
+msgstr "Pokud chcete zen-type otevírat z plochy nebo z Docku, nainstalujte ho. V Safari na iPhonu nebo iPadu klepněte na Sdílet a pak na Přidat na plochu. V Safari na Macu zvolte Soubor a pak Přidat do Docku. Ve Firefoxu pro Android otevřete nabídku a pak Přidat na plochu."
 
 #: src/ui/LibraryPage.svelte
 msgid "Clearing site data deletes local books, progress, statistics and settings. Private windows can lose them on close. Export a backup first.<0/>"
-msgstr "Vymazání dat webu smaže lokální knihy, pokrok, statistiky a nastavení. Anonymní okna je mohou ztratit při zavření. Nejdřív exportuj zálohu.<0/>"
+msgstr "Vymazání dat webu smaže lokální knihy, pokrok, statistiky a nastavení. Anonymní okna je mohou ztratit při zavření. Nejdřív exportujte zálohu.<0/>"
 
 #: src/ui/LibraryPage.svelte
 msgid "Keep the original file or a backup to import it again. Book sync may restore this copy."
-msgstr "Ponech si původní soubor nebo zálohu, abys knihu mohl znovu importovat. Synchronizace knih může tuto kopii obnovit."
+msgstr "Ponechte si původní soubor nebo zálohu, abyste knihu mohli znovu importovat. Synchronizace knih může tuto kopii obnovit."
 
 #: src/ui/LibraryPage.svelte
 msgid "The book will stay in the catalog. You can download it again."
-msgstr "Kniha zůstane v katalogu. Můžeš si ji stáhnout znovu."
+msgstr "Kniha zůstane v katalogu. Můžete si ji stáhnout znovu."
 
 #: src/ui/GoogleSync.svelte
 #: src/ui/LibraryPage.svelte
@@ -551,7 +551,7 @@ msgstr "Odebrat knihu?"
 #. 0: selected?.title
 #: src/ui/LibraryPage.svelte
 msgid "Remove “{0}” from this device? Your progress and statistics will stay."
-msgstr "Odebrat „{0}“ z tohoto zařízení? Tvůj pokrok a statistiky zůstanou."
+msgstr "Odebrat „{0}“ z tohoto zařízení? Váš pokrok a statistiky zůstanou."
 
 #: src/ui/LibraryPage.svelte
 msgid "Uploaded books"
@@ -567,11 +567,11 @@ msgstr "Sezení psaní"
 
 #: src/ui/LibraryPage.svelte
 msgid "It also replaces your settings."
-msgstr "Nahradí také tvá nastavení."
+msgstr "Nahradí také vaše nastavení."
 
 #: src/ui/LibraryPage.svelte
 msgid "Your settings stay unchanged."
-msgstr "Tvá nastavení zůstanou beze změny."
+msgstr "Vaše nastavení zůstanou beze změny."
 
 #. 0: new Intl.DateTimeFormat(document.documentElement.lang, { dateStyle\\: 'medium', timeStyle\\: 'short' }).format(preview.exportedAt)
 #: src/ui/LibraryPage.svelte
@@ -580,12 +580,12 @@ msgstr "Uloženo {0}"
 
 #: src/ui/LibraryPage.svelte
 msgid "<0>Merge</0> combines books and history. It keeps the latest save per chapter and your current settings."
-msgstr "<0>Sloučit</0> spojí knihy a historii. Ponechá nejnovější uložení každé kapitoly a tvá současná nastavení."
+msgstr "<0>Sloučit</0> spojí knihy a historii. Ponechá nejnovější uložení každé kapitoly a vaše současná nastavení."
 
 #. 0: preview.hasSettings ? 'It also replaces your settings.' \\: 'Your settings stay unchanged.'
 #: src/ui/LibraryPage.svelte
 msgid "<0>Replace</0> overwrites your uploaded books, progress and statistics. {0}"
-msgstr "<0>Nahradit</0> přepíše tvé nahrané knihy, pokrok a statistiky. {0}"
+msgstr "<0>Nahradit</0> přepíše vaše nahrané knihy, pokrok a statistiky. {0}"
 
 #: src/ui/LibraryPage.svelte
 msgid "Replace"
@@ -617,15 +617,15 @@ msgstr "Žádné knihy"
 
 #: src/ui/LibraryPage.svelte
 msgid "Try another title or author."
-msgstr "Zkus jiný název nebo autora."
+msgstr "Zkuste jiný název nebo autora."
 
 #: src/ui/LibraryPage.svelte
 msgid "Try another language."
-msgstr "Zkus jiný jazyk."
+msgstr "Zkuste jiný jazyk."
 
 #: src/ui/LibraryPage.svelte
 msgid "Books you type appear here, newest first."
-msgstr "Knihy, které píšeš, se objeví tady, nejnovější první."
+msgstr "Knihy, které píšete, se objeví tady, nejnovější první."
 
 #: src/ui/SessionDialog.svelte
 msgid "Wrong letter"
@@ -677,7 +677,7 @@ msgstr "Statistiky sezení"
 
 #: src/ui/SessionDialog.svelte
 msgid "No session yet. Type a line or two, then open this again."
-msgstr "Zatím žádné sezení. Napiš řádek nebo dva a pak to otevři znovu."
+msgstr "Zatím žádné sezení. Napište řádek nebo dva a pak to otevřete znovu."
 
 #: src/ui/SessionDialog.svelte
 msgid "Summary"
@@ -745,7 +745,7 @@ msgstr "Zpět na kapitolu"
 
 #: src/ui/StatsPage.svelte
 msgid "Your <0>statistics</0>"
-msgstr "Tvoje <0>statistiky</0>"
+msgstr "Vaše <0>statistiky</0>"
 
 #. 0: scope ? '' \\: /* @wc-include */ ' and keys'; 1: date.format(new Date(`${range.from}T00:00`)); 2: date.format(new Date(`${range.to}T00:00`))
 #: src/ui/StatsPage.svelte
@@ -762,16 +762,15 @@ msgstr "Do"
 
 #: src/ui/StatsPage.svelte
 msgid "Characters typed per day; pick a day to show only that day"
-msgstr "Napsané znaky za den; vyber den a zobrazí se jen ten"
+msgstr "Napsané znaky za den; po výběru dne se zobrazí jen ten"
 
 #. 0: date.format(new Date(`${entry.day}T00:00`)); 1: entry.chars.toLocaleString()
 #: src/ui/StatsPage.svelte
 msgid "{0}: {1} characters"
 msgstr "{0}: {1} znaků"
 
-#: src/ui/StatsPage.svelte
-msgid "Darker days have more characters typed. Pick a day to show only that day; pick it again for the whole year."
-msgstr "Tmavší dny mají víc napsaných znaků. Vyber den a zobrazí se jen ten; vyber ho znovu pro celý rok."
+#~ msgid "Darker days have more characters typed. Pick a day to show only that day; pick it again for the whole year."
+#~ msgstr "Tmavší dny mají víc napsaných znaků. Vyber den a zobrazí se jen ten; vyber ho znovu pro celý rok."
 
 #. 0: percent(chapter.totals.accuracy)
 #: src/ui/StatsPage.svelte
@@ -789,7 +788,7 @@ msgstr "Psát tuto kapitolu"
 
 #: src/ui/StatsPage.svelte
 msgid "Type a page or two, or choose a wider date range."
-msgstr "Napiš stránku nebo dvě, nebo vyber delší období."
+msgstr "Napište stránku nebo dvě, nebo vyberte delší období."
 
 #: src/ui/StatsPage.svelte
 msgid "Speed per session with its trend, and the accuracy trend"
@@ -849,7 +848,7 @@ msgstr "Záludné kombinace"
 
 #: src/ui/StatsPage.svelte
 msgid "Letter combinations that trip you up most"
-msgstr "Kombinace písmen, o které nejčastěji zakopneš"
+msgstr "Kombinace písmen, o které nejčastěji zakopnete"
 
 #. 0: percent(combo.errorRate); 1: combo.medianMs === undefined ? '' \\: `, ${Math.round(combo.medianMs)} ms`
 #: src/ui/StatsPage.svelte
@@ -858,11 +857,11 @@ msgstr "Chyby {0}{1}"
 
 #: src/ui/StatsPage.svelte
 msgid "Type a few more pages to find the letter pairs that slow you down."
-msgstr "Napiš ještě pár stránek a najdeme dvojice písmen, které tě brzdí."
+msgstr "Napište ještě pár stránek a najdeme dvojice písmen, které vás brzdí."
 
 #: src/ui/StatsPage.svelte
 msgid "Combinations cover all your typing, not only this date range."
-msgstr "Kombinace zahrnují všechno tvé psaní, nejen toto období."
+msgstr "Kombinace zahrnují všechno vaše psaní, nejen toto období."
 
 #: src/ui/StatsPage.svelte
 msgid "Loading statistics…"
@@ -924,7 +923,7 @@ msgstr "O projektu"
 
 #: src/ui/App.svelte
 msgid " before removing local copies"
-msgstr ", než odebereš lokální kopie"
+msgstr ", než odeberete lokální kopie"
 
 #: src/ui/StatsPage.svelte
 msgid " and keys"
@@ -2126,15 +2125,15 @@ msgstr "<0/>Napsáno {0} min"
 
 #: src/ui/GoogleSync.svelte
 msgid "Wait for the sync to finish, then delete again."
-msgstr "Počkej, až synchronizace skončí, a pak mazání zopakuj."
+msgstr "Počkejte, až synchronizace skončí, a pak mazání zopakujte."
 
 #: src/ui/GoogleSync.svelte
 msgid "Deleting your data from Google Drive…"
-msgstr "Mažu tvá data z Google Drive…"
+msgstr "Mažu vaše data z Google Drive…"
 
 #: src/ui/GoogleSync.svelte
 msgid "Deleted your data from Google Drive. Data on this device stays."
-msgstr "Tvá data z Google Drive jsou smazaná. Data v tomto zařízení zůstávají."
+msgstr "Vaše data z Google Drive jsou smazaná. Data v tomto zařízení zůstávají."
 
 #: src/ui/GoogleSync.svelte
 #: src/ui/GoogleSync.svelte
@@ -2143,11 +2142,11 @@ msgstr "Smazat data na Drive"
 
 #: src/ui/GoogleSync.svelte
 msgid "This permanently deletes the progress, typing history, statistics, settings and books this app saved in your Google Drive, for all your devices."
-msgstr "Tímto natrvalo smažeš pokrok, historii psaní, statistiky, nastavení a knihy, které tato aplikace uložila do tvého Google Drive, pro všechna tvá zařízení."
+msgstr "Tímto natrvalo smažete pokrok, historii psaní, statistiky, nastavení a knihy, které tato aplikace uložila do vašeho Google Drive, pro všechna vaše zařízení."
 
 #: src/ui/GoogleSync.svelte
 msgid "Data on this device stays. This device logs out afterwards. Log out on other devices first, or their next sync uploads their data again."
-msgstr "Data v tomto zařízení zůstanou. Toto zařízení se potom odhlásí. Nejdřív se odhlas na ostatních zařízeních, jinak jejich další synchronizace jejich data znovu nahraje."
+msgstr "Data v tomto zařízení zůstanou. Toto zařízení se potom odhlásí. Nejdřív se odhlaste na ostatních zařízeních, jinak jejich další synchronizace jejich data znovu nahraje."
 
 #: src/ui/GoogleSync.svelte
 msgid "Delete Drive data?"
@@ -2155,11 +2154,11 @@ msgstr "Smazat data na Drive?"
 
 #: src/ui/GoogleSync.svelte
 msgid "Preparing your Google Drive data…"
-msgstr "Připravuji tvá data z Google Drive…"
+msgstr "Připravuji vaše data z Google Drive…"
 
 #: src/ui/GoogleSync.svelte
 msgid "Downloaded your Google Drive data."
-msgstr "Tvá data z Google Drive jsou stažena."
+msgstr "Vaše data z Google Drive jsou stažena."
 
 #: src/ui/GoogleSync.svelte
 msgid "Download Drive data"
@@ -2194,7 +2193,7 @@ msgstr "Napsané znaky"
 
 #: src/ui/StatsPage.svelte
 msgid "Your keys at a glance"
-msgstr "Tvoje klávesy na první pohled"
+msgstr "Klávesy na první pohled"
 
 #: src/ui/StatsPage.svelte
 msgid "Characters per day"
@@ -2244,3 +2243,7 @@ msgstr "Trvání"
 #: src/ui/StatsPage.svelte
 msgid "Show all sessions"
 msgstr "Zobrazit všechna sezení"
+
+#: src/ui/StatsPage.svelte
+msgid "Darker days mean more typing. Click a day to see only that day."
+msgstr "Tmavší dny znamenají víc psaní. Kliknutím na den se zobrazí jen ten den."

@@ -2,7 +2,7 @@ msgid "Language"
 msgstr "Jazyk"
 
 msgid "Learn how Zen-type works and contact Miroslav Bendík, who operates this free typing trainer."
-msgstr "Zjisti, jak Zen-type funguje, a spoj se s Miroslavem Bendíkem, který tento bezplatný trenažér psaní provozuje."
+msgstr "Zjistěte, jak Zen-type funguje, a spojte se s Miroslavem Bendíkem, který tento bezplatný trenažér psaní provozuje."
 
 msgid "About and contact"
 msgstr "O projektu a kontakt"
@@ -29,19 +29,19 @@ msgid "About Zen-type"
 msgstr "O projektu Zen-type"
 
 msgid "Zen-type is a free typing trainer. Pick a book from the library or import your own EPUB and type it one chapter at a time."
-msgstr "Zen-type je bezplatný trenažér psaní na klávesnici. Vyber si knihu z knihovny nebo importuj vlastní EPUB a přepisuj ho kapitolu po kapitole."
+msgstr "Zen-type je bezplatný trenažér psaní na klávesnici. Vyberte si knihu z knihovny nebo importujte vlastní EPUB a přepisujte ho kapitolu po kapitole."
 
 msgid "Who runs Zen-type?"
 msgstr "Kdo Zen-type provozuje?"
 
 msgid "Miroslav Bendík operates Zen-type. You can find him on <a href=\"https://github.com/mireq/\" rel=\"me\">GitHub</a> and <a href=\"https://www.linkedin.com/in/miroslavbendik/\" rel=\"me\">LinkedIn</a>."
-msgstr "Zen-type provozuje Miroslav Bendík. Najdeš ho na <a href=\"https://github.com/mireq/\" rel=\"me\">GitHubu</a> a <a href=\"https://www.linkedin.com/in/miroslavbendik/\" rel=\"me\">LinkedInu</a>."
+msgstr "Zen-type provozuje Miroslav Bendík. Najdete ho na <a href=\"https://github.com/mireq/\" rel=\"me\">GitHubu</a> a <a href=\"https://www.linkedin.com/in/miroslavbendik/\" rel=\"me\">LinkedInu</a>."
 
 msgid "Contact"
 msgstr "Kontakt"
 
 msgid "For questions, feedback or privacy requests, email <a href=\"mailto:miroslav.bendik@gmail.com\">miroslav.bendik@gmail.com</a>. Please keep private books and practice data out of your message."
-msgstr "S dotazy, zpětnou vazbou nebo žádostmi o ochranu soukromí piš na <a href=\"mailto:miroslav.bendik@gmail.com\">miroslav.bendik@gmail.com</a>. Do zprávy prosím nepřikládej soukromé knihy ani data z cvičení."
+msgstr "S dotazy, zpětnou vazbou nebo žádostmi o ochranu soukromí pište na <a href=\"mailto:miroslav.bendik@gmail.com\">miroslav.bendik@gmail.com</a>. Do zprávy prosím nepřikládejte soukromé knihy ani data z cvičení."
 
 msgid "Site information"
 msgstr "Informace o webu"
@@ -53,13 +53,13 @@ msgid "Zen-type turns whole books into calm typing practice. Forgiving by design
 msgstr "Zen-type promění celé knihy v klidný trénink psaní na klávesnici. Shovívavý k chybám, soukromý od základu a funguje i offline."
 
 msgid "Zen-type: type your way through a good book"
-msgstr "Zen-type: propiš se dobrou knihou"
+msgstr "Zen-type: propište se dobrou knihou"
 
 msgid "zen-type.com and its tree logo beside the words “Type your way through a good book.”"
 msgstr "zen-type.com a jeho logo se stromem vedle slov „Type your way through a good book.“"
 
 msgid "Practice typing whole books in your browser. Choose a built-in book or import an EPUB, PDF, TXT or Markdown file."
-msgstr "Trénuj psaní celých knih v prohlížeči. Vyber si vestavěnou knihu nebo importuj soubor EPUB, PDF, TXT či Markdown."
+msgstr "Trénujte psaní celých knih v prohlížeči. Vyberte si vestavěnou knihu nebo importujte soubor EPUB, PDF, TXT či Markdown."
 
 msgid "How it works"
 msgstr "Jak to funguje"
@@ -71,19 +71,19 @@ msgid "Progress"
 msgstr "Pokrok"
 
 msgid "Your data"
-msgstr "Tvoje data"
+msgstr "Vaše data"
 
 msgid "Practice typing by retyping a <em>good book.</em>"
-msgstr "Trénuj psaní přepisováním <em>dobré knihy.</em>"
+msgstr "Trénujte psaní přepisováním <em>dobré knihy.</em>"
 
 msgid "Choose a classic novel or import your own EPUB, PDF, TXT or Markdown file. Type at your own pace, keep going even when you make mistakes, and pick up where you left off. Zen-type tracks your progress and creates practice exercises using words you find difficult. Type to relax or try to beat your personal best."
-msgstr "Vyber si klasický román nebo importuj vlastní soubor EPUB, PDF, TXT či Markdown. Piš vlastním tempem, pokračuj i po chybách a navaž tam, kde jsi skončil. Zen-type sleduje tvůj pokrok a vytváří cvičení ze slov, která ti dělají potíže. Piš pro uvolnění nebo zkus překonat svůj osobní rekord."
+msgstr "Vyberte si klasický román nebo importujte vlastní soubor EPUB, PDF, TXT či Markdown. Pište vlastním tempem, pokračujte i po chybách a navažte tam, kde jste skončili. Zen-type sleduje váš pokrok a vytváří cvičení ze slov, která vám dělají potíže. Pište pro uvolnění nebo zkuste překonat svůj osobní rekord."
 
 msgid "Start typing, it’s free"
-msgstr "Začni psát, je to zdarma"
+msgstr "Začít psát, je to zdarma"
 
 msgid "See how it works"
-msgstr "Podívej se, jak to funguje"
+msgstr "Podívat se, jak to funguje"
 
 msgid "No account required. No install. Works offline once loaded."
 msgstr "Bez účtu. Bez instalace. Po načtení funguje i offline."
@@ -95,43 +95,43 @@ msgid "Demonstration"
 msgstr "Ukázka"
 
 msgid "Your place is saved as you type"
-msgstr "Tvoje místo se ukládá průběžně"
+msgstr "Vaše místo se ukládá průběžně"
 
 msgid "An animated demonstration of typing the opening line of Pride and Prejudice. Typed letters turn to full ink, and a slip gets a soft wavy underline while the cursor keeps going. Your place is saved as you type."
-msgstr "Animovaná ukázka psaní úvodní věty knihy Pride and Prejudice. Napsaná písmena ztmavnou do plné barvy, překlep dostane jemné vlnité podtržení a kurzor pokračuje dál. Tvoje místo se ukládá průběžně."
+msgstr "Animovaná ukázka psaní úvodní věty knihy Pride and Prejudice. Napsaná písmena ztmavnou do plné barvy, překlep dostane jemné vlnité podtržení a kurzor pokračuje dál. Vaše místo se ukládá průběžně."
 
 msgid "Pause animation"
 msgstr "Pozastavit animaci"
 
 msgid "Select a book and <em>start your training.</em>"
-msgstr "Vyber knihu a <em>začni trénovat.</em>"
+msgstr "Vyberte knihu a <em>začněte trénovat.</em>"
 
 msgid "The text appears on screen, and you start typing. Read at a leisurely pace or challenge yourself to type faster."
-msgstr "Text se objeví na obrazovce a ty začneš psát. Čti v klidu, nebo se vyzvi k rychlejšímu psaní."
+msgstr "Text se objeví na obrazovce a vy začnete psát. Čtěte v klidu, nebo se vyzvěte k rychlejšímu psaní."
 
 msgid "Choose a book"
-msgstr "Vyber knihu"
+msgstr "Vybrat knihu"
 
 msgid "Choose from the preloaded classics or import your own book. You control where your books are stored. We don’t track you."
-msgstr "Vyber si z přednahraných klasik nebo importuj vlastní knihu. Ty rozhoduješ, kde jsou tvoje knihy uložené. Nesledujeme tě."
+msgstr "Vyberte si z přednahraných klasik nebo importujte vlastní knihu. Vy rozhodujete, kde jsou vaše knihy uložené. Nesledujeme vás."
 
 msgid "Open any chapter"
-msgstr "Otevři libovolnou kapitolu"
+msgstr "Otevřít libovolnou kapitolu"
 
 msgid "Select the chapter where you want to start. Each chapter has its own statistics. You can switch between chapters at any time."
-msgstr "Vyber kapitolu, kterou chceš začít. Každá kapitola má vlastní statistiky. Mezi kapitolami můžeš kdykoli přepínat."
+msgstr "Vyberte kapitolu, kterou chcete začít. Každá kapitola má vlastní statistiky. Mezi kapitolami můžete kdykoli přepínat."
 
 msgid "Just type"
-msgstr "Prostě piš"
+msgstr "Prostě pište"
 
 msgid "The timer starts with your first keystroke and pauses on its own when you stop. Try to beat your own best speed or relax and enjoy typing."
-msgstr "Časomíra se spustí prvním stiskem klávesy a sama se pozastaví, když přestaneš. Zkus překonat svou nejlepší rychlost, nebo se uvolni a užívej si psaní."
+msgstr "Časomíra se spustí prvním stiskem klávesy a sama se pozastaví, když přestanete. Zkuste překonat svou nejlepší rychlost, nebo se uvolněte a užívejte si psaní."
 
 msgid "One typo <em>won’t stop you.</em>"
-msgstr "Jeden překlep <em>tě nezastaví.</em>"
+msgstr "Jeden překlep <em>vás nezastaví.</em>"
 
 msgid "You can type without watching the cursor. If you skip a letter or type an extra one, Zen-type counts it as one mistake and lets you keep typing."
-msgstr "Můžeš psát, aniž bys hlídal kurzor. Když vynecháš písmeno nebo jedno přidáš, Zen-type to počítá jako jednu chybu a nechá tě psát dál."
+msgstr "Můžete psát, aniž byste hlídali kurzor. Když vynecháte písmeno nebo jedno přidáte, Zen-type to počítá jako jednu chybu a nechá vás psát dál."
 
 msgid "Extra letter"
 msgstr "Písmeno navíc"
@@ -155,43 +155,43 @@ msgid "There is no space between “good” and “fortune”."
 msgstr "Mezi „good“ a „fortune“ chybí mezera."
 
 msgid "Lost your place entirely? It finds you again a few words later, and the skipped part is never counted against you."
-msgstr "Úplně ses ztratil? Zen-type tě o pár slov dál znovu najde a přeskočená část se ti nikdy nezapočítá jako chyba."
+msgstr "Úplně jste se ztratili? Zen-type vás o pár slov dál znovu najde a přeskočená část se vám nikdy nezapočítá jako chyba."
 
 msgid "No need to type special characters"
-msgstr "Speciální znaky psát nemusíš"
+msgstr "Speciální znaky psát nemusíte"
 
 msgid "Type what looks closest on your keyboard."
-msgstr "Napiš to, co se na tvé klávesnici nejvíc podobá."
+msgstr "Napište to, co se na vaší klávesnici nejvíc podobá."
 
 msgid "Try <span class=\"kbd\">-</span> for —, <span class=\"kbd\">...</span> for …, or <span class=\"kbd\">ae</span> for æ."
-msgstr "Zkus <span class=\"kbd\">-</span> místo —, <span class=\"kbd\">...</span> místo … nebo <span class=\"kbd\">ae</span> místo æ."
+msgstr "Zkuste <span class=\"kbd\">-</span> místo —, <span class=\"kbd\">...</span> místo … nebo <span class=\"kbd\">ae</span> místo æ."
 
 msgid "Try a hyphen for a long dash, three periods for an ellipsis, or A then E for the AE ligature."
-msgstr "Zkus spojovník místo dlouhé pomlčky, tři tečky místo výpustky nebo A a pak E místo ligatury AE."
+msgstr "Zkuste spojovník místo dlouhé pomlčky, tři tečky místo výpustky nebo A a pak E místo ligatury AE."
 
 msgid "Which accents do you want to type?"
-msgstr "Jakou diakritiku chceš psát?"
+msgstr "Jakou diakritiku chcete psát?"
 
 msgid "Choose all accents, just the ones in your native language, or none at all."
-msgstr "Vyber si veškerou diakritiku, jen tu z tvého rodného jazyka, nebo žádnou."
+msgstr "Vyberte si veškerou diakritiku, jen tu z vašeho rodného jazyka, nebo žádnou."
 
 msgid "Your choice, your rules"
-msgstr "Tvoje volba, tvoje pravidla"
+msgstr "Vaše volba, vaše pravidla"
 
 msgid "Made a mistake? Press <span class=\"kbd\">Backspace</span> to fix it or let it go and keep typing."
-msgstr "Udělal jsi chybu? Stiskni <span class=\"kbd\">Backspace</span> a oprav ji, nebo ji nech být a piš dál."
+msgstr "Udělali jste chybu? Stiskněte <span class=\"kbd\">Backspace</span> a opravte ji, nebo ji nechte být a pište dál."
 
 msgid "Progress and personalized practice"
 msgstr "Pokrok a cvičení na míru"
 
 msgid "Track your progress over time."
-msgstr "Sleduj svůj pokrok v čase."
+msgstr "Sledujte svůj pokrok v čase."
 
 msgid "Zen-type saves your stats even when they’re hidden. You can check them later or see them as you type."
-msgstr "Zen-type ukládá tvoje statistiky, i když jsou skryté. Můžeš si je prohlédnout později, nebo je sledovat už při psaní."
+msgstr "Zen-type ukládá vaše statistiky, i když jsou skryté. Můžete si je prohlédnout později, nebo je sledovat už při psaní."
 
 msgid "You typed 3 pages of Chapter 4."
-msgstr "Napsal jsi 3 strany kapitoly 4."
+msgstr "Napsané 3 strany kapitoly 4."
 
 msgid "How a session ends. No score, no grade."
 msgstr "Takhle končí sezení. Žádné body, žádné známky."
@@ -218,34 +218,34 @@ msgid "E I in"
 msgstr "E I ve slově"
 
 msgid "An illustrative keyboard map: darker keys are slower or more error-prone. Below, the letter combinations that trip you up most, with words from your book."
-msgstr "Ilustrační mapa klávesnice: tmavší klávesy jsou pomalejší nebo chybovější. Pod ní kombinace písmen, o které nejčastěji zakopneš, se slovy z tvé knihy."
+msgstr "Ilustrační mapa klávesnice: tmavší klávesy jsou pomalejší nebo chybovější. Pod ní kombinace písmen, o které nejčastěji zakopnete, se slovy z vaší knihy."
 
 msgid "Every keystroke is measured"
 msgstr "Každý úhoz se měří"
 
 msgid "A keyboard map shows your slow and slippery keys. The trickiest letter pairs and triplets come with a short drill built from sentences in your own book."
-msgstr "Mapa klávesnice ukazuje tvoje pomalé a zrádné klávesy. K nejzáludnějším dvojicím a trojicím písmen dostaneš krátké cvičení z vět tvé vlastní knihy."
+msgstr "Mapa klávesnice ukazuje vaše pomalé a zrádné klávesy. K nejzáludnějším dvojicím a trojicím písmen dostanete krátké cvičení z vět vaší vlastní knihy."
 
 msgid "Typing charts"
 msgstr "Grafy psaní"
 
 msgid "See how fast you typed and where you made mistakes during a session. Choose any date range to see your progress over time."
-msgstr "Podívej se, jak rychle jsi psal a kde jsi během sezení chyboval. Vyber libovolné období a uvidíš svůj pokrok v čase."
+msgstr "Podívejte se, jak rychle jste psali a kde jste během sezení chybovali. Vyberte libovolné období a uvidíte svůj pokrok v čase."
 
 msgid "Every chapter, its own record"
 msgstr "Každá kapitola má vlastní záznam"
 
 msgid "The chapter list shows how far you got, your speed and your accuracy in each one."
-msgstr "Seznam kapitol u každé ukazuje, kam ses dostal, tvoji rychlost a přesnost."
+msgstr "Seznam kapitol u každé ukazuje, kam jste se dostali, vaši rychlost a přesnost."
 
 msgid "Views and settings"
 msgstr "Zobrazení a nastavení"
 
 msgid "Read it, type it, shape it."
-msgstr "Čti, piš, přizpůsob si."
+msgstr "Čtěte, pište, přizpůsobte si."
 
 msgid "Choose how your book looks and how typing feels and sounds. Change the font, text size, spacing, and colors. Turn key sounds on or off."
-msgstr "Urči, jak tvoje kniha vypadá a jak se psaní cítí a zní. Změň písmo, velikost textu, rozestupy a barvy. Zapni nebo vypni zvuky kláves."
+msgstr "Určete, jak vaše kniha vypadá a jak se psaní cítí a zní. Změňte písmo, velikost textu, rozestupy a barvy. Zapněte nebo vypněte zvuky kláves."
 
 msgid "Continuous"
 msgstr "Plynulé"
@@ -269,7 +269,7 @@ msgid "Reader"
 msgstr "Čtení"
 
 msgid "Read a book without typing it."
-msgstr "Čti knihu, aniž bys ji psal."
+msgstr "Čtěte knihu, aniž byste ji psali."
 
 msgid "The same passage appears in light, sepia and dark themes."
 msgstr "Stejná pasáž ve světlém, sépiovém a tmavém motivu."
@@ -284,55 +284,55 @@ msgid "Dark"
 msgstr "Tmavý"
 
 msgid "Change colors"
-msgstr "Změň barvy"
+msgstr "Změnit barvy"
 
 msgid "Choose a preset color scheme or pick your own colors. You can switch between dark, light, and auto modes."
-msgstr "Vyber přednastavené barevné schéma nebo vlastní barvy. Můžeš přepínat mezi tmavým, světlým a automatickým režimem."
+msgstr "Vyberte přednastavené barevné schéma nebo vlastní barvy. Můžete přepínat mezi tmavým, světlým a automatickým režimem."
 
 msgid "Choose your cursor"
-msgstr "Vyber si kurzor"
+msgstr "Vybrat kurzor"
 
 msgid "I-beam, block or underline. Blinking or steady. Gliding smoothly or jumping from letter to letter. Optional <span aria-hidden=\"true\">↵ and ·</span><span class=\"visually-hidden\">return arrow and middle dot</span> marks show every Enter and space."
 msgstr "Svislá čárka, blok nebo podtržítko. Blikající nebo stálý. Plynule klouzající nebo skákající z písmena na písmeno. Volitelné značky <span aria-hidden=\"true\">↵ a ·</span><span class=\"visually-hidden\">šipka Enter a středová tečka</span> ukazují každý Enter a každou mezeru."
 
 msgid "See your progress"
-msgstr "Sleduj svůj pokrok"
+msgstr "Sledovat svůj pokrok"
 
 msgid "Live speed and accuracy, a ghost cursor that keeps a pace, a metronome, soft key sounds, and small praise on words you type faster than usual. All off until you want them."
-msgstr "Rychlost a přesnost živě, kurzor-duch, který udává tempo, metronom, jemné zvuky kláves a malá pochvala za slova, která napíšeš rychleji než obvykle. Vše vypnuté, dokud o to nestojíš."
+msgstr "Rychlost a přesnost živě, kurzor-duch, který udává tempo, metronom, jemné zvuky kláves a malá pochvala za slova, která napíšete rychleji než obvykle. Vše vypnuté, dokud o to nestojíte."
 
 msgid "Your books. Your progress. Your rules."
-msgstr "Tvoje knihy. Tvůj pokrok. Tvoje pravidla."
+msgstr "Vaše knihy. Váš pokrok. Vaše pravidla."
 
 msgid "No account required. No telemetry. Everything stays in your browser by default. If you connect Google Drive, our server stores a session and an encrypted token to keep you signed in. Your browser syncs directly with Drive."
-msgstr "Bez účtu. Bez telemetrie. Ve výchozím stavu zůstává vše v tvém prohlížeči. Když připojíš Google Drive, náš server uloží relaci a šifrovaný token, abys zůstal přihlášený. Tvůj prohlížeč se synchronizuje přímo s Drive."
+msgstr "Bez účtu. Bez telemetrie. Ve výchozím stavu zůstává vše ve vašem prohlížeči. Když připojíte Google Drive, náš server uloží relaci a šifrovaný token, abyste zůstali přihlášení. Váš prohlížeč se synchronizuje přímo s Drive."
 
 msgid "Install it, take it offline"
-msgstr "Nainstaluj si ho a vezmi offline"
+msgstr "Nainstalovat a vzít offline"
 
 msgid "Add Zen-type to your home screen or dock. Once a book is downloaded, it works on a train, a plane or a cabin with no signal."
-msgstr "Přidej si Zen-type na plochu nebo do Docku. Jakmile je kniha stažená, funguje ve vlaku, v letadle i na chatě bez signálu."
+msgstr "Přidejte si Zen-type na plochu nebo do Docku. Jakmile je kniha stažená, funguje ve vlaku, v letadle i na chatě bez signálu."
 
 msgid "Your books stay yours"
-msgstr "Tvoje knihy zůstávají tvoje"
+msgstr "Vaše knihy zůstávají vaše"
 
 msgid "Imported books are prepared right in your browser. They stay on your device unless you turn on book sync."
-msgstr "Importované knihy se připravují přímo v tvém prohlížeči. Zůstávají v tvém zařízení, dokud nezapneš synchronizaci knih."
+msgstr "Importované knihy se připravují přímo ve vašem prohlížeči. Zůstávají ve vašem zařízení, dokud nezapnete synchronizaci knih."
 
 msgid "Back up, move, merge"
-msgstr "Zálohuj, přesuň, slouč"
+msgstr "Zálohovat, přesunout, sloučit"
 
 msgid "Export everything to one file and restore it on another device. Google Drive sync merges your histories and keeps your latest position in each book."
-msgstr "Exportuj vše do jednoho souboru a obnov to na jiném zařízení. Synchronizace přes Google Drive sloučí tvoje historie a zachová poslední pozici v každé knize."
+msgstr "Exportujte vše do jednoho souboru a obnovte to na jiném zařízení. Synchronizace přes Google Drive sloučí vaše historie a zachová poslední pozici v každé knize."
 
 msgid "Typing on a tablet or phone? Pair a Bluetooth keyboard and the page follows you there too."
-msgstr "Píšeš na tabletu nebo telefonu? Spáruj Bluetooth klávesnici a stránka tě následuje i tam."
+msgstr "Píšete na tabletu nebo telefonu? Spárujte Bluetooth klávesnici a stránka vás následuje i tam."
 
 msgid "Your next chapter is waiting."
-msgstr "Tvoje další kapitola čeká."
+msgstr "Vaše další kapitola čeká."
 
 msgid "Open a book, put your hands on the keys, and find out how far one evening takes you."
-msgstr "Otevři knihu, polož ruce na klávesy a zjisti, kam tě dovede jeden večer."
+msgstr "Otevřete knihu, položte ruce na klávesy a zjistěte, kam vás dovede jeden večer."
 
 msgid "About"
 msgstr "O projektu"
@@ -341,7 +341,7 @@ msgid "Miroslav Bendík’s profiles"
 msgstr "Profily Miroslava Bendíka"
 
 msgid "Practice typing with books at your own pace."
-msgstr "Trénuj psaní s knihami vlastním tempem."
+msgstr "Trénujte psaní s knihami vlastním tempem."
 
 msgid "Play animation"
 msgstr "Přehrát animaci"
@@ -351,25 +351,25 @@ msgid "Updated <time datetime=\"%(updated)s\">%(date)s</time>"
 msgstr "Aktualizováno <time datetime=\"%(updated)s\">%(date)s</time>"
 
 msgid "Your books and typing practice stay in this browser by default. If you connect Google Drive, your browser syncs directly with your Drive."
-msgstr "Tvoje knihy a cvičení psaní ve výchozím stavu zůstávají v tomto prohlížeči. Když připojíš Google Drive, tvůj prohlížeč se synchronizuje přímo s tvým Drive."
+msgstr "Vaše knihy a cvičení psaní ve výchozím stavu zůstávají v tomto prohlížeči. Když připojíte Google Drive, váš prohlížeč se synchronizuje přímo s vaším Drive."
 
 msgid "What stays on your device"
-msgstr "Co zůstává ve tvém zařízení"
+msgstr "Co zůstává ve vašem zařízení"
 
 msgid "Zen-type uses browser storage for imported books and covers, reading positions, practice sessions, statistics and settings. Practice history includes the keys you press during exercises, their timing and mistakes. It can reveal what you typed."
-msgstr "Zen-type používá úložiště prohlížeče pro importované knihy a obálky, pozice čtení, cvičební sezení, statistiky a nastavení. Historie cvičení obsahuje klávesy, které během cvičení stiskneš, jejich časování a chyby. Dá se z ní zjistit, co jsi napsal."
+msgstr "Zen-type používá úložiště prohlížeče pro importované knihy a obálky, pozice čtení, cvičební sezení, statistiky a nastavení. Historie cvičení obsahuje klávesy, které během cvičení stisknete, jejich časování a chyby. Dá se z ní zjistit, co jste napsali."
 
 msgid "We use this history to resume chapters and calculate your results. Zen-type doesn’t track typing outside its exercises or use advertising or analytics cookies."
-msgstr "Tuto historii používáme k pokračování v kapitolách a k výpočtu tvých výsledků. Zen-type nesleduje psaní mimo svá cvičení a nepoužívá reklamní ani analytické cookies."
+msgstr "Tuto historii používáme k pokračování v kapitolách a k výpočtu vašich výsledků. Zen-type nesleduje psaní mimo svá cvičení a nepoužívá reklamní ani analytické cookies."
 
 msgid "What Google Drive syncs"
 msgstr "Co synchronizuje Google Drive"
 
 msgid "When you choose <strong>Log in with Google</strong>, Zen-type requests access to its own hidden application data folder in Drive. It reads, creates and updates sync files there. This permission doesn’t give Zen-type access to unrelated Drive files."
-msgstr "Když zvolíš <strong>Přihlásit se přes Google</strong>, Zen-type požádá o přístup ke své vlastní skryté složce aplikačních dat v Drive. Tam čte, vytváří a aktualizuje synchronizační soubory. Toto oprávnění nedává Zen-type přístup k ostatním souborům v Drive."
+msgstr "Když zvolíte <strong>Přihlásit se přes Google</strong>, Zen-type požádá o přístup ke své vlastní skryté složce aplikačních dat v Drive. Tam čte, vytváří a aktualizuje synchronizační soubory. Toto oprávnění nedává Zen-type přístup k ostatním souborům v Drive."
 
 msgid "Your browser reads your Google display name and email address to show the connected account. It remembers the account and sync choice locally. A random identifier distinguishes this browser’s sync files from other devices’ files."
-msgstr "Tvůj prohlížeč načte tvé zobrazované jméno Google a e-mailovou adresu, aby ukázal připojený účet. Účet a volbu synchronizace si pamatuje lokálně. Náhodný identifikátor odlišuje synchronizační soubory tohoto prohlížeče od souborů jiných zařízení."
+msgstr "Váš prohlížeč načte vaše zobrazované jméno Google a e-mailovou adresu, aby ukázal připojený účet. Účet a volbu synchronizace si pamatuje lokálně. Náhodný identifikátor odlišuje synchronizační soubory tohoto prohlížeče od souborů jiných zařízení."
 
 msgid "<strong>Progress</strong> syncs chapter positions, practice history including keystrokes, statistics and settings. <strong>Progress + books</strong> also syncs imported books and covers. Switching back to Progress leaves existing copies in Drive."
 msgstr "<strong>Pokrok</strong> synchronizuje pozice v kapitolách, historii cvičení včetně úhozů, statistiky a nastavení. <strong>Pokrok + knihy</strong> navíc synchronizuje importované knihy a obálky. Po přepnutí zpět na Pokrok zůstanou existující kopie v Drive."
@@ -378,7 +378,7 @@ msgid "How sign-in works"
 msgstr "Jak funguje přihlášení"
 
 msgid "Google handles your password. Our server exchanges a temporary code for Google access and refresh tokens. It stores those tokens encrypted alongside a hash of the session identifier and expiry times. Your browser holds the active access token in memory."
-msgstr "Tvé heslo spravuje Google. Náš server vymění dočasný kód za přístupový a obnovovací token Google. Tyto tokeny ukládá šifrované spolu s hashem identifikátoru relace a časy vypršení. Tvůj prohlížeč drží aktivní přístupový token v paměti."
+msgstr "Vaše heslo spravuje Google. Náš server vymění dočasný kód za přístupový a obnovovací token Google. Tyto tokeny ukládá šifrované spolu s hashem identifikátoru relace a časy vypršení. Váš prohlížeč drží aktivní přístupový token v paměti."
 
 msgid "A secure sign-in cookie lasts up to ten minutes. A separate secure session cookie expires six months after sign-in or the last successful token renewal. We use these cookies only for sign-in and sync. Logging out deletes the current server session. Expired sessions stop working immediately and are scheduled for daily deletion."
 msgstr "Zabezpečená přihlašovací cookie platí nejvýše deset minut. Samostatná zabezpečená cookie relace vyprší šest měsíců po přihlášení nebo po poslední úspěšné obnově tokenu. Tyto cookies používáme jen pro přihlášení a synchronizaci. Odhlášení smaže aktuální relaci na serveru. Vypršené relace okamžitě přestanou fungovat a jsou naplánované k dennímu mazání."
@@ -387,97 +387,97 @@ msgid "Who receives data"
 msgstr "Kdo dostává data"
 
 msgid "Google processes sign-in and stores your sync files under its <a href=\"https://policies.google.com/privacy\">privacy policy</a>. Our server handles authorisation. It doesn’t receive your synced practice files or imported books."
-msgstr "Google zpracovává přihlášení a ukládá tvé synchronizační soubory podle svých <a href=\"https://policies.google.com/privacy\">zásad ochrany soukromí</a>. Náš server zajišťuje autorizaci. Nedostává tvé synchronizované soubory s cvičeními ani importované knihy."
+msgstr "Google zpracovává přihlášení a ukládá vaše synchronizační soubory podle svých <a href=\"https://policies.google.com/privacy\">zásad ochrany soukromí</a>. Náš server zajišťuje autorizaci. Nedostává vaše synchronizované soubory s cvičeními ani importované knihy."
 
 msgid "Our hosting provider processes requests to deliver and protect the site. These requests include your IP address, requested path, time and browser information. This can include the title of a built-in book in its download path."
-msgstr "Náš poskytovatel hostingu zpracovává požadavky, aby mohl web doručovat a chránit. Tyto požadavky obsahují tvou IP adresu, požadovanou cestu, čas a informace o prohlížeči. Může mezi ně patřit i název vestavěné knihy v cestě k jejímu stažení."
+msgstr "Náš poskytovatel hostingu zpracovává požadavky, aby mohl web doručovat a chránit. Tyto požadavky obsahují vaši IP adresu, požadovanou cestu, čas a informace o prohlížeči. Může mezi ně patřit i název vestavěné knihy v cestě k jejímu stažení."
 
 msgid "We don’t sell Google data, use it for advertising or train AI models with it. We share it only as needed to provide the sync you request, protect the service or comply with law. Our use and transfer of Google data follow the <a href=\"https://developers.google.com/terms/api-services-user-data-policy\">Google API Services User Data Policy</a>, including its Limited Use requirements."
-msgstr "Data Google neprodáváme, nepoužíváme je k reklamě a netrénujeme na nich modely umělé inteligence. Sdílíme je jen v rozsahu nutném k poskytnutí synchronizace, o kterou žádáš, k ochraně služby nebo k dodržení zákona. Naše používání a předávání dat Google se řídí dokumentem <a href=\"https://developers.google.com/terms/api-services-user-data-policy\">Google API Services User Data Policy</a>, včetně jeho požadavků na omezené použití (Limited Use)."
+msgstr "Data Google neprodáváme, nepoužíváme je k reklamě a netrénujeme na nich modely umělé inteligence. Sdílíme je jen v rozsahu nutném k poskytnutí synchronizace, o kterou žádáte, k ochraně služby nebo k dodržení zákona. Naše používání a předávání dat Google se řídí dokumentem <a href=\"https://developers.google.com/terms/api-services-user-data-policy\">Google API Services User Data Policy</a>, včetně jeho požadavků na omezené použití (Limited Use)."
 
 msgid "How to stop sync and delete data"
 msgstr "Jak zastavit synchronizaci a smazat data"
 
 msgid "<strong>First, log out on each device.</strong> In the app, select your account and choose <strong>Log out</strong>. To revoke Google access, remove Zen-type from your <a href=\"https://myaccount.google.com/connections\">Google Account connections</a>. Revoking permission alone doesn’t erase saved copies."
-msgstr "<strong>Nejdřív se odhlas na každém zařízení.</strong> V aplikaci vyber svůj účet a zvol <strong>Odhlásit se</strong>. Pokud chceš odvolat přístup Google, odeber Zen-type ze svých <a href=\"https://myaccount.google.com/connections\">propojení v účtu Google</a>. Samotné odvolání oprávnění uložené kopie nesmaže."
+msgstr "<strong>Nejdřív se odhlaste na každém zařízení.</strong> V aplikaci vyberte svůj účet a zvolte <strong>Odhlásit se</strong>. Pokud chcete odvolat přístup Google, odeberte Zen-type ze svých <a href=\"https://myaccount.google.com/connections\">propojení v účtu Google</a>. Samotné odvolání oprávnění uložené kopie nesmaže."
 
 msgid "<strong>In Drive,</strong> open Settings on a computer, select Manage apps, find Zen-type and choose Options, then Delete hidden app data. A device still syncing can upload its local copy again."
-msgstr "<strong>V Drive</strong> otevři na počítači Nastavení, vyber „Spravovat aplikace“, najdi Zen-type, zvol „Možnosti“ a pak „Smazat skrytá data aplikace“. Zařízení, které ještě synchronizuje, může svou lokální kopii nahrát znovu."
+msgstr "<strong>V Drive</strong> otevřete na počítači Nastavení, vyberte „Spravovat aplikace“, najděte Zen-type, zvolte „Možnosti“ a pak „Smazat skrytá data aplikace“. Zařízení, které ještě synchronizuje, může svou lokální kopii nahrát znovu."
 
 msgid "<strong>On each device,</strong> use <strong>Export backup</strong> in the library if you want a copy. Then clear site data for zen-type.com in each browser profile. Delete exported backups separately. Local data and Drive copies can remain until you remove them."
-msgstr "<strong>Na každém zařízení</strong> použij v knihovně <strong>Exportovat zálohu</strong>, pokud chceš kopii. Potom v každém profilu prohlížeče vymaž data webu zen-type.com. Exportované zálohy smaž zvlášť. Lokální data a kopie v Drive mohou zůstat, dokud je neodstraníš."
+msgstr "<strong>Na každém zařízení</strong> použijte v knihovně <strong>Exportovat zálohu</strong>, pokud chcete kopii. Potom v každém profilu prohlížeče vymažte data webu zen-type.com. Exportované zálohy smažte zvlášť. Lokální data a kopie v Drive mohou zůstat, dokud je neodstraníte."
 
 msgid "Your choices and rights"
-msgstr "Tvoje volby a práva"
+msgstr "Vaše volby a práva"
 
 #, python-format
 msgid "We process requests to deliver the service under our <a href=\"%(terms_url)s\">terms of service</a>. We rely on your consent for optional Google sync. You can withdraw consent at any time without affecting earlier lawful processing. We also have a legitimate interest in protecting the service against abuse."
-msgstr "Požadavky nutné k poskytování služby zpracováváme podle našich <a href=\"%(terms_url)s\">podmínek používání</a>. U volitelné synchronizace s Google se opíráme o tvůj souhlas. Souhlas můžeš kdykoli odvolat, aniž by to ovlivnilo zákonnost dřívějšího zpracování. Máme také oprávněný zájem chránit službu před zneužitím."
+msgstr "Požadavky nutné k poskytování služby zpracováváme podle našich <a href=\"%(terms_url)s\">podmínek používání</a>. U volitelné synchronizace s Google se opíráme o váš souhlas. Souhlas můžete kdykoli odvolat, aniž by to ovlivnilo zákonnost dřívějšího zpracování. Máme také oprávněný zájem chránit službu před zneužitím."
 
 msgid "Depending on where you live, you may ask for access, correction, deletion, restriction or a portable copy of your data. You may also object to processing or complain to your local data protection authority."
-msgstr "Podle toho, kde žiješ, můžeš požádat o přístup ke svým údajům, jejich opravu, výmaz, omezení zpracování nebo přenosnou kopii. Můžeš také vznést námitku proti zpracování nebo podat stížnost u místního úřadu pro ochranu osobních údajů."
+msgstr "Podle toho, kde žijete, můžete požádat o přístup ke svým údajům, jejich opravu, výmaz, omezení zpracování nebo přenosnou kopii. Můžete také vznést námitku proti zpracování nebo podat stížnost u místního úřadu pro ochranu osobních údajů."
 
 msgid "Contact and updates"
 msgstr "Kontakt a změny"
 
 msgid "Miroslav Bendík operates Zen-type and controls the personal data processed by the service. Send privacy requests to <a href=\"mailto:miroslav.bendik@gmail.com\">miroslav.bendik@gmail.com</a>. Never send passwords, tokens or private books."
-msgstr "Zen-type provozuje Miroslav Bendík, který je správcem osobních údajů zpracovávaných službou. Žádosti týkající se soukromí posílej na <a href=\"mailto:miroslav.bendik@gmail.com\">miroslav.bendik@gmail.com</a>. Nikdy neposílej hesla, tokeny ani soukromé knihy."
+msgstr "Zen-type provozuje Miroslav Bendík, který je správcem osobních údajů zpracovávaných službou. Žádosti týkající se soukromí posílejte na <a href=\"mailto:miroslav.bendik@gmail.com\">miroslav.bendik@gmail.com</a>. Nikdy neposílejte hesla, tokeny ani soukromé knihy."
 
 msgid "We’ll post updates here and ask for fresh consent before using Google data for a new purpose."
-msgstr "Změny zveřejníme zde a před použitím dat Google k novému účelu tě znovu požádáme o souhlas."
+msgstr "Změny zveřejníme zde a před použitím dat Google k novému účelu vás znovu požádáme o souhlas."
 
 msgid "Legal"
 msgstr "Právní informace"
 
 msgid "Zen-type lets you practise typing with books. You can start without an account and choose whether to sync across devices."
-msgstr "Zen-type ti umožní trénovat psaní na knihách. Můžeš začít bez účtu a sám se rozhodnout, zda budeš synchronizovat mezi zařízeními."
+msgstr "Zen-type vám umožní trénovat psaní na knihách. Můžete začít bez účtu a sami se rozhodnout, zda budete synchronizovat mezi zařízeními."
 
 msgid "Using Zen-type"
 msgstr "Používání Zen-type"
 
 #, python-format
 msgid "These terms cover your use of zen-type.com, operated by Miroslav Bendík. By using Zen-type, you agree to these terms. If you don’t agree, please stop using the site. Read the <a href=\"%(privacy_url)s\">privacy policy</a> for details about your data."
-msgstr "Tyto podmínky upravují tvé používání webu zen-type.com, který provozuje Miroslav Bendík. Používáním Zen-type s těmito podmínkami souhlasíš. Pokud nesouhlasíš, web prosím přestaň používat. Podrobnosti o tvých datech najdeš v <a href=\"%(privacy_url)s\">zásadách ochrany osobních údajů</a>."
+msgstr "Tyto podmínky upravují vaše používání webu zen-type.com, který provozuje Miroslav Bendík. Používáním Zen-type s těmito podmínkami souhlasíte. Pokud nesouhlasíte, web prosím přestaňte používat. Podrobnosti o vašich datech najdete v <a href=\"%(privacy_url)s\">zásadách ochrany osobních údajů</a>."
 
 msgid "Books and your rights"
-msgstr "Knihy a tvoje práva"
+msgstr "Knihy a vaše práva"
 
 msgid "Use books you have permission to read, copy and, if you enable book sync, store in Google Drive. Copyright rules differ by country. Check the rules where you live before using a book."
-msgstr "Používej knihy, které smíš číst, kopírovat a – pokud zapneš synchronizaci knih – ukládat do Google Drive. Autorské právo se v jednotlivých zemích liší. Než knihu použiješ, ověř si pravidla v místě, kde žiješ."
+msgstr "Používejte knihy, které smíte číst, kopírovat a – pokud zapnete synchronizaci knih – ukládat do Google Drive. Autorské právo se v jednotlivých zemích liší. Než knihu použijete, ověřte si pravidla v místě, kde žijete."
 
 msgid "You keep your rights to your material. Importing a book gives Zen-type no right to publish or sell it. Any licence or attribution that comes with a book still applies."
-msgstr "Práva ke svému materiálu si ponecháváš. Importem knihy nezískává Zen-type žádné právo ji zveřejnit ani prodat. Licence nebo uvedení autorství, které ke knize patří, nadále platí."
+msgstr "Práva ke svému materiálu si ponecháváte. Importem knihy nezískává Zen-type žádné právo ji zveřejnit ani prodat. Licence nebo uvedení autorství, které ke knize patří, nadále platí."
 
 msgid "Your progress and backups"
-msgstr "Tvůj pokrok a zálohy"
+msgstr "Váš pokrok a zálohy"
 
 msgid "Zen-type saves practice on this device. Clearing site data, changing browser profiles or losing a device can erase your work. Use <strong>Export backup</strong> in the library to keep a separate copy. Restoring a backup replaces the local library, progress, statistics and settings."
-msgstr "Zen-type ukládá cvičení v tomto zařízení. Vymazání dat webu, změna profilu prohlížeče nebo ztráta zařízení může tvou práci smazat. V knihovně použij <strong>Exportovat zálohu</strong> a uchovej si samostatnou kopii. Obnovení zálohy nahradí lokální knihovnu, pokrok, statistiky a nastavení."
+msgstr "Zen-type ukládá cvičení v tomto zařízení. Vymazání dat webu, změna profilu prohlížeče nebo ztráta zařízení může vaši práci smazat. V knihovně použijte <strong>Exportovat zálohu</strong> a uchovejte si samostatnou kopii. Obnovení zálohy nahradí lokální knihovnu, pokrok, statistiky a nastavení."
 
 msgid "Optional Google Drive sync"
 msgstr "Volitelná synchronizace s Google Drive"
 
 msgid "Only connect an account you’re authorised to use. Sync merges practice history across devices and can update your settings. Choose the account carefully, especially on a shared device. Logging out leaves local data on that device."
-msgstr "Připojuj jen účet, který smíš používat. Synchronizace slučuje historii cvičení mezi zařízeními a může změnit tvá nastavení. Účet vybírej pečlivě, zvlášť na sdíleném zařízení. Po odhlášení zůstanou lokální data na daném zařízení."
+msgstr "Připojujte jen účet, který smíte používat. Synchronizace slučuje historii cvičení mezi zařízeními a může změnit vaše nastavení. Účet vybírejte pečlivě, zvlášť na sdíleném zařízení. Po odhlášení zůstanou lokální data na daném zařízení."
 
 msgid "Google provides Drive under its <a href=\"https://policies.google.com/terms\">own terms</a>. Changes to your permissions, storage limits or Google’s services can interrupt sync. Keep a separate backup of anything you need."
-msgstr "Google poskytuje Drive podle svých <a href=\"https://policies.google.com/terms\">vlastních podmínek</a>. Změny tvých oprávnění, limitů úložiště nebo služeb Google mohou synchronizaci přerušit. Od všeho, co potřebuješ, si uchovávej samostatnou zálohu."
+msgstr "Google poskytuje Drive podle svých <a href=\"https://policies.google.com/terms\">vlastních podmínek</a>. Změny vašich oprávnění, limitů úložiště nebo služeb Google mohou synchronizaci přerušit. Od všeho, co potřebujete, si uchovávejte samostatnou zálohu."
 
 msgid "Fair use"
 msgstr "Férové používání"
 
 msgid "Don’t try to access someone else’s data, bypass access controls or disrupt the service. We may restrict access when necessary to stop abuse, protect users or comply with the law."
-msgstr "Nepokoušej se přistupovat k cizím datům, obcházet řízení přístupu ani narušovat službu. Pokud je to nutné k zastavení zneužití, ochraně uživatelů nebo dodržení zákona, můžeme přístup omezit."
+msgstr "Nepokoušejte se přistupovat k cizím datům, obcházet řízení přístupu ani narušovat službu. Pokud je to nutné k zastavení zneužití, ochraně uživatelů nebo dodržení zákona, můžeme přístup omezit."
 
 msgid "Availability and changes"
 msgstr "Dostupnost a změny"
 
 msgid "We may update Zen-type or interrupt it for maintenance. We can’t guarantee uninterrupted access, error-free statistics or recovery of lost data. Nothing here limits rights or remedies you have under applicable law."
-msgstr "Zen-type můžeme aktualizovat nebo kvůli údržbě přerušit. Nemůžeme zaručit nepřerušený přístup, bezchybné statistiky ani obnovu ztracených dat. Nic z toho neomezuje práva ani prostředky nápravy, které ti dává platné právo."
+msgstr "Zen-type můžeme aktualizovat nebo kvůli údržbě přerušit. Nemůžeme zaručit nepřerušený přístup, bezchybné statistiky ani obnovu ztracených dat. Nic z toho neomezuje práva ani prostředky nápravy, které vám dává platné právo."
 
 msgid "We’ll post revised terms here with an updated date and give advance notice on the site of material changes. You can stop using Zen-type at any time."
-msgstr "Upravené podmínky zveřejníme zde s novým datem a o podstatných změnách předem informujeme na webu. Zen-type můžeš kdykoli přestat používat."
+msgstr "Upravené podmínky zveřejníme zde s novým datem a o podstatných změnách předem informujeme na webu. Zen-type můžete kdykoli přestat používat."
 
 msgid "For questions or copyright concerns, email <a href=\"mailto:miroslav.bendik@gmail.com\">Miroslav Bendík</a>. Please identify the book or page involved without sending private practice data."
-msgstr "S dotazy nebo záležitostmi autorských práv napiš e-mail <a href=\"mailto:miroslav.bendik@gmail.com\">Miroslavu Bendíkovi</a>. Uveď prosím dotčenou knihu nebo stránku a neposílej soukromá data z cvičení."
+msgstr "S dotazy nebo záležitostmi autorských práv napište e-mail <a href=\"mailto:miroslav.bendik@gmail.com\">Miroslavu Bendíkovi</a>. Uveďte prosím dotčenou knihu nebo stránku a neposílejte soukromá data z cvičení."
 
