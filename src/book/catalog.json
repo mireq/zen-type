@@ -94,5 +94,11 @@
 		"title": "Black Beauty",
 		"author": "Anna Sewell",
 		"language": "en"
+	},
+	{
+		"id": "charles-dickens-bleak-house",
+		"title": "Bleak House",
+		"author": "Charles Dickens",
+		"language": "en"
 	}
 ]
