@@ -2138,3 +2138,15 @@ msgstr "Les données de cet appareil sont conservées. Cet appareil sera ensuite
 #: src/ui/GoogleSync.svelte
 msgid "Delete Drive data?"
 msgstr "Supprimer les données Drive ?"
+
+#: src/ui/GoogleSync.svelte
+msgid "Preparing your Google Drive data…"
+msgstr "Préparation de vos données Google Drive…"
+
+#: src/ui/GoogleSync.svelte
+msgid "Downloaded your Google Drive data."
+msgstr "Vos données Google Drive ont été téléchargées."
+
+#: src/ui/GoogleSync.svelte
+msgid "Download Drive data"
+msgstr "Télécharger les données Drive"

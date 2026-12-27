@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount, untrack } from 'svelte';
-	import { databaseEvents, type ProgressRecord } from '../store/storage.ts';
+	import { databaseEvents, localDay, type ProgressRecord } from '../store/storage.ts';
 	import { SETTINGS_UPDATED_KEY } from '../settings/settings.ts';
 	import { AuthorizationExpired, Drive } from './drive.ts';
 	import { logout, renewAccess } from './driveSession.ts';
@@ -98,6 +98,33 @@
 		}
 		finally {
 			if (current === generation) busy = false;
+		}
+	}
+
+	async function downloadTakeout() {
+		const current = generation;
+		busy = true;
+		failed = false;
+		status = 'Preparing your Google Drive data…';
+		try {
+			if (!drive || Date.now() + RENEW_AHEAD_MS >= expiresAt) await renew(current, false);
+			if (current !== generation || !drive) return;
+			const link = document.createElement('a');
+			link.href = URL.createObjectURL(await drive.takeout());
+			link.download = `takeout-${localDay(Date.now())}.zen-type.zip`;
+			link.click();
+			setTimeout(() => URL.revokeObjectURL(link.href));
+			status = 'Downloaded your Google Drive data.';
+		}
+		catch (error) {
+			report(error);
+		}
+		finally {
+			if (current === generation) {
+				busy = false;
+				// A sync that arrived during the download waited for it.
+				if (resync) void sync();
+			}
 		}
 	}
 
@@ -330,6 +357,7 @@
 		<button class="button button--ghost" onclick={() => dialog.close()}>Continue offline</button>
 	{/if}
 	{#if active}
+		<button class="button button--small button--ghost takeout" disabled={busy} onclick={downloadTakeout}>Download Drive data</button>
 		<button class="button button--small button--ghost delete" disabled={busy} aria-haspopup="dialog" onclick={() => { deletion.returnValue = 'cancel'; deletion.showModal(); }}>Delete Drive data</button>
 	{/if}
 </dialog>
@@ -363,6 +391,7 @@
 	.status:empty { display: none; }
 	.failed { color: var(--color-accent); }
 	.button:not(.button--ghost) { --color-primary: var(--color-cta); --color-primary-strong: var(--color-cta-strong); }
+	.takeout { align-self: center; }
 	.delete { align-self: center; color: var(--color-accent); }
 	.button.danger { --color-primary: var(--color-accent); --color-primary-strong: var(--color-accent); }
 	.notice { text-align: start; }

@@ -105,7 +105,7 @@ Record every keystroke and every committed alignment op cheaply and durably, kee
     - [x] Deploy: switch the OAuth audience to production, complete applicable brand verification and test sign-in outside the test group.
 - [x] S6.11 Migrate Drive data with older schema versions instead of rejecting it. Decision (user, 2026-12-25): the user can always upgrade the data schema, automatically, with no manual step. Unchecked: live sync with the user's real Drive data. — [diary](../diary/2026-12-25_drive_migrations.md)
 - [x] S6.12 Let the user delete all their data from Google Drive. Decision: confirm in an alert dialog, then log this device out so it does not upload again. — [diary](../diary/2026-12-25_drive_migrations.md)
-- [ ] S6.13 Let the user download a takeout archive with all their Drive data. Decision (user, 2026-12-25): the archive holds the raw Drive files as stored, not the backup format.
+- [x] S6.13 Let the user download a takeout archive with all their Drive data. Decision (user, 2026-12-25): the archive holds the raw Drive files as stored, not the backup format. Unchecked: real Google Drive download. — [diary](../diary/2026-12-26_drive_takeout.md)
 
 ## S7. Book versioning
 - [x] S7.1 Every session, raw chunk and progress record stores bookId + contentHash (needs B1.3). — [diary](../diary/2026-12-22_book_versioning.md)

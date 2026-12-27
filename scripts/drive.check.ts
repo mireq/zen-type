@@ -5,6 +5,7 @@ import { buffer } from 'node:stream/consumers';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { unzipSync } from 'fflate';
 import { chromium, type Page } from 'playwright-core';
 import { createServer } from 'vite';
 import { decodeBackup } from '../src/store/backup.ts';
@@ -282,6 +283,10 @@ try {
 		}
 		// Other connected devices would upload again during the deletion check.
 		await Promise.all([second.close(), third.close()]);
+		const [takeout] = await Promise.all([first.waitForEvent('download'), first.getByRole('button', { name: 'Download Drive data' }).click()]);
+		const archive = unzipSync(new Uint8Array(await buffer(await takeout.createReadStream())));
+		assert.deepEqual(Object.keys(archive).sort(), Array.from(files.values(), file => file.name).sort());
+		for (const file of files.values()) assert.ok(Buffer.from(archive[file.name]!).equals(file.data), 'Takeout holds ' + file.name + ' as stored');
 		await first.getByRole('button', { name: 'Delete Drive data' }).click();
 		await first.getByRole('alertdialog').getByRole('button', { name: 'Cancel' }).click();
 		assert.ok(files.size > 0, 'Cancel kept the Drive files');
@@ -371,7 +376,7 @@ try {
 			await receivingBrowser.close();
 			await sendingBrowser.close();
 		}
-		console.log('Cross-browser typing and close, offline practice, sync, settings, book opt-in, restart, refresh, reconnect, account change, logout, expiry and Drive data deletion passed.');
+		console.log('Cross-browser typing and close, offline practice, sync, settings, book opt-in, restart, refresh, reconnect, account change, logout, expiry, Drive takeout and Drive data deletion passed.');
 	}
 	finally {
 		await browser.close();

@@ -2141,3 +2141,15 @@ msgstr "Dáta v tomto zariadení zostanú. Toto zariadenie sa potom odhlási. Na
 #: src/ui/GoogleSync.svelte
 msgid "Delete Drive data?"
 msgstr "Zmazať dáta na Drive?"
+
+#: src/ui/GoogleSync.svelte
+msgid "Preparing your Google Drive data…"
+msgstr "Pripravujem tvoje dáta z Google Drive…"
+
+#: src/ui/GoogleSync.svelte
+msgid "Downloaded your Google Drive data."
+msgstr "Tvoje dáta z Google Drive sú stiahnuté."
+
+#: src/ui/GoogleSync.svelte
+msgid "Download Drive data"
+msgstr "Stiahnuť dáta z Drive"

@@ -2135,3 +2135,15 @@ msgstr "Data on this device stays. This device logs out afterwards. Log out on o
 #: src/ui/GoogleSync.svelte
 msgid "Delete Drive data?"
 msgstr "Delete Drive data?"
+
+#: src/ui/GoogleSync.svelte
+msgid "Preparing your Google Drive data…"
+msgstr "Preparing your Google Drive data…"
+
+#: src/ui/GoogleSync.svelte
+msgid "Downloaded your Google Drive data."
+msgstr "Downloaded your Google Drive data."
+
+#: src/ui/GoogleSync.svelte
+msgid "Download Drive data"
+msgstr "Download Drive data"

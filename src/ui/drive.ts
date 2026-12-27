@@ -3,7 +3,7 @@ import { bookHtml, parseBook, type CleanBook } from '../book/html.ts';
 import { loadSettings, parseSettings, serializeSettings, SETTINGS_STORAGE_KEY, SETTINGS_UPDATED_KEY } from '../settings/settings.ts';
 import { BACKUP_FORMAT, BACKUP_FORMAT_VERSION, decodeBackup, toJsonValue } from '../store/backup.ts';
 import { DB_VERSION, LAST_CHAPTER_PREFIX, mergeSnapshot, needsSyncRebuild, rebuildAggregates, syncSnapshot, upgradeSnapshot, type ProgressRecord } from '../store/storage.ts';
-import { gzipSync } from 'fflate';
+import { gzipSync, zipSync } from 'fflate';
 
 const GOOGLE_API = 'https://www.googleapis.com';
 const DRIVE = GOOGLE_API + '/drive/v3';
@@ -73,6 +73,18 @@ export class Drive {
 		this.versions.clear();
 		this.positionFile = undefined;
 		this.historyFile = undefined;
+	}
+
+	/** Zips every file of this app in the user's Drive, from all installations, as stored (S6.13). */
+	async takeout(): Promise<Blob> {
+		const entries: Record<string, Uint8Array> = {};
+		for (const file of await this.list()) {
+			const response = await this.request(DRIVE + '/files/' + encodeURIComponent(file.id) + '?alt=media');
+			// Drive allows equal names; the id keeps every file.
+			entries[entries[file.name] ? file.name + '-' + file.id : file.name] = new Uint8Array(await response.arrayBuffer());
+		}
+		// shortcut: whole archive in memory, stream with fflate Zip if Drive data outgrows browser memory.
+		return new Blob([new Uint8Array(zipSync(entries, { level: 0 }))], { type: 'application/zip' });
 	}
 
 	// A closing tab cannot wait for IndexedDB, a file listing and a resumable upload.
