@@ -946,10 +946,8 @@ msgstr "Tmavší klávesy jsou pomalejší."
 msgid "Darker keys slipped more often."
 msgstr "Na tmavších klávesách bylo víc chyb."
 
-#. 0: keyShade === 'speed' ? 'Darker keys are slower.' \\: 'Darker keys slipped more often.'
-#: src/ui/StatsPage.svelte
-msgid "{0} Keys with fewer than 20 presses stay plain."
-msgstr "{0} Klávesy s méně než 20 stisky zůstávají bez barvy."
+#~ msgid "{0} Keys with fewer than 20 presses stay plain."
+#~ msgstr "{0} Klávesy s méně než 20 stisky zůstávají bez barvy."
 
 #: src/ui/SettingsPanel.svelte
 #: src/ui/SettingsPanel.svelte
@@ -2268,3 +2266,13 @@ msgstr "Klávesy"
 #: src/ui/StatsPage.svelte
 msgid "In words"
 msgstr "Ve slovech"
+
+#. 0: MIN_KEY_SAMPLES
+#: src/ui/StatsPage.svelte
+msgid "Too few presses to rate. Shown as ideal until {0} presses."
+msgstr "Příliš málo stisků pro hodnocení. Do {0} stisků se zobrazuje jako ideální."
+
+#. 0: keyShade === 'speed' ? 'Darker keys are slower.' \\: 'Darker keys slipped more often.'; 1: MIN_KEY_SAMPLES
+#: src/ui/StatsPage.svelte
+msgid "{0} Keys with fewer than {1} presses show as ideal."
+msgstr "{0} Klávesy s méně než {1} stisky se zobrazují jako ideální."

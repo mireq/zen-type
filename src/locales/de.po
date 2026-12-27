@@ -946,10 +946,8 @@ msgstr "Dunklere Tasten sind langsamer."
 msgid "Darker keys slipped more often."
 msgstr "Bei dunkleren Tasten gab es mehr Vertipper."
 
-#. 0: keyShade === 'speed' ? 'Darker keys are slower.' \\: 'Darker keys slipped more often.'
-#: src/ui/StatsPage.svelte
-msgid "{0} Keys with fewer than 20 presses stay plain."
-msgstr "{0} Tasten mit weniger als 20 Anschlägen bleiben ungefärbt."
+#~ msgid "{0} Keys with fewer than 20 presses stay plain."
+#~ msgstr "{0} Tasten mit weniger als 20 Anschlägen bleiben ungefärbt."
 
 #: src/ui/SettingsPanel.svelte
 #: src/ui/SettingsPanel.svelte
@@ -2262,3 +2260,13 @@ msgstr "Tasten"
 #: src/ui/StatsPage.svelte
 msgid "In words"
 msgstr "In Wörtern"
+
+#. 0: MIN_KEY_SAMPLES
+#: src/ui/StatsPage.svelte
+msgid "Too few presses to rate. Shown as ideal until {0} presses."
+msgstr "Zu wenige Anschläge für eine Bewertung. Bis {0} Anschläge als ideal angezeigt."
+
+#. 0: keyShade === 'speed' ? 'Darker keys are slower.' \\: 'Darker keys slipped more often.'; 1: MIN_KEY_SAMPLES
+#: src/ui/StatsPage.svelte
+msgid "{0} Keys with fewer than {1} presses show as ideal."
+msgstr "{0} Tasten mit weniger als {1} Anschlägen gelten als ideal."

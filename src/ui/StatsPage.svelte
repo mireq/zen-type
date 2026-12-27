@@ -3,7 +3,7 @@
 	import { defaultBookId, loadBook, loadRemaps } from '../book/books.ts';
 	import { PHYSICAL_KEY_ORDER, speed } from '../store/stats.ts';
 	import { loadBookSessions, loadChapterResets, loadChapterStats, loadDaily, loadDayUnits, loadSessions, loadTrainingNeeds } from '../store/storage.ts';
-	import { ACTIVITY_LEVELS, activityCuts, activityDays, chapterRecordsSinceReset, combinations, dayTotals, defaultRange, keyboardMap, progressPoints, sessionInChapter, sortProgress, type ActivityDay, type DayRange, type ProgressColumn } from '../store/views.ts';
+	import { ACTIVITY_LEVELS, activityCuts, activityDays, chapterRecordsSinceReset, combinations, dayTotals, defaultRange, keyboardMap, MIN_KEY_SAMPLES, progressPoints, sessionInChapter, sortProgress, type ActivityDay, type DayRange, type ProgressColumn } from '../store/views.ts';
 	import Chart, { axis, fromZero, round, speedFill, type ChartOptions } from './Chart.svelte';
 	import { heatLevel, KEYBOARD_ROWS, layoutLabels } from './keyboard.ts';
 	import { routeHash } from './router.ts';
@@ -295,7 +295,8 @@
 								<div class="keymap__row">
 									{#each row as [code, usLabel] (code)}
 										{@const key = keys.get(code)}
-										{@const heat = heatLevel(keyShade === 'speed' ? key?.speedShade : key?.errorShade)}
+										<!-- Too few presses to rank: shown as the best shade until the key has enough. -->
+										{@const heat = key?.n && key.n < MIN_KEY_SAMPLES ? 1 : heatLevel(keyShade === 'speed' ? key?.speedShade : key?.errorShade)}
 										<i class={['keymap__key', heat && `keymap__key--heat-${heat}`, (code === 'Enter' || code === 'Space') && `keymap__key--${code.toLowerCase()}`]} style:anchor-name={tipKey?.code === code ? '--key-tip' : undefined} aria-hidden="true" onpointerenter={() => showKeyTip(code, layout.get(code) || usLabel || code)} onpointerleave={hideKeyTip}>{layout.get(code) ?? usLabel}</i>
 									{/each}
 								</div>
@@ -312,6 +313,9 @@
 										<dt>Median time</dt><dd>{key.medianMs === undefined ? '·' : `${Math.round(key.medianMs)} ms`}</dd>
 										<dt>Slips</dt><dd>{percent(key.errorRate)}</dd>
 									</dl>
+									{#if key.n < MIN_KEY_SAMPLES}
+										<p>Too few presses to rate. Shown as ideal until {MIN_KEY_SAMPLES} presses.</p>
+									{/if}
 								{:else}
 									<p>Not typed yet</p>
 								{/if}
@@ -321,7 +325,7 @@
 				</div>
 				<aside class="stats__aside">
 					<h3 class="stats__aside-title">Your keys at a glance</h3>
-					<p class="stats__note">{keyShade === 'speed' ? 'Darker keys are slower.' : 'Darker keys slipped more often.'} Keys with fewer than 20 presses stay plain.</p>
+					<p class="stats__note">{keyShade === 'speed' ? 'Darker keys are slower.' : 'Darker keys slipped more often.'} Keys with fewer than {MIN_KEY_SAMPLES} presses show as ideal.</p>
 				</aside>
 				<table class="visually-hidden">
 					<thead><tr><th scope="col">Key</th><th scope="col">Presses</th><th scope="col">Median time</th><th scope="col">Slips</th></tr></thead>

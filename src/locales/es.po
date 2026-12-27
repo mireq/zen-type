@@ -946,10 +946,8 @@ msgstr "Las teclas más oscuras son más lentas."
 msgid "Darker keys slipped more often."
 msgstr "Las teclas más oscuras tuvieron más deslices."
 
-#. 0: keyShade === 'speed' ? 'Darker keys are slower.' \\: 'Darker keys slipped more often.'
-#: src/ui/StatsPage.svelte
-msgid "{0} Keys with fewer than 20 presses stay plain."
-msgstr "{0} Las teclas con menos de 20 pulsaciones quedan sin color."
+#~ msgid "{0} Keys with fewer than 20 presses stay plain."
+#~ msgstr "{0} Las teclas con menos de 20 pulsaciones quedan sin color."
 
 #: src/ui/SettingsPanel.svelte
 #: src/ui/SettingsPanel.svelte
@@ -2265,3 +2263,13 @@ msgstr "Teclas"
 #: src/ui/StatsPage.svelte
 msgid "In words"
 msgstr "En palabras"
+
+#. 0: MIN_KEY_SAMPLES
+#: src/ui/StatsPage.svelte
+msgid "Too few presses to rate. Shown as ideal until {0} presses."
+msgstr "Muy pocas pulsaciones para valorarla. Se muestra como ideal hasta {0} pulsaciones."
+
+#. 0: keyShade === 'speed' ? 'Darker keys are slower.' \\: 'Darker keys slipped more often.'; 1: MIN_KEY_SAMPLES
+#: src/ui/StatsPage.svelte
+msgid "{0} Keys with fewer than {1} presses show as ideal."
+msgstr "{0} Las teclas con menos de {1} pulsaciones se muestran como ideales."

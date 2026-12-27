@@ -59,3 +59,8 @@ User disliked the dark wave bands. New reference: `Zen-type štatistiky v krémo
 - Browser check (dev server, Chromium): stripes alternate correctly; key tooltip shows above the key with the right numbers.
 - Unchecked: combinations tables in the browser. The test profile had too little typing (needs 20 attempts per pair).
 - Limit: key tooltips are pointer only; keyboard users get no tooltip, screen readers use the hidden table.
+
+## Keys with few presses
+- User's takeout (Drive sync files only, not restorable as a backup) has 13,398 raw keystrokes: Q 5, J 37, Enter 39 raw presses. The key map counts only committed presses, so J and Enter can fall under `MIN_KEY_SAMPLES` (20). Counting script: `~/temp/<project>/takeout/count_keys.ts`.
+- Decision (user): keys with 1–19 presses show as the lightest heat level ("ideal"), in `StatsPage.svelte` only; `keyboardMap` still returns undefined shades for them. Untyped keys stay plain. The tooltip adds "Too few presses to rate. Shown as ideal until 20 presses."; the aside note says so too. Translated in 5 locales.
+- Checked in Chromium: J (1 press) gets heat 1 and the tooltip note; Q (no record) stays plain. svelte-check clean.
