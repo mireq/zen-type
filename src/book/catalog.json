@@ -70,5 +70,17 @@
 		"title": "Botchan (Master Darling)",
 		"author": "Soseki Natsume",
 		"language": "en"
+	},
+	{
+		"id": "h-p-lovecraft-the-call-of-cthulhu",
+		"title": "The call of Cthulhu",
+		"author": "H. P. Lovecraft",
+		"language": "en"
+	},
+	{
+		"id": "bozena-nemcova-babicka",
+		"title": "Babička",
+		"author": "Božena Němcová",
+		"language": "cs"
 	}
 ]
