@@ -2182,8 +2182,9 @@ msgstr "Priemerná rýchlosť"
 msgid "Time typed"
 msgstr "Čas písania"
 
-#~ msgid "Sessions"
-#~ msgstr "Sedenia"
+#: src/ui/StatsPage.svelte
+msgid "Sessions"
+msgstr "Sedenia"
 
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
@@ -2239,9 +2240,8 @@ msgstr "Posledná"
 msgid "Duration"
 msgstr "Trvanie"
 
-#: src/ui/StatsPage.svelte
-msgid "Show all sessions"
-msgstr "Zobraziť všetky sedenia"
+#~ msgid "Show all sessions"
+#~ msgstr "Zobraziť všetky sedenia"
 
 #: src/ui/StatsPage.svelte
 msgid "Darker days mean more typing. Click a day to see only that day."
@@ -2276,3 +2276,4 @@ msgstr "Príliš málo stlačení na hodnotenie. Do {0} stlačení sa zobrazuje 
 #: src/ui/StatsPage.svelte
 msgid "{0} Keys with fewer than {1} presses show as ideal."
 msgstr "{0} Klávesy s menej ako {1} stlačeniami sa zobrazujú ako ideálne."
+

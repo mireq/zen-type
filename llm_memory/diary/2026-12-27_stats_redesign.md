@@ -64,3 +64,8 @@ User disliked the dark wave bands. New reference: `Zen-type štatistiky v krémo
 - User's takeout (Drive sync files only, not restorable as a backup) has 13,398 raw keystrokes: Q 5, J 37, Enter 39 raw presses. The key map counts only committed presses, so J and Enter can fall under `MIN_KEY_SAMPLES` (20). Counting script: `~/temp/<project>/takeout/count_keys.ts`.
 - Decision (user): keys with 1–19 presses show as the lightest heat level ("ideal"), in `StatsPage.svelte` only; `keyboardMap` still returns undefined shades for them. Untyped keys stay plain. The tooltip adds "Too few presses to rate. Shown as ideal until 20 presses."; the aside note says so too. Translated in 5 locales.
 - Checked in Chromium: J (1 press) gets heat 1 and the tooltip note; Q (no record) stays plain. svelte-check clean.
+
+## Sessions table section
+- A speed histogram section was built, then dropped by the user before review; its code and catalog entries are removed (files restored to the commit, obsolete empty entries cleaned).
+- "Show all sessions" accordion removed. The sorted, paged sessions table is now its own last section: §4 Sessions (§2 in the chapter view), always expanded. "Sessions" reused its old translations from the obsolete catalog entries.
+- Stripes: §1 band, §2 plain, §3 band, §4 plain. Checked in Chromium; svelte-check clean.

@@ -254,27 +254,6 @@
 			</ul>
 			<div class="stats__card">
 				<Chart label="Speed per session with its trend, and the accuracy trend" options={progressOptions} data={[progress.map(point => point.startedAt / 1000), progress.map(point => point.wpm), progress.map(point => point.trendWpm), progress.map(point => point.trendAccuracy * 100)]} />
-				<details class="stats__table">
-					<summary>Show all sessions</summary>
-					<table class="stats__sessions">
-						<thead><tr>{#each sessionColumns as header (header.column)}{@render sortHeader(header.column, header.label)}{/each}</tr></thead>
-						<tbody>
-							{#each sortProgress(progress, tableSort.column, tableSort.descending).slice(currentPage * TABLE_PAGE_SIZE, (currentPage + 1) * TABLE_PAGE_SIZE) as point (point.sessionId)}
-								<!-- The date button stretches over the row, so the whole row opens the session and keyboards reach it as one button. -->
-								<tr><th scope="row"><button class="stats__session-link" type="button" aria-haspopup="dialog" onclick={() => openSession(point.sessionId)}>{dateTime.format(point.startedAt)}</button></th><td>{duration(point.activeMs)}</td><td>{round(point.wpm)} wpm</td><td>{percent(point.accuracy)}</td><td>{point.consistency === undefined ? '·' : percent(point.consistency)}</td></tr>
-							{/each}
-						</tbody>
-					</table>
-					{#if pageCount > 1}
-						<nav class="stats__pager" aria-label="Sessions table pages">
-							<button class="button button--ghost button--small" type="button" disabled={currentPage === 0} onclick={() => (tablePage = 0)}>First</button>
-							<button class="button button--ghost button--small" type="button" disabled={currentPage === 0} onclick={() => (tablePage = currentPage - 1)}>Previous</button>
-							<span class="stats__pager-status" aria-live="polite">Page {currentPage + 1} of {pageCount}</span>
-							<button class="button button--ghost button--small" type="button" disabled={currentPage === pageCount - 1} onclick={() => (tablePage = currentPage + 1)}>Next</button>
-							<button class="button button--ghost button--small" type="button" disabled={currentPage === pageCount - 1} onclick={() => (tablePage = pageCount - 1)}>Last</button>
-						</nav>
-					{/if}
-				</details>
 			</div>
 		</section>
 
@@ -370,6 +349,30 @@
 			<p class="stats__note muted">Combinations cover all your typing, not only this date range.</p>
 		</section>
 		{/if}
+
+		<section class="stats__section" aria-labelledby="stats-sessions">
+			<h2 class="running-head" id="stats-sessions"><span class="running-head__number">§ {scope ? 2 : 4}</span><span class="running-head__title">Sessions</span></h2>
+			<div class="stats__card stats__table">
+				<table class="stats__sessions">
+					<thead><tr>{#each sessionColumns as header (header.column)}{@render sortHeader(header.column, header.label)}{/each}</tr></thead>
+					<tbody>
+						{#each sortProgress(progress, tableSort.column, tableSort.descending).slice(currentPage * TABLE_PAGE_SIZE, (currentPage + 1) * TABLE_PAGE_SIZE) as point (point.sessionId)}
+							<!-- The date button stretches over the row, so the whole row opens the session and keyboards reach it as one button. -->
+							<tr><th scope="row"><button class="stats__session-link" type="button" aria-haspopup="dialog" onclick={() => openSession(point.sessionId)}>{dateTime.format(point.startedAt)}</button></th><td>{duration(point.activeMs)}</td><td>{round(point.wpm)} wpm</td><td>{percent(point.accuracy)}</td><td>{point.consistency === undefined ? '·' : percent(point.consistency)}</td></tr>
+						{/each}
+					</tbody>
+				</table>
+				{#if pageCount > 1}
+					<nav class="stats__pager" aria-label="Sessions table pages">
+						<button class="button button--ghost button--small" type="button" disabled={currentPage === 0} onclick={() => (tablePage = 0)}>First</button>
+						<button class="button button--ghost button--small" type="button" disabled={currentPage === 0} onclick={() => (tablePage = currentPage - 1)}>Previous</button>
+						<span class="stats__pager-status" aria-live="polite">Page {currentPage + 1} of {pageCount}</span>
+						<button class="button button--ghost button--small" type="button" disabled={currentPage === pageCount - 1} onclick={() => (tablePage = currentPage + 1)}>Next</button>
+						<button class="button button--ghost button--small" type="button" disabled={currentPage === pageCount - 1} onclick={() => (tablePage = pageCount - 1)}>Last</button>
+					</nav>
+				{/if}
+			</div>
+		</section>
 	{/if}
 {:catch error}
 	<div class="empty-state" role="alert"><span class="empty-state__mark" aria-hidden="true">¶</span><h2 class="empty-state__title">Could not load statistics</h2><p class="empty-state__text">{error instanceof Error ? error.message : String(error)}</p></div>
