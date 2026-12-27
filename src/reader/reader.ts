@@ -21,18 +21,35 @@ interface ReaderOptions {
 	touchSession: () => void;
 	onBatch: (batch: ReturnType<Engine['drain']>) => void;
 	onCorrectKey: () => void;
+	readAhead: () => string;
 	onPaginationChange?: () => void;
 	onPageChange?: () => void;
 	/** Saved ops of chapter `index` for the browsed pages, or undefined when the chapter has no valid progress. */
 	loadOps?: (index: number) => Promise<Uint8Array | undefined>;
 }
 
-export function sentenceAt(text: string, offset: number): string {
+// Starts at the word under the cursor, because a spoken word fragment is noise.
+export function textAhead(text: string, offset: number, words: number | undefined, locale: string | undefined): string {
 	const start = text.lastIndexOf('\n', offset - 1) + 1;
 	const newline = text.indexOf('\n', offset);
 	const paragraph = text.slice(start, newline === -1 ? text.length : newline);
-	const segments = new Intl.Segmenter(document.documentElement.lang || undefined, { granularity: 'sentence' }).segment(paragraph);
-	return (segments.containing(Math.min(offset - start, paragraph.length - 1))?.segment ?? '').trim();
+	if (!paragraph) return '';
+	const cursor = Math.min(offset - start, paragraph.length - 1);
+	const word = new Intl.Segmenter(locale, { granularity: 'word' }).segment(paragraph).containing(cursor);
+	const from = word?.isWordLike ? word.index : cursor;
+	if (words === undefined) {
+		const sentence = new Intl.Segmenter(locale, { granularity: 'sentence' }).segment(paragraph).containing(cursor)!;
+		return paragraph.slice(from, sentence.index + sentence.segment.length).trim();
+	}
+	let to = paragraph.length;
+	let counted = 0;
+	for (const segment of new Intl.Segmenter(locale, { granularity: 'word' }).segment(paragraph.slice(from))) {
+		if (segment.isWordLike && ++counted === words) {
+			to = from + segment.index + segment.segment.length;
+			break;
+		}
+	}
+	return paragraph.slice(from, to).trim();
 }
 
 export function announce(message: string): void {
@@ -42,7 +59,7 @@ export function announce(message: string): void {
 	requestAnimationFrame(() => announcer.textContent = message);
 }
 
-export function createReader({ inputAdapter, menuEntry, isShown, isReading, touchSession, onBatch, onCorrectKey, onPaginationChange, onPageChange, loadOps }: ReaderOptions) {
+export function createReader({ inputAdapter, menuEntry, isShown, isReading, touchSession, onBatch, onCorrectKey, readAhead, onPaginationChange, onPageChange, loadOps }: ReaderOptions) {
 	const reader = document.querySelector<HTMLElement>('#reader')!;
 	const writingArea = reader.parentElement!;
 	const text = document.querySelector<HTMLElement>('#text')!;
@@ -797,7 +814,8 @@ export function createReader({ inputAdapter, menuEntry, isShown, isReading, touc
 		// F2 types nothing on any layout, so it can read the sentence to screen readers without taking a user shortcut.
 		if (event.key === 'F2') {
 			event.preventDefault();
-			announce(sentenceAt(engine.text, engine.cursor()));
+			const words = readAhead();
+			announce(textAhead(engine.text, engine.cursor(), words === 'sentence' ? undefined : Number(words), document.documentElement.lang || undefined));
 			return;
 		}
 		// Tab leaves the sink by default; recording it would pair code Tab with the first char typed after return.

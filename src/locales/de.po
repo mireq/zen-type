@@ -1435,6 +1435,7 @@ msgid "About ASCII stand-ins"
 msgstr "Über ASCII-Ersatzzeichen"
 
 #: src/ui/SettingsPanel.svelte
+#: src/ui/SettingsPanel.svelte
 #: src/ui/VisibilityField.svelte
 msgid "Help"
 msgstr "Hilfe"
@@ -1686,9 +1687,8 @@ msgstr "Buchtext abtippen"
 msgid "Caps Lock is on."
 msgstr "Feststelltaste ist aktiv."
 
-#: src/ui/typing.ts
-msgid "F2 reads the current sentence. Escape opens the menu."
-msgstr "F2 liest den aktuellen Satz vor. Escape öffnet das Menü."
+#~ msgid "F2 reads the current sentence. Escape opens the menu."
+#~ msgstr "F2 liest den aktuellen Satz vor. Escape öffnet das Menü."
 
 #: src/ui/typing.ts
 msgid "Previous page"
@@ -2340,3 +2340,34 @@ msgstr "{0} üben"
 #: src/ui/StatsPage.svelte
 msgid "space"
 msgstr "Leerzeichen"
+
+#: src/ui/typing.ts
+msgid "F2 reads the text ahead of the cursor. Escape opens the menu."
+msgstr "F2 liest den Text ab dem Cursor vor. Escape öffnet das Menü."
+
+#: src/ui/SettingsPanel.svelte
+msgid "Rest of the sentence"
+msgstr "Rest des Satzes"
+
+#: src/ui/SettingsPanel.svelte
+msgid "# word"
+msgid_plural "# words"
+msgstr[0] "# Wort"
+msgstr[1] "# Wörter"
+
+#: src/ui/SettingsPanel.svelte
+msgid "About F2"
+msgstr "Über F2"
+
+#: src/ui/SettingsPanel.svelte
+#: src/ui/SettingsPanel.svelte
+msgid "F2 reads"
+msgstr "F2 liest"
+
+#: src/ui/SettingsPanel.svelte
+msgid "F2 sends the untyped text from the cursor to the screen reader, starting at the current word."
+msgstr "F2 sendet den noch nicht getippten Text ab dem Cursor an den Screenreader, beginnend beim aktuellen Wort."
+
+#: src/ui/SettingsPanel.svelte
+msgid "Screen reader"
+msgstr "Screenreader"

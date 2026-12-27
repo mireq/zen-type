@@ -1435,6 +1435,7 @@ msgid "About ASCII stand-ins"
 msgstr "O náhradách v ASCII"
 
 #: src/ui/SettingsPanel.svelte
+#: src/ui/SettingsPanel.svelte
 #: src/ui/VisibilityField.svelte
 msgid "Help"
 msgstr "Pomocník"
@@ -1692,9 +1693,8 @@ msgstr "Odpíšte text knihy"
 msgid "Caps Lock is on."
 msgstr "Caps Lock je zapnutý."
 
-#: src/ui/typing.ts
-msgid "F2 reads the current sentence. Escape opens the menu."
-msgstr "F2 prečíta aktuálnu vetu. Escape otvorí ponuku."
+#~ msgid "F2 reads the current sentence. Escape opens the menu."
+#~ msgstr "F2 prečíta aktuálnu vetu. Escape otvorí ponuku."
 
 #: src/ui/typing.ts
 msgid "Previous page"
@@ -2346,3 +2346,36 @@ msgstr "Precvičiť {0}"
 #: src/ui/StatsPage.svelte
 msgid "space"
 msgstr "medzera"
+
+#: src/ui/typing.ts
+msgid "F2 reads the text ahead of the cursor. Escape opens the menu."
+msgstr "F2 prečíta text pred kurzorom. Escape otvorí ponuku."
+
+#: src/ui/SettingsPanel.svelte
+msgid "Rest of the sentence"
+msgstr "Zvyšok vety"
+
+#: src/ui/SettingsPanel.svelte
+msgid "# word"
+msgid_plural "# words"
+msgstr[0] "# slovo"
+msgstr[1] "# slová"
+msgstr[2] "# slova"
+msgstr[3] "# slov"
+
+#: src/ui/SettingsPanel.svelte
+msgid "About F2"
+msgstr "O klávese F2"
+
+#: src/ui/SettingsPanel.svelte
+#: src/ui/SettingsPanel.svelte
+msgid "F2 reads"
+msgstr "F2 prečíta"
+
+#: src/ui/SettingsPanel.svelte
+msgid "F2 sends the untyped text from the cursor to the screen reader, starting at the current word."
+msgstr "F2 pošle čítačke obrazovky nenapísaný text od kurzora, od začiatku aktuálneho slova."
+
+#: src/ui/SettingsPanel.svelte
+msgid "Screen reader"
+msgstr "Čítačka obrazovky"

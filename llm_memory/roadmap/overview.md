@@ -86,8 +86,9 @@ Calm, non-competitive typing trainer in the browser. User opens page, picks a cl
 8. Settings search, previews and first-start setup are complete (U6.6, U6.14). — [diary](../diary/2026-12-23_first_start.md)
 9. Library size and removal controls are complete (B4.3). — [diary](../diary/2026-12-23_library_removal.md) Stored books open offline (U8.2, U8.3, B4.2). — [diary](../diary/2026-12-23_offline_shell.md) Storage protection and the clearing notice are complete (S5, U6.8). — [diary](../diary/2026-12-23_storage_persistence.md)
 10. Unmapped characters are reviewed (B9.8). — [diary](../diary/2026-12-23_unmapped_characters.md) Remap files for replaced published texts are complete (B6, S7.2). — [diary](../diary/2026-12-23_book_versioning.md)
-11. Add TXT and Markdown before PDF (B12). The PDF view (U18) needs both the page map and the stored file.
-12. Catalog and content selection (B7) — late.
+11. ~~TXT, Markdown and PDF uploads (B12), then the PDF view (U18)~~ — done 2026-12-24. — [diary](../diary/2026-12-24_pdf_page_view.md)
+12. Test automation (U9): Playwright e2e and input matrix next, because the input path has no browser tests yet.
+13. Catalog and content selection (B7) — late.
 
 Independent work: accessibility (U7), touch reading (U14.4), typing consistency (U12.11), query checks (S8) and engine recovery tests (E3.5). Tune S4.5 after four weeks of real data (collected since 2026-12-17). Live Drive sync is verified on real data (S6.8, S6.10).
 

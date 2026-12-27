@@ -3,6 +3,8 @@
 	import { parseSettings, serializeSettings, SETTINGS, type Settings, type SettingsStore } from '../settings/settings.ts';
 	import { caretSample } from './samples.ts';
 	import { KEYBOARD_ACCENTS } from '../engine/accents.ts';
+	import type { Locale } from '../locales/data.js';
+	import plural from '../locales/plural.js';
 	import PreviewToggle from './PreviewToggle.svelte';
 	import VisibilityField from './VisibilityField.svelte';
 
@@ -349,6 +351,17 @@
 			{@render rangeControl('lineWidth', 'Line width')}
 			{@render rangeControl('wordSpacing', 'Word spacing')}
 			{@render rangeControl('letterSpacing', 'Letter spacing')}
+			<h3>Screen reader</h3>
+			<div class="field"><span class="field__label" id="read-ahead-label">F2 reads</span>
+				<div class="field__control">
+					<span class="navigation-select"><select aria-labelledby="read-ahead-label" value={$settings.readAhead} onchange={event => settings.set('readAhead', SETTINGS.readAhead.choices[event.currentTarget.selectedIndex]!)}>
+						{#each SETTINGS.readAhead.choices as value (value)}<option {value}>{value === 'sentence' ? 'Rest of the sentence' : plural(Number(value), ['# word', '# words'], document.documentElement.lang as Locale) ?? ''}</option>{/each}
+					</select></span>
+					<PreviewToggle id="help-read-ahead" label="About F2" title="Help" popoverLabel="F2 reads" help>
+						<p>F2 sends the untyped text from the cursor to the screen reader, starting at the current word.</p>
+					</PreviewToggle>
+				</div>
+			</div>
 		{/snippet}
 		{#snippet typing()}
 			<h3>Typing</h3>

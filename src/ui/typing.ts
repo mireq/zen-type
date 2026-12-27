@@ -55,7 +55,7 @@ app.innerHTML = `<div class="typing"><header class="wrap typing__bar"><a class="
 <div class="book-page__body"><div id="reader" aria-label="${'Book text'}"><div id="text"></div><div id="overlay" aria-hidden="true"><span id="caret"></span></div><textarea id="input" aria-label="${'Type the book text'}" aria-describedby="typing-keys" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="next"></textarea></div></div>
 <p id="capslock" class="hint" role="status" hidden>${'Caps Lock is on.'}</p>
 <p id="announcer" class="visually-hidden" role="status"></p>
-<p id="typing-keys" class="visually-hidden">${'F2 reads the current sentence. Escape opens the menu.'}</p>
+<p id="typing-keys" class="visually-hidden">${'F2 reads the text ahead of the cursor. Escape opens the menu.'}</p>
 <footer class="book-page__foot">
 <button id="previous-page" aria-label="${'Previous page'}" disabled>‹</button>
 <button id="chapter-number" aria-haspopup="dialog" title="${'Table of contents and page navigation'}" disabled></button>
@@ -283,7 +283,7 @@ export function setTypingSync(enabled: boolean): void {
 	clearTimeout(syncIdle);
 	syncInterval = enabled ? window.setInterval(save, SYNC_INTERVAL_MS) : undefined;
 }
-const reader = createReader({ inputAdapter, menuEntry, isShown: () => typingShown, isReading: () => readChapter !== undefined, touchSession, onBatch: recordInput, onCorrectKey: () => keySound.play(), onPaginationChange: updatePagination, onPageChange: updatePageButtons,
+const reader = createReader({ inputAdapter, menuEntry, isShown: () => typingShown, isReading: () => readChapter !== undefined, touchSession, onBatch: recordInput, onCorrectKey: () => keySound.play(), readAhead: () => settings.values.readAhead, onPaginationChange: updatePagination, onPageChange: updatePageButtons,
 	loadOps: async index => {
 		const source = book.chapters[index]!;
 		return fromRecord(await loadProgress(bookId, index), book.textHash, source.start, source.end)?.ops;

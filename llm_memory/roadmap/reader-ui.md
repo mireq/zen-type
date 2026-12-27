@@ -24,7 +24,7 @@ Ticks show finished epics. Counts include tasks and subtasks (2026-12-23).
 17. [x] U12 Statistics charts — complete with the U12.5 drill. — [diary](../diary/2026-12-27_drill_text.md)
 18. [x] U14 Mobile layout (4 of 4) — — [diary](../diary/2026-12-24_touch_reader.md)
 19. [ ] U9 Test automation (0 of 7) — grows with each epic; the full cross-browser matrix is last.
-20. [ ] U19 Translation support (1 of 3) — Wuchale chosen for the app.
+20. [x] U19 Translation support (7 of 7) — Wuchale chosen for the app. Checked 2026-12-27: `npx wuchale status` shows 0 untranslated in all six catalogs, and `npx wuchale check` reports no errors. — [diary](../diary/2026-12-24_landing_translations.md)
 
 ## U1. Project skeleton
 - [x] U1.1 Vite + TypeScript (strict) project, `base: './'` so the build runs from any subpath. — [diary](../diary/2026-12-14_project_skeleton.md)
@@ -175,7 +175,7 @@ Ticks show finished epics. Counts include tasks and subtasks (2026-12-23).
     - [x] Offer Atkinson Hyperlegible Next. — [diary](../diary/2026-12-23_roadmap.md)
 - [x] U7.8 axe-core scan in Playwright on every screen. — [diary](../diary/2026-12-23_accessibility.md)
 - [x] U7.9 Audit the landing page and app against WCAG 2.2 Level AA and record failures by success criterion. — [diary](../diary/2026-12-23_accessibility.md)
-- [ ] U7.10 Configurable F2 read-aloud: a setting for the number of words, read from the cursor, so only untyped text is spoken (user feedback, 2026-12-27). (needs U7.3)
+- [x] U7.10 Configurable F2 read-aloud: a setting for the number of words, read from the cursor, so only untyped text is spoken (user feedback, 2026-12-27). Decision: rest of the sentence is the default, word counts 1, 2, 3, 5, 10 (user, 2026-12-27). Unchecked: screen reader by hand. — [diary](../diary/2026-12-27_read_ahead.md)
 
 ## U8. Offline / PWA
 - [x] U8.1 Web app manifest, icons, `display: standalone`. — [diary](../diary/2026-12-23_offline_shell.md)
@@ -371,6 +371,3 @@ Decision: no iOS-specific work.
 ## Suggestions
 - Colorize typed words by their speed relative to the user (user idea, 2026-12-09, "maybe in future").
 - Raise error text contrast to 4.5:1 on the error background in all schemes; 18 variants fail WCAG 1.4.3 (U7.9 audit).
-
-## Open questions
-- U7.10: does "rest of the sentence" stay as a choice next to a word count, and which is the default?

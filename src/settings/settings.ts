@@ -116,6 +116,7 @@ export const SETTINGS = {
 	accents: { type: 'choice', group: 'input', label: 'Accents', default: 'ignore-foreign', choices: ['ignore-foreign', 'ignore', 'require'] },
 	// Off by default (U5.6); sounds only on correct keys, never on errors.
 	keySound: { type: 'boolean', group: 'input', label: 'Key sound', default: false },
+	readAhead: { type: 'choice', group: 'text', label: 'F2 reads', default: 'sentence', choices: ['sentence', '1', '2', '3', '5', '10'] },
 	// `system` follows `prefers-reduced-motion`.
 	motion: { type: 'choice', group: 'motion', label: 'Motion', default: 'system', choices: ['system', 'reduce', 'allow'], dataAttribute: 'motion' },
 } as const satisfies Record<string, SettingDefinition>;
