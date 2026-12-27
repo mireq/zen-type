@@ -6,11 +6,10 @@ Cursor never freezes on extra/missing letters or spaces, errors mark single char
 Emits committed per-character events that the statistics layer (S) stores.
 
 ## Suggested order
-Complete: E1 alignment, E2 commit and backspace, E6 integration and snapshots. — [diary](../diary/2026-12-23_roadmap.md)
-1. E3.5 Check repeated phrases first. Ordinary prose fuzzing leaves this case untested.
-2. E5.3 Measure changes to already-passed characters so recovery regressions are visible.
-3. E4.6 Define the country language and accent set before adding the middle mode.
-4. E5.5 Measure on the target laptop and Android phone. Desktop harness results alone cannot close this task.
+Complete: E1 alignment, E2 commit and backspace, E3 recovery, E6 integration and snapshots. — [diary](../diary/2026-12-23_roadmap.md)
+1. E5.3 Measure changes to already-passed characters so recovery regressions are visible.
+2. E4.6 Define the country language and accent set before adding the middle mode.
+3. E5.5 Measure on the target laptop and Android phone. Desktop harness results alone cannot close this task.
 
 ## E1. Core incremental alignment
 - [x] E1.1 Banded semi-global OSA-Damerau DP, one row per typed char (spec below) — [diary](../diary/2026-12-09_poc.md)
@@ -35,7 +34,7 @@ Complete: E1 alignment, E2 commit and backspace, E6 integration and snapshots. �
 - [x] E3.2 Resync: nearest exact match of last 12 typed chars within 512 ahead; skipped chars emitted as SKIP, not as errors. Decision: 12, not 8; 8 jumped falsely on real text (P2 fuzz) — [diary](../diary/2026-12-09_poc.md)
 - [x] E3.3 Reference = whole book text in memory (about 2.4 MB as UTF-16); the band moves indices only, no slicing or chunk appends (needs B1) — [diary](../diary/2026-12-09_poc.md)
 - [x] E3.4 Global offset = index into the book text; the same offset is used for display and storage — [diary](../diary/2026-12-09_poc.md)
-- [ ] E3.5 Resync false-positive guard on repeated phrases.
+- [x] E3.5 Resync false-positive guard on repeated phrases. Decision: take the copy whose earlier typed keys agree longest; wait on a tie. — [diary](../diary/2026-12-27_resync_repeats.md)
 
 ## E4. Input contract
 - [x] E4.1 Alternatives: the original char, or any alternative from the shared typing map, 1:1 (`"` for „) or 1:N (`ae` for æ, `...` for …). The book shows the original. Accent matching follows E4.6. (needs B1.2) — [diary](../diary/2026-12-09_poc.md)
@@ -97,8 +96,8 @@ Prototype (research, not product code): `~/temp/-home-mirec-Documents-Praca-pyth
 
 ### Lost detection and resync
 - Lost when `D[n][c_n] - D[n-16][c_{n-16}] >= 16` (half of the last 16 keys are errors), and the last 8 typed chars do not match before the cursor.
-- Search: q from c_n+1 up to c_n+512 for exact `eq` match of the last 8 typed chars ending at q. Take the nearest.
-- Accept only if q-8 is ahead of the best path point at row n-8. Then commit the path up to that point. Emit `SKIP` for the jumped ref chars. Set start = q-8 and replay the 8 typed chars.
+- Search: q from c_n+1 up to c_n+512 for exact `eq` match of the last 8 typed chars ending at q. Among matches, take the one whose earlier open typed keys agree longest (length A). On a tie, do not resync; wait for more keys (E3.5).
+- Accept only if q-8 is ahead of the best path point at row n-8. Then commit the path up to that point. Emit `SKIP` for the jumped ref chars. Set start = q-8 and replay the 8 typed chars. With E3.5, commit at row n-A and start = q-A when that is ahead of the path; else use 8.
 - A trigger that only checks for no match at the cursor jumped falsely after a plain transposition. The cost-growth condition fixed it.
 
 ### Commit rule
@@ -192,7 +191,7 @@ Also garbage bursts of 4 to 9 chars (0.2%), skipped words (0.1%) and skipped 30 
 - Wasm/Worker: unnecessary at measured cost.
 
 ### Risks
-- Resync false positive in repetitive text (refrains, "said he"). Mitigated by the lost condition plus the 8-char exact match.
+- Resync false positive in repetitive text (refrains, "said he"). Mitigated by the lost condition, the exact tail match and the longest-agreement tie wait (E3.5). A repeat longer than about 256 keys can still hit the forced commit while waiting.
 - Display flicker on ties (about 2% of keys). Possible mitigation: render uncommitted errors softly and show only the current char strongly (U).
 - Over 256 keys of garbage force a commit of a nonsense alignment. Acceptable; it should never happen in practice.
 - UTF-16 code units: non-BMP chars must not appear in typeable text (B).

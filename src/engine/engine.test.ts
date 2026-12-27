@@ -117,6 +117,18 @@ test('resync marks the jumped text as skipped', () => {
 	assert.match(r.ops, /^\.+s{0,8}>{60,}\.+$/);
 });
 
+test('resync past a repeated phrase waits for keys that tell the copies apart', () => {
+	const refrain = 'Row, row, row your boat gently down the stream';
+	const prefix = 'Once upon a time the miller walked to town and sold his grain. ';
+	const first = `In the evening she sang the song her mother had taught her long ago: ${refrain}. Then she slept until the morning came. `;
+	const second = `The next day was grey and cold. He sang: ${refrain}! And the night fell.`;
+	const text = prefix + first + second;
+	const r = run(text, `${prefix}${refrain}! And the night fell.`);
+	assert.equal(r.cursor, text.length);
+	// The refrain lands on the second copy, together with the space typed before it; the first copy is skipped.
+	assert.match(r.ops, new RegExp(`^\\.+>{${first.length},}\\.{${refrain.length + '! And the night fell.'.length + 1}}$`));
+});
+
 test('erased wrong key leaves one error mark on its position', () => {
 	const r = run('the quick brown fox', 'the quixk\b\bck brown fox');
 	assert.equal(r.view.ops[7]! & ERASED, ERASED);

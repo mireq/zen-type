@@ -638,26 +638,60 @@ export class Engine {
 	}
 
 	// Recover by finding the typed tail ahead in the text and marking the intervening text as skipped.
+	// A repeated phrase matches in several places: take the one whose earlier typed keys agree longest, and wait for more keys while that is a tie.
 	private resync(row: number, cursor: number): boolean {
 		const runLength = this.tuning.resyncRun;
 		const searchEnd = Math.min(this.chapterEnd, cursor + this.tuning.resyncReach);
-		outer: for (let position = cursor + 1; position <= searchEnd; position++) {
+		let commitRow = -1;
+		let commitPosition = -1;
+		let bestPosition = -1;
+		let bestAgreement = 0;
+		let tied = false;
+		for (let position = cursor + 1; position <= searchEnd; position++) {
 			if (position - runLength < this.anchor) {
 				continue;
 			}
-			for (let offset = 1; offset <= runLength; offset++) {
-				if (!this.matches(this.typed[row - offset]!, this.text.charCodeAt(position - offset))) {
-					continue outer;
+			const agreement = this.backwardAgreement(row, position);
+			if (agreement < runLength) {
+				continue;
+			}
+			if (bestPosition < 0) {
+				[commitRow, commitPosition] = this.traceBackToRow(row, cursor, row - runLength);
+				if (position - runLength <= commitPosition) {
+					return false; // match is not ahead of the aligned path: the DP handles it
 				}
 			}
-			const [commitRow, commitPosition] = this.traceBackToRow(row, cursor, row - runLength);
-			if (position - runLength <= commitPosition) {
-				return false; // match is not ahead of the aligned path: the DP handles it
+			if (agreement > bestAgreement) {
+				bestPosition = position;
+				bestAgreement = agreement;
+				tied = false;
 			}
-			this.commit(commitRow, commitPosition, position - runLength);
-			return true;
+			else if (agreement === bestAgreement) {
+				tied = true;
+			}
 		}
-		return false;
+		if (bestPosition < 0 || tied) {
+			return false;
+		}
+		// Jump before the whole agreeing run, so keys typed while the tie lasted land on the chosen copy.
+		const [agreedRow, agreedPosition] = this.traceBackToRow(row, cursor, row - bestAgreement);
+		if (bestPosition - bestAgreement > agreedPosition) {
+			this.commit(agreedRow, agreedPosition, bestPosition - bestAgreement);
+		}
+		else {
+			this.commit(commitRow, commitPosition, bestPosition - runLength);
+		}
+		return true;
+	}
+
+	// Count typed keys before `row` that match the text before `position`, stopping at the first mismatch.
+	private backwardAgreement(row: number, position: number): number {
+		const limit = Math.min(row, position - this.chapterStart);
+		let length = 0;
+		while (length < limit && this.matches(this.typed[row - length - 1]!, this.text.charCodeAt(position - length - 1))) {
+			length++;
+		}
+		return length;
 	}
 
 	// Save the chosen alignment and any skipped text, then rebuild the remaining open keys.
