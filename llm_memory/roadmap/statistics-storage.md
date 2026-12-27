@@ -10,7 +10,7 @@ Record every keystroke and every committed alignment op cheaply and durably, kee
 4. ~~S6.3 and U6.7 Backup validation and restore preview~~ — [diary](../diary/2026-12-23_backup.md)
 5. ~~S7.4 Preserve aggregates when book text changes~~ — [diary](../diary/2026-12-23_book_versioning.md)
 6. ~~S5 Durability and quota~~ — [diary](../diary/2026-12-23_storage_persistence.md)
-7. S8 Check the remaining view contracts and time queries on a long history. S9 statistics views are complete. — [diary](../diary/2026-12-23_roadmap.md)
+7. S8.2 Time the key map, training and word queries in a real browser on a 1M-char history; speed up the ones over 50 ms. S8.1 is done. — [diary](../diary/2026-12-28_stats_queries.md)
 8. S4.5 Tune weak-key scoring after four weeks of real data. S4.1–S4.4 already produce rankings. Real data so far covers 2026-12-17 to 2026-12-27. — [diary](../diary/2026-12-27_takeout_check.md)
 9. ~~S6.8 and S6.10 Verify live Drive sync and external sign-in~~ — [diary](../diary/2026-12-27_takeout_check.md)
 10. ~~S6.11 Drive schema migrations~~ — [diary](../diary/2026-12-25_drive_migrations.md)
@@ -125,8 +125,8 @@ Record every keystroke and every committed alignment op cheaply and durably, kee
     - [x] Metronome accuracy (U13.4): beat phase histogram per session header.
 
 ## S8. Stats query API for UI
-- [ ] S8.1 Pure read functions for the view contracts below. The screens exist. Chapter rows lack lastTyped and range support varies by query.
-- [ ] S8.2 Queries read aggregates only, never scan raw; each under 50 ms on a 1M-char history.
+- [x] S8.1 Pure read functions for the view contracts below. Decision: combinations and chapter totals stay lifetime; the other queries take the date range. — [diary](../diary/2026-12-28_stats_queries.md)
+- [ ] S8.2 Queries read aggregates only, never scan raw; each under 50 ms on a 1M-char history. No query reads raw. Blocker: in fake IndexedDB the key map (213 ms), training (88 ms) and word query (1.8 s) miss 50 ms; needs a real-browser timing first. — [diary](../diary/2026-12-28_stats_queries.md)
 
 ## Technical spec
 

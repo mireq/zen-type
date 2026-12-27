@@ -210,7 +210,6 @@ msgstr "Fortschritt"
 
 #: src/ui/BookPage.svelte
 #: src/ui/SessionChart.svelte
-#: src/ui/SessionChart.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
@@ -226,7 +225,6 @@ msgstr "Genauigkeit"
 
 #. 0: row.wpm
 #. 0: round(value)
-#. 0: round(point.wpm)
 #. 0: round(value)
 #. 0: round(value)
 #. 0: Math.round(tipDay.total.wpm)
@@ -234,7 +232,6 @@ msgstr "Genauigkeit"
 #. 0: Math.round(totals.wpm)
 #. 0: round(point.wpm)
 #: src/ui/BookPage.svelte
-#: src/ui/SessionChart.svelte
 #: src/ui/SessionChart.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
@@ -427,7 +424,6 @@ msgid "Loading books…"
 msgstr "Bücher werden geladen…"
 
 #: src/ui/SessionChart.svelte
-#: src/ui/SessionChart.svelte
 msgid "Time (min:sec)"
 msgstr "Zeit (min:s)"
 
@@ -446,7 +442,6 @@ msgstr "Tempo der letzten 30 Sekunden und Vertipper während der Sitzung"
 
 #: src/ui/SessionChart.svelte
 #: src/ui/SessionChart.svelte
-#: src/ui/SessionChart.svelte
 #: src/ui/SessionDialog.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
@@ -455,9 +450,8 @@ msgstr "Tempo der letzten 30 Sekunden und Vertipper während der Sitzung"
 msgid "Slips"
 msgstr "Vertipper"
 
-#: src/ui/SessionChart.svelte
-msgid "Show as a table"
-msgstr "Als Tabelle anzeigen"
+#~ msgid "Show as a table"
+#~ msgstr "Als Tabelle anzeigen"
 
 #. 0: entry.title
 #: src/ui/LibraryPage.svelte
@@ -813,6 +807,7 @@ msgstr "Sitzung"
 msgid "Sessions count in the chapter where they started. Keys and combinations cover all books: see <0>all statistics</0>."
 msgstr "Sitzungen zählen in dem Kapitel, in dem sie begonnen haben. Tasten und Kombinationen umfassen alle Bücher: siehe <0>alle Statistiken</0>."
 
+#: src/ui/SettingsPanel.svelte
 #: src/ui/StatsPage.svelte
 msgid "Keyboard"
 msgstr "Tastatur"
@@ -2367,6 +2362,10 @@ msgstr "F2 sendet den noch nicht getippten Text ab dem Cursor an den Screenreade
 #: src/ui/SettingsPanel.svelte
 msgid "Screen reader"
 msgstr "Screenreader"
+
+#: src/ui/BookPage.svelte
+msgid "Last typed"
+msgstr "Zuletzt getippt"
 
 #: src/ui/SettingsPanel.svelte
 msgid "Keyboard language only"

@@ -100,5 +100,23 @@
 		"title": "Bleak House",
 		"author": "Charles Dickens",
 		"language": "en"
+	},
+	{
+		"id": "kakuzo-okakura-the-book-of-tea",
+		"title": "The Book of Tea",
+		"author": "Kakuzo Okakura",
+		"language": "en"
+	},
+	{
+		"id": "jack-london-the-call-of-the-wild",
+		"title": "The call of the wild",
+		"author": "Jack London",
+		"language": "en"
+	},
+	{
+		"id": "voltaire-candide",
+		"title": "Candide",
+		"author": "Voltaire",
+		"language": "en"
 	}
 ]

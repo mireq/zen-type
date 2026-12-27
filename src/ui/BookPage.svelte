@@ -61,6 +61,7 @@
 		return () => void shown.then(({ cover }) => { if (cover?.startsWith('blob:')) URL.revokeObjectURL(cover); }, () => {});
 	});
 	const typingHash = (chapter: number): string => routeHash({ screen: 'typing', bookId, chapter });
+	const lastTypedDate = new Intl.DateTimeFormat(document.documentElement.lang, { dateStyle: 'medium' });
 </script>
 
 {#await page}
@@ -87,7 +88,7 @@
 			{#if left}<li>{left} at your pace</li>{/if}
 		</ul>
 		<div class="chapter-list">
-			<div class="chapter-list__item chapter-list__head label" aria-hidden="true"><span>No.</span><span>Chapter</span><span class="chapter-list__progress">Progress</span><span class="chapter-list__stat">Speed</span><span class="chapter-list__stat chapter-list__stat--accuracy">Accuracy</span><span></span></div>
+			<div class="chapter-list__item chapter-list__head label" aria-hidden="true"><span>No.</span><span>Chapter</span><span class="chapter-list__progress">Progress</span><span class="chapter-list__stat">Speed</span><span class="chapter-list__stat chapter-list__stat--accuracy">Accuracy</span><span class="chapter-list__stat chapter-list__stat--last">Last typed</span><span></span></div>
 			<ol class="chapter-list__items" aria-label="Chapters">
 				{#each rows as row, index (index)}
 					<li><a class="chapter-list__item" class:chapter-list__item--done={row.progress >= 1} class:chapter-list__item--current={index === last} href={typingHash(index)} aria-current={index === last ? 'true' : undefined}>
@@ -96,6 +97,7 @@
 						<span class="chapter-list__progress">{#if row.progress > 0}<span class="meter" aria-hidden="true"><span class="meter__fill" style:--value={row.progress}></span></span>{row.progress >= 1 ? 'Done' : `${Math.floor(row.progress * 100)}%`}{:else}<span class="chapter-list__pill">Not started</span>{/if}</span>
 						<span class="chapter-list__stat">{row.wpm === undefined ? '·' : `${row.wpm} wpm`}</span>
 						<span class="chapter-list__stat chapter-list__stat--accuracy">{row.accuracy === undefined ? '·' : `${row.accuracy}%`}</span>
+						<span class="chapter-list__stat chapter-list__stat--last">{row.lastTyped ? lastTypedDate.format(new Date(`${row.lastTyped}T00:00`)) : '·'}</span>
 						<span class="chapter-list__play" aria-hidden="true"></span>
 					</a></li>
 				{/each}

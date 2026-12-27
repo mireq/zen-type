@@ -10,7 +10,9 @@ test('rows show progress, speed and accuracy per chapter', () => {
 	assert.deepEqual(rows.map(row => row.progress), [1, 0.25, 0]);
 	assert.equal(rows[0]!.accuracy, 95);
 	assert.equal(rows[0]!.wpm, 100);
+	assert.equal(rows[0]!.lastTyped, '2026-12-17');
 	assert.equal(rows[1]!.wpm, undefined);
+	assert.equal(rows[1]!.lastTyped, undefined);
 	assert.equal(typed, 175 / 500);
 });
 

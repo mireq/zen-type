@@ -59,17 +59,6 @@
 	<div class="legend" aria-hidden="true"><span>Speed (WPM)</span><span>Slip</span></div>
 {/if}
 <Chart label="Speed over the last 30 seconds and slips during the session" {options} data={[seconds, points.map(point => point.wpm), points.map(point => point.errors || null)] as uPlot.AlignedData} />
-<details class="stats__table">
-	<summary>Show as a table</summary>
-	<table>
-		<thead><tr><th scope="col">Time (min:sec)</th><th scope="col">Speed</th><th scope="col">Slips</th></tr></thead>
-		<tbody>
-			{#each points as point, index (index)}
-				<tr><th scope="row">{elapsed(seconds[index]!)}</th><td>{round(point.wpm)} wpm</td><td>{point.errors}</td></tr>
-			{/each}
-		</tbody>
-	</table>
-</details>
 
 <style>
 	.legend, .legend span { display: flex; align-items: center; gap: var(--space-3); }

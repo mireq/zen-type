@@ -210,7 +210,6 @@ msgstr "Pokrok"
 
 #: src/ui/BookPage.svelte
 #: src/ui/SessionChart.svelte
-#: src/ui/SessionChart.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
@@ -226,7 +225,6 @@ msgstr "Přesnost"
 
 #. 0: row.wpm
 #. 0: round(value)
-#. 0: round(point.wpm)
 #. 0: round(value)
 #. 0: round(value)
 #. 0: Math.round(tipDay.total.wpm)
@@ -234,7 +232,6 @@ msgstr "Přesnost"
 #. 0: Math.round(totals.wpm)
 #. 0: round(point.wpm)
 #: src/ui/BookPage.svelte
-#: src/ui/SessionChart.svelte
 #: src/ui/SessionChart.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
@@ -427,7 +424,6 @@ msgid "Loading books…"
 msgstr "Načítám knihy…"
 
 #: src/ui/SessionChart.svelte
-#: src/ui/SessionChart.svelte
 msgid "Time (min:sec)"
 msgstr "Čas (min:s)"
 
@@ -446,7 +442,6 @@ msgstr "Rychlost za posledních 30 sekund a chyby během sezení"
 
 #: src/ui/SessionChart.svelte
 #: src/ui/SessionChart.svelte
-#: src/ui/SessionChart.svelte
 #: src/ui/SessionDialog.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
@@ -455,9 +450,8 @@ msgstr "Rychlost za posledních 30 sekund a chyby během sezení"
 msgid "Slips"
 msgstr "Chyby"
 
-#: src/ui/SessionChart.svelte
-msgid "Show as a table"
-msgstr "Zobrazit jako tabulku"
+#~ msgid "Show as a table"
+#~ msgstr "Zobrazit jako tabulku"
 
 #. 0: entry.title
 #: src/ui/LibraryPage.svelte
@@ -813,6 +807,7 @@ msgstr "Sezení"
 msgid "Sessions count in the chapter where they started. Keys and combinations cover all books: see <0>all statistics</0>."
 msgstr "Sezení se počítají do kapitoly, ve které začala. Klávesy a kombinace zahrnují všechny knihy: viz <0>všechny statistiky</0>."
 
+#: src/ui/SettingsPanel.svelte
 #: src/ui/StatsPage.svelte
 msgid "Keyboard"
 msgstr "Klávesnice"
@@ -2375,6 +2370,10 @@ msgstr "F2 pošle čtečce obrazovky nenapsaný text od kurzoru, od začátku ak
 #: src/ui/SettingsPanel.svelte
 msgid "Screen reader"
 msgstr "Čtečka obrazovky"
+
+#: src/ui/BookPage.svelte
+msgid "Last typed"
+msgstr "Naposledy psáno"
 
 #: src/ui/SettingsPanel.svelte
 msgid "Keyboard language only"

@@ -636,7 +636,7 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 /* The table floats as a card on the band fading into the paper. */
 .chapter-list { padding: var(--space-4) var(--space-6) var(--space-6); border: var(--rule); border-radius: var(--radius); background: var(--color-surface); box-shadow: var(--shadow-page); color: var(--color-ink); }
 .chapter-list__items { margin: 0; padding: 0; list-style: none; }
-.chapter-list__item { display: grid; grid-template-columns: 3rem 1fr 9rem 4.5rem 5.5rem 2.5rem; align-items: center; gap: var(--space-4); padding: var(--space-3); border-bottom: var(--rule); color: inherit; text-decoration: none; font-variant-numeric: tabular-nums; transition: background-color var(--duration-fast) ease-out; }
+.chapter-list__item { display: grid; grid-template-columns: 3rem 1fr 9rem 4.5rem 5.5rem 7rem 2.5rem; align-items: center; gap: var(--space-4); padding: var(--space-3); border-bottom: var(--rule); color: inherit; text-decoration: none; font-variant-numeric: tabular-nums; transition: background-color var(--duration-fast) ease-out; }
 .chapter-list__item:hover { background: var(--color-wash); }
 .chapter-list__pill { padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); background: var(--color-wash); color: var(--color-ink-muted); white-space: nowrap; }
 /* Play mark: a framed triangle; the current chapter gets a filled frame. */
@@ -658,7 +658,7 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 	.chapter-list { padding-inline: var(--space-2); }
 	.chapter-list__title { font-size: var(--text-base); }
 	/* The whole row is the link, so the play mark gives its width to the title. */
-	.chapter-list__progress, .chapter-list__stat--accuracy, .chapter-list__play, .chapter-list__head > :last-child { display: none; }
+	.chapter-list__progress, .chapter-list__stat--accuracy, .chapter-list__stat--last, .chapter-list__play, .chapter-list__head > :last-child { display: none; }
 	.book-hero { flex-wrap: wrap; }
 	.book-hero__text { flex-basis: 12rem; }
 	.book-hero .page-head__actions { margin-top: 0; }

@@ -6,6 +6,7 @@ export interface ChapterRow {
 	progress: number; // 0 to 1, share of the chapter before the saved cursor
 	wpm?: number;
 	accuracy?: number; // whole percent
+	lastTyped?: string; // local date YYYY-MM-DD
 }
 
 /** Typing time left at `cpm` matched characters per active minute, or undefined before the first session. */
@@ -35,7 +36,7 @@ export function chapterRows(
 		totalChars += length;
 		const record = statsByChapter.get(index);
 		if (!record?.attempts) return { title: chapter.title, progress };
-		return { title: chapter.title, progress, wpm: Math.round(speed([record]).wpm), accuracy: Math.round(100 * (1 - record.errors / record.attempts)) };
+		return { title: chapter.title, progress, wpm: Math.round(speed([record]).wpm), accuracy: Math.round(100 * (1 - record.errors / record.attempts)), lastTyped: record.lastTypedDay };
 	});
 	return { rows, typed: totalChars ? typedChars / totalChars : 0 };
 }

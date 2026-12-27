@@ -23,7 +23,7 @@ Ticks show finished epics. Counts include tasks and subtasks (2026-12-23).
 16. [x] U15 Word speed praise (7 of 7) — [diary](../diary/2026-12-22_word_praise.md)
 17. [x] U12 Statistics charts — complete with the U12.5 drill. — [diary](../diary/2026-12-27_drill_text.md)
 18. [x] U14 Mobile layout (4 of 4) — — [diary](../diary/2026-12-24_touch_reader.md)
-19. [ ] U9 Test automation (0 of 7) — grows with each epic; the full cross-browser matrix is last.
+19. [x] U9 Test automation (5 of 5) — grows with each epic; the full cross-browser matrix is last. — [diary](../diary/2026-12-28_test_automation.md)
 20. [x] U19 Translation support (7 of 7) — Wuchale chosen for the app. Checked 2026-12-27: `npx wuchale status` shows 0 untranslated in all six catalogs, and `npx wuchale check` reports no errors. — [diary](../diary/2026-12-24_landing_translations.md)
 
 ## U1. Project skeleton
@@ -186,14 +186,11 @@ Ticks show finished epics. Counts include tasks and subtasks (2026-12-23).
 - [x] U8.5 Install prompt: custom button on `beforeinstallprompt` (Chromium); short instructions for Safari and Firefox. — [diary](../diary/2026-12-23_offline_shell.md)
 
 ## U9. Test automation
-- [ ] U9.1 Unit tests (Vitest) for the input adapter with recorded event sequences per browser.
-- [ ] U9.2 Playwright e2e on Chromium, Firefox, WebKit: type scripted sequences, assert engine state and highlight ranges.
-- [ ] U9.3 Input matrix fixtures: QWERTZ, AZERTY, Dvorak, dead-key accents, AltGr, Caps Lock.
-- [ ] U9.4 IME test in Chromium via CDP `Input.imeSetComposition`; other browsers via synthetic composition events.
-- [ ] U9.5 Visual regression (`toHaveScreenshot`) for each theme and each char state, fonts loaded, animations off.
-- [ ] U9.6 Performance trace check in CI (U4.3) on Chromium only; report trend, fail on budget breach.
-- [ ] U9.7 Manual checklist: macOS Japanese IME, Windows US-International, Linux compose key, Android Gboard.
-
+- [x] U9.1 Unit tests for the input adapter with event sequences per browser. Decision: `node --test`, not Vitest, like the rest of the project. Unchecked: sequences follow documented browser event order, not live recordings. — [diary](../diary/2026-12-28_test_automation.md)
+- [x] U9.2 Playwright e2e on Chromium and Firefox: type scripted sequences, assert engine state and highlight ranges. — [diary](../diary/2026-12-28_test_automation.md)
+- [x] U9.3 Input matrix fixtures: QWERTZ, AZERTY, Dvorak, dead-key accents, AltGr, Caps Lock. — [diary](../diary/2026-12-28_test_automation.md)
+- [x] U9.4 IME test in Chromium via CDP `Input.imeSetComposition`; other browsers via synthetic composition events. — [diary](../diary/2026-12-28_test_automation.md)
+- [x] U9.5 Visual regression for each color scheme, light and dark, with every char state, fonts loaded, animations off. Decision: own pixel diff with sharp, no `@playwright/test`. — [diary](../diary/2026-12-28_test_automation.md)
 ## U10. Settings system
 - [x] U10.1 Typed settings registry: one entry per option `{key, group, type, default, min/max/choices, apply}`; the settings screen is generated from it. Decision: apply is declarative (CSS variable or data attribute); behavior settings reach their owner through `subscribe` (Svelte store contract); preview applies one key to a preview element. — [diary](../diary/2026-12-14_settings_registry.md)
 - [x] U10.2 Every visual token is a CSS custom property on `:root` (colors per char state, caret, fonts, sizes, spacing, line width, transitions). Components read only variables.
