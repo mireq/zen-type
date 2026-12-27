@@ -11,10 +11,10 @@ Record every keystroke and every committed alignment op cheaply and durably, kee
 5. ~~S7.4 Preserve aggregates when book text changes~~ — [diary](../diary/2026-12-23_book_versioning.md)
 6. ~~S5 Durability and quota~~ — [diary](../diary/2026-12-23_storage_persistence.md)
 7. S8 Check the remaining view contracts and time queries on a long history. S9 statistics views are complete. — [diary](../diary/2026-12-23_roadmap.md)
-8. S4.5 Tune weak-key scoring after four weeks of real data. S4.1–S4.4 already produce rankings.
-9. S6.8 and S6.10 Verify live Drive sync and external sign-in. Production publication is a separate deploy step.
+8. S4.5 Tune weak-key scoring after four weeks of real data. S4.1–S4.4 already produce rankings. Real data so far covers 2026-12-17 to 2026-12-27. — [diary](../diary/2026-12-27_takeout_check.md)
+9. ~~S6.8 and S6.10 Verify live Drive sync and external sign-in~~ — [diary](../diary/2026-12-27_takeout_check.md)
 10. ~~S6.11 Drive schema migrations~~ — [diary](../diary/2026-12-25_drive_migrations.md)
-11. S6.13 Drive takeout — the user can save raw Drive data; S6.12 delete is done.
+11. ~~S6.13 Drive takeout~~ — [diary](../diary/2026-12-27_takeout_check.md)
 
 ## S1. Event schema and recorder
 - [x] S1.1 Keystroke record: fields and packed binary encoding per the spec below (needs E2.5). — [diary](../diary/2026-12-11_keystroke_record.md)
@@ -83,7 +83,7 @@ Record every keystroke and every committed alignment op cheaply and durably, kee
 - [x] S6.5 Import mode merge: union by keys, rebuild decayed stats from merged raw, per-book progress from the newest save. Decision (user, 2026-12-08). — [diary](../diary/2026-12-23_backup.md)
 - [x] S6.6 Reject files with a newer schema than the app with a clear message. — [diary](../diary/2026-12-20_backup.md)
 - [x] S6.7 Fallback when `CompressionStream` is missing: plain JSON export. — [diary](../diary/2026-12-20_backup.md)
-- [ ] S6.8 Optional Google Drive sync. Decision: keep browser-only sync available without a backend.
+- [x] S6.8 Optional Google Drive sync. Decision: keep browser-only sync available without a backend. Live sync of 5 installations converged on real data. — [diary](../diary/2026-12-27_takeout_check.md)
     - [x] Explain local defaults and optional sync on the landing page, in the app footer and on the widget sheet. Deploy: publish with sync. — [diary](../diary/2026-12-21_drive_sync.md)
     - [x] Connect the user's own Google Drive and prompt for reconnection when authorization expires. — [diary](../diary/2026-12-21_drive_sync.md)
     - [x] Restore valid sessions and the selected sync mode after a browser restart. — [diary](../diary/2026-12-21_drive_sync.md)
@@ -103,9 +103,10 @@ Record every keystroke and every committed alignment op cheaply and durably, kee
     - [x] Verify ownership of `zen-type.com` and register it as an authorized domain. — [diary](../diary/2026-12-22_privacy.md)
     - [x] Complete Google Auth Platform branding with the app name, logo, support email, developer contact, homepage and policy links. — [diary](../diary/2026-12-22_privacy.md)
     - [x] Deploy: switch the OAuth audience to production, complete applicable brand verification and test sign-in outside the test group.
-- [x] S6.11 Migrate Drive data with older schema versions instead of rejecting it. Decision (user, 2026-12-25): the user can always upgrade the data schema, automatically, with no manual step. Unchecked: live sync with the user's real Drive data. — [diary](../diary/2026-12-25_drive_migrations.md)
+- [x] S6.11 Migrate Drive data with older schema versions instead of rejecting it. Decision (user, 2026-12-25): the user can always upgrade the data schema, automatically, with no manual step. Schema 5 Drive files merged into schema 6 installations on real data. — [diary](../diary/2026-12-25_drive_migrations.md), [check](../diary/2026-12-27_takeout_check.md)
 - [x] S6.12 Let the user delete all their data from Google Drive. Decision: confirm in an alert dialog, then log this device out so it does not upload again. — [diary](../diary/2026-12-25_drive_migrations.md)
-- [x] S6.13 Let the user download a takeout archive with all their Drive data. Decision (user, 2026-12-25): the archive holds the raw Drive files as stored, not the backup format. Unchecked: real Google Drive download. — [diary](../diary/2026-12-26_drive_takeout.md)
+- [x] S6.13 Let the user download a takeout archive with all their Drive data. Decision (user, 2026-12-25): the archive holds the raw Drive files as stored, not the backup format. Real download checked: all 8 files decode. — [diary](../diary/2026-12-26_drive_takeout.md), [check](../diary/2026-12-27_takeout_check.md)
+- [x] S6.14 Keep one Drive file per installation: tabs sync one at a time, and sync removes extra copies once merged (found in the real takeout). — [diary](../diary/2026-12-27_takeout_check.md)
 
 ## S7. Book versioning
 - [x] S7.1 Every session, raw chunk and progress record stores bookId + contentHash (needs B1.3). — [diary](../diary/2026-12-22_book_versioning.md)

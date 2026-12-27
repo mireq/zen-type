@@ -376,7 +376,32 @@ try {
 			await receivingBrowser.close();
 			await sendingBrowser.close();
 		}
-		console.log('Cross-browser typing and close, offline practice, sync, settings, book opt-in, restart, refresh, reconnect, account change, logout, expiry, Drive takeout and Drive data deletion passed.');
+		// The second tab connects from the storage event while the first is still syncing; both used to create a history file.
+		files.clear();
+		const tabsBrowser = await browser.newContext();
+		try {
+			const tab = await tabsBrowser.newPage();
+			const twin = await tabsBrowser.newPage();
+			await device(tab, url, false);
+			await device(twin, url, false);
+			await login(tab);
+			await twin.locator('.login').filter({ hasText: emailAddress }).waitFor();
+			await twin.waitForTimeout(1000);
+			const historyFiles = () => [...files.values()].filter(file => file.name.startsWith('zen-type-history-'));
+			assert.equal(historyFiles().length, 1, 'Two tabs created two history files');
+			// Drives that already hold a copy heal: the next sync merges it and deletes it.
+			const [original] = historyFiles();
+			const copy = { ...original!, id: crypto.randomUUID(), version: '1' };
+			files.set(copy.id, copy);
+			names.set(copy.id, copy.name);
+			await tab.getByRole('button', { name: 'Sync now' }).click();
+			await tab.locator('dialog[open] .status').filter({ hasText: 'Last synced' }).waitFor();
+			assert.equal(historyFiles().length, 1, 'The extra history copy stayed on Drive');
+		}
+		finally {
+			await tabsBrowser.close();
+		}
+		console.log('Cross-browser typing and close, offline practice, sync, settings, book opt-in, restart, refresh, reconnect, account change, logout, expiry, Drive takeout, Drive data deletion and duplicate Drive files passed.');
 	}
 	finally {
 		await browser.close();

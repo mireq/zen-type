@@ -133,9 +133,15 @@ export class Drive {
 		// During active typing the writer only needs its own upload target.
 		const listing = canMerge() || !this.historyFile || uploadBooks;
 		const files = listing ? await this.list() : [];
+		// Drive allows equal names, so two tabs or a lagging listing can create a second copy of a file.
+		// Every tab keeps the copy with the smallest id; uploads below delete the others once merged.
+		const copies = (name: string) => files.filter(file => file.name === name).sort((left, right) => left.id.localeCompare(right.id));
+		const positions = copies(POSITION + this.installation);
+		const histories = copies(HISTORY + this.installation);
+		const bookCopies = copies(BOOKS + this.installation);
 		if (listing) {
-			this.positionFile = files.find(file => file.name === POSITION + this.installation);
-			this.historyFile = files.find(file => file.name === HISTORY + this.installation);
+			this.positionFile = positions[0];
+			this.historyFile = histories[0];
 			files.sort((left, right) => Number(right.name.startsWith(POSITION)) - Number(left.name.startsWith(POSITION)));
 		}
 		for (const file of files) {
@@ -179,12 +185,24 @@ export class Drive {
 				updatedAt: Number(localStorage.getItem(SETTINGS_UPDATED_KEY)),
 				text: serializeSettings(loadSettings(localStorage)),
 			});
-			this.historyFile = await this.upload(HISTORY + this.installation, this.historyFile, await syncSnapshot(false, settings));
+			// A failed upload may mean another tab deleted this copy; the next sync lists the files again.
+			this.historyFile = await this.upload(HISTORY + this.installation, this.historyFile, await syncSnapshot(false, settings))
+				.catch(error => { this.historyFile = undefined; throw error; });
+			await this.deleteMerged([...positions.slice(1), ...histories.slice(1)]);
 			if (includeBooks && uploadBooks) {
-				const name = BOOKS + this.installation;
-				await this.upload(name, files.find(file => file.name === name), await syncSnapshot(true));
+				await this.upload(BOOKS + this.installation, bookCopies[0], await syncSnapshot(true));
+				await this.deleteMerged(bookCopies.slice(1));
 			}
 		}
 		return needsSyncRebuild();
+	}
+
+	/** Deletes extra copies whose current version this sync merged, after the upload that now holds their data. */
+	private async deleteMerged(extras: DriveFile[]): Promise<void> {
+		for (const file of extras) {
+			if (this.versions.get(file.id) !== file.version) continue;
+			await this.request(DRIVE + '/files/' + encodeURIComponent(file.id), { method: 'DELETE' });
+			this.versions.delete(file.id);
+		}
 	}
 }

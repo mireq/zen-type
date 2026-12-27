@@ -235,7 +235,9 @@
 			const position = pendingPosition;
 			dirty = false;
 			booksDirty = false;
-			const waiting = await drive.sync({ includeBooks: books, upload, uploadBooks, canMerge: canSync, refresh });
+			const connection = drive;
+			// Every open tab syncs the same installation; one at a time, so a tab lists the files only after another tab's upload created them.
+			const waiting = await navigator.locks.request('zen-type-drive-sync', () => connection.sync({ includeBooks: books, upload, uploadBooks, canMerge: canSync, refresh }));
 			if (current !== generation) return;
 			if (upload && position === pendingPosition) pendingPosition = undefined;
 			lastSettingsTime = settingsTime;
