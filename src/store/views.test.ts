@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { LATENCY_BUCKETS, latencyBucket, WORD_ORDER, type ChapterRecord, type DailyRecord, type DayUnitRecord, type PhysicalKeyCounts } from './stats.ts';
 import type { SessionHeader } from './storage.ts';
-import { ACTIVITY_LEVELS, activityCuts, activityDays, chapterRecordsSinceReset, combinations, dayTotals, drillText, defaultRange, errorTypeBreakdown, hesitationPoints, joinSessions, keyboardMap, MIN_WORD_ATTEMPTS, niceFloor, PAGE_CHARS, problemWords, warmUpCurve, MIN_KEY_SAMPLES, progressPoints, sampleWords, sessionChart, sessionInChapter, sortProgress } from './views.ts';
+import { ACTIVITY_LEVELS, activityCuts, activityDays, chapterRecordsSinceReset, charKeyMap, combinations, dayTotals, drillText, defaultRange, errorTypeBreakdown, hesitationPoints, joinSessions, keyboardMap, MIN_WORD_ATTEMPTS, niceFloor, PAGE_CHARS, problemWords, warmUpCurve, MIN_KEY_SAMPLES, progressPoints, sampleWords, sessionChart, sessionInChapter, sortKeys, sortProgress } from './views.ts';
 import type { TrainingNeeds } from './weakKeys.ts';
 
 test('session chart smooths speed over the trailing 30 s and keeps errors per bucket', () => {
@@ -67,6 +67,17 @@ test('keyboard speed ranks medians after excluding fast and slow outliers per ke
 	assert.deepEqual(keys.map(key => key.speedShade), [1, 0, 0.5]);
 	assert.equal(fast.latencyHistogram[latencyBucket(10)], 4);
 	assert.equal(slow.latencyHistogram[latencyBucket(2000)], 4);
+});
+
+test('char key map keeps cases apart and the keys table sorts with missing times last', () => {
+	const histogram = (ms: number, count: number) => Object.assign(new Array<number>(LATENCY_BUCKETS).fill(0), { [latencyBucket(ms)]: count });
+	const unit = (day: string, gram: string, attempts: number, errors: number, ms: number): DayUnitRecord => ({ day, order: 1, gram, attempts, errors, latencyHistogram: histogram(ms, ms ? attempts : 0) });
+	const keys = charKeyMap([unit('2026-12-27', 'a', 30, 0, 100), unit('2026-12-28', 'a', 10, 4, 100), unit('2026-12-28', 'A', 25, 5, 400), unit('2026-12-28', ',', 5, 0, 0)]);
+	assert.deepEqual(keys.map(({ code, n }) => [code, n]), [[',', 5], ['a', 40], ['A', 25]]);
+	assert.deepEqual(sortKeys(keys, 'presses', true).map(key => key.code), ['a', 'A', ',']);
+	assert.deepEqual(sortKeys(keys, 'time', false).map(key => key.code), ['a', 'A', ',']);
+	assert.deepEqual(sortKeys(keys, 'time', true).map(key => key.code), ['A', 'a', ',']);
+	assert.deepEqual(sortKeys(keys, 'accuracy', true, MIN_KEY_SAMPLES).map(key => key.code), ['a', 'A']);
 });
 
 test('sample words take whole words around the gram, distinct, across a space', () => {

@@ -223,6 +223,7 @@ msgstr "Tempo"
 #: src/ui/SessionDialog.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
 msgid "Accuracy"
 msgstr "Genauigkeit"
 
@@ -821,9 +822,11 @@ msgid "Shade keys by"
 msgstr "Tasten einfärben nach"
 
 #: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
 msgid "Key"
 msgstr "Taste"
 
+#: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
@@ -833,12 +836,15 @@ msgstr "Anschläge"
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
 msgid "Median time"
 msgstr "Medianzeit"
 
 #. 0: Math.round(key.medianMs)
 #. 0: Math.round(key.medianMs)
+#. 0: Math.round(key.medianMs)
 #. 0: Math.round(combo.medianMs)
+#: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
@@ -914,6 +920,7 @@ msgid "Stats"
 msgstr "Statistik"
 
 #: src/ui/LibraryPage.svelte
+#: src/ui/StatsPage.svelte
 msgid "All"
 msgstr "Alle"
 
@@ -2428,3 +2435,75 @@ msgstr "Dieses Buch kann in einigen Ländern noch bis {0} urheberrechtlich gesch
 #: src/ui/BookPage.svelte
 msgid "{0} Check the copyright law where you live before you read or type it."
 msgstr "{0} Prüfen Sie vor dem Lesen oder Tippen das Urheberrecht Ihres Landes."
+
+#: src/ui/StatsPage.svelte
+msgid "Space"
+msgstr "Leertaste"
+
+#: src/ui/StatsPage.svelte
+msgid "Enter"
+msgstr "Enter"
+
+#: src/ui/StatsPage.svelte
+msgid "Show keys as"
+msgstr "Tasten anzeigen als"
+
+#: src/ui/StatsPage.svelte
+msgid "Map"
+msgstr "Karte"
+
+#: src/ui/StatsPage.svelte
+msgid "Table"
+msgstr "Tabelle"
+
+#: src/ui/StatsPage.svelte
+msgid "Key layer"
+msgstr "Tastenebene"
+
+#~ msgid "Lowercase"
+#~ msgstr "Kleinbuchstaben"
+
+#~ msgid "Uppercase"
+#~ msgstr "Großbuchstaben"
+
+#: src/ui/StatsPage.svelte
+msgid "Layout"
+msgstr "Layout"
+
+#: src/ui/StatsPage.svelte
+msgid "Platform"
+msgstr "Plattform"
+
+#: src/ui/StatsPage.svelte
+msgid "Keys shown"
+msgstr "Angezeigte Tasten"
+
+#. 0: MIN_KEY_SAMPLES
+#: src/ui/StatsPage.svelte
+msgid "{0}+ presses"
+msgstr "{0}+ Anschläge"
+
+#: src/ui/StatsPage.svelte
+msgid "All keys"
+msgstr "Alle Tasten"
+
+#: src/ui/StatsPage.svelte
+msgid "Every typed char, Shift chars apart. Sort by a column header."
+msgstr "Jedes getippte Zeichen, Zeichen mit Umschalttaste getrennt. Ein Spaltenkopf ändert die Sortierung."
+
+#. 0: MIN_KEY_SAMPLES
+#: src/ui/StatsPage.svelte
+msgid "No key has {0} presses yet."
+msgstr "Noch keine Taste hat {0} Anschläge."
+
+#: src/ui/StatsPage.svelte
+msgid "No keys typed yet."
+msgstr "Noch keine Tasten getippt."
+
+#: src/ui/StatsPage.svelte
+msgid "Small"
+msgstr "Klein"
+
+#: src/ui/StatsPage.svelte
+msgid "Big"
+msgstr "Groß"

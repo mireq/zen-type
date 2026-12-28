@@ -223,6 +223,7 @@ msgstr "Vitesse"
 #: src/ui/SessionDialog.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
 msgid "Accuracy"
 msgstr "Précision"
 
@@ -821,9 +822,11 @@ msgid "Shade keys by"
 msgstr "Colorer les touches selon"
 
 #: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
 msgid "Key"
 msgstr "Touche"
 
+#: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
@@ -833,12 +836,15 @@ msgstr "Frappes"
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
 msgid "Median time"
 msgstr "Temps médian"
 
 #. 0: Math.round(key.medianMs)
 #. 0: Math.round(key.medianMs)
+#. 0: Math.round(key.medianMs)
 #. 0: Math.round(combo.medianMs)
+#: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
@@ -914,6 +920,7 @@ msgid "Stats"
 msgstr "Statistiques"
 
 #: src/ui/LibraryPage.svelte
+#: src/ui/StatsPage.svelte
 msgid "All"
 msgstr "Tous"
 
@@ -2432,3 +2439,75 @@ msgstr "Ce livre peut encore être protégé par le droit d’auteur jusqu’en 
 #: src/ui/BookPage.svelte
 msgid "{0} Check the copyright law where you live before you read or type it."
 msgstr "{0} Vérifiez le droit d’auteur de votre pays avant de le lire ou de le taper."
+
+#: src/ui/StatsPage.svelte
+msgid "Space"
+msgstr "Espace"
+
+#: src/ui/StatsPage.svelte
+msgid "Enter"
+msgstr "Entrée"
+
+#: src/ui/StatsPage.svelte
+msgid "Show keys as"
+msgstr "Afficher les touches en"
+
+#: src/ui/StatsPage.svelte
+msgid "Map"
+msgstr "Carte"
+
+#: src/ui/StatsPage.svelte
+msgid "Table"
+msgstr "Tableau"
+
+#: src/ui/StatsPage.svelte
+msgid "Key layer"
+msgstr "Niveau des touches"
+
+#~ msgid "Lowercase"
+#~ msgstr "Minuscules"
+
+#~ msgid "Uppercase"
+#~ msgstr "Majuscules"
+
+#: src/ui/StatsPage.svelte
+msgid "Layout"
+msgstr "Disposition"
+
+#: src/ui/StatsPage.svelte
+msgid "Platform"
+msgstr "Plateforme"
+
+#: src/ui/StatsPage.svelte
+msgid "Keys shown"
+msgstr "Touches affichées"
+
+#. 0: MIN_KEY_SAMPLES
+#: src/ui/StatsPage.svelte
+msgid "{0}+ presses"
+msgstr "{0}+ frappes"
+
+#: src/ui/StatsPage.svelte
+msgid "All keys"
+msgstr "Toutes les touches"
+
+#: src/ui/StatsPage.svelte
+msgid "Every typed char, Shift chars apart. Sort by a column header."
+msgstr "Chaque caractère tapé, ceux avec Maj à part. Un en-tête de colonne change le tri."
+
+#. 0: MIN_KEY_SAMPLES
+#: src/ui/StatsPage.svelte
+msgid "No key has {0} presses yet."
+msgstr "Aucune touche n’a encore {0} frappes."
+
+#: src/ui/StatsPage.svelte
+msgid "No keys typed yet."
+msgstr "Aucune touche tapée pour l’instant."
+
+#: src/ui/StatsPage.svelte
+msgid "Small"
+msgstr "Minuscules"
+
+#: src/ui/StatsPage.svelte
+msgid "Big"
+msgstr "Majuscules"

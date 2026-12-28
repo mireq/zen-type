@@ -223,6 +223,7 @@ msgstr "Speed"
 #: src/ui/SessionDialog.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
 msgid "Accuracy"
 msgstr "Accuracy"
 
@@ -821,9 +822,11 @@ msgid "Shade keys by"
 msgstr "Shade keys by"
 
 #: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
 msgid "Key"
 msgstr "Key"
 
+#: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
@@ -833,12 +836,15 @@ msgstr "Presses"
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
 msgid "Median time"
 msgstr "Median time"
 
 #. 0: Math.round(key.medianMs)
 #. 0: Math.round(key.medianMs)
+#. 0: Math.round(key.medianMs)
 #. 0: Math.round(combo.medianMs)
+#: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
@@ -914,6 +920,7 @@ msgid "Stats"
 msgstr "Stats"
 
 #: src/ui/LibraryPage.svelte
+#: src/ui/StatsPage.svelte
 msgid "All"
 msgstr "All"
 
@@ -2428,3 +2435,75 @@ msgstr "This book may still be under copyright until {0} in some countries ({1})
 #: src/ui/BookPage.svelte
 msgid "{0} Check the copyright law where you live before you read or type it."
 msgstr "{0} Check the copyright law where you live before you read or type it."
+
+#: src/ui/StatsPage.svelte
+msgid "Space"
+msgstr "Space"
+
+#: src/ui/StatsPage.svelte
+msgid "Enter"
+msgstr "Enter"
+
+#: src/ui/StatsPage.svelte
+msgid "Show keys as"
+msgstr "Show keys as"
+
+#: src/ui/StatsPage.svelte
+msgid "Map"
+msgstr "Map"
+
+#: src/ui/StatsPage.svelte
+msgid "Table"
+msgstr "Table"
+
+#: src/ui/StatsPage.svelte
+msgid "Key layer"
+msgstr "Key layer"
+
+#~ msgid "Lowercase"
+#~ msgstr "Lowercase"
+
+#~ msgid "Uppercase"
+#~ msgstr "Uppercase"
+
+#: src/ui/StatsPage.svelte
+msgid "Layout"
+msgstr "Layout"
+
+#: src/ui/StatsPage.svelte
+msgid "Platform"
+msgstr "Platform"
+
+#: src/ui/StatsPage.svelte
+msgid "Keys shown"
+msgstr "Keys shown"
+
+#. 0: MIN_KEY_SAMPLES
+#: src/ui/StatsPage.svelte
+msgid "{0}+ presses"
+msgstr "{0}+ presses"
+
+#: src/ui/StatsPage.svelte
+msgid "All keys"
+msgstr "All keys"
+
+#: src/ui/StatsPage.svelte
+msgid "Every typed char, Shift chars apart. Sort by a column header."
+msgstr "Every typed char, Shift chars apart. Sort by a column header."
+
+#. 0: MIN_KEY_SAMPLES
+#: src/ui/StatsPage.svelte
+msgid "No key has {0} presses yet."
+msgstr "No key has {0} presses yet."
+
+#: src/ui/StatsPage.svelte
+msgid "No keys typed yet."
+msgstr "No keys typed yet."
+
+#: src/ui/StatsPage.svelte
+msgid "Small"
+msgstr "Small"
+
+#: src/ui/StatsPage.svelte
+msgid "Big"
+msgstr "Big"

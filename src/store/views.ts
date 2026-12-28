@@ -103,7 +103,7 @@ export function progressPoints(sessions: readonly SessionHeader[]): ProgressPoin
 }
 
 export interface KeyboardKey {
-	code: string; // KeyboardEvent.code; the label comes from the layout setting in the UI
+	code: string; // KeyboardEvent.code, or the typed char in `charKeyMap`
 	n: number; // attempts
 	medianMs: number | undefined;
 	errorRate: number;
@@ -152,6 +152,26 @@ export function keyboardMap(physicalKeyDays: readonly DayKeysRecord[]): Keyboard
 	quantiles(timed.map(key => key.medianMs!)).forEach((shade, i) => { timed[i]!.speedShade = shade; });
 	quantiles(shaded.map(key => key.errorRate)).forEach((shade, i) => { shaded[i]!.errorShade = shade; });
 	return keys;
+}
+
+/** Keyboard map by typed char (order 1 `dayUnits`): physical keys carry no Shift state, chars keep `a` and `A` apart and work on touch keyboards. */
+export function charKeyMap(charDays: readonly DayUnitRecord[]): KeyboardKey[] {
+	return keyboardMap([{ day: '', keys: charDays.map(({ gram, attempts, errors, latencyHistogram }) => ({ code: gram, attempts, errors, latencyHistogram })) }]);
+}
+
+export type KeyColumn = 'key' | 'presses' | 'time' | 'accuracy';
+
+/** Keys table order; keys without a median time go last in both directions, ties go to the more typed key. */
+export function sortKeys(keys: Iterable<KeyboardKey>, column: KeyColumn, descending: boolean, minPresses = 0): KeyboardKey[] {
+	const direction = descending ? -1 : 1;
+	const value = (key: KeyboardKey) => column === 'presses' ? key.n : column === 'time' ? key.medianMs : 1 - key.errorRate;
+	return [...keys].filter(key => key.n >= minPresses).sort((a, b) => {
+		if (column === 'key') return direction * a.code.localeCompare(b.code);
+		const left = value(a);
+		const right = value(b);
+		if (left === undefined || right === undefined) return Number(left === undefined) - Number(right === undefined);
+		return direction * (left - right) || b.n - a.n;
+	});
 }
 
 /** Up to `limit` distinct words of `text` that contain `gram`; a gram with a space gives the words on both sides. */

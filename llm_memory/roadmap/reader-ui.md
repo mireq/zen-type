@@ -223,6 +223,7 @@ Ticks show finished epics. Counts include tasks and subtasks (2026-12-23).
 - [x] U12.2 Session chart: smoothed speed line and errors on a second axis (S9.1). — [diary](../diary/2026-12-22_stats_page.md)
 - [x] U12.3 Progress chart: session points plus a trend line, date-range picker with a default of the last 365 days (S9.2). — [diary](../diary/2026-12-22_stats_page.md)
 - [x] U12.4 Keyboard map: toggle between speed shades and error shades. Decision: HTML keys, not SVG; no layout setting exists, so labels come from the browser layout map (Chromium) with US labels elsewhere. — [diary](../diary/2026-12-22_stats_page.md)
+- [x] U12.6 Keyboard map layers and layouts: All/Small/Big key layer (All merges both chars of a key), layout language and platform picker (Windows, Linux, macOS, Android, iOS), sortable keys table with a low-data filter. Decision: map uses per-char stats, not physical keys, since those carry no Shift state. Unchecked: Mac and touch layout tables beyond French Mac and iOS German. — [diary](../diary/2026-12-28_keymap_layouts.md)
 - [x] U12.5 Combinations list with sample words; click starts typing a short drill text built from book sentences that contain them. Decision: a drill saves nothing (no key or combination statistics, no session) and is gone after reload (user, 2026-12-27).
     - [x] List with sample words from the last opened book. — [diary](../diary/2026-12-22_stats_page.md)
     - [x] Drill text from book sentences densest in the chosen combinations (`drillText`). — [diary](../diary/2026-12-27_drill_text.md)

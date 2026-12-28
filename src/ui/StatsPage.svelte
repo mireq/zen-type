@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import { defaultBookId, loadBook, loadRemaps } from '../book/books.ts';
-	import { speed } from '../store/stats.ts';
-	import { loadBookSessions, loadChapterResets, loadChapterStats, loadDaily, loadDayKeys, loadSessions, loadTrainingNeeds } from '../store/storage.ts';
-	import { ACTIVITY_LEVELS, activityCuts, activityDays, chapterRecordsSinceReset, combinations, dayTotals, defaultRange, drillText, keyboardMap, MIN_KEY_SAMPLES, progressPoints, sessionInChapter, sortProgress, type ActivityDay, type Combination, type DayRange, type ProgressColumn } from '../store/views.ts';
-	import Chart, { axis, fromZero, round, speedFill, type ChartOptions } from './Chart.svelte';
-	import { heatLevel, KEYBOARD_ROWS, layoutLabels } from './keyboard.ts';
+	import { speed, type DayUnitRecord } from '../store/stats.ts';
+	import { loadSettings } from '../settings/settings.ts';
+	import { loadBookSessions, loadChapterResets, loadChapterStats, loadDaily, loadDayUnits, loadSessions, loadTrainingNeeds } from '../store/storage.ts';
+	import { ACTIVITY_LEVELS, activityCuts, activityDays, chapterRecordsSinceReset, charKeyMap, combinations, dayTotals, defaultRange, drillText, MIN_KEY_SAMPLES, progressPoints, sessionInChapter, sortKeys, sortProgress, type ActivityDay, type Combination, type DayRange, type KeyboardKey, type KeyColumn, type ProgressColumn } from '../store/views.ts';	import Chart, { axis, fromZero, round, speedFill, type ChartOptions } from './Chart.svelte';
+	import { detectPlatform, heatLevel, isTouchPlatform, KEYBOARD_LANGUAGES, KEYBOARD_PLATFORMS, keyboardRows, PLATFORM_NAMES, type KeyboardPlatform, type KeyCap } from './keyboard.ts';
 	import { routeHash } from './router.ts';
 	import { SESSION_STATS_EVENT, startDrill } from './typing.ts';
 
@@ -40,7 +40,49 @@
 		tableSort = { column, descending: tableSort.column === column ? !tableSort.descending : true };
 		tablePage = 0;
 	}
-	const labels = layoutLabels();
+	let keyView = $state<'map' | 'table'>('map');
+	let keyLayer = $state<'all' | 'small' | 'big'>('all');
+	/** The `all` layer counts a key's chars with and without Shift as one key, keyed by its base char. */
+	function capKeys(charDays: readonly DayUnitRecord[], rows: readonly KeyCap[][]): Map<string, KeyboardKey> {
+		const baseOf = new Map(rows.flat().map(cap => [cap.shift, cap.base]));
+		return new Map(charKeyMap(charDays.map(day => ({ ...day, gram: baseOf.get(day.gram) ?? day.gram }))).map(key => [key.code, key]));
+	}
+	let keySort = $state<{ column: KeyColumn; descending: boolean }>({ column: 'presses', descending: true });
+	let showRareKeys = $state(false);
+	const keyColumns = $derived<{ column: KeyColumn; label: string }[]>([
+		{ column: 'key', label: 'Key' },
+		{ column: 'presses', label: 'Presses' },
+		{ column: 'time', label: 'Median time' },
+		{ column: 'accuracy', label: 'Accuracy' },
+	]);
+	function sortKeyTable(column: KeyColumn) {
+		keySort = { column, descending: keySort.column === column ? !keySort.descending : column !== 'key' };
+	}
+	const keyName = (char: string) => char === ' ' ? /* @wc-include */ 'Space' : char === '\n' ? /* @wc-include */ 'Enter' : char;
+
+	// The picked layout stays across visits; the default follows the keyboard setting and the browser's platform.
+	const LAYOUT_STORAGE_KEY = 'zen-type:keymap-layout';
+	function initialLayout(): { language: string; platform: KeyboardPlatform } {
+		const keyboard = loadSettings(localStorage).keyboard;
+		const appLanguage = keyboard === 'app' ? document.documentElement.lang : keyboard;
+		const fallback = { language: KEYBOARD_LANGUAGES.includes(appLanguage as never) ? appLanguage : 'en', platform: detectPlatform() };
+		try {
+			const saved = JSON.parse(localStorage.getItem(LAYOUT_STORAGE_KEY) ?? 'null') as { language?: unknown; platform?: unknown } | null;
+			const language = KEYBOARD_LANGUAGES.find(choice => choice === saved?.language);
+			const platform = KEYBOARD_PLATFORMS.find(choice => choice === saved?.platform);
+			return language && platform ? { language, platform } : fallback;
+		}
+		catch {
+			return fallback;
+		}
+	}
+	let layout = $state(initialLayout());
+	function pickLayout(change: Partial<typeof layout>) {
+		layout = { ...layout, ...change };
+		localStorage.setItem(LAYOUT_STORAGE_KEY, JSON.stringify(layout));
+	}
+	const keyRows = $derived(keyboardRows(layout.language, layout.platform));
+	const languageNames = new Intl.DisplayNames([document.documentElement.lang], { type: 'language' });
 
 	/** Sample words come from the last opened book, so the combinations show words the user will meet. */
 	let sampleBook: Awaited<ReturnType<typeof loadBook>> | undefined;
@@ -66,9 +108,9 @@
 
 	async function load({ from, to }: DayRange) {
 		if (scope) return loadChapter(scope, from, to);
-		const [sessions, physicalKeyDays, training, text] = await Promise.all([loadSessions(from, to), loadDayKeys(from, to), loadTrainingNeeds(), sampleText()]);
+		const [sessions, charDays, training, text] = await Promise.all([loadSessions(from, to), loadDayUnits(from, to, 1), loadTrainingNeeds(), sampleText()]);
 		const typed = sessions.filter(session => session.activeMs > 0).toSorted((a, b) => b.startedAt - a.startedAt);
-		return { sessions: typed, progress: progressPoints(typed), keys: new Map(keyboardMap(physicalKeyDays).map(key => [key.code, key])), combos: combinations(training, text), chapter: undefined };
+		return { sessions: typed, progress: progressPoints(typed), charDays, keys: new Map(charKeyMap(charDays).map(key => [key.code, key])), combos: combinations(training, text), chapter: undefined };
 	}
 
 	/** Keys and combinations are not stored per chapter, so the chapter view shows sessions and chapter totals only. */
@@ -82,7 +124,7 @@
 		const records = resetAt === undefined ? chapterRecords : chapterRecordsSinceReset(chapterRecords, chapterResets, await loadBookSessions(bookId, resetAt), book, remaps);
 		const record = records.find(entry => entry.chapter === index);
 		const totals = record && record.attempts > 0 ? { wpm: speed([record]).wpm, accuracy: 1 - record.errors / record.attempts, activeMs: record.activeMs } : undefined;
-		return { sessions: typed, progress: progressPoints(typed), keys: new Map(), combos: { bigrams: [], trigrams: [] }, chapter: { title: chapter.title, totals } };
+		return { sessions: typed, progress: progressPoints(typed), charDays: [], keys: new Map(), combos: { bigrams: [], trigrams: [] }, chapter: { title: chapter.title, totals } };
 	}
 	let page = $state.raw(untrack(() => load(range)));
 	let shownRange = untrack(() => range);
@@ -128,10 +170,11 @@
 	}
 
 	let keyTip: HTMLElement | undefined;
-	let tipKey = $state<{ code: string; label: string }>();
+	// `position` anchors the tip, since one char can sit on two keys.
+	let tipKey = $state<{ code: string; label: string; position: string }>();
 
-	function showKeyTip(code: string, label: string) {
-		tipKey = { code, label };
+	function showKeyTip(code: string, label: string, position: string) {
+		tipKey = { code, label, position };
 		if (!keyTip?.matches(':popover-open')) keyTip?.showPopover();
 	}
 
@@ -239,7 +282,7 @@
 
 {#await page}
 	<p class="page-head__meta" role="status">Loading statistics…</p>
-{:then { sessions, progress, keys, combos, chapter }}
+{:then { sessions, progress, charDays, keys, combos, chapter }}
 	{#if chapter}
 		<!-- Chapter totals cover all typing of the chapter, not only the date range. -->
 		<p class="stats__note">{[chapter.title, ...(chapter.totals ? [`${Math.round(chapter.totals.wpm)} wpm`, `${percent(chapter.totals.accuracy)} accuracy`, `${Math.round(chapter.totals.activeMs / 60_000)} min typed in total`] : [])].join(' · ')}</p>
@@ -274,19 +317,43 @@
 			<h2 class="running-head" id="stats-keys"><span class="running-head__number">§ 2</span><span class="running-head__title">Keyboard</span></h2>
 			<div class="stats__card stats__keyboard">
 				<div>
-					<div class="segmented" role="group" aria-label="Shade keys by">
-						<button class="segmented__option" type="button" aria-pressed={keyShade === 'speed'} onclick={() => (keyShade = 'speed')}>Speed</button>
-						<button class="segmented__option" type="button" aria-pressed={keyShade === 'slips'} onclick={() => (keyShade = 'slips')}>Slips</button>
+					<div class="stats__key-controls">
+						<div class="segmented" role="group" aria-label="Show keys as">
+							<button class="segmented__option" type="button" aria-pressed={keyView === 'map'} onclick={() => (keyView = 'map')}>Map</button>
+							<button class="segmented__option" type="button" aria-pressed={keyView === 'table'} onclick={() => (keyView = 'table')}>Table</button>
+						</div>
+						{#if keyView === 'map'}
+							<div class="segmented" role="group" aria-label="Shade keys by">
+								<button class="segmented__option" type="button" aria-pressed={keyShade === 'speed'} onclick={() => (keyShade = 'speed')}>Speed</button>
+								<button class="segmented__option" type="button" aria-pressed={keyShade === 'slips'} onclick={() => (keyShade = 'slips')}>Slips</button>
+							</div>
+							<div class="segmented" role="group" aria-label="Key layer">
+								<button class="segmented__option" type="button" aria-pressed={keyLayer === 'all'} onclick={() => (keyLayer = 'all')}>All</button>
+								<button class="segmented__option" type="button" aria-pressed={keyLayer === 'small'} onclick={() => (keyLayer = 'small')}>Small</button>
+								<button class="segmented__option" type="button" aria-pressed={keyLayer === 'big'} onclick={() => (keyLayer = 'big')}>Big</button>
+							</div>
+						{:else}
+							<div class="segmented" role="group" aria-label="Keys shown">
+								<button class="segmented__option" type="button" aria-pressed={!showRareKeys} onclick={() => (showRareKeys = false)}>{MIN_KEY_SAMPLES}+ presses</button>
+								<button class="segmented__option" type="button" aria-pressed={showRareKeys} onclick={() => (showRareKeys = true)}>All keys</button>
+							</div>
+						{/if}
 					</div>
-					{#await labels then layout}
-						<div class="keymap keymap--full" aria-hidden="true">
-							{#each KEYBOARD_ROWS as row, rowIndex (rowIndex)}
+					{#if keyView === 'map'}
+						{@const layerKeys = keyLayer === 'all' ? capKeys(charDays, keyRows) : keys}
+						<div class={['keymap', 'keymap--full', isTouchPlatform(layout.platform) && 'keymap--touch']} aria-hidden="true">
+							{#each keyRows as row, rowIndex (rowIndex)}
 								<div class="keymap__row">
-									{#each row as [code, usLabel] (code)}
-										{@const key = keys.get(code)}
+									{#each row as cap, capIndex (capIndex)}
+										{@const char = keyLayer === 'big' ? cap.shift : cap.base}
+										<!-- All: a letter shows its capital like a printed keycap; other keys show the Shift char above the base char. -->
+										{@const twoChars = keyLayer === 'all' && cap.shift !== cap.base && cap.shift !== cap.base.toLocaleUpperCase(layout.language)}
+										{@const label = keyLayer === 'all' && !twoChars ? keyName(cap.shift) : keyName(char)}
+										{@const position = `${rowIndex} ${capIndex}`}
+										{@const key = layerKeys.get(char)}
 										<!-- Too few presses to rank: shown as the best shade until the key has enough. -->
 										{@const heat = key?.n && key.n < MIN_KEY_SAMPLES ? 1 : heatLevel(keyShade === 'speed' ? key?.speedShade : key?.errorShade)}
-										<i class={['keymap__key', heat && `keymap__key--heat-${heat}`, (code === 'Enter' || code === 'Space') && `keymap__key--${code.toLowerCase()}`]} style:anchor-name={tipKey?.code === code ? '--key-tip' : undefined} aria-hidden="true" onpointerenter={() => showKeyTip(code, layout.get(code) || usLabel || code)} onpointerleave={hideKeyTip}>{layout.get(code) ?? usLabel}</i>
+										<i class={['keymap__key', heat && `keymap__key--heat-${heat}`, twoChars && 'keymap__key--two', char === '\n' && 'keymap__key--enter', char === ' ' && 'keymap__key--space']} style:anchor-name={tipKey?.position === position ? '--key-tip' : undefined} aria-hidden="true" onpointerenter={() => showKeyTip(char, twoChars ? `${cap.shift} ${cap.base}` : label, position)} onpointerleave={hideKeyTip}>{#if twoChars}<span>{cap.shift}</span><span>{cap.base}</span>{:else}{label}{/if}</i>
 									{/each}
 								</div>
 							{/each}
@@ -294,8 +361,8 @@
 						<!-- Pointer only: screen readers get the same numbers from the hidden table below. -->
 						<div class="tip" popover="manual" aria-hidden="true" style:position-anchor="--key-tip" {@attach (node) => { keyTip = node; }}>
 							{#if tipKey}
-								{@const key = keys.get(tipKey.code)}
-								<strong class="tip__title">{tipKey.label.toLocaleUpperCase()}</strong>
+								{@const key = layerKeys.get(tipKey.code)}
+								<strong class="tip__title">{tipKey.label}</strong>
 								{#if key?.n}
 									<dl>
 										<dt>Presses</dt><dd>{key.n.toLocaleString()}</dd>
@@ -310,20 +377,54 @@
 								{/if}
 							{/if}
 						</div>
-					{/await}
+					{/if}
 				</div>
 				<aside class="stats__aside">
 					<h3 class="stats__aside-title">Your keys at a glance</h3>
-					<p class="stats__note">{keyShade === 'speed' ? 'Darker keys are slower.' : 'Darker keys slipped more often.'} Keys with fewer than {MIN_KEY_SAMPLES} presses show as ideal.</p>
+					{#if keyView === 'map'}
+						<p class="stats__note">{keyShade === 'speed' ? 'Darker keys are slower.' : 'Darker keys slipped more often.'} Keys with fewer than {MIN_KEY_SAMPLES} presses show as ideal.</p>
+						<div class="stats__key-layouts">
+							<label class="stats__key-layout"><span class="label">Layout</span><span class="navigation-select"><select value={layout.language} onchange={event => pickLayout({ language: event.currentTarget.value })}>
+								{#each KEYBOARD_LANGUAGES as language (language)}<option value={language}>{languageNames.of(language) ?? language}</option>{/each}
+							</select></span></label>
+							<label class="stats__key-layout"><span class="label">Platform</span><span class="navigation-select"><select value={layout.platform} onchange={event => pickLayout({ platform: KEYBOARD_PLATFORMS[event.currentTarget.selectedIndex]! })}>
+								{#each KEYBOARD_PLATFORMS as platform (platform)}<option value={platform}>{PLATFORM_NAMES[platform]}</option>{/each}
+							</select></span></label>
+						</div>
+					{:else}
+						<p class="stats__note">Every typed char, Shift chars apart. Sort by a column header.</p>
+					{/if}
 				</aside>
-				<table class="visually-hidden">
-					<thead><tr><th scope="col">Key</th><th scope="col">Presses</th><th scope="col">Median time</th><th scope="col">Slips</th></tr></thead>
-					<tbody>
-						{#each Array.from(keys.values()) as key (key.code)}
-							<tr><th scope="row">{key.code}</th><td>{key.n}</td><td>{key.medianMs === undefined ? '·' : `${Math.round(key.medianMs)} ms`}</td><td>{percent(key.errorRate)}</td></tr>
-						{/each}
-					</tbody>
-				</table>
+				{#if keyView === 'table'}
+					<div class="stats__table">
+						<table>
+							<thead><tr>
+								{#each keyColumns as { column, label } (column)}
+									{@const sorted = keySort.column === column}
+									<th scope="col" aria-sort={sorted ? (keySort.descending ? 'descending' : 'ascending') : undefined}>
+										<button class="stats__sort" type="button" onclick={() => sortKeyTable(column)}>{label}<span class="stats__sort-mark" aria-hidden="true">{sorted ? (keySort.descending ? '↓' : '↑') : '↕'}</span></button>
+									</th>
+								{/each}
+							</tr></thead>
+							<tbody>
+								{#each sortKeys(keys.values(), keySort.column, keySort.descending, showRareKeys ? 0 : MIN_KEY_SAMPLES) as key (key.code)}
+									<tr><th scope="row"><kbd class="kbd">{keyName(key.code)}</kbd></th><td>{key.n.toLocaleString()}</td><td>{key.medianMs === undefined ? '·' : `${Math.round(key.medianMs)} ms`}</td><td>{percent(1 - key.errorRate)}</td></tr>
+								{:else}
+									<tr><td colspan="4">{showRareKeys ? 'No keys typed yet.' : `No key has ${MIN_KEY_SAMPLES} presses yet.`}</td></tr>
+								{/each}
+							</tbody>
+						</table>
+					</div>
+				{:else}
+					<table class="visually-hidden">
+						<thead><tr><th scope="col">Key</th><th scope="col">Presses</th><th scope="col">Median time</th><th scope="col">Slips</th></tr></thead>
+						<tbody>
+							{#each Array.from(keys.values()) as key (key.code)}
+								<tr><th scope="row">{keyName(key.code)}</th><td>{key.n}</td><td>{key.medianMs === undefined ? '·' : `${Math.round(key.medianMs)} ms`}</td><td>{percent(key.errorRate)}</td></tr>
+							{/each}
+						</tbody>
+					</table>
+				{/if}
 			</div>
 		</section>
 

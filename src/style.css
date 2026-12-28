@@ -708,6 +708,12 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 .stats__tile--moss .icon { color: var(--color-cta); }
 .stats__keyboard { display: grid; grid-template-columns: minmax(0, 46rem) minmax(12rem, 1fr); align-items: center; gap: var(--space-6) var(--space-10); }
 .stats__keyboard .keymap__key { box-shadow: 0 1px 0 var(--color-rule-strong); }
+/* Keys show the char they type, so the Lowercase and Uppercase layers differ; Enter and Space keep keycap capitals. */
+.stats__keyboard .keymap__key:not(.keymap__key--enter, .keymap__key--space) { text-transform: none; }
+.stats__keyboard .keymap__key--two { display: grid; align-content: center; gap: .3em; }
+.stats__key-controls { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-3); }
+.stats__key-layouts { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-4); }
+.stats__key-layout { display: grid; gap: var(--space-1); }
 .stats__aside { padding-left: var(--space-8); border-left: var(--rule); }
 .stats__aside-title { margin: 0; font: italic 400 var(--text-xl)/1.2 var(--font-serif); color: var(--color-leaf); }
 .stats__card > .stats__table { grid-column: 1 / -1; margin: var(--space-4) calc(-1 * var(--card-padding)) calc(-1 * var(--card-padding)); padding: var(--space-3) var(--card-padding); border-top: var(--rule); }
@@ -781,6 +787,10 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 .keymap__key--heat-2 { --key-color: var(--color-heat-2); color: var(--color-on-heat); }
 .keymap__key--heat-3 { --key-color: var(--color-heat-3); color: var(--color-on-heat); }
 .keymap__key--heat-4 { --key-color: var(--color-heat-4); color: var(--color-on-heat-strong); }
+/* Touch keyboards center their rows instead of staggering them. */
+.keymap--touch { --key-unit: calc((100% - 10 * var(--key-gap)) / 11); max-width: 36rem; }
+.keymap--touch .keymap__row { justify-content: center; }
+.keymap--touch .keymap__row > :first-child { margin-left: 0; }
 @media (max-width: 650px) { .keymap { --key-gap: 3px; } .keymap__key { font-size: .625rem; } }
 
 /* ---------- Button and link ---------- */
