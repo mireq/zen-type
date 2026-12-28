@@ -14,7 +14,7 @@ import { rng, typist } from '../src/engine/typist.ts';
 import { Engine, ENGINE_VERSION } from '../src/engine/engine.ts';
 import { recordFlush, Recorder } from '../src/store/recorder.ts';
 import { CharStats } from '../src/store/stats.ts';
-import { exportBackup, localDay, saveFlush, saveLastChapter, SessionClock, toRecord } from '../src/store/storage.ts';
+import { exportBackup, localDay, PROGRESS_CONTEXT_CHARS, saveFlush, saveLastChapter, SessionClock, toRecord } from '../src/store/storage.ts';
 
 const OUTPUT = new URL('../screenshots/', import.meta.url);
 const PROFILE = new URL('.profile/', OUTPUT);
@@ -173,7 +173,10 @@ async function typeSession(bookId: string, reading: Reading, startedAt: number, 
 	const flush = async (): Promise<void> => {
 		const session = clock.current!;
 		const flushed = recordFlush(engine.drain(), recorder!, charStats, session);
-		await saveFlush(toRecord(bookId, chapter, textHash, engine.state(), charStats.flags(start, end)), flushed.session, flushed.chunk, flushed.stats, localDay(t));
+		// As typing.ts saves it; the book page reads chapter progress from this position only.
+		const offset = engine.cursor();
+		const position = { offset, context: reading.text.slice(offset, offset + PROGRESS_CONTEXT_CHARS), updatedAt: t, sessionId: session.sessionId };
+		await saveFlush(toRecord(bookId, chapter, textHash, engine.state(), charStats.flags(start, end), position), flushed.session, flushed.chunk, flushed.stats, localDay(t));
 		const { errorsByType, matchedChars, latencyHistogram, series } = flushed.session;
 		Object.assign(session, { errorsByType, matchedChars, latencyHistogram, series });
 	};
@@ -278,7 +281,8 @@ async function shoot(context: BrowserContext, base: string): Promise<void> {
 	const app = `${base}app/`;
 	for (const [name, url, fullPage] of [
 		// `?home` stops the landing from sending a returning typist back to the app.
-		['landing', `${base}?home`, false], ['home', `${app}#/`, false], ['library', `${app}#/library`, true], ['book', `${app}#/book/${MAIN_BOOK}`, false],
+		['landing', `${base}?home`, false], ['home', `${app}#/`, false], ['library', `${app}#/library`, true], // A side book shows done, current and untouched chapters on one page, with an illustrated cover.
+		['book', `${app}#/book/lewis-carroll-alices-adventures-in-wonderland`, true],
 		['stats', `${app}#/stats`, true],
 	] as const) {
 		await page.goto(url);
