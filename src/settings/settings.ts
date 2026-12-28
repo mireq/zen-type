@@ -45,7 +45,7 @@ export const SETTINGS = {
 	showReturns: { type: 'boolean', group: 'text', label: 'Return symbols', default: true, dataAttribute: 'showReturns' },
 	showSpaces: { type: 'boolean', group: 'text', label: 'Space marks', default: false, dataAttribute: 'showSpaces' },
 	// The word after the one being typed, so the eye can read ahead (U13.7).
-	showNextWord: { type: 'boolean', group: 'text', label: 'Next word', default: false, dataAttribute: 'showNextWord' },
+	showNextWord: { type: 'boolean', group: 'text', label: 'Next word', default: true, dataAttribute: 'showNextWord' },
 	// Praise above words clearly faster than the user's recent words (U15).
 	wordPraise: { type: 'choice', group: 'text', label: 'Word speed praise', default: 'hidden', choices: ['shown', 'last', 'hidden'], dataAttribute: 'wordPraise' },
 	focusMode: { type: 'boolean', group: 'text', label: 'Focus mode', default: false, dataAttribute: 'focusMode' },

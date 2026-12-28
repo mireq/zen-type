@@ -201,5 +201,13 @@
 		"language": "en",
 		"words": 57487,
 		"characters": 325260
+	},
+	{
+		"id": "alexandre-dumas-the-count-of-monte-cristo",
+		"title": "The Count of Monte Cristo",
+		"author": "Alexandre Dumas",
+		"language": "en",
+		"words": 459429,
+		"characters": 2597905
 	}
 ]

@@ -9,6 +9,8 @@ import { remapOffset, type Remap } from '../book/remap.ts';
 export const SPEED_WINDOW_MS = 30_000;
 /** Progress trend: EWMA half-life in sessions. */
 export const TREND_HALF_LIFE_SESSIONS = 10;
+/** Progress chart skips shorter sessions: their speed is noise. */
+export const MIN_CHART_SESSION_MS = 30_000;
 /** Keys with fewer samples get no shade (greyed). */
 export const MIN_KEY_SAMPLES = 20;
 export const DEFAULT_RANGE_DAYS = 365;

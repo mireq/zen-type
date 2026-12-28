@@ -7,7 +7,7 @@ The cleaner runs in the browser for user uploads and in an agent-assisted workfl
 ## Suggested order
 Done for now: B1–B4, B6, B11, B12, B5 except B5.3, B9.4, B9.8–B9.9, B10 except B10.3. — [diary](../diary/2026-12-23_roadmap.md)
 1. ~~B9.6–B9.7 quality rounds~~ — done 2026-12-28. — [diary](../diary/2026-12-28_quality_rounds.md)
-2. B7.3 and B7.5 legal — needed before any book beyond the demo is published.
+2. ~~B7.3 and B7.5 legal~~ — done, covers included.
 3. B10.3 upload quick fixes — B6 remap is ready, direct user value.
 4. B5.3 size fallback — only books without a usable TOC or headings need it.
 5. B7.1, B7.6, B7.7 scale and curation — explicitly late.
@@ -75,7 +75,7 @@ Done for now: B1–B4, B6, B11, B12, B5 except B5.3, B9.4, B9.8–B9.9, B10 exce
     - [x] Staging EPUBs from Gutenberg and Wikisource, one at a time with a delay (`fixtures/staging/fetch.sh`). — [diary](../diary/2026-12-23_staging_books.md)
     - [ ] Standard Ebooks as first source.
 - [x] B7.2 Catalog JSON from source metadata; record the source file sha256 and fetch date. — [diary](../diary/2026-12-23_staging_books.md).
-- [x] B7.3 Strip "Project Gutenberg" mentions from shipped text; credit sources on the about page. Unchecked: cover images. — [diary](../diary/2026-12-28_source_credits.md)
+- [x] B7.3 Strip "Project Gutenberg" mentions from shipped text; credit sources on the about page. Covers checked 2026-12-28: 6 Gutenberg-branded covers replaced with verified public-domain ones, Botchan uses the generated cover. Unchecked: Monte Cristo cover. Decision: new books get their cover checked in the manual review, not by a filter. — [diary](../diary/2026-12-28_source_credits.md)
 - [x] B7.5 Restrict each catalog book to countries where it is in the public domain, including restrictions on US access. Decision: no illegal content, no data collection. Decision: 1984 (Project Gutenberg Australia) ships hidden in the US until 2045 (user, 2026-12-23); staging `freeFrom.US` holds the year. Decision: no country detection and no blocking; the book page shows a copyright notice, like Project Gutenberg Australia; `freeFrom` is hand-edited in the app catalog (user, 2026-12-28). — [diary](../diary/2026-12-28_source_credits.md)
 - [x] B7.8 Word and character counts in the app catalog, for later display and sorting. — [diary](../diary/2026-12-28_source_credits.md)
 - [ ] B7.6 Content selection and curation (explicitly late). Decision: every book gets a manual review before publishing; only the demo stays published until then (user, 2026-12-23).

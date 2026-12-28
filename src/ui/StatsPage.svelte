@@ -4,7 +4,7 @@
 	import { speed, type DayUnitRecord } from '../store/stats.ts';
 	import { loadSettings } from '../settings/settings.ts';
 	import { loadBookSessions, loadChapterResets, loadChapterStats, loadDaily, loadDayUnits, loadSessions, loadTrainingNeeds } from '../store/storage.ts';
-	import { ACTIVITY_LEVELS, activityCuts, activityDays, chapterRecordsSinceReset, charKeyMap, combinations, dayTotals, defaultRange, drillText, MIN_KEY_SAMPLES, progressPoints, sessionInChapter, sortKeys, sortProgress, type ActivityDay, type Combination, type DayRange, type KeyboardKey, type KeyColumn, type ProgressColumn } from '../store/views.ts';	import Chart, { axis, fromZero, round, speedFill, type ChartOptions } from './Chart.svelte';
+	import { ACTIVITY_LEVELS, activityCuts, activityDays, chapterRecordsSinceReset, charKeyMap, combinations, dayTotals, defaultRange, drillText, MIN_CHART_SESSION_MS, MIN_KEY_SAMPLES, progressPoints, sessionInChapter, sortKeys, sortProgress, type ActivityDay, type Combination, type DayRange, type KeyboardKey, type KeyColumn, type ProgressColumn } from '../store/views.ts';	import Chart, { axis, fromZero, round, speedFill, type ChartOptions } from './Chart.svelte';
 	import { detectPlatform, heatLevel, isTouchPlatform, KEYBOARD_LANGUAGES, KEYBOARD_PLATFORMS, keyboardRows, PLATFORM_NAMES, type KeyboardPlatform, type KeyCap } from './keyboard.ts';
 	import { routeHash } from './router.ts';
 	import { SESSION_STATS_EVENT, startDrill } from './typing.ts';
@@ -201,7 +201,7 @@
 
 	const progressOptions: ChartOptions = (library, color, font) => ({
 		scales: { x: { time: true }, y: fromZero(library), accuracy: { range: [0, 100] } },
-		axes: [axis(color, font, { grid: { show: false } }), axis(color, font, { label: /* @wc-include */ 'wpm' }), axis(color, font, { scale: 'accuracy', side: 1, label: /* @wc-include */ 'accuracy %', grid: { show: false } })],
+		axes: [axis(color, font, { grid: { show: false } }), axis(color, font, { label: /* @wc-include */ 'wpm', stroke: color('--color-primary-strong') }), axis(color, font, { scale: 'accuracy', side: 1, label: /* @wc-include */ 'accuracy %', stroke: color('--color-cta'), grid: { show: false } })],
 		series: [
 			{ label: 'Date', value: (_chart, value) => value === null ? '' : dateTime.format(value * 1000) },
 			{ label: 'Session', stroke: color('--color-primary'), paths: () => null, points: { show: true, size: 5, fill: color('--color-primary') }, value: (_chart, value) => `${round(value)} wpm` },
@@ -297,6 +297,8 @@
 		{@const matchedChars = sessions.reduce((sum, entry) => sum + entry.matchedChars, 0)}
 		<!-- Same accuracy as one session in progressPoints, over all sessions of the range. -->
 		{@const errors = sessions.reduce((sum, entry) => sum + entry.series.errors.reduce((count, bucket) => count + bucket, 0), 0)}
+		<!-- Short sessions give wild speeds (8 chars in 0.3 s) and sessions without a matched char give zeros, so the chart and its trend skip them; the table keeps them. -->
+		{@const chartPoints = progressPoints(sessions.filter(session => session.activeMs >= MIN_CHART_SESSION_MS && session.matchedChars > 0))}
 		<section class="stats__section stats__wash wave-band" aria-labelledby="stats-progress">
 			<h2 class="running-head" id="stats-progress"><span class="running-head__number">§ 1</span><span class="running-head__title">Progress</span></h2>
 			<ul class="stats__tiles" aria-label="Totals for the date range">
@@ -306,7 +308,7 @@
 				<li class="stats__tile stats__tile--moss"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M8 14h8"/></svg><span class="stats__tile-label">Characters typed</span><span class="stats__tile-value">{matchedChars.toLocaleString()}</span></li>
 			</ul>
 			<div class="stats__card">
-				<Chart label="Speed per session with its trend, and the accuracy trend" options={progressOptions} data={[progress.map(point => point.startedAt / 1000), progress.map(point => point.wpm), progress.map(point => point.trendWpm), progress.map(point => point.trendAccuracy * 100)]} />
+				<Chart label="Speed per session with its trend, and the accuracy trend" options={progressOptions} data={[chartPoints.map(point => point.startedAt / 1000), chartPoints.map(point => point.wpm), chartPoints.map(point => point.trendWpm), chartPoints.map(point => point.trendAccuracy * 100)]} />
 			</div>
 		</section>
 
