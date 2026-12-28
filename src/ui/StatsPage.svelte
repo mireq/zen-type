@@ -200,7 +200,7 @@
 	const percent = (share: number): string => `${(share * 100).toFixed(1)}%`;
 
 	const progressOptions: ChartOptions = (library, color, font) => ({
-		scales: { x: { time: true }, y: fromZero(library), accuracy: { range: [0, 100] } },
+		scales: { x: { time: true }, y: fromZero(library), accuracy: { range: [0, 100], dir: -1 } },
 		axes: [axis(color, font, { grid: { show: false } }), axis(color, font, { label: /* @wc-include */ 'wpm', stroke: color('--color-primary-strong') }), axis(color, font, { scale: 'accuracy', side: 1, label: /* @wc-include */ 'accuracy %', stroke: color('--color-cta'), grid: { show: false } })],
 		series: [
 			{ label: 'Date', value: (_chart, value) => value === null ? '' : dateTime.format(value * 1000) },
