@@ -3,187 +3,294 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Book review</title>
-<link rel="stylesheet" href="/fonts/fonts.css">
-<style>
-:root {
-	--ui: 'Inter', system-ui, sans-serif;
-	--book: 'Literata', Georgia, serif;
-	--ink: #1f2328;
-	--muted: #656d76;
-	--line: #d8dee4;
-	--paper: #fbfaf7;
-	--panel: #ffffff;
-	--accent: #2f5fd0;
-	--added: #e6f4ea;
-	--removed: #fbe9e7;
-	--flag: #fff4d6;
-	--done: #3f8f5a;
-	--space: 16px;
+<title>Book review · zen-type</title>
+<link rel="stylesheet" href="/presentation/styles.css">
+<script>
+// Before first paint, so a dark theme does not flash light.
+const themeQuery = matchMedia('(prefers-color-scheme: dark)');
+function applyTheme() {
+	const theme = localStorage.getItem('review-theme') || 'auto';
+	const dark = theme === 'dark' || (theme === 'auto' && themeQuery.matches);
+	document.documentElement.classList.toggle('theme-dark', dark);
 }
-* { box-sizing: border-box; }
-body { margin: 0; font: 14px/1.45 var(--ui); color: var(--ink); background: var(--paper); }
+applyTheme();
+</script>
+<style>
+/* Review page on the shared widget sheet: tokens and widgets come from presentation/styles.css (STYLE.md). */
+:root {
+	/* The app's praise green marks accepted text; vermilion stays the proof mark for removed text. */
+	--review-added: #4a5a1c;
+	--review-added-fill: color-mix(in srgb, var(--review-added) 6%, var(--color-surface));
+	--review-removed-fill: color-mix(in srgb, var(--color-accent) 5%, var(--color-surface));
+	--review-flag-fill: color-mix(in srgb, var(--color-primary) 9%, var(--color-surface));
+	--sidebar: 18rem;
+}
+.theme-dark { --review-added: #8c9d48; }
+body { font-size: var(--text-sm); line-height: 1.5; }
 button, input, select, textarea { font: inherit; color: inherit; }
-button { border: 1px solid var(--line); background: var(--panel); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
-button:hover:not(:disabled) { border-color: var(--accent); }
-button:disabled { opacity: .5; cursor: default; }
-button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-header { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 10px var(--space); background: var(--panel); border-bottom: 1px solid var(--line); }
-header h1 { margin: 0; font-size: 16px; }
-header .group { display: flex; gap: 8px; align-items: center; }
-.steps { display: grid; flex: 1 1 100%; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
-.steps li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 8px; align-content: start; align-items: center; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--muted); }
-.steps li > div { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
-.steps li > button { grid-column: 2; justify-self: start; padding: 2px 10px; }
-.steps .detail { font-size: 12px; }
-.steps .number { display: grid; flex: none; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #eef1f4; font-size: 12px; font-weight: 600; }
-.steps li.done .number { background: var(--done); color: #fff; }
-.steps li.current { border-color: var(--accent); background: #f3f6fd; color: var(--ink); }
-.steps li.current .number { background: var(--accent); color: #fff; }
-.steps li.current button:not(:disabled) { background: var(--accent); border-color: var(--accent); color: #fff; }
-.panel { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 10px var(--space); background: #f3f6fd; border-bottom: 1px solid var(--line); }
-.panel[hidden] { display: none; }
-.file-button { padding: 4px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); cursor: pointer; }
-.file-button:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
-.file-button input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.muted { color: var(--muted); }
-#split-advice, #split-attempts { flex: 1 1 100%; }
-#split-attempts { margin: 0; }
-#split-attempts:empty { display: none; }
-#split-preview { flex: 1 1 100%; max-height: 40vh; overflow: auto; margin: 0; padding: 8px 8px 8px 40px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; font-variant-numeric: tabular-nums; }
-#split-preview .size { margin-left: 8px; color: var(--muted); }
-#split-preview .cut { color: #a40e26; }
-#message { padding: 8px var(--space); background: var(--removed); border-bottom: 1px solid var(--line); white-space: pre-wrap; }
-#message.info { background: var(--added); }
-main { display: grid; grid-template-columns: 280px minmax(0, 1fr); }
-aside { position: sticky; top: var(--header, 53px); align-self: start; height: calc(100vh - var(--header, 53px)); overflow: auto; padding: var(--space); border-right: 1px solid var(--line); background: var(--panel); }
-aside h2 { margin: 16px 0 8px; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
-aside h2:first-child { margin-top: 0; }
-aside label { display: flex; gap: 8px; align-items: baseline; padding: 2px 0; }
-aside label .count { margin-left: auto; color: var(--muted); font-variant-numeric: tabular-nums; }
-aside .row { display: flex; gap: 8px; flex-wrap: wrap; }
-.type { padding: 4px 0; border-bottom: 1px solid #eef1f4; }
-.type .bulk { display: flex; gap: 6px; padding-left: 24px; }
-.type .bulk button { padding: 1px 8px; font-size: 12px; }
-aside ol { margin: 0; padding-left: 20px; }
-aside a { color: var(--accent); text-decoration: none; }
-#book { max-width: 760px; padding: var(--space) 32px 50vh; font: 18px/1.6 var(--book); }
-#book > section { margin-bottom: 48px; }
-.chapter-title { display: flex; gap: 12px; align-items: baseline; border-bottom: 1px solid var(--line); margin: 24px 0 16px; }
-.chapter-title h2 { margin: 0; font-size: 24px; font-weight: 600; }
-.chapter-title button { font: 12px var(--ui); }
-.line { position: relative; border-radius: 4px; }
+.select { min-width: 0; }
+.input { min-height: 38px; padding: var(--space-1) var(--space-3); border: var(--rule-strong); border-radius: var(--radius-sm); background: var(--color-surface); font-size: var(--text-sm); }
+.input:invalid:not(:placeholder-shown) { border-color: var(--color-accent); }
+
+/* ---------- Top: app bar, steps, drawers ---------- */
+.top { position: sticky; top: 0; z-index: 3; background: var(--color-paper); }
+.review-bar { flex-wrap: wrap; gap: var(--space-3) var(--space-5); padding-block: var(--space-2); }
+/* Same as the app: the inlined logo takes the theme's ink. */
+.review-bar .brand__logo { --logo-ink: var(--color-ink); --logo-leaf: #627317; display: block; height: 34px; }
+.theme-dark .review-bar .brand__logo { --logo-leaf: #a3b85a; }
+.review-bar .brand__logo svg { display: block; width: auto; height: 100%; }
+.review-bar .brand__name { font-size: 1.25rem; }
+.review-bar__role { padding-left: var(--space-4); border-left: var(--rule-strong); }
+.review-bar__group { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.review-bar__group--end { margin-left: auto; }
+.review-bar__book { max-width: 26rem; }
+.toggle { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--color-ink-muted); cursor: pointer; }
+.checkbox { flex: none; width: 1rem; height: 1rem; margin: 0; accent-color: var(--color-primary); cursor: pointer; }
+
+.steps { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-bottom: var(--rule-strong); }
+.steps__item { position: relative; display: grid; grid-template-rows: auto 1fr auto; gap: 2px; min-width: 0; padding: var(--space-2) var(--space-3); border-right: var(--rule); color: var(--color-ink-muted); transition: background-color var(--duration-fast) ease-out; }
+.steps__item:last-child { border-right: 0; }
+.steps__head { display: flex; align-items: baseline; gap: var(--space-2); min-width: 0; white-space: nowrap; }
+.steps__number { font: italic var(--text-base)/1.2 var(--font-serif); color: var(--color-ink-muted); }
+.steps__title { overflow: hidden; text-overflow: ellipsis; font: 500 var(--text-sm)/1.2 var(--font-serif); color: var(--color-ink); }
+.steps__mark { position: absolute; top: var(--space-1); right: var(--space-2); font: italic var(--text-xs)/1 var(--font-serif); color: var(--color-leaf); }
+.steps__item:not([data-done="true"]) .steps__mark { display: none; }
+/* Two lines keep the bar short; the full text is in the title tooltip. */
+.steps__detail { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; font-size: var(--text-xs); line-height: 1.35; overflow-wrap: anywhere; }
+.steps__actions { display: flex; flex-wrap: wrap; gap: var(--space-1); padding-top: var(--space-1); }
+.steps__actions .button--small { min-height: 28px; padding: 2px var(--space-2); }
+.review-bar .segmented__option { min-height: 28px; padding: 2px var(--space-3); font-size: var(--text-xs); }
+@media (max-width: 1100px) { .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.steps__item[aria-current="step"] { background: var(--color-surface); box-shadow: inset 0 3px 0 var(--color-leaf); color: var(--color-ink); }
+.steps__item[aria-current="step"] .steps__number { color: var(--color-leaf); }
+.steps__item[data-done="true"] .steps__number { color: var(--color-rule-strong); }
+
+.drawer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); padding: var(--space-4) var(--space-6); background: var(--color-surface); border-bottom: var(--rule-strong); }
+.drawer[hidden] { display: none; }
+.drawer__title { font: 500 var(--text-lg)/1.2 var(--font-serif); margin-right: var(--space-2); }
+.drawer__field { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--color-ink-muted); }
+.drawer__wide { flex: 1 1 100%; }
+.file-button { position: relative; }
+.file-button input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.file-button:focus-within { box-shadow: var(--focus-ring); }
+
+.outline { max-height: 40vh; overflow: auto; padding: var(--space-2) var(--space-4) var(--space-2) var(--space-10); border: var(--rule); border-radius: var(--radius-sm); background: var(--color-paper); list-style: decimal; font: var(--text-sm)/1.7 var(--font-serif); font-variant-numeric: tabular-nums; }
+.outline__size { margin-left: var(--space-2); color: var(--color-ink-muted); font-size: var(--text-xs); }
+.outline__item--cut { color: var(--color-accent); }
+.attempts { list-style: disc; padding-left: var(--space-6); color: var(--color-ink-muted); }
+.attempts:empty { display: none; }
+
+.metadata { display: grid; grid-template-columns: auto 1fr; gap: var(--space-5); align-items: start; }
+.metadata__cover { width: 84px; border-radius: var(--radius-sm); box-shadow: var(--shadow-page); }
+.metadata__no-cover { display: grid; place-items: center; width: 84px; aspect-ratio: 2 / 3; padding: var(--space-2); border: 1.5px dashed var(--color-rule-strong); border-radius: var(--radius-sm); font: italic var(--text-xs)/1.3 var(--font-serif); text-align: center; color: var(--color-ink-muted); }
+.metadata__list { display: grid; grid-template-columns: auto 1fr; gap: var(--space-1) var(--space-4); }
+.metadata__list dt { color: var(--color-ink-muted); }
+.metadata__list dd { font-family: var(--font-serif); }
+.metadata__missing { color: var(--color-accent); font-style: italic; }
+
+/* ---------- Tasks ---------- */
+.tasks { display: grid; gap: var(--space-3); max-height: 30vh; overflow: auto; }
+.task { display: grid; gap: var(--space-2); padding: var(--space-3) var(--space-4); border: var(--rule); border-left: 3px solid var(--color-rule-strong); border-radius: var(--radius-sm); background: var(--color-paper); }
+.task[data-status="running"] { border-left-color: var(--color-primary); }
+.task[data-status="failed"] { border-left-color: var(--color-accent); }
+.task__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2) var(--space-3); }
+.task__name { font: 500 var(--text-base)/1.2 var(--font-serif); }
+.task__book { padding: 0; border: 0; background: none; color: var(--color-primary); font-size: var(--text-xs); text-decoration: underline 1px; text-underline-offset: 3px; cursor: pointer; }
+.task__status { margin-left: auto; }
+.task[data-status="running"] .task__status::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: var(--space-1); background: var(--color-primary); vertical-align: -.15em; animation: caret 1s steps(1) infinite; }
+@keyframes caret { 50% { opacity: 0; } }
+.task__stats { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-6); }
+.task__stats .stat__value { font-variant-numeric: tabular-nums; }
+.task__progress { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-xs); color: var(--color-ink-muted); }
+.task__progress .meter { max-width: 16rem; }
+.task__log { max-width: none; font: italic var(--text-xs)/1.4 var(--font-serif); color: var(--color-ink-muted); overflow-wrap: anywhere; }
+.task__log:empty { display: none; }
+
+.message { margin: var(--space-3) var(--space-6); max-height: 30vh; overflow: auto; white-space: pre-wrap; }
+h2.label, h3.label { font-family: var(--font-sans); line-height: 1.4; }
+.message[hidden] { display: none; }
+
+/* ---------- Main: sidebar and manuscript ---------- */
+.review { display: grid; grid-template-columns: var(--sidebar) minmax(0, 1fr); gap: var(--space-8); padding: var(--space-6); }
+.sidebar { position: sticky; top: calc(var(--header, 160px) + var(--space-4)); align-self: start; max-height: calc(100vh - var(--header, 160px) - var(--space-8)); overflow: auto; display: grid; gap: var(--space-6); padding-right: var(--space-2); }
+.sidebar__group { display: grid; gap: var(--space-2); }
+.sidebar__row { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.type-list { border-top: var(--rule); }
+.type-list__item { padding: var(--space-2) 0; border-bottom: var(--rule); }
+.type-list__label { display: flex; gap: var(--space-2); align-items: baseline; cursor: pointer; }
+.type-list__count { margin-left: auto; color: var(--color-ink-muted); font: var(--text-xs) var(--font-serif); font-variant-numeric: tabular-nums; }
+.type-list__bulk { display: flex; flex-wrap: wrap; gap: var(--space-1); padding: var(--space-1) 0 0 var(--space-6); }
+.position { font: italic var(--text-sm)/1.4 var(--font-serif); color: var(--color-ink-muted); }
+.toc { counter-reset: toc; }
+.toc__item { counter-increment: toc; }
+.toc__link { display: flex; gap: var(--space-2); padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); color: var(--color-ink); font: var(--text-sm)/1.35 var(--font-serif); text-decoration: none; transition: background-color var(--duration-fast) ease-out; }
+.toc__link::before { content: counter(toc); min-width: 1.6em; font-style: italic; color: var(--color-ink-muted); font-variant-numeric: tabular-nums; }
+.toc__link:hover { background: var(--color-wash); }
+.toc__open { margin-left: auto; color: var(--color-primary); font: 600 var(--text-xs) var(--font-sans); font-variant-numeric: tabular-nums; }
+
+/* Book text keeps its reading measure; change cards take up to twice that, or the whole column on a narrower window. */
+.manuscript { --measure-book: 44rem; position: relative; max-width: calc(2 * var(--measure-book) + 2 * var(--space-12)); padding: var(--space-10) var(--space-12) 50vh; background: var(--color-surface); border: var(--rule); border-radius: var(--radius-sm); box-shadow: var(--shadow-page); font: var(--text-base)/1.7 var(--font-serif); }
+.manuscript__ribbon { position: absolute; top: -6px; right: var(--space-10); width: 22px; height: 76px; background: var(--color-leaf); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%); }
+.manuscript__title { font: 500 var(--text-2xl)/1.05 var(--font-serif); letter-spacing: -.02em; padding-right: var(--space-12); }
+.manuscript__author { margin: var(--space-2) 0 var(--space-10); font-style: italic; color: var(--color-ink-muted); }
+.manuscript__title, .manuscript__author, .chapter > :not(.proof):not(:has(> .proof)) { max-width: var(--measure-book); }
+.chapter { margin-bottom: var(--space-12); scroll-margin-top: calc(var(--header, 160px) + var(--space-4)); }
+.chapter .running-head { margin: 0 0 var(--space-2); }
+.chapter__title { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: baseline; margin-bottom: var(--space-6); }
+.chapter__title h2 { font: 500 var(--text-xl)/1.2 var(--font-serif); }
+
+.line { position: relative; border-radius: var(--radius-sm); }
 .line p, .line h1, .line h2, .line h3, .line h4, .line h5, .line h6, .line blockquote { margin: 0 0 .6em; }
-.line blockquote { margin-left: 1.5em; }
+.line h1, .line h2, .line h3, .line h4, .line h5, .line h6 { font-size: var(--text-lg); font-weight: 500; }
+.line blockquote { margin-left: 1.5em; color: var(--color-ink-muted); }
 .line p.verse { margin: 0; text-align: center; }
 .line p.stanza-end { margin-bottom: .6em; }
-.line hr { border: 0; border-top: 1px solid var(--line); width: 30%; margin: 1em auto; }
-.unmapped { color: #c4001a; font-weight: 800; }
-.line .raw { font-family: monospace; font-size: 14px; color: #a40e26; }
-.plain:hover { background: #f1efe9; cursor: text; }
-.hunk { margin: 8px -12px 16px; padding: 10px 12px; border: 1px solid var(--line); border-left: 4px solid #c99a06; border-radius: 6px; background: var(--panel); }
-.hunk.change { border-left-color: var(--accent); }
-.hunk.decided { border-left-color: var(--done); }
-.hunk.current { box-shadow: 0 0 0 3px #c7d6f8; }
-.hunk .meta { font: 13px/1.45 var(--ui); }
-.hunk .meta ul { margin: 0 0 8px; padding: 0; list-style: none; }
-.hunk .meta li + li { margin-top: 4px; }
-.tag { display: inline-block; margin-right: 6px; padding: 0 6px; border-radius: 4px; background: #eef1f4; color: var(--muted); font-size: 12px; }
-.quote { display: block; margin-top: 2px; padding-left: 8px; border-left: 2px solid var(--line); color: var(--muted); font: 12px/1.5 ui-monospace, 'DejaVu Sans Mono', monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
-.context { display: inline; margin-left: 6px; font-family: var(--book); overflow-wrap: anywhere; }
-.context mark { background: #ffd2cc; color: #c4001a; font-weight: 700; border-radius: 2px; padding: 0 2px; }
-.flagged { outline: 2px solid #e0533f; outline-offset: 2px; border-radius: 2px; }
-.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.compare > div { min-width: 0; padding: 6px 8px; border-radius: 4px; }
-.compare .original { background: var(--removed); }
-.compare .proposed { background: var(--added); }
-.compare.flag > div { background: var(--flag); grid-column: 1 / -1; }
-.compare h3 { margin: 0 0 4px; font: 600 11px var(--ui); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
-.empty { font: italic 13px var(--ui); color: var(--muted); }
-.actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; font: 13px var(--ui); }
-.actions .status { color: var(--muted); }
-.actions .status.done { color: var(--done); font-weight: 600; }
-.editor textarea { width: 100%; min-height: 120px; padding: 8px; border: 1px solid var(--line); border-radius: 4px; font: 13px/1.5 monospace; }
-.editor .error { color: #a40e26; font: 13px var(--ui); white-space: pre-wrap; }
-@media (max-width: 800px) {
-	.steps { grid-template-columns: 1fr 1fr; }
-	main { grid-template-columns: 1fr; }
-	aside { position: static; height: auto; border-right: 0; border-bottom: 1px solid var(--line); }
-	#book { padding: var(--space); }
-	.compare { grid-template-columns: 1fr; }
+.line hr { border: 0; border-top: var(--rule-strong); width: 30%; margin: 1em auto; }
+.line .raw { font: var(--text-xs)/1.5 var(--font-mono); color: var(--color-accent); overflow-wrap: anywhere; }
+.line .empty { font: italic var(--text-sm) var(--font-serif); color: var(--color-ink-muted); }
+.unmapped { color: var(--color-accent); font-weight: 700; text-decoration: underline wavy var(--color-accent); text-underline-offset: 3px; }
+.plain { transition: background-color var(--duration-fast) ease-out; }
+.plain:hover { background: var(--color-wash); cursor: text; }
+
+.proof { margin: var(--space-3) calc(-1 * var(--space-4)) var(--space-5); padding: var(--space-3) var(--space-4); border: var(--rule); border-left: 3px solid var(--color-accent); border-radius: var(--radius-sm); background: var(--color-paper); scroll-margin-top: calc(var(--header, 160px) + var(--space-8)); transition: border-color var(--duration-fast) ease-out; }
+.proof--change { border-left-color: var(--color-primary); }
+.proof--decided { border-left-color: var(--color-rule-strong); }
+.proof[aria-current="true"] { box-shadow: 0 0 0 2px var(--color-primary); }
+.proof__notes { display: grid; gap: var(--space-1); margin-bottom: var(--space-3); font: var(--text-sm)/1.5 var(--font-sans); }
+.proof__notes .tag { margin-right: var(--space-2); }
+.proof__quote { display: block; margin-top: var(--space-1); padding-left: var(--space-2); border-left: 2px solid var(--color-rule-strong); color: var(--color-ink-muted); font: var(--text-xs)/1.5 var(--font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.proof__context { margin-left: var(--space-2); font-family: var(--font-serif); overflow-wrap: anywhere; }
+.proof__context mark { padding: 0 2px; border-radius: 2px; background: color-mix(in srgb, var(--color-accent) 18%, transparent); color: var(--color-accent); font-weight: 700; }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
+.compare__side { min-width: 0; padding: var(--space-2) var(--space-3); border-radius: var(--radius-sm); }
+.compare__side--original { background: var(--review-removed-fill); }
+.compare__side--proposed { background: var(--review-added-fill); }
+.compare__side--flag { grid-column: 1 / -1; background: var(--review-flag-fill); }
+/* Word marks carry the difference; the side tint only tells the sides apart. */
+.diff { border-radius: 2px; text-decoration: none; }
+.diff--removed { background: color-mix(in srgb, var(--color-accent) 24%, transparent); color: var(--color-ink); text-decoration: line-through 1.5px var(--color-accent); }
+.diff--added { background: color-mix(in srgb, var(--review-added) 30%, transparent); color: var(--color-ink); }
+.line h3.compare__label { margin: 0 0 var(--space-1); font-size: var(--text-xs); font-weight: 600; }
+.flagged { outline: 1.5px dashed var(--color-accent); outline-offset: 3px; border-radius: 2px; }
+.proof__actions { display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: center; margin-top: var(--space-3); font: var(--text-sm) var(--font-sans); }
+.proof__status { margin-right: auto; font: italic var(--text-sm) var(--font-serif); color: var(--color-ink-muted); }
+.proof__status--done { color: var(--color-leaf); }
+.editor { display: grid; gap: var(--space-2); }
+.editor textarea { width: 100%; min-height: 140px; padding: var(--space-2) var(--space-3); border: var(--rule-strong); border-radius: var(--radius-sm); background: var(--color-surface); font: var(--text-xs)/1.6 var(--font-mono); }
+.editor__error { color: var(--color-accent); font: var(--text-sm) var(--font-sans); white-space: pre-wrap; }
+.editor__error:empty { display: none; }
+.editor__hint { font: var(--text-xs) var(--font-sans); color: var(--color-ink-muted); }
+
+@media (max-width: 900px) {
+	.review { grid-template-columns: 1fr; padding: var(--space-4); }
+	.sidebar { position: static; max-height: none; }
+	.manuscript { padding: var(--space-6) var(--space-5) 50vh; }
+	.top { position: static; }
 }
+/* Side by side as long as each side keeps a readable width. */
+@media (max-width: 560px) { .compare { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
-<header>
-	<h1>Book review</h1>
-	<div class="group">
-		<label for="books">Book</label>
-		<select id="books"></select>
-		<label title="Books whose saved file already matches the published one"><input type="checkbox" id="show-published"> Show published</label>
-		<button id="new-book">New book…</button>
-	</div>
-	<ol class="steps">
-		<li id="step-clean"><span class="number">1</span><div><strong>Clean EPUB</strong><span class="detail" id="clean-detail"></span></div><button id="show-split" title="Compare chapter modes, ask the agent, re-split">Chapters…</button></li>
-		<li id="step-agent"><span class="number">2</span><div><strong>Agent review</strong><span class="detail" id="agent-status"></span></div><button id="run-agent">Run agent</button><button id="polish" title="Fix straight quotes and line-break hyphens; codex checks the uncertain fixes, the rest are accepted by rule. Codex also proposes fixes for open agent issues, as &quot;issue fix&quot; changes to review">Polish</button></li>
-		<li id="step-review"><span class="number">3</span><div><strong>Review changes</strong><span class="detail" id="progress"></span></div><button id="next-pending" title="Next change not reviewed yet (u)">Next unreviewed</button></li>
-		<li id="step-approve"><span class="number">4</span><div><strong>Approve and save</strong><span class="detail" id="approve-detail"></span></div><button id="approve">Approve</button></li>
-		<li id="step-publish"><span class="number">5</span><div><strong>Publish</strong><span class="detail" id="publish-detail"></span></div><button id="publish">Publish to project</button></li>
+<div class="top">
+	<header class="app-bar review-bar">
+		<span class="brand"><span class="brand__logo" id="logo" aria-hidden="true"></span><span class="brand__name">zen-type</span></span>
+		<span class="review-bar__role label">Book review</span>
+		<div class="review-bar__group">
+			<label class="visually-hidden" for="books">Book</label>
+			<select id="books" class="select review-bar__book"></select>
+			<label class="toggle" title="Books whose saved file already matches the published one"><input type="checkbox" class="checkbox" id="show-published"> Published</label>
+			<button class="button button--quiet button--small" type="button" id="new-book">New book…</button>
+		</div>
+		<div class="review-bar__group review-bar__group--end">
+			<button class="button button--ghost button--small" type="button" id="show-tasks" aria-expanded="false" aria-controls="tasks-drawer">Tasks</button>
+			<div class="segmented" role="group" aria-label="Theme">
+				<button class="segmented__option" type="button" data-theme="auto">Auto</button>
+				<button class="segmented__option" type="button" data-theme="light">Light</button>
+				<button class="segmented__option" type="button" data-theme="dark">Dark</button>
+			</div>
+		</div>
+	</header>
+	<ol class="steps" aria-label="Steps">
+		<li class="steps__item" id="step-split"><div class="steps__head"><span class="steps__number">§ 1</span><strong class="steps__title">Chapters</strong><span class="steps__mark">done</span></div><span class="steps__detail" id="split-detail"></span><div class="steps__actions"><button class="button button--quiet button--small" type="button" id="show-split" title="Compare chapter modes, ask the agent, re-split">Compare…</button><button class="button button--small" type="button" id="split-checked"></button></div></li>
+		<li class="steps__item" id="step-agent"><div class="steps__head"><span class="steps__number">§ 2</span><strong class="steps__title">Agent review</strong><span class="steps__mark">done</span></div><span class="steps__detail" id="agent-status"></span><div class="steps__actions"><button class="button button--small" type="button" id="run-agent">Run agent</button></div></li>
+		<li class="steps__item" id="step-polish"><div class="steps__head"><span class="steps__number">§ 3</span><strong class="steps__title">Polish</strong><span class="steps__mark">done</span></div><span class="steps__detail" id="polish-detail"></span><div class="steps__actions"><button class="button button--small" type="button" id="polish" title="Fix straight quotes and line-break hyphens; codex checks the uncertain fixes, the rest are accepted by rule. Codex also proposes fixes for open agent issues, as &quot;issue fix&quot; changes to review">Polish</button></div></li>
+		<li class="steps__item" id="step-review"><div class="steps__head"><span class="steps__number">§ 4</span><strong class="steps__title">Review changes</strong><span class="steps__mark">done</span></div><span class="steps__detail" id="progress"></span><div class="steps__actions"><button class="button button--small" type="button" id="next-pending" title="Next change not reviewed yet (u)">Next unreviewed</button></div></li>
+		<li class="steps__item" id="step-approve"><div class="steps__head"><span class="steps__number">§ 5</span><strong class="steps__title">Approve and save</strong><span class="steps__mark">done</span></div><span class="steps__detail" id="approve-detail"></span><div class="steps__actions"><button class="button button--small" type="button" id="approve">Approve</button></div></li>
+		<li class="steps__item" id="step-publish"><div class="steps__head"><span class="steps__number">§ 6</span><strong class="steps__title">Publish</strong><span class="steps__mark">done</span></div><span class="steps__detail" id="publish-detail"></span><div class="steps__actions"><button class="button button--small" type="button" id="publish">Check and publish…</button></div></li>
+		<li class="steps__item" id="step-check"><div class="steps__head"><span class="steps__number">§ 7</span><strong class="steps__title">Check in app</strong><span class="steps__mark">done</span></div><span class="steps__detail" id="check-detail"></span><div class="steps__actions"><a class="button button--quiet button--small" id="open-app" target="_blank" rel="noopener">Open in app</a><button class="button button--small" type="button" id="previewed"></button><button class="button button--ghost button--small" type="button" id="build" title="npm run build, which ships the published books">Build</button></div></li>
 	</ol>
-</header>
-<form id="upload" class="panel" hidden>
-	<strong>New book</strong>
-	<label class="file-button">Choose EPUB…<input type="file" id="epub" accept=".epub,application/epub+zip" required></label>
-	<span id="file-name" class="muted">No file chosen</span>
-	<label>Book id <input id="new-id" pattern="[a-z0-9][a-z0-9\-]*" required size="36" title="Lowercase letters, digits and dashes; suggested from author and title"></label>
-	<button class="primary">Clean EPUB</button>
-	<button type="button" id="cancel-upload">Cancel</button>
-</form>
-<form id="publish-form" class="panel" hidden>
-	<strong>Publish</strong>
-	<label>Book id <input id="publish-id" pattern="[a-z0-9][a-z0-9\-]*" required size="36" title="An existing id replaces that book; saved reading positions then fall back to a context search"></label>
-	<label>Language <select id="publish-language" required>
-		<option value="">Choose…</option>
-		<option value="cs">Czech</option>
-		<option value="de">German</option>
-		<option value="en">English</option>
-		<option value="es">Spanish</option>
-		<option value="fr">French</option>
-		<option value="it">Italian</option>
-		<option value="nl">Dutch</option>
-		<option value="pl">Polish</option>
-		<option value="pt">Portuguese</option>
-		<option value="ru">Russian</option>
-		<option value="sk">Slovak</option>
-	</select></label>
-	<button class="primary">Publish</button>
-	<button type="button" id="cancel-publish">Cancel</button>
-</form>
-<form id="split" class="panel" hidden>
-	<strong>Chapters</strong>
-	<label>Split by <select id="split-mode"></select></label>
-	<button class="primary" id="resplit">Re-split</button>
-	<button type="button" id="ask-agent" title="The codex agent compares every mode with the EPUB structure and tests up to 3 splits, CSS selectors included">Ask agent</button>
-	<button type="button" id="close-split">Close</button>
-	<span id="split-advice" class="muted"></span>
-	<ol id="split-attempts" class="muted" aria-label="Splits the agent tested"></ol>
-	<ol id="split-preview"></ol>
-</form>
-<div id="message" role="status" hidden></div>
-<main>
-	<aside>
-		<h2>Issue types</h2>
-		<div class="row"><button id="check-all">Check all</button><button id="uncheck-all">Uncheck all</button></div>
-		<div id="types"></div>
-		<h2>Navigate</h2>
-		<div class="row"><button id="previous" title="Previous issue (p)">Previous</button><button id="next" title="Next issue (n)">Next</button></div>
-		<label><input type="checkbox" id="pending-only" checked> Skip reviewed changes</label>
-		<p id="position" class="empty"></p>
-		<h2>Chapters</h2>
-		<ol id="chapters"></ol>
+	<section id="tasks-drawer" class="drawer" hidden aria-label="Tasks">
+		<span class="drawer__title">Tasks</span>
+		<span class="muted" id="tasks-empty">No task has run since the review app started.</span>
+		<ol class="tasks drawer__wide" id="tasks"></ol>
+	</section>
+	<form id="upload" class="drawer" hidden>
+		<span class="drawer__title">New book</span>
+		<label class="button button--quiet button--small file-button">Choose EPUB…<input type="file" id="epub" accept=".epub,application/epub+zip" required></label>
+		<span id="file-name" class="muted">No file chosen</span>
+		<label class="drawer__field">Book id <input class="input" id="new-id" pattern="[a-z0-9][a-z0-9\-]*" required size="36" placeholder="author-title" title="Lowercase letters, digits and dashes; suggested from author and title"></label>
+		<button class="button button--small">Clean EPUB</button>
+		<button class="button button--ghost button--small" type="button" id="cancel-upload">Cancel</button>
+	</form>
+	<form id="publish-form" class="drawer" hidden>
+		<span class="drawer__title">Publish</span>
+		<div class="metadata drawer__wide">
+			<div id="publish-cover"></div>
+			<div>
+				<p class="label">Check before publishing: the library shows these as they are</p>
+				<dl class="metadata__list" id="publish-metadata"></dl>
+			</div>
+		</div>
+		<label class="drawer__field">Book id <input class="input" id="publish-id" pattern="[a-z0-9][a-z0-9\-]*" required size="36" placeholder="author-title" title="An existing id replaces that book; saved reading positions then fall back to a context search"></label>
+		<label class="drawer__field">Language <select class="select" id="publish-language" required>
+			<option value="">Choose…</option>
+			<option value="cs">Czech</option>
+			<option value="de">German</option>
+			<option value="en">English</option>
+			<option value="es">Spanish</option>
+			<option value="fr">French</option>
+			<option value="it">Italian</option>
+			<option value="nl">Dutch</option>
+			<option value="pl">Polish</option>
+			<option value="pt">Portuguese</option>
+			<option value="ru">Russian</option>
+			<option value="sk">Slovak</option>
+		</select></label>
+		<button class="button button--small">Publish</button>
+		<button class="button button--ghost button--small" type="button" id="cancel-publish">Cancel</button>
+	</form>
+	<form id="split" class="drawer" hidden>
+		<span class="drawer__title">Chapters</span>
+		<label class="drawer__field">Split by <select class="select" id="split-mode"></select></label>
+		<button class="button button--small" id="resplit">Re-split</button>
+		<button class="button button--quiet button--small" type="button" id="ask-agent" title="The codex agent compares every mode with the EPUB structure and tests up to 3 splits, CSS selectors included">Ask agent</button>
+		<button class="button button--ghost button--small" type="button" id="close-split">Close</button>
+		<span id="split-advice" class="muted drawer__wide"></span>
+		<ol id="split-attempts" class="attempts drawer__wide" aria-label="Splits the agent tested"></ol>
+		<ol id="split-preview" class="outline drawer__wide"></ol>
+	</form>
+	<div id="message" class="notice message" role="status" hidden><span class="notice__icon" id="message-icon"></span><span class="notice__title" id="message-text"></span></div>
+</div>
+<main class="review">
+	<aside class="sidebar">
+		<section class="sidebar__group">
+			<h2 class="label">Issue types</h2>
+			<div class="sidebar__row"><button class="button button--ghost button--small" type="button" id="check-all">Show all</button><button class="button button--ghost button--small" type="button" id="uncheck-all">Hide all</button></div>
+			<div id="types" class="type-list"></div>
+		</section>
+		<section class="sidebar__group">
+			<h2 class="label">Navigate</h2>
+			<div class="sidebar__row"><button class="button button--quiet button--small" type="button" id="previous" title="Previous issue (p)">Previous <span class="kbd">p</span></button><button class="button button--quiet button--small" type="button" id="next" title="Next issue (n)">Next <span class="kbd">n</span></button></div>
+			<label class="toggle"><input type="checkbox" class="checkbox" id="pending-only" checked> Skip reviewed changes</label>
+			<p id="position" class="position"></p>
+		</section>
+		<section class="sidebar__group">
+			<h2 class="label">Contents</h2>
+			<ol id="chapters" class="toc"></ol>
+		</section>
 	</aside>
-	<div id="book"></div>
+	<article id="book" class="manuscript"></article>
 </main>
 <script>
 'use strict';
@@ -192,11 +299,14 @@ let model = null;
 let state = null;
 let agent = '';
 let saved = false;
+let appUrl = '';
 let hidden = new Set();
 let currentId = null;
 const editing = new Map();
 // Title suffix of a chapter the cleaner cut into near-equal parts.
 const sizeCut = /\(\d+\/\d+\)$/;
+const taskNames = { review: 'Agent review', structure: 'Chapter check', polish: 'Polish', build: 'Build' };
+const compact = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 });
 
 function element(tag, props = {}, ...children) {
 	const node = document.createElement(tag);
@@ -211,8 +321,9 @@ function element(tag, props = {}, ...children) {
 
 function show(text, info = false) {
 	$('message').hidden = !text;
-	$('message').textContent = text || '';
-	$('message').className = info ? 'info' : '';
+	$('message-text').textContent = text || '';
+	$('message-icon').textContent = info ? '¶' : '!';
+	$('message').classList.toggle('notice--error', !info);
 }
 
 async function api(path, body, raw = false) {
@@ -222,6 +333,21 @@ async function api(path, body, raw = false) {
 	if (!response.ok) throw new Error(result.error || response.statusText);
 	return result;
 }
+
+// ---------- Theme ----------
+function renderTheme() {
+	const theme = localStorage.getItem('review-theme') || 'auto';
+	for (const option of document.querySelectorAll('[data-theme]')) option.setAttribute('aria-pressed', String(option.dataset.theme === theme));
+	applyTheme();
+}
+for (const option of document.querySelectorAll('[data-theme]')) option.addEventListener('click', () => {
+	localStorage.setItem('review-theme', option.dataset.theme);
+	renderTheme();
+});
+themeQuery.addEventListener('change', applyTheme);
+renderTheme();
+// Inlined, not an image, so the logo follows the theme colors.
+fetch('/presentation/assets/logo.svg').then((response) => response.ok ? response.text() : '').then((svg) => { $('logo').innerHTML = svg; });
 
 // Book lines come from agent output and EPUB text, so only the book's own tags are rebuilt; anything else shows as raw text.
 const BLOCKS = new Set(['P', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'BLOCKQUOTE']);
@@ -304,7 +430,7 @@ async function send(request) {
 function editor(key, lines, onSave, source) {
 	const textarea = element('textarea', { 'aria-label': 'Book HTML, one block per line' });
 	textarea.value = lines.join('\n');
-	const error = element('div', { class: 'error', role: 'alert' });
+	const error = element('div', { class: 'editor__error', role: 'alert' });
 	const save = async () => {
 		try {
 			await onSave(textarea.value);
@@ -322,11 +448,11 @@ function editor(key, lines, onSave, source) {
 		if (event.key === 'Escape') close();
 	});
 	queueMicrotask(() => textarea.focus());
-	return element('div', { class: 'editor' }, textarea, error, element('div', { class: 'actions' },
-		element('button', { class: 'primary', onclick: save }, 'Save'),
-		source ? element('button', { onclick: () => { textarea.value = source.join('\n'); } }, 'Use source') : null,
-		element('button', { onclick: close }, 'Cancel'),
-		element('span', { class: 'status' }, 'One block per line: <p>, <h1>–<h6>, <blockquote>, <hr>; inside only <em> and <strong>. Ctrl+Enter saves.')));
+	return element('div', { class: 'editor' }, textarea, error, element('div', { class: 'proof__actions' },
+		element('span', { class: 'editor__hint' }, 'One block per line: <p>, <h1>–<h6>, <blockquote>, <hr>; inside only <em> and <strong>. Ctrl+Enter saves.'),
+		element('button', { class: 'button button--small', type: 'button', onclick: save }, 'Save'),
+		source ? element('button', { class: 'button button--quiet button--small', type: 'button', onclick: () => { textarea.value = source.join('\n'); } }, 'Use source') : null,
+		element('button', { class: 'button button--ghost button--small', type: 'button', onclick: close }, 'Cancel')));
 }
 
 // The flagged line, shortened around the match, with the match marked.
@@ -336,7 +462,90 @@ function context(item) {
 	const end = Math.min(item.line.length, at + item.match.length + 80);
 	// A whole-paragraph match shows only its ends; ␣ makes spaces visible only where they are the finding.
 	const match = item.match.length > 80 ? `${item.match.slice(0, 40)} … ${item.match.slice(-30)}` : /\S/.test(item.match) && !/ {2}/.test(item.match) ? item.match : item.match.replace(/ /g, '␣');
-	return element('span', { class: 'context' }, start ? '…' : '', item.line.slice(start, at), element('mark', {}, match), item.line.slice(at + item.match.length, end), end < item.line.length ? '…' : '');
+	return element('span', { class: 'proof__context' }, start ? '…' : '', item.line.slice(start, at), element('mark', {}, match), item.line.slice(at + item.match.length, end), end < item.line.length ? '…' : '');
+}
+
+// Word-level marks between the two sides, so a changed comma or space stands out in a long paragraph.
+// shortcut: plain LCS table, skipped above DIFF_CELLS after trimming the common ends; upgrade to Myers diff if big hunks lose their marks.
+const DIFF_CELLS = 4_000_000;
+function diffTokens(side) {
+	const tokens = [];
+	const walker = document.createTreeWalker(side, NodeFilter.SHOW_TEXT);
+	let block = null;
+	while (walker.nextNode()) {
+		const node = walker.currentNode;
+		if (node.parentElement.closest('.compare__label, .empty')) continue;
+		// A block boundary is a token of its own, so words never match across paragraphs; it is never marked.
+		const owner = node.parentElement.closest('.compare__side > *');
+		if (block && owner !== block) tokens.push({ text: '\n' });
+		block = owner;
+		for (const match of node.data.matchAll(/\s+|[\p{L}\p{N}]+|[^\s\p{L}\p{N}]/gu)) tokens.push({ text: match[0], node, start: match.index, end: match.index + match[0].length });
+	}
+	return tokens;
+}
+
+function changedTokens(before, after) {
+	let head = 0;
+	while (head < before.length && head < after.length && before[head].text === after[head].text) head++;
+	let tail = 0;
+	while (tail < before.length - head && tail < after.length - head && before[before.length - 1 - tail].text === after[after.length - 1 - tail].text) tail++;
+	const left = before.slice(head, before.length - tail);
+	const right = after.slice(head, after.length - tail);
+	if ((left.length + 1) * (right.length + 1) > DIFF_CELLS) return [new Set(), new Set()];
+	const width = right.length + 1;
+	const table = new Uint32Array((left.length + 1) * width);
+	for (let i = left.length - 1; i >= 0; i--) {
+		for (let j = right.length - 1; j >= 0; j--) {
+			table[i * width + j] = left[i].text === right[j].text ? table[(i + 1) * width + j + 1] + 1 : Math.max(table[(i + 1) * width + j], table[i * width + j + 1]);
+		}
+	}
+	const removed = new Set(left);
+	const added = new Set(right);
+	for (let i = 0, j = 0; i < left.length && j < right.length;) {
+		if (left[i].text === right[j].text) {
+			removed.delete(left[i++]);
+			added.delete(right[j++]);
+		}
+		else if (table[(i + 1) * width + j] >= table[i * width + j + 1]) i++;
+		else j++;
+	}
+	return [removed, added];
+}
+
+function markChanged(tokens, changed, tag, className) {
+	// Whitespace between two marked words joins them into one mark.
+	const marked = tokens.map((token, index) => token.node && (changed.has(token) || (/^\s+$/.test(token.text) && changed.has(tokens[index - 1]) && changed.has(tokens[index + 1]) && tokens[index - 1].node === token.node && tokens[index + 1].node === token.node)));
+	const ranges = new Map();
+	tokens.forEach((token, index) => {
+		if (!marked[index]) return;
+		const list = ranges.get(token.node) ?? ranges.set(token.node, []).get(token.node);
+		const last = list.at(-1);
+		if (last && last.end === token.start) last.end = token.end;
+		else list.push({ start: token.start, end: token.end });
+	});
+	for (const [node, list] of ranges) {
+		const parts = [];
+		let at = 0;
+		for (const range of list) {
+			parts.push(node.data.slice(at, range.start), element(tag, { class: `diff ${className}` }, node.data.slice(range.start, range.end)));
+			at = range.end;
+		}
+		parts.push(node.data.slice(at));
+		node.replaceWith(...parts.filter((part) => part !== ''));
+	}
+}
+
+function markDifferences(original, proposed) {
+	// markUnmapped leaves one text node per letter; words must be whole to match.
+	original.normalize();
+	proposed.normalize();
+	const before = diffTokens(original);
+	const after = diffTokens(proposed);
+	// Pure additions and removals: the side tint already says it all.
+	if (!before.length || !after.length) return;
+	const [removed, added] = changedTokens(before, after);
+	markChanged(before, removed, 'del', 'diff--removed');
+	markChanged(after, added, 'ins', 'diff--added');
 }
 
 function renderHunk(chapter, hunk) {
@@ -345,38 +554,40 @@ function renderHunk(chapter, hunk) {
 	const request = hunk.manual ? { chapter: chapter.index, start: hunk.start, end: hunk.end } : { chapter: chapter.index, id: hunk.id };
 	const key = hunk.id;
 	const flagOnly = !hunk.change && !hunk.manual;
-	const card = element('div', { class: `hunk${hunk.change ? ' change' : ''}${decision !== 'pending' ? ' decided' : ''}${hunk.id === currentId ? ' current' : ''}`, id: `hunk-${hunk.id}`, 'data-id': hunk.id });
-	const notes = element('ul', {}, ...hunk.items.map((item) => element('li', {}, element('span', { class: 'tag' }, item.type), item.note, item.source ? element('span', { class: 'quote' }, item.source) : null, item.line ? context(item) : null)));
-	card.append(element('div', { class: 'meta' }, notes));
+	const card = element('div', { class: `proof${hunk.change ? ' proof--change' : ''}${decision !== 'pending' ? ' proof--decided' : ''}`, id: `hunk-${hunk.id}`, 'data-id': hunk.id });
+	if (hunk.id === currentId) card.setAttribute('aria-current', 'true');
+	const notes = element('ul', { class: 'proof__notes' }, ...hunk.items.map((item) => element('li', {}, element('span', { class: hunk.change ? 'tag' : 'tag tag--accent' }, item.type), item.note, item.source ? element('span', { class: 'proof__quote' }, item.source) : null, item.line ? context(item) : null)));
+	card.append(notes);
 	const render = (lines) => isTitle ? [element('h2', {}, lines[0] ?? '')] : renderLines(lines);
 	if (editing.has(key)) {
 		card.append(editor(key, editing.get(key), (text) => send({ ...request, decision: 'revised', text }), hunk.source));
 		return card;
 	}
 	if (flagOnly) {
-		card.append(element('div', { class: 'compare flag' }, element('div', { class: 'line' }, ...(hunk.base.length || decision === 'revised' ? render(chosen(hunk)) : [element('p', { class: 'empty' }, 'Chapter notes')]))));
+		card.append(element('div', { class: 'compare' }, element('div', { class: 'line compare__side compare__side--flag' }, ...(hunk.base.length || decision === 'revised' ? render(chosen(hunk)) : [element('p', { class: 'empty' }, 'Chapter notes')]))));
 	}
 	else {
 		const after = decision === 'pending' || decision === 'rejected' ? hunk.proposal : chosen(hunk);
 		const label = hunk.manual || decision === 'revised' ? 'Revised' : hunk.restore ? 'Cleaner output' : 'Proposed';
 		const before = hunk.manual ? hunk.base : hunk.original;
-		card.append(element('div', { class: 'compare' },
-			element('div', { class: 'line original' }, element('h3', {}, hunk.restore ? 'Source' : 'Original'), ...render(before)),
-			element('div', { class: 'line proposed' }, element('h3', {}, label), ...render(after))));
+		const original = element('div', { class: 'line compare__side compare__side--original' }, element('h3', { class: 'label compare__label' }, hunk.restore ? 'Source' : 'Original'), ...render(before));
+		const proposed = element('div', { class: 'line compare__side compare__side--proposed' }, element('h3', { class: 'label compare__label' }, label), ...render(after));
+		markDifferences(original, proposed);
+		card.append(element('div', { class: 'compare' }, original, proposed));
 	}
 	const status = { pending: hunk.change ? 'Needs a decision' : 'Not checked', accepted: flagOnly ? 'Checked' : 'Accepted', rejected: 'Rejected', revised: 'Revised' }[decision];
-	const actions = element('div', { class: 'actions' }, element('span', { class: `status${decision !== 'pending' ? ' done' : ''}` }, status));
+	const actions = element('div', { class: 'proof__actions' }, element('span', { class: `proof__status${decision !== 'pending' ? ' proof__status--done' : ''}` }, status));
 	const editable = !(hunk.start === 0 && hunk.end === 0 && !hunk.base.length && hunk.id.endsWith(':notes'));
 	if (decision === 'pending') {
-		actions.append(element('button', { onclick: () => act(() => send({ ...request, decision: 'accepted' })) }, flagOnly ? 'Mark checked' : 'Accept'));
-		if (!flagOnly) actions.append(element('button', { onclick: () => act(() => send({ ...request, decision: 'rejected' })) }, hunk.restore ? 'Restore source' : 'Reject'));
+		actions.append(element('button', { class: 'button button--small', type: 'button', onclick: () => act(() => send({ ...request, decision: 'accepted' })) }, flagOnly ? 'Mark checked' : 'Accept'));
+		if (!flagOnly) actions.append(element('button', { class: 'button button--quiet button--small', type: 'button', onclick: () => act(() => send({ ...request, decision: 'rejected' })) }, hunk.restore ? 'Restore source' : 'Reject'));
 	}
-	if (editable) actions.append(element('button', { onclick: () => { editing.set(key, chosen(hunk).length || decision !== 'pending' ? chosen(hunk) : hunk.proposal); renderChapter(chapter); } }, 'Revise'));
-	if (decision !== 'pending') actions.append(element('button', { onclick: () => act(() => send({ ...request, decision: 'pending' })) }, 'Undo'));
+	if (editable) actions.append(element('button', { class: 'button button--ghost button--small', type: 'button', onclick: () => { editing.set(key, chosen(hunk).length || decision !== 'pending' ? chosen(hunk) : hunk.proposal); renderChapter(chapter); } }, 'Revise'));
+	if (decision !== 'pending') actions.append(element('button', { class: 'button button--ghost button--small', type: 'button', onclick: () => act(() => send({ ...request, decision: 'pending' })) }, 'Undo'));
 	card.append(actions);
 	// Outline each rendered line a lint item points at, so a finding in a long hunk is easy to spot.
 	const flagged = new Set(hunk.items.map((item) => item.line).filter(Boolean));
-	for (const node of card.querySelectorAll('.compare > div > :not(h3)')) if (flagged.has(node.textContent)) node.classList.add('flagged');
+	for (const node of card.querySelectorAll('.compare__side > :not(h3)')) if (flagged.has(node.textContent)) node.classList.add('flagged');
 	return card;
 }
 
@@ -385,16 +596,16 @@ function renderChapter(chapter) {
 	const hunks = allHunks(chapter);
 	const titleHunk = hunks.find((hunk) => hunk.start < 0);
 	const titleKey = `${chapter.index}:title:new`;
-	const heading = element('div', { class: 'chapter-title' }, element('h2', {}, chapterTitle(chapter)));
-	if (!titleHunk) heading.append(element('button', { onclick: () => { editing.set(titleKey, [chapter.title]); renderChapter(chapter); } }, 'Edit title'));
-	const children = [heading];
-	if (editing.has(titleKey)) children.push(element('div', { class: 'hunk' }, editor(titleKey, editing.get(titleKey), (text) => send({ chapter: chapter.index, start: -1, end: -1, decision: 'revised', text }))));
+	const heading = element('div', { class: 'chapter__title' }, element('h2', {}, chapterTitle(chapter)));
+	if (!titleHunk) heading.append(element('button', { class: 'button button--ghost button--small', type: 'button', onclick: () => { editing.set(titleKey, [chapter.title]); renderChapter(chapter); } }, 'Edit title'));
+	const children = [element('header', { class: 'running-head' }, element('span', { class: 'running-head__number' }, `§ ${chapter.index + 1}`), element('span', { class: 'running-head__title' }, `Chapter ${chapter.index + 1} of ${model.chapters.length}`)), heading];
+	if (editing.has(titleKey)) children.push(element('div', { class: 'proof' }, editor(titleKey, editing.get(titleKey), (text) => send({ chapter: chapter.index, start: -1, end: -1, decision: 'revised', text }))));
 	let at = 0;
 	const plain = (start, end) => {
 		for (let index = start; index < end; index++) {
 			const key = `${chapter.index}:${index}:${index + 1}`;
 			if (editing.has(key)) {
-				children.push(element('div', { class: 'hunk' }, editor(key, editing.get(key), (text) => send({ chapter: chapter.index, start: index, end: index + 1, decision: 'revised', text }))));
+				children.push(element('div', { class: 'proof' }, editor(key, editing.get(key), (text) => send({ chapter: chapter.index, start: index, end: index + 1, decision: 'revised', text }))));
 				continue;
 			}
 			children.push(element('div', { class: 'line plain', title: 'Double-click to edit', ondblclick: () => { editing.set(key, [chapter.base[index]]); renderChapter(chapter); } }, renderLine(chapter.base[index])));
@@ -402,7 +613,7 @@ function renderChapter(chapter) {
 	};
 	for (const hunk of hunks) {
 		if (hunk.start < 0) {
-			if (visible(hunk)) children.splice(1, 0, element('div', { class: 'line' }, renderHunk(chapter, hunk)));
+			if (visible(hunk)) children.splice(2, 0, element('div', { class: 'line' }, renderHunk(chapter, hunk)));
 			continue;
 		}
 		plain(at, hunk.start);
@@ -427,7 +638,7 @@ function navigable(pendingOnly = $('pending-only').checked) {
 function renderSidebar() {
 	const locked = agent === 'running' || state.approved;
 	$('types').replaceChildren(...typeCounts().map(([type, count]) => {
-		const box = element('input', { type: 'checkbox' });
+		const box = element('input', { type: 'checkbox', class: 'checkbox' });
 		box.checked = !hidden.has(type);
 		box.addEventListener('change', () => {
 			if (box.checked) hidden.delete(type);
@@ -436,14 +647,17 @@ function renderSidebar() {
 		});
 		const open = model.chapters.flatMap((chapter) => chapter.hunks).filter((hunk) => hunk.types.includes(type) && !state.decisions[hunk.id]);
 		const changes = open.filter((hunk) => hunk.change).length;
-		const bulk = element('div', { class: 'bulk' });
+		const bulk = element('div', { class: 'type-list__bulk' });
 		if (open.length && !locked) {
-			bulk.append(element('button', { onclick: () => decideType(type, 'accepted', open.length) }, changes ? `Accept all ${open.length}` : `Mark all ${open.length} checked`));
-			if (changes) bulk.append(element('button', { onclick: () => decideType(type, 'rejected', changes) }, `Reject all ${changes}`));
+			bulk.append(element('button', { class: 'button button--ghost button--small', type: 'button', onclick: () => decideType(type, 'accepted', open.length) }, changes ? `Accept all ${open.length}` : `Mark all ${open.length} checked`));
+			if (changes) bulk.append(element('button', { class: 'button button--ghost button--small', type: 'button', onclick: () => decideType(type, 'rejected', changes) }, `Reject all ${changes}`));
 		}
-		return element('div', { class: 'type' }, element('label', {}, box, type, element('span', { class: 'count', title: 'Not reviewed / all' }, `${open.length} / ${count}`)), bulk);
+		return element('div', { class: 'type-list__item' }, element('label', { class: 'type-list__label' }, box, type, element('span', { class: 'type-list__count', title: 'Not reviewed / all' }, `${open.length} / ${count}`)), bulk.childNodes.length ? bulk : null);
 	}));
-	$('chapters').replaceChildren(...model.chapters.map((chapter) => element('li', {}, element('a', { href: `#chapter-${chapter.index}` }, chapterTitle(chapter)))));
+	$('chapters').replaceChildren(...model.chapters.map((chapter) => {
+		const open = chapter.hunks.filter((hunk) => hunk.change && !state.decisions[hunk.id]).length;
+		return element('li', { class: 'toc__item' }, element('a', { class: 'toc__link', href: `#chapter-${chapter.index}` }, chapterTitle(chapter), open ? element('span', { class: 'toc__open', title: 'Changes without a decision' }, String(open)) : null));
+	}));
 	const list = navigable();
 	const index = list.findIndex((hunk) => hunk.id === currentId);
 	$('position').textContent = `${index >= 0 ? index + 1 : '–'} of ${list.length} shown issues`;
@@ -455,27 +669,42 @@ function renderHeader() {
 	const running = agent === 'running';
 	const published = state.approved && saved && state.published;
 	// Each step is done, current (the first one not done) or still ahead.
-	const done = { clean: true, agent: agent === 'done', review: pending === 0, approve: state.approved && saved, publish: Boolean(published) };
+	// A book reviewed before the chapter check existed kept its split, so its review counts as the check.
+	const done = { split: state.split_checked || agent === 'done', agent: agent === 'done', polish: state.polished || state.approved, review: pending === 0, approve: state.approved && saved, publish: Boolean(published), check: Boolean(published) && state.previewed };
 	const current = Object.keys(done).find((step) => !done[step]);
 	for (const step of Object.keys(done)) {
-		$(`step-${step}`).classList.toggle('done', done[step]);
-		$(`step-${step}`).classList.toggle('current', step === current);
+		$(`step-${step}`).dataset.done = String(Boolean(done[step]));
+		if (step === current) $(`step-${step}`).setAttribute('aria-current', 'step');
+		else $(`step-${step}`).removeAttribute('aria-current');
 	}
+	// Only the current step keeps the filled button; the others step back.
+	for (const button of document.querySelectorAll('.steps__actions > .button:not(.button--ghost):not(#show-split):not(#open-app)')) button.classList.toggle('button--quiet', !button.closest('[aria-current="step"]'));
 	const cut = model.chapters.filter((chapter) => sizeCut.test(chapter.title)).length;
 	// Size cuts usually mean the chapter detection missed the real chapters.
-	$('clean-detail').textContent = cut ? `${model.chapters.length} chapters, ${cut} cut by size: check chapters` : `${model.chapters.length} chapters`;
+	$('split-detail').textContent = `${model.chapters.length} chapters${cut ? `, ${cut} cut by size: compare the modes` : ''}${state.split_checked ? '; checked' : '; a re-split after the review deletes it'}`;
+	$('split-checked').textContent = state.split_checked ? 'Uncheck' : 'Chapters are right';
+	$('split-checked').disabled = running || state.approved;
 	if (!running) $('agent-status').textContent = agent === 'done' ? 'Done' : agent;
-	$('run-agent').disabled = running || state.approved;
-	$('polish').disabled = running || state.approved;
+	$('run-agent').disabled = running || state.approved || !done.split;
+	$('run-agent').title = done.split ? 'Run the codex review agent on the whole book' : 'Check the chapters first (step 1)';
 	$('run-agent').textContent = agent === 'done' ? 'Run again' : 'Run agent';
+	$('polish').disabled = running || state.approved;
+	$('polish-detail').textContent = state.polished ? 'Done on this review' : 'Quotes, line-break hyphens, open agent issues';
 	$('progress').textContent = `${changes.length - pending} of ${changes.length} changes decided`;
 	$('next-pending').disabled = !navigable(true).length;
 	$('approve-detail').textContent = state.approved ? (saved ? `Saved ${model.id}.html` : 'Approved') : pending ? 'Decide every change first' : 'Validates, lints and saves';
 	$('approve').textContent = state.approved ? 'Withdraw' : 'Approve';
 	$('approve').disabled = running || (!state.approved && pending > 0);
-	$('publish-detail').textContent = published ? `Published as ${state.published}` : 'Copies book and cover into the app';
+	$('publish-detail').textContent = published ? `Published as ${state.published}` : 'Checks metadata, copies book and cover into the app';
 	$('publish').disabled = !(state.approved && saved);
+	$('check-detail').textContent = !published ? 'After publishing; needs npm run dev' : state.previewed ? 'Checked in the typing app' : 'Open it in the typing app (npm run dev)';
+	if (published) $('open-app').href = `${appUrl}#/book/${encodeURIComponent(state.published)}`;
+	else $('open-app').removeAttribute('href');
+	$('open-app').setAttribute('aria-disabled', String(!published));
+	$('previewed').textContent = state.previewed ? 'Uncheck' : 'Looks right';
+	$('previewed').disabled = !published;
 	document.querySelectorAll('#book button').forEach((button) => { button.disabled = running || state.approved; });
+	for (const detail of document.querySelectorAll('.steps__detail')) detail.title = detail.textContent;
 }
 
 function renderAll() {
@@ -502,25 +731,100 @@ async function load(id) {
 	currentId = null;
 	// Its id and language belong to the previous book.
 	$('publish-form').hidden = true;
-	$('book').replaceChildren(element('h1', { style: 'font-size:28px;margin:8px 0 0' }, model.title || model.id), element('p', { class: 'empty' }, model.author || ''), ...model.chapters.map((chapter) => element('section', { id: `chapter-${chapter.index}` })));
+	$('book').replaceChildren(element('span', { class: 'manuscript__ribbon', 'aria-hidden': 'true' }), element('h1', { class: 'manuscript__title' }, model.title || model.id), element('p', { class: 'manuscript__author' }, model.author || 'No author'), ...model.chapters.map((chapter) => element('section', { class: 'chapter', id: `chapter-${chapter.index}` })));
 	renderAll();
 	if (!$('split').hidden) await showSplit();
-	if (agent === 'running') act(() => watchAgent(id));
+	await pollTasks();
 }
 
-async function watchAgent(id) {
-	while (model.id === id) {
-		const progress = await api(`/api/books/${id}/agent`);
-		if (progress.status !== 'running') {
-			await load(id);
-			if (progress.task === 'polish' && progress.summary) show(progress.summary, true);
-			return;
+// ---------- Tasks: live state of codex runs and the build ----------
+let taskList = [];
+let fetchedAt = 0;
+let pollTimer = null;
+let runningKeys = new Set();
+const taskKey = (task) => `${task.book}:${task.task}:${task.started}`;
+
+function clock(seconds) {
+	const whole = Math.max(0, Math.floor(seconds));
+	const hours = Math.floor(whole / 3600);
+	const rest = `${String(Math.floor(whole / 60) % 60).padStart(2, '0')}:${String(whole % 60).padStart(2, '0')}`;
+	return hours ? `${hours}:${rest}` : rest;
+}
+
+function stat(value, label, title) {
+	return element('span', { class: 'stat stat--inline', ...(title ? { title } : {}) }, element('span', { class: 'stat__value' }, value), element('span', { class: 'stat__label' }, label));
+}
+
+function renderTasks() {
+	$('tasks-empty').hidden = taskList.length > 0;
+	$('tasks').replaceChildren(...taskList.map((task) => {
+		const stats = [stat(clock(task.elapsed), task.status === 'running' ? 'running' : 'took')];
+		if (task.status === 'running') stats[0].firstChild.dataset.elapsed = String(task.elapsed);
+		if (task.usage) {
+			const usage = task.usage;
+			if (task.status === 'running') stats.push(stat(compact.format(Math.round(task.rate)), 'tok/s', 'Output tokens per second over the last 15 seconds'));
+			stats.push(
+				stat(compact.format(usage.output_tokens), 'out', `${usage.reasoning_output_tokens.toLocaleString()} of them reasoning`),
+				stat(compact.format(usage.total_tokens), 'total', `${usage.input_tokens.toLocaleString()} input, ${usage.cached_input_tokens.toLocaleString()} cached`),
+				stat(String(usage.sessions), usage.sessions === 1 ? 'session' : 'sessions', 'Codex sessions, subagents included'));
 		}
-		$('agent-status').textContent = progress.task === 'structure' ? 'Checking chapters…' : progress.task === 'polish' ? 'Polishing…' : `Running: ${progress.proposals} proposed, ${progress.accepted} checked of ${progress.chapters}`;
-		$('agent-status').title = progress.log;
-		await new Promise((resolve) => setTimeout(resolve, 5000));
+		const progress = task.progress && task.progress.chapters ? element('div', { class: 'task__progress' },
+			element('span', { class: 'meter' }, element('span', { class: 'meter__fill', style: `--value: ${task.progress.accepted / task.progress.chapters}` })),
+			`${task.progress.proposals} proposed, ${task.progress.accepted} checked of ${task.progress.chapters} chapters`) : null;
+		const book = task.book ? element('button', { class: 'task__book', type: 'button', onclick: () => act(() => loadBooks(task.book)) }, task.book) : null;
+		return element('li', { class: 'task', 'data-status': task.status },
+			element('div', { class: 'task__head' }, element('span', { class: 'task__name' }, taskNames[task.task] || task.task), book, element('span', { class: `tag task__status${task.status === 'failed' ? ' tag--accent' : ''}` }, task.status)),
+			element('div', { class: 'task__stats' }, ...stats),
+			progress,
+			element('p', { class: 'task__log', title: 'Last log line' }, task.error || task.summary || task.log || ''));
+	}));
+	const running = taskList.filter((task) => task.status === 'running').length;
+	$('show-tasks').textContent = running ? `Tasks · ${running} running` : 'Tasks';
+	$('build').disabled = taskList.some((task) => task.task === 'build' && task.status === 'running');
+	$('show-tasks').setAttribute('aria-expanded', String(!$('tasks-drawer').hidden));
+	if (model) {
+		const own = taskList.find((task) => task.book === model.id && task.status === 'running');
+		if (own) $('agent-status').textContent = own.task === 'review' && own.progress ? `Running: ${own.progress.proposals} proposed, ${own.progress.accepted} checked of ${own.progress.chapters}` : `${taskNames[own.task]} running…`;
 	}
 }
+
+async function finished(task) {
+	const name = taskNames[task.task] || task.task;
+	const outcome = task.status === 'failed' ? `${name}${task.book ? ` of ${task.book}` : ''} failed: ${task.error}` : `${name}${task.book ? ` of ${task.book}` : ''} finished.${task.summary ? ` ${task.summary}` : ''}`;
+	if (task.book && task.book === model?.id) await load(model.id);
+	show(outcome, task.status !== 'failed');
+}
+
+async function pollTasks() {
+	clearTimeout(pollTimer);
+	taskList = (await api('/api/tasks')).tasks;
+	fetchedAt = Date.now() / 1000;
+	const ended = taskList.filter((task) => runningKeys.has(taskKey(task)) && task.status !== 'running');
+	const running = taskList.filter((task) => task.status === 'running').map(taskKey);
+	// A new task opens the list so its progress is in view; closed again, it stays closed.
+	if (running.some((key) => !runningKeys.has(key))) $('tasks-drawer').hidden = false;
+	runningKeys = new Set(running);
+	renderTasks();
+	for (const task of ended) await finished(task);
+	// A finished task reloads the book, which polls too; one timer is enough.
+	clearTimeout(pollTimer);
+	// Not through act(): a poll must not clear the message an action showed.
+	if (runningKeys.size) pollTimer = setTimeout(() => pollTasks().catch((problem) => show(problem.message)), 2000);
+}
+
+// Run times tick between polls; only their text changes, so a click on a task is not lost.
+setInterval(() => {
+	const now = Date.now() / 1000;
+	for (const node of document.querySelectorAll('[data-elapsed]')) node.textContent = clock(Number(node.dataset.elapsed) + now - fetchedAt);
+}, 1000);
+$('show-tasks').addEventListener('click', () => {
+	$('tasks-drawer').hidden = !$('tasks-drawer').hidden;
+	$('show-tasks').setAttribute('aria-expanded', String(!$('tasks-drawer').hidden));
+});
+$('build').addEventListener('click', () => act(async () => {
+	await api('/api/build', {});
+	await pollTasks();
+}));
 
 function move(step, pendingOnly = $('pending-only').checked) {
 	const list = navigable(pendingOnly);
@@ -541,17 +845,17 @@ function move(step, pendingOnly = $('pending-only').checked) {
 		index = (index + list.length) % list.length;
 	}
 	const previous = currentId && $(`hunk-${currentId}`);
-	previous?.classList.remove('current');
+	previous?.removeAttribute('aria-current');
 	currentId = list[index].id;
 	const card = $(`hunk-${currentId}`);
-	card?.classList.add('current');
+	card?.setAttribute('aria-current', 'true');
 	card?.scrollIntoView({ block: 'center', behavior: 'smooth' });
 	card?.querySelector('button')?.focus({ preventScroll: true });
 	renderSidebar();
 }
 
-// The header wraps on narrow screens; the sticky sidebar starts below it.
-new ResizeObserver(([entry]) => document.documentElement.style.setProperty('--header', `${entry.target.offsetHeight}px`)).observe(document.querySelector('header'));
+// The top bar wraps and grows with open drawers; the sticky sidebar starts below it.
+new ResizeObserver(([entry]) => document.documentElement.style.setProperty('--header', `${entry.target.offsetHeight}px`)).observe(document.querySelector('.top'));
 $('books').addEventListener('change', () => act(() => load($('books').value)));
 $('show-published').addEventListener('change', () => act(() => loadBooks(model?.id)));
 $('check-all').addEventListener('click', () => { hidden.clear(); renderAll(); });
@@ -578,13 +882,18 @@ async function decideType(type, decision, count) {
 		show(`${verb}ed ${result.applied} item(s).${result.errors.length ? `\nNot valid, left undecided:\n${result.errors.join('\n')}` : ''}`, !result.errors.length);
 	});
 }
+$('split-checked').addEventListener('click', () => act(async () => {
+	const result = await api(`/api/books/${model.id}/split-checked`, { checked: !state.split_checked });
+	state = result.state;
+	renderHeader();
+}));
 $('run-agent').addEventListener('click', () => act(async () => {
-	if (!confirm('Run the codex review agent on the whole book? It can take a long time and uses the codex account.')) return;
+	// Not a cost question: a new review replaces the accepted files, and with them the polish fixes.
+	if (state.polished && !confirm('Run the review again? It replaces the polish fixes; run Polish again afterwards.')) return;
 	await api(`/api/books/${model.id}/agent`, {});
 	await load(model.id);
 }));
 $('polish').addEventListener('click', () => act(async () => {
-	if (!confirm('Polish the book? Rule fixes are accepted directly; codex checks only the uncertain ones and proposes fixes for open issues, with low reasoning effort. Issue fixes wait for your decision.')) return;
 	await api(`/api/books/${model.id}/polish`, {});
 	await load(model.id);
 }));
@@ -604,7 +913,16 @@ $('publish').addEventListener('click', () => {
 	// A language the list lacks still comes from the EPUB, so offer it rather than lose it.
 	if (model.language && ![...language.options].some((option) => option.value === model.language)) language.append(element('option', { value: model.language }, model.language));
 	language.value = model.language;
-	$('publish-id').value = model.id;
+	$('publish-id').value = state.published || model.id;
+	const missing = (text) => element('dd', { class: 'metadata__missing' }, text);
+	$('publish-metadata').replaceChildren(
+		element('dt', {}, 'Title'), model.title ? element('dd', {}, model.title) : missing('No title in the EPUB'),
+		element('dt', {}, 'Author'), model.author ? element('dd', {}, model.author) : missing('No author in the EPUB'),
+		element('dt', {}, 'EPUB language'), model.language ? element('dd', {}, model.language) : missing('None; choose one below'),
+		element('dt', {}, 'Chapters'), element('dd', {}, String(model.chapters.length)));
+	$('publish-cover').replaceChildren(model.cover
+		? element('img', { class: 'metadata__cover', src: `/api/books/${model.id}/cover`, alt: 'Cover' })
+		: element('span', { class: 'metadata__no-cover' }, 'No cover in the EPUB; the library draws one'));
 	$('publish-form').hidden = false;
 	$('publish-id').focus();
 });
@@ -615,7 +933,12 @@ $('publish-form').addEventListener('submit', (event) => act(async () => {
 	$('publish-form').hidden = true;
 	state = result.state;
 	renderHeader();
-	show(`${result.replaced ? 'Replaced' : 'Added'} ${result.published} in public/books/ ${result.cover ? 'with its cover' : 'without a cover (none in the EPUB)'} and in src/book/catalog.json. Run npm run build to ship it.`, true);
+	show(`${result.replaced ? 'Replaced' : 'Added'} ${result.published} in public/books/ ${result.cover ? 'with its cover' : 'without a cover (none in the EPUB)'} and in src/book/catalog.json. Next: open it in the app (step 7), then Build.`, true);
+}));
+$('previewed').addEventListener('click', () => act(async () => {
+	const result = await api(`/api/books/${model.id}/previewed`, { previewed: !state.previewed });
+	state = result.state;
+	renderHeader();
 }));
 const modeLabels = { auto: 'Automatic', toc: 'Top-level contents', nested: 'Nested contents', headings: 'Chapter headings', files: 'Spine files', selector: 'Current selector', agent: 'Agent selector' };
 let split = null;
@@ -644,16 +967,15 @@ async function showSplit() {
 function renderSplit() {
 	const mode = $('split-mode').value;
 	const outline = split.outlines[mode];
-	$('split-preview').replaceChildren(...(outline.error ? [element('li', {}, outline.error)] : outline.chapters.map((chapter) => element('li', sizeCut.test(chapter.title) ? { class: 'cut' } : {}, chapter.title, element('span', { class: 'size' }, `${chapter.characters.toLocaleString()} characters`)))));
+	$('split-preview').replaceChildren(...(outline.error ? [element('li', {}, outline.error)] : outline.chapters.map((chapter) => element('li', sizeCut.test(chapter.title) ? { class: 'outline__item--cut' } : {}, chapter.title, element('span', { class: 'outline__size' }, `${chapter.characters.toLocaleString()} characters`)))));
 	$('resplit').disabled = mode === split.mode || Boolean(outline.error) || agent === 'running' || state.approved;
-	$('ask-agent').disabled = agent === 'running';
+	$('ask-agent').disabled = agent === 'running' || state.approved;
 }
 
 $('show-split').addEventListener('click', () => act(showSplit));
 $('close-split').addEventListener('click', () => { $('split').hidden = true; });
 $('split-mode').addEventListener('change', renderSplit);
 $('ask-agent').addEventListener('click', () => act(async () => {
-	if (!confirm('Ask the codex agent which chapter mode fits the book? It uses the codex account.')) return;
 	await api(`/api/books/${model.id}/structure`, {});
 	await load(model.id);
 }));
@@ -687,11 +1009,12 @@ $('upload').addEventListener('submit', (event) => act(async () => {
 	$('file-name').textContent = 'No file chosen';
 	await loadBooks(id);
 	const cut = model.chapters.some((chapter) => sizeCut.test(chapter.title));
-	show(`Cleaned ${id} into ${model.chapters.length} chapters. Next: ${cut ? 'some chapters are cut by size, so check Chapters… (step 1) first' : 'check Chapters… (step 1), then run the agent review (step 2)'}.`, true);
+	show(`Cleaned ${id} into ${model.chapters.length} chapters. Next: ${cut ? 'some chapters are cut by size, so compare the modes (step 1) first' : 'compare the chapter modes, then confirm them (step 1)'}.`, true);
 }));
 
 async function loadBooks(selected) {
-	const { books, published } = await api('/api/books');
+	const { books, published, appUrl: url } = await api('/api/books');
+	appUrl = url;
 	const wanted = selected || new URLSearchParams(location.search).get('book');
 	// The open or requested book stays listed even when it is published.
 	const shown = $('show-published').checked ? books : books.filter((id) => !published.includes(id) || id === wanted || id === model?.id);
@@ -702,7 +1025,10 @@ async function loadBooks(selected) {
 		await load(id);
 	}
 	// Without a book, cleaning one is the only step there is.
-	else $('upload').hidden = false;
+	else {
+		$('upload').hidden = false;
+		await pollTasks();
+	}
 }
 act(() => loadBooks());
 </script>

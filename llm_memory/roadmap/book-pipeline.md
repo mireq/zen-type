@@ -118,6 +118,7 @@ Done for now: B1–B4, B6, B11, B12, B5 except B5.3, B9.4, B9.8–B9.9, B10 exce
     - [x] Jump to the next or previous issue across the book, skipping unchecked types.
     - [x] Require explicit approval of the whole book before final conversion and saving. Validate the edited text before saving.
     - [x] Use a fixed design with Literata for book text and a sans-serif font for the interface.
+    - [x] Seven steps with chapter check, polish, metadata check and in-app check; live codex task status with tokens; redesign on the shared widget sheet with light and dark themes — [diary](../diary/2026-12-28_review_app_pipeline.md). Unchecked: real codex run and real build from the app.
 
 ## B10. User uploads
 - [x] B10.1 Upload an EPUB in the browser; run the shared cleaner without agents; store the cleaned book in IndexedDB — [diary](../diary/2026-12-10_browser_upload.md).

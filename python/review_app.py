@@ -5,6 +5,7 @@ Usage: ./venv/bin/python python/review_app.py [--port 8765]
 """
 
 import argparse
+from datetime import date, datetime, timedelta
 from difflib import SequenceMatcher
 import hashlib
 from http import HTTPStatus
@@ -15,9 +16,11 @@ import os
 from pathlib import Path
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import threading
+import time
 import unicodedata
 from urllib.parse import parse_qs, urlsplit
 from zipfile import BadZipFile, ZipFile
@@ -35,6 +38,13 @@ from refine import apply_html_review, export_html_review, validate_text
 
 PAGE = Path(__file__).with_name('review_app.html')
 FONTS = Path(__file__).resolve().parents[1] / 'src' / 'fonts'
+# The landing widget sheet: the review page shares the app's tokens, widgets and light and dark palettes.
+PRESENTATION = Path(__file__).resolve().parents[1] / 'presentation'
+# Codex writes every session, subagents included, as a JSON lines log here; token counts come from it.
+CODEX_SESSIONS = Path.home() / '.codex' / 'sessions'
+# Seconds of token samples behind the live tokens per second.
+RATE_WINDOW = 15
+APP_URL = 'http://localhost:5173/app/'
 STATE = 'editor.json'
 MAX_UPLOAD = 200 * 1024 * 1024
 SOURCE_BLOCKS = {'p', 'div', 'li', 'dd', 'dt', 'blockquote', 'pre', 'td', 'th', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'}
@@ -48,6 +58,9 @@ DECORATION = regex.compile(r'[^\p{L}\p{N}]{1,40}')
 lock = threading.Lock()
 agents = {}
 models = {}
+build_task = {}
+usage_lock = threading.Lock()
+codex_logs = {}
 
 
 def fingerprint(*parts):
@@ -265,7 +278,7 @@ def build_model(directory):
 		chapters.append({'index': index, 'title': chapter['title'], 'text': chapter['text'], 'base': base, 'hunks': chapter_hunks(index, chapter['title'], base, source_markup, proposals.get(index), curly, typable)})
 	# The catalog keeps only the primary subtag, so a library language filter needs no region matching.
 	language = (book['article'].get('lang') or '').split('-')[0].lower()
-	return {'id': directory.name, 'title': book['article'].get('data-title'), 'author': book['article'].get('data-author'), 'language': language, 'mapped': ''.join(TYPING_MAP) + ''.join(typable), 'chapters': chapters}
+	return {'id': directory.name, 'title': book['article'].get('data-title'), 'author': book['article'].get('data-author'), 'language': language, 'cover': (directory / f'{directory.name}.jpg').is_file(), 'mapped': ''.join(TYPING_MAP) + ''.join(typable), 'chapters': chapters}
 
 
 def model_for(directory):
@@ -280,7 +293,9 @@ def model_for(directory):
 def read_state(directory, model):
 	path = directory / STATE
 	state = json.loads(path.read_text(encoding='utf-8')) if path.exists() else {}
-	state = {'decisions': state.get('decisions', {}), 'manual': state.get('manual', {}), 'approved': bool(state.get('approved')), 'published': state.get('published')}
+	# `split_checked`: the reviewer confirmed the chapter split; `polished`: polish ran on the current agent review; `previewed`: the published book was checked in the app.
+	state = {'decisions': state.get('decisions', {}), 'manual': state.get('manual', {}), 'approved': bool(state.get('approved')), 'published': state.get('published'),
+		'split_checked': bool(state.get('split_checked')), 'polished': bool(state.get('polished')), 'previewed': bool(state.get('previewed'))}
 	# A decision made on other agent output no longer applies.
 	fingerprints = {item['id']: item['fingerprint'] for chapter in model['chapters'] for item in chapter['hunks']}
 	current = {key: value for key, value in state['decisions'].items() if fingerprints.get(key) == value.get('fingerprint')}
@@ -510,7 +525,8 @@ def publish(directory, state, target, language):
 	with tempfile.NamedTemporaryFile('w', encoding='utf-8', dir=catalog_path.parent, delete=False, suffix='.tmp') as output:
 		output.write(json.dumps(catalog, ensure_ascii=False, indent='\t') + '\n')
 	os.replace(output.name, catalog_path)
-	state = {**state, 'published': target}
+	# The new copy needs its own check in the app.
+	state = {**state, 'published': target, 'previewed': False}
 	write_state(directory, state)
 	return {'published': target, 'replaced': replaced, 'cover': cover.is_file(), 'state': state}
 
@@ -527,9 +543,7 @@ def agent_status(directory, chapters):
 
 def agent_progress(directory, chapters):
 	"""Subagent proposals and main-agent checks written so far, and the last line codex logged."""
-	log = directory / 'agent.log'
-	lines = log.read_text(encoding='utf-8', errors='replace').strip().splitlines() if log.exists() else []
-	return {'status': agent_status(directory, chapters), 'task': agents.get(directory.name, {}).get('task', 'review'), 'summary': agents.get(directory.name, {}).get('summary'),'chapters': chapters, 'proposals': len(list((directory / 'proposals').glob('*.json'))), 'accepted': len(read_proposals(directory)), 'log': lines[-1][:300] if lines else ''}
+	return {'status': agent_status(directory, chapters), 'task': agents.get(directory.name, {}).get('task', 'review'), 'summary': agents.get(directory.name, {}).get('summary'),'chapters': chapters, 'proposals': len(list((directory / 'proposals').glob('*.json'))), 'accepted': len(read_proposals(directory)), 'log': last_log_line(directory)}
 
 
 def start_agent(directory, task='review'):
@@ -543,14 +557,131 @@ def start_agent(directory, task='review'):
 				# Imported here: polish builds on this module.
 				import polish
 				agents[directory.name]['summary'] = polish.summary(polish.polish(directory)[0])
+				with lock:
+					write_state(directory, {**read_state(directory, model_for(directory)), 'polished': True})
 				return
 			with open(directory / 'agent.log', 'a', encoding='utf-8') as log:
 				(add_book.run_structure_agent if task == 'structure' else add_book.run_agent)(directory, log)
 		except Exception as error:
 			agents[directory.name]['error'] = str(error)
+		finally:
+			agents[directory.name]['ended'] = time.time()
 
-	agents[directory.name] = {'thread': threading.Thread(target=run, daemon=True), 'task': task}
+	agents[directory.name] = {'thread': threading.Thread(target=run, daemon=True), 'task': task, 'started': time.time(), 'samples': []}
 	agents[directory.name]['thread'].start()
+
+
+def start_build():
+	"""Run `npm run build`, which ships published books; its last output line shows in the task list."""
+	if build_task.get('thread') and build_task['thread'].is_alive():
+		raise ValueError('The build is already running')
+
+	def run():
+		try:
+			with subprocess.Popen(['npm', 'run', 'build'], cwd=add_book.ROOT, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors='replace') as process:
+				for line in process.stdout:
+					if line.strip():
+						build_task['log'] = line.strip()[:300]
+			if process.returncode:
+				build_task['error'] = f'npm run build exited with {process.returncode}'
+		except OSError as error:
+			build_task['error'] = str(error)
+		finally:
+			build_task['ended'] = time.time()
+
+	build_task.clear()
+	build_task.update({'thread': threading.Thread(target=run, daemon=True), 'task': 'build', 'started': time.time(), 'log': ''})
+	build_task['thread'].start()
+
+
+def rollout(path):
+	"""Session folder and latest token totals of one codex session log; reads only lines added since the last call."""
+	record = codex_logs.get(path)
+	if record is None:
+		with open(path, encoding='utf-8') as file:
+			meta = json.loads(file.readline()).get('payload') or {}
+		started = datetime.fromisoformat(meta['timestamp'].replace('Z', '+00:00')).timestamp() if meta.get('timestamp') else path.stat().st_mtime
+		record = codex_logs[path] = {'cwd': meta.get('cwd'), 'started': started, 'offset': 0, 'usage': None}
+	if path.stat().st_size > record['offset']:
+		with open(path, 'rb') as file:
+			file.seek(record['offset'])
+			data = file.read()
+		# A line codex is still writing waits for the next call.
+		complete = data.rfind(b'\n') + 1
+		for line in data[:complete].splitlines():
+			if b'"token_count"' in line:
+				info = (json.loads(line).get('payload') or {}).get('info')
+				if info and info.get('total_token_usage'):
+					record['usage'] = info['total_token_usage']
+		record['offset'] += complete
+	return record
+
+
+def codex_usage(directory, started, ended):
+	"""Summed token totals of the codex sessions, subagents included, that started in `directory` while the task ran."""
+	total = {'sessions': 0, 'input_tokens': 0, 'cached_input_tokens': 0, 'output_tokens': 0, 'reasoning_output_tokens': 0, 'total_tokens': 0}
+	folder = str(directory.resolve())
+	# Session folders are named by date; a day either side covers time zones and midnight.
+	day, last = datetime.fromtimestamp(started).date() - timedelta(days=1), date.today() + timedelta(days=1)
+	with usage_lock:
+		while day <= last:
+			for path in (CODEX_SESSIONS / f'{day:%Y/%m/%d}').glob('rollout-*.jsonl'):
+				try:
+					if path.stat().st_mtime < started:
+						continue
+					record = rollout(path)
+				except (OSError, ValueError, KeyError):
+					continue
+				if record['cwd'] != folder or not started - 1 <= record['started'] <= ended:
+					continue
+				total['sessions'] += 1
+				for key, value in (record['usage'] or {}).items():
+					if key in total and isinstance(value, int):
+						total[key] += value
+			day += timedelta(days=1)
+	return total
+
+
+def task_view(name, task):
+	"""One task for the task list: state, run time, codex token use and tokens per second over the last RATE_WINDOW seconds."""
+	running = task['thread'].is_alive()
+	now = time.time()
+	ended = now if running else task.get('ended', now)
+	view = {'book': name, 'task': task['task'], 'status': 'running' if running else 'failed' if task.get('error') else 'done', 'error': task.get('error'), 'summary': task.get('summary'), 'started': task['started'], 'elapsed': ended - task['started'], 'log': task.get('log', '')}
+	if name is None:
+		return view
+	directory = add_book.book_directory(name)
+	usage = codex_usage(directory, task['started'], ended)
+	samples = task['samples']
+	if running:
+		samples.append((now, usage['output_tokens']))
+		samples[:] = [sample for sample in samples if sample[0] >= now - RATE_WINDOW]
+	span = samples[-1][0] - samples[0][0] if len(samples) > 1 else 0
+	view['usage'] = usage
+	view['rate'] = (samples[-1][1] - samples[0][1]) / span if running and span else 0
+	view['log'] = last_log_line(directory)
+	if task['task'] == 'review':
+		view['progress'] = {'chapters': len(list((directory / 'chapters').glob('*.html'))), 'proposals': len(list((directory / 'proposals').glob('*.json'))), 'accepted': len(list((directory / 'accepted').glob('*.json')))}
+	return view
+
+
+def last_log_line(directory):
+	"""Last line codex wrote to `agent.log`; reads only the end, as the log grows with every run."""
+	try:
+		with open(directory / 'agent.log', 'rb') as file:
+			file.seek(max(0, file.seek(0, os.SEEK_END) - 4096))
+			lines = file.read().decode('utf-8', errors='replace').strip().splitlines()
+	except OSError:
+		return ''
+	return lines[-1][:300] if lines else ''
+
+
+def tasks():
+	"""Every task started since the app started, newest first."""
+	views = [task_view(name, task) for name, task in list(agents.items())]
+	if build_task:
+		views.append(task_view(None, build_task))
+	return sorted(views, key=lambda view: view['started'], reverse=True)
 
 
 def books():
@@ -606,14 +737,29 @@ class Handler(BaseHTTPRequestHandler):
 		try:
 			if path == '/':
 				return self.send(HTTPStatus.OK, PAGE.read_bytes(), 'text/html; charset=utf-8')
-			if match := re.fullmatch(r'/fonts/([\w.-]+\.(css|woff2))', path):
+			# Same paths as in the repository, so the relative font import of `styles.css` resolves.
+			if match := re.fullmatch(r'/src/fonts/([\w.-]+\.(css|woff2))', path):
 				file = FONTS / match[1]
 				if not file.is_file():
 					raise LookupError('No such font file; run node scripts/fonts.ts')
 				return self.send(HTTPStatus.OK, file.read_bytes(), 'text/css; charset=utf-8' if match[2] == 'css' else 'font/woff2')
+			if path == '/presentation/styles.css':
+				return self.send(HTTPStatus.OK, (PRESENTATION / 'styles.css').read_bytes(), 'text/css; charset=utf-8')
+			if match := re.fullmatch(r'/presentation/assets/([\w-]+\.svg)', path):
+				file = PRESENTATION / 'assets' / match[1]
+				if not file.is_file():
+					raise LookupError('Not found')
+				return self.send(HTTPStatus.OK, file.read_bytes(), 'image/svg+xml')
 			if path == '/api/books':
 				names = books()
-				return self.send(HTTPStatus.OK, {'books': names, 'published': published_books(names)})
+				return self.send(HTTPStatus.OK, {'books': names, 'published': published_books(names), 'appUrl': APP_URL})
+			if path == '/api/tasks':
+				return self.send(HTTPStatus.OK, {'tasks': tasks()})
+			if match := re.fullmatch(r'/api/books/([a-z0-9-]+)/cover', path):
+				cover = self.book(match[1]) / f'{match[1]}.jpg'
+				if not cover.is_file():
+					raise LookupError('The EPUB has no cover')
+				return self.send(HTTPStatus.OK, cover.read_bytes(), 'image/jpeg')
 			if match := re.fullmatch(r'/api/books/([a-z0-9-]+)/agent', path):
 				directory = self.book(match[1])
 				chapters = len(parse_book((directory / 'book.html').read_text(encoding='utf-8'))['chapters'])
@@ -662,7 +808,10 @@ class Handler(BaseHTTPRequestHandler):
 					return self.send(HTTPStatus.OK, suggest_id(io.BytesIO(body)))
 				except (BadZipFile, KeyError, etree.XMLSyntaxError) as error:
 					raise ValueError(f'Not a readable EPUB: {error}') from error
-			match = re.fullmatch(r'/api/books/([a-z0-9-]+)/(agent|structure|polish|resplit|decision|decide-type|approve|publish)', url.path)
+			if url.path == '/api/build':
+				start_build()
+				return self.send(HTTPStatus.OK, {'build': 'running'})
+			match = re.fullmatch(r'/api/books/([a-z0-9-]+)/(agent|structure|polish|resplit|decision|decide-type|approve|publish|split-checked|previewed)', url.path)
 			if not match:
 				raise LookupError('Not found')
 			directory = self.book(match[1])
@@ -671,10 +820,24 @@ class Handler(BaseHTTPRequestHandler):
 				model = model_for(directory)
 				state = read_state(directory, model)
 				if match[2] in ('agent', 'structure'):
+					if state['approved']:
+						raise ValueError('The book is approved; withdraw the approval to edit it')
+					# A book reviewed before the chapter check existed counts as checked.
+					if match[2] == 'agent' and not state['split_checked'] and not read_proposals(directory):
+						raise ValueError('Check the chapters first: a re-split later deletes the agent review')
 					start_agent(directory, 'structure' if match[2] == 'structure' else 'review')
+					if match[2] == 'agent':
+						# A new review replaces the accepted files that hold the polish fixes.
+						write_state(directory, {**state, 'polished': False})
 					return self.send(HTTPStatus.OK, {'agent': 'running'})
 				if match[2] == 'publish':
 					return self.send(HTTPStatus.OK, publish(directory, state, request.get('target') or directory.name, request.get('language')))
+				if match[2] == 'previewed':
+					if not state['published']:
+						raise ValueError('Publish the book first')
+					state = {**state, 'previewed': bool(request.get('previewed'))}
+					write_state(directory, state)
+					return self.send(HTTPStatus.OK, {'state': state, 'saved': output_path(directory).exists()})
 				if agent_status(directory, len(model['chapters'])) == 'running':
 					raise ValueError('Wait until the agent finishes')
 				if match[2] == 'approve' and request.get('approved') is False:
@@ -693,7 +856,12 @@ class Handler(BaseHTTPRequestHandler):
 						raise
 					except Exception as error:
 						raise ValueError(f'Cleaner failed: {error}') from error
+					# The reviewer picked this split after comparing the modes.
+					write_state(directory, {**read_state(directory, model_for(directory)), 'split_checked': True})
 					return self.send(HTTPStatus.OK, {'id': directory.name})
+				elif match[2] == 'split-checked':
+					state = {**state, 'split_checked': bool(request.get('checked'))}
+					write_state(directory, state)
 				elif match[2] == 'approve':
 					state = approve(directory, model, state)
 				elif match[2] == 'decide-type':
@@ -709,9 +877,12 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
+	global APP_URL
 	parser = argparse.ArgumentParser()
 	parser.add_argument('--port', type=int, default=8765)
+	parser.add_argument('--app-url', default=APP_URL, help='typing app of `npm run dev`, for the check of a published book')
 	args = parser.parse_args()
+	APP_URL = args.app_url
 	server = ThreadingHTTPServer(('127.0.0.1', args.port), Handler)
 	print(f'Review app: http://127.0.0.1:{args.port}/', file=sys.stderr)
 	try:

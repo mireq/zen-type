@@ -1,7 +1,9 @@
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 import tempfile
 import threading
+import time
 import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError
@@ -214,6 +216,66 @@ class ReviewAppTest(unittest.TestCase):
 		self.assertEqual((add_book.outlines(self.directory)['mode'], len(self.model()[0]['chapters'])), ('selector', 2))
 		(self.directory / add_book.STRUCTURE).write_text(json.dumps({'chapters': 'pages', 'reason': 'x'}))
 		self.assertIsNone(add_book.structure_advice(self.directory))
+
+	def test_agent_waits_for_checked_chapters(self):
+		server = review_app.ThreadingHTTPServer(('127.0.0.1', 0), review_app.Handler)
+		threading.Thread(target=server.serve_forever, daemon=True).start()
+		self.addCleanup(server.server_close)
+		self.addCleanup(server.shutdown)
+		url = f'http://127.0.0.1:{server.server_address[1]}'
+
+		def post(path, body=b'{}'):
+			request = Request(f'{url}{path}', data=body, headers={'Origin': url, 'Content-Type': 'application/json'})
+			try:
+				with urlopen(request) as response:
+					return response.status, json.loads(response.read())
+			except HTTPError as error:
+				with error:
+					return error.code, json.loads(error.read())
+
+		accepted = self.directory / 'accepted' / 'chapter-0.json'
+		review = accepted.read_text()
+		accepted.unlink()
+		status, result = post('/api/books/book/agent')
+		self.assertEqual((status, result['error']), (400, 'Check the chapters first: a re-split later deletes the agent review'))
+		# A book reviewed before the chapter check existed counts as checked.
+		accepted.write_text(review)
+		with patch.object(add_book, 'run_agent'):
+			self.assertEqual(post('/api/books/book/agent')[0], 200)
+			review_app.agents['book']['thread'].join()
+		self.assertTrue(post('/api/books/book/split-checked', b'{"checked": true}')[1]['state']['split_checked'])
+		review_app.write_state(self.directory, {**self.model()[1], 'polished': True, 'approved': True})
+		self.assertEqual(post('/api/books/book/agent')[1]['error'], 'The book is approved; withdraw the approval to edit it')
+		self.assertEqual(post('/api/books/book/previewed', b'{"previewed": true}')[1]['error'], 'Publish the book first')
+		review_app.write_state(self.directory, {**self.model()[1], 'approved': False})
+		with patch.object(add_book, 'run_agent'):
+			self.assertEqual(post('/api/books/book/agent'), (200, {'agent': 'running'}))
+			review_app.agents['book']['thread'].join()
+		# The new review replaced the accepted files that held the polish fixes.
+		self.assertFalse(self.model()[1]['polished'])
+
+	def test_codex_usage_sums_the_sessions_of_one_book(self):
+		sessions = self.root / 'sessions'
+		day = sessions / datetime.now().strftime('%Y/%m/%d')
+		day.mkdir(parents=True)
+		started = time.time()
+
+		def session(name, folder, totals):
+			meta = {'type': 'session_meta', 'payload': {'cwd': str(folder), 'timestamp': datetime.fromtimestamp(started + 1, timezone.utc).isoformat()}}
+			lines = [meta, {'type': 'event_msg', 'payload': {'type': 'token_count', 'info': None}}, *({'type': 'event_msg', 'payload': {'type': 'token_count', 'info': {'total_token_usage': {'input_tokens': total, 'output_tokens': total // 10, 'total_tokens': total + total // 10}}}} for total in totals)]
+			(day / f'rollout-{name}.jsonl').write_text(''.join(json.dumps(line) + '\n' for line in lines))
+
+		session('main', self.directory.resolve(), [100, 200])
+		session('subagent', self.directory.resolve(), [50])
+		session('other', self.root, [9999])
+		with patch.object(review_app, 'CODEX_SESSIONS', sessions):
+			usage = review_app.codex_usage(self.directory, started, started + 60)
+			self.assertEqual((usage['sessions'], usage['input_tokens'], usage['output_tokens'], usage['total_tokens']), (2, 250, 25, 275))
+			# Only lines added since the last read are parsed; a half-written line waits.
+			with open(day / 'rollout-main.jsonl', 'a') as log:
+				log.write(json.dumps({'type': 'event_msg', 'payload': {'type': 'token_count', 'info': {'total_token_usage': {'input_tokens': 400, 'output_tokens': 40}}}}) + '\n{"type": "event')
+			self.assertEqual(review_app.codex_usage(self.directory, started, started + 60)['input_tokens'], 450)
+			self.assertEqual(review_app.codex_usage(self.directory, started + 120, started + 180)['sessions'], 0)
 
 
 if __name__ == '__main__':
