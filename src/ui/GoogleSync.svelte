@@ -4,10 +4,10 @@
 	import { SETTINGS_UPDATED_KEY } from '../settings/settings.ts';
 	import { AuthorizationExpired, Drive } from './drive.ts';
 	import { logout, renewAccess } from './driveSession.ts';
-	import { canSync, setTypingSync } from './typing.ts';
+	import { ACCOUNT_DIALOG_EVENT, canSync, setTypingSync, showAccount } from './typing.ts';
 	import logo from '../../presentation/assets/logo.svg?raw';
 
-	let { clientId, typing, refresh }: { clientId: string; typing: boolean; refresh: () => void } = $props();
+	let { clientId, typing, refresh, account = $bindable(''), displayName = $bindable(''), failed = $bindable(false) }: { clientId: string; typing: boolean; refresh: () => void; account?: string; displayName?: string; failed?: boolean } = $props();
 	const POLL_MS = 15_000;
 	const SAVE_DELAY_MS = 100;
 	const RENEW_AHEAD_MS = 60_000;
@@ -18,11 +18,8 @@
 	let deletion: HTMLDialogElement;
 	let active = $state(false);
 	let drive = $state.raw<Drive>();
-	let account = $state('');
-	let displayName = $state('');
 	let status = $state('');
 	let busy = $state(false);
-	let failed = $state(false);
 	let books = $state(false);
 	let dirty = true;
 	let booksDirty = false;
@@ -293,6 +290,7 @@
 	$effect(() => {
 		if (!typing) untrack(() => void sync());
 	});
+	$effect(() => showAccount(displayName || account, failed));
 	onMount(() => {
 		if (localStorage.getItem(LOGOUT_KEY)) void endServerSession();
 		const result = new URLSearchParams(location.search).get('drive');
@@ -308,7 +306,10 @@
 		databaseEvents.addEventListener('saved', saved);
 		databaseEvents.addEventListener('typing-progress', trackPosition);
 		databaseEvents.addEventListener('book-saved', saved);
+		const open = () => dialog.showModal();
+		addEventListener(ACCOUNT_DIALOG_EVENT, open);
 		return () => {
+			removeEventListener(ACCOUNT_DIALOG_EVENT, open);
 			databaseEvents.removeEventListener('saved', saved);
 			databaseEvents.removeEventListener('typing-progress', trackPosition);
 			databaseEvents.removeEventListener('book-saved', saved);
@@ -325,16 +326,7 @@
 	if (event.key === SETTINGS_UPDATED_KEY) saved();
 	if (event.key === sessionKey || event.key === null) restoreSession();
 }} />
-<button class="site-header__link login" onclick={() => dialog.showModal()} aria-haspopup="dialog">
-	{#if account}
-		<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
-		<span>{displayName || account}</span>
-		{#if failed} · Sync paused{/if}
-	{:else}
-		Log in
-	{/if}
-</button>
-<dialog bind:this={dialog} aria-labelledby="sync-title">
+<dialog class="sync-dialog" bind:this={dialog} aria-labelledby="sync-title">
 	<button class="close" aria-label="Close" onclick={() => dialog.close()}>×</button>
 	<span class="brand__logo" aria-hidden="true">{@html logo}</span>
 	<h2 id="sync-title">{account ? 'Google Drive' : 'Log in to Zen-type'}</h2>
@@ -372,7 +364,7 @@
 		<button class="button button--small button--ghost delete" disabled={busy} aria-haspopup="dialog" onclick={() => { deletion.returnValue = 'cancel'; deletion.showModal(); }}>Delete Drive data</button>
 	{/if}
 </dialog>
-<dialog bind:this={deletion} role="alertdialog" aria-labelledby="delete-title" aria-describedby="delete-description delete-detail" onclose={deleteDriveData}>
+<dialog class="sync-dialog" bind:this={deletion} role="alertdialog" aria-labelledby="delete-title" aria-describedby="delete-description delete-detail" onclose={deleteDriveData}>
 	<h2 id="delete-title">Delete Drive data?</h2>
 	<div class="notice notice--error">
 		<span class="notice__icon" aria-hidden="true">!</span>
@@ -386,9 +378,7 @@
 </dialog>
 
 <style>
-	.login, .close { background: none; cursor: pointer; border: 0; padding: 0; font: inherit; }
-	.login { display: inline-flex; align-items: center; gap: var(--space-1); max-width: 100%; font-weight: 600; color: var(--color-primary); }
-	.login span { max-width: 16ch; overflow: hidden; text-overflow: ellipsis; }
+	.close { background: none; cursor: pointer; border: 0; padding: 0; font: inherit; }
 	dialog { --dialog-width: 25rem; text-align: center; white-space: normal; gap: var(--space-3); padding: var(--space-8) min(var(--page-gutter), var(--space-8)); }
 	dialog::backdrop { backdrop-filter: blur(4px); }
 	.close { position: absolute; top: var(--space-2); right: var(--space-2); width: var(--space-10); height: var(--space-10); font-size: var(--text-xl); color: var(--color-ink-muted); }

@@ -150,6 +150,12 @@ try {
 		await Promise.all([first, second].map(page => page.context().setOffline(false)));
 		await login(first);
 		await first.locator('.login').filter({ hasText: 'Alex Morgan' }).waitFor();
+		await first.keyboard.press('Escape');
+		await first.evaluate(id => { location.hash = '#/book/' + encodeURIComponent(id) + '/1'; }, book);
+		await focusTyping(first);
+		await first.locator('#account-toggle').filter({ hasText: 'AM' }).click();
+		await first.locator('dialog[open]').filter({ hasText: 'Alex Morgan' }).waitFor();
+		await first.evaluate(() => { location.hash = '#/'; });
 		const snapshot = await decodeBackup(new Blob([new Uint8Array([...files.values()][0]!.data)]), DB_VERSION);
 		assert.equal(snapshot.stores.books, undefined);
 		assert.equal(snapshot.stores.covers, undefined);

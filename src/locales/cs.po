@@ -302,11 +302,12 @@ msgstr "Naposledy synchronizováno v "
 msgid "Sign-in cancelled."
 msgstr "Přihlášení zrušeno."
 
-#: src/ui/GoogleSync.svelte
+#: src/ui/App.svelte
 msgid "· Sync paused"
 msgstr "· Synchronizace pozastavena"
 
-#: src/ui/GoogleSync.svelte
+#: src/ui/App.svelte
+#: src/ui/typing.ts
 msgid "Log in"
 msgstr "Přihlásit se"
 
@@ -2404,3 +2405,13 @@ msgstr "zbývá ~ {0} min"
 #: src/ui/chapters.ts
 msgid "~ {0} h left"
 msgstr "zbývá ~ {0} h"
+
+#: src/ui/typing.ts
+msgid "Sync paused"
+msgstr "Synchronizace pozastavena"
+
+#~ msgid "Paused"
+#~ msgstr "Pozastaveno"
+
+#~ msgid " · "
+#~ msgstr ""

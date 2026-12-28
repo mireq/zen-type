@@ -457,7 +457,7 @@ a { color: inherit; }
 }
 /* Landing light and dark palettes (presentation/styles.css `:root`, `.theme-dark`) re-declared here, so sepia and color overrides on :root reach only the typing screen.
    Light or dark still follows `color-scheme` from :root: the system, or the theme setting. */
-.app-page, .settings-panel, #more-menu, #settings-import-confirm {
+.app-page, .settings-panel, #more-menu, #settings-import-confirm, .sync-dialog {
 	--color-paper: light-dark(#f7e9d8, #1a1512);
 	--color-surface: light-dark(#fcf4e8, #241c17);
 	--color-ink: light-dark(#2b1b12, #ede3d6);
@@ -821,6 +821,9 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 /* `.app-bar__link` look on a button, so the reset drops the control border. */
 .typing__menu .app-bar__link:not([hidden]) { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; background: transparent; color: var(--color-ink); font-size: 1.25rem; }
 .typing__menu .app-bar__link:is(:hover, [aria-expanded="true"], [aria-pressed="true"]) { background: var(--color-wash); }
+.typing__menu .app-bar__link.account-toggle { color: var(--color-ink-muted); }
+.account-toggle__initials { font-size: var(--text-xs); letter-spacing: .04em; }
+.typing__menu .app-bar__link.account-toggle--paused { color: var(--color-accent); }
 @container (max-width: 52rem) {
 	.typing__menu .app-bar__link:not([hidden]) { width: 32px; font-size: 1.1rem; }
 }

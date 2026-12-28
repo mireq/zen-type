@@ -29,8 +29,7 @@ if (!app) throw new Error('Missing #app element');
 // `main.ts` sets the language before it imports this module.
 const locale = document.documentElement.lang as Locale;
 // Translations go into this markup unescaped; they come from our own catalogs.
-app.innerHTML = `<div class="typing"><header class="wrap typing__bar"><a class="brand typing__brand" href="#/" aria-label="${'Zen-type home'}"><span class="brand__logo" aria-hidden="true">${logo}</span></a>
-<span id="status" role="status">${'Loading book…'}</span>
+app.innerHTML = `<div class="typing"><header class="wrap typing__bar"><a class="brand typing__brand" href="#/" aria-label="${'Zen-type home'}"><span class="brand__logo" aria-hidden="true">${logo}</span></a><span id="status" role="status">${'Loading book…'}</span>
 <span class="meter" aria-hidden="true"><span class="meter__fill" id="chapter-meter"></span></span><span id="chapter-progress"></span>
 <div id="live-aids" hidden>
 	<span class="tag"><strong id="live-wpm"></strong> ${/* @wc-include */ 'wpm'}</span>
@@ -45,7 +44,8 @@ app.innerHTML = `<div class="typing"><header class="wrap typing__bar"><a class="
 <button class="app-bar__link" id="settings-toggle" title="${/* @wc-include */ 'Settings'}" aria-label="${/* @wc-include */ 'Settings'}" type="button" aria-expanded="false" aria-controls="settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
 <button class="app-bar__link" id="more-toggle" popovertarget="more-menu" title="${/* @wc-include */ 'More'}" aria-label="${/* @wc-include */ 'More'}" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/></svg></button>
 <div id="more-menu" popover><button type="button" id="start-over">${'Start chapter over'}</button></div>
-<button class="app-bar__link" id="fullscreen-toggle" type="button" aria-pressed="false" aria-label="${/* @wc-include */ 'Fullscreen'}" title="${/* @wc-include */ 'Fullscreen'}" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></nav></header>
+<button class="app-bar__link" id="fullscreen-toggle" type="button" aria-pressed="false" aria-label="${/* @wc-include */ 'Fullscreen'}" title="${/* @wc-include */ 'Fullscreen'}" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+<button class="app-bar__link account-toggle" id="account-toggle" type="button" aria-haspopup="dialog" hidden></button></nav></header>
 <main class="typing__page"><h1 class="visually-hidden" id="typing-heading">${/* @wc-include */ 'Typing'}</h1><p id="readonly" hidden>${'This book is open for typing in another tab.'} <button id="takeover" type="button">${'Continue here'}</button></p><p id="outdated" hidden>${'Zen-type was updated in another tab.'} <button id="reload" type="button">${/* @wc-include */ 'Reload'}</button></p>
 <section id="pdf-view" class="pdf-view" aria-hidden="true" hidden></section>
 <div id="pdf-handle" class="pdf-view__handle" role="separator" aria-orientation="horizontal" aria-label="${'PDF page size'}" aria-valuemin="0" aria-valuemax="80" tabindex="0" title="${'Drag to resize or collapse the PDF page'}" hidden></div>
@@ -100,6 +100,26 @@ document.querySelector('#session-stats')!.addEventListener('click', () => {
 	save();
 	dispatchEvent(new CustomEvent(SESSION_STATS_EVENT, { detail: sessions.current?.sessionId }));
 });
+export const ACCOUNT_DIALOG_EVENT = 'zen-type:account-dialog';
+const accountToggle = document.querySelector<HTMLButtonElement>('#account-toggle')!;
+accountToggle.addEventListener('click', () => dispatchEvent(new Event(ACCOUNT_DIALOG_EVENT)));
+const personIcon = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>';
+
+export function showAccount(name: string, syncPaused: boolean): void {
+	const words = name.split(/[\s@]+/).filter(Boolean);
+	const letters = words.length > 1 && !name.includes('@') ? [words[0]!, words.at(-1)!] : words.slice(0, 1);
+	const initials = letters.map(word => Array.from(word)[0]!.toLocaleUpperCase(locale)).join('');
+	accountToggle.hidden = false;
+	accountToggle.classList.toggle('account-toggle--paused', syncPaused);
+	if (initials) {
+		accountToggle.innerHTML = `<span class="account-toggle__initials" aria-hidden="true"></span>`;
+		accountToggle.firstElementChild!.textContent = initials;
+	}
+	else accountToggle.innerHTML = personIcon;
+	const label = name ? name + (syncPaused ? ' · ' + 'Sync paused' : '') : 'Log in';
+	accountToggle.title = label;
+	accountToggle.setAttribute('aria-label', label);
+}
 const settingsToggle = document.querySelector<HTMLButtonElement>('#settings-toggle')!;
 const status = document.querySelector<HTMLElement>('#status')!;
 const bookTitle = document.createElement('span');
@@ -465,6 +485,23 @@ let ghostStart = 0;
 let chapterStartMs = 0;
 let lastInput = 0;
 let pacingTimer: number | undefined;
+const pageTitle = document.title;
+let typingStateTimer: number | undefined;
+let typingNow = false;
+
+// A gap longer than the idle threshold leaves the session's active time, so the title shows the pause with it.
+function showTypingState(typing: boolean): void {
+	clearTimeout(typingStateTimer);
+	typingNow = typing;
+	if (typing) typingStateTimer = window.setTimeout(() => showTypingState(false), sessions.idleThreshold - (performance.now() - lastInput));
+	showPageTitle();
+}
+
+function showPageTitle(): void {
+	const mark = readChapter !== undefined ? '' : typingNow ? '● ' : '○ ';
+	const title = !typingShown || drilling || !book ? pageTitle : mark + book.title + ' · Zen-type';
+	if (document.title !== title) document.title = title;
+}
 
 function recordInput(batch: ReturnType<Engine['drain']>): void {
 	if (!drilling) buffer.add(batch);
@@ -535,6 +572,7 @@ function updateLiveAids(): void {
 	// Reader mode drops the stats so the header keeps no empty slot for them.
 	liveAids.hidden = readChapter !== undefined || (!showLiveStats && !showLiveErrors);
 	liveAids.style.visibility = started ? '' : 'hidden';
+	showTypingState(Boolean(started) && typedSincePause);
 	const idleAfter = showGhost || showMetronome ? sessions.idleThreshold : 0;
 	function tick(): void {
 		const elapsed = performance.now() - lastInput;
@@ -731,6 +769,7 @@ async function openChapter(next: ReaderBook, nextId: string, index: number, sync
 	charStats.restoreFlags(chapter.start, flagsFromRecord(sameText ? record : undefined, chapter.start, chapter.end));
 	bookTitle.textContent = `${book.title} · ${book.author}`;
 	bookTitle.title = bookTitle.textContent;
+	showPageTitle();
 	typingHeading.textContent = book.title;
 	status.replaceChildren(bookTitle);
 	// The chapter text starts with its own heading, so the title shows only in the foot.
@@ -777,6 +816,7 @@ function openDrill(next: ReaderBook): void {
 	updateLiveAids();
 	bookTitle.textContent = `${book.title} · ${book.author}`;
 	bookTitle.title = bookTitle.textContent;
+	showPageTitle();
 	typingHeading.textContent = book.title;
 	status.replaceChildren(bookTitle);
 	reader.openChapter(book.chapters[0]!, engine, book.chapters);
@@ -997,6 +1037,7 @@ export function showRoute(route: Route): void {
 		input.blur();
 	}
 	typingPage.hidden = route.screen !== 'typing' && route.screen !== 'drill';
+	showPageTitle();
 	if (route.screen === 'drill' && typingShown) {
 		showSettings(false);
 		readChapter = undefined;

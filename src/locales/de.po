@@ -302,11 +302,12 @@ msgstr "Zuletzt synchronisiert um "
 msgid "Sign-in cancelled."
 msgstr "Anmeldung abgebrochen."
 
-#: src/ui/GoogleSync.svelte
+#: src/ui/App.svelte
 msgid "· Sync paused"
 msgstr "· Synchronisierung pausiert"
 
-#: src/ui/GoogleSync.svelte
+#: src/ui/App.svelte
+#: src/ui/typing.ts
 msgid "Log in"
 msgstr "Anmelden"
 
@@ -2396,3 +2397,13 @@ msgstr "noch ~ {0} Min."
 #: src/ui/chapters.ts
 msgid "~ {0} h left"
 msgstr "noch ~ {0} Std."
+
+#: src/ui/typing.ts
+msgid "Sync paused"
+msgstr "Synchronisierung pausiert"
+
+#~ msgid "Paused"
+#~ msgstr "Pausiert"
+
+#~ msgid " · "
+#~ msgstr ""

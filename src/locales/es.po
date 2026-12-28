@@ -302,11 +302,12 @@ msgstr "Última sincronización a las "
 msgid "Sign-in cancelled."
 msgstr "Inicio de sesión cancelado."
 
-#: src/ui/GoogleSync.svelte
+#: src/ui/App.svelte
 msgid "· Sync paused"
 msgstr "· Sincronización en pausa"
 
-#: src/ui/GoogleSync.svelte
+#: src/ui/App.svelte
+#: src/ui/typing.ts
 msgid "Log in"
 msgstr "Iniciar sesión"
 
@@ -2400,3 +2401,13 @@ msgstr "faltan ~ {0} min"
 #: src/ui/chapters.ts
 msgid "~ {0} h left"
 msgstr "faltan ~ {0} h"
+
+#: src/ui/typing.ts
+msgid "Sync paused"
+msgstr "Sincronización en pausa"
+
+#~ msgid "Paused"
+#~ msgstr "En pausa"
+
+#~ msgid " · "
+#~ msgstr ""

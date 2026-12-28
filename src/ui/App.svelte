@@ -9,13 +9,16 @@
 	import StatsPage from './StatsPage.svelte';
 	import SessionDialog from './SessionDialog.svelte';
 	import GoogleSync from './GoogleSync.svelte';
-	import { SESSION_STATS_EVENT, syncedHistory } from './typing.ts';
+	import { ACCOUNT_DIALOG_EVENT, SESSION_STATS_EVENT, syncedHistory } from './typing.ts';
 	// Inlined, not an image, so the logo follows the theme colors.
 	import logo from '../../presentation/assets/logo.svg?raw';
 
 	let { onroute, worker }: { onroute: (route: Route) => void; worker: Promise<ServiceWorkerRegistration | undefined> | undefined } = $props();
 	let route = $state(parseRoute(location.hash));
 	let revision = $state(0);
+	let account = $state('');
+	let displayName = $state('');
+	let syncFailed = $state(false);
 	$effect(() => onroute(route));
 
 	let waitingWorker = $state<ServiceWorker | null>(null);
@@ -141,7 +144,15 @@
 					<button class="site-header__link" type="button" onclick={install}>Install</button>
 				{/if}
 				{#if import.meta.env.VITE_GOOGLE_CLIENT_ID}
-					<GoogleSync clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID} typing={route.screen === 'typing'} refresh={() => { syncedHistory(); revision++; }} />
+					<button class="site-header__link login" onclick={() => dispatchEvent(new Event(ACCOUNT_DIALOG_EVENT))} aria-haspopup="dialog">
+						{#if account}
+							<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+							<span>{displayName || account}</span>
+							{#if syncFailed} · Sync paused{/if}
+						{:else}
+							Log in
+						{/if}
+					</button>
 				{/if}
 			</nav>
 		</div>
@@ -200,8 +211,17 @@
 	</footer>
 	{/if}
 </div>
+<!-- Outside the page, which hides on the typing screen, so the typing bar can open its dialog too. -->
+{#if import.meta.env.VITE_GOOGLE_CLIENT_ID}
+	<GoogleSync clientId={import.meta.env.VITE_GOOGLE_CLIENT_ID} typing={route.screen === 'typing'} refresh={() => { syncedHistory(); revision++; }} bind:account bind:displayName bind:failed={syncFailed} />
+{/if}
 {#if sessionPopup}
 	{#key sessionPopup}
 		<SessionDialog {revision} sessionId={sessionPopup.sessionId} onclose={() => (sessionPopup = undefined)} />
 	{/key}
 {/if}
+
+<style>
+	.login { display: inline-flex; align-items: center; gap: var(--space-1); max-width: 100%; font-weight: 600; color: var(--color-primary); }
+	.login span { max-width: 16ch; overflow: hidden; text-overflow: ellipsis; }
+</style>
