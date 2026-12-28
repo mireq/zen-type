@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
-	import { builtInBooks, loadBook, loadRemaps } from '../book/books.ts';
+	import { builtInBooks, copyrightRegions, loadBook, loadRemaps } from '../book/books.ts';
 	import { speed, type ChapterRecord } from '../store/stats.ts';
 	import { loadBookSessions, loadChapterOffsets, loadChapterResets, loadChapterStats, loadLastChapter, loadStoredCover } from '../store/storage.ts';
 	import { chapterRecordsSinceReset } from '../store/views.ts';
@@ -62,6 +62,7 @@
 	});
 	const typingHash = (chapter: number): string => routeHash({ screen: 'typing', bookId, chapter });
 	const lastTypedDate = new Intl.DateTimeFormat(document.documentElement.lang, { dateStyle: 'medium' });
+	const regionNames = new Intl.DisplayNames(document.documentElement.lang, { type: 'region' });
 </script>
 
 {#await page}
@@ -78,6 +79,9 @@
 			<h1 class="page-head__title">{book.title || bookId}</h1>
 			<p class="page-head__meta">{[book.author, `${book.chapters.length} chapters`].filter(Boolean).join(' · ')}</p>
 			<p class="book-hero__progress"><span class="meter" aria-hidden="true"><span class="meter__fill" style:--value={typed}></span></span>{Math.floor(typed * 100)}% typed</p>
+			{#each copyrightRegions(builtInBooks.find(entry => entry.id === bookId)?.freeFrom, new Date().getFullYear()) as { region, until } (region)}
+				<p class="page-head__meta">{until === null ? `This book may still be under copyright in some countries (${regionNames.of(region)}).` : `This book may still be under copyright until ${until} in some countries (${regionNames.of(region)}).`} Check the copyright law where you live before you read or type it.</p>
+			{/each}
 		</div>
 		<div class="page-head__actions"><a class="button button--large" href={typingHash(last ?? 0)}>{last === undefined ? 'Start typing' : `Continue chapter ${last + 1}`}</a><a class="button button--quiet" href={routeHash({ screen: 'typing', bookId, chapter: last ?? 0, read: true })}>Read</a>{#if builtInBooks.some(entry => entry.id === bookId)}<DownloadButton {bookId} />{/if}</div>
 	</div>

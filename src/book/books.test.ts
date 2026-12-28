@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { saveStoredBook, listStoredBooks } from '../store/storage.ts';
 import { bookHtml, parseBook, parseChapter } from './html.ts';
 import { test } from 'node:test';
-import { downloadBook, downloadedBookSize, isBookDownloaded, loadBook, removeDownloadedBook } from './books.ts';
+import { copyrightRegions, downloadBook, downloadedBookSize, isBookDownloaded, loadBook, removeDownloadedBook } from './books.ts';
 
 Object.assign(globalThis, { document: new DOMParser().parseFromString('', 'text/html') });
 
@@ -83,4 +83,10 @@ test('downloaded book loads without the network; a fallback page is not stored',
 test('missing prebuilt book rejects with the HTTP status', async (t) => {
 	t.mock.method(globalThis, 'fetch', async () => new Response('', { status: 404 }));
 	await assert.rejects(loadBook('missing', './'), /HTTP 404/);
+});
+
+test('copyright notice lists regions before their public domain year and unknown years', () => {
+	assert.deepEqual(copyrightRegions({ US: 2045, EU: 2021, UK: null }, 2026), [{ region: 'US', until: 2045 }, { region: 'UK', until: null }]);
+	assert.deepEqual(copyrightRegions({ US: 2045 }, 2045), []);
+	assert.deepEqual(copyrightRegions(undefined, 2026), []);
 });

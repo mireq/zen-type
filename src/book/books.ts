@@ -8,7 +8,15 @@ export const uploadPrefix = 'upload:';
 export const defaultBookId = 'pride-and-prejudice-demo';
 
 /** Prebuilt books under `books/`, in library order; each may have a `<id>.jpg` cover beside it. The review app (`python/review_app.py`) adds entries when it publishes a book. */
-export const builtInBooks: readonly { id: string; title: string; author: string; language: string }[] = catalog;
+export const builtInBooks: readonly { id: string; title: string; author: string; language: string; words: number; characters: number; freeFrom?: FreeFrom }[] = catalog;
+
+/** First public domain year per region code (`US`, `EU`); `null` means unknown. */
+export type FreeFrom = Readonly<Record<string, number | null>>;
+
+/** Regions where a book may still be under copyright in `year`, for the book page notice. */
+export function copyrightRegions(freeFrom: FreeFrom | undefined, year: number): { region: string; until: number | null }[] {
+	return Object.entries(freeFrom ?? {}).filter(([, until]) => until === null || year < until).map(([region, until]) => ({ region, until }));
+}
 
 /** Cache holding the downloaded prebuilt books, keyed by their URL. */
 const bookCacheName = 'zen-type:books';

@@ -2418,3 +2418,21 @@ msgstr "Synchronizácia pozastavená"
 
 #~ msgid " · "
 #~ msgstr ""
+
+#. 0: regionNames.of(region)
+#: src/ui/BookPage.svelte
+msgid "This book may still be under copyright in some countries ({0})."
+msgstr "Táto kniha môže byť v niektorých krajinách ešte chránená autorským právom ({0})."
+
+#. 0: until; 1: regionNames.of(region)
+#: src/ui/BookPage.svelte
+msgid "This book may still be under copyright until {0} in some countries ({1})."
+msgstr "Táto kniha môže byť v niektorých krajinách ešte do roku {0} chránená autorským právom ({1})."
+
+#~ msgid "Check the copyright law where you live before you read or type it."
+#~ msgstr "Pred čítaním alebo písaním si overte autorské právo v krajine, kde žijete."
+
+#. 0: until === null ? `This book may still be under copyright in some countries (${regionNames.of(region)}).` \\: `This book may still be under copyright until ${until} in some countries (${regionNames.of(region)}).`
+#: src/ui/BookPage.svelte
+msgid "{0} Check the copyright law where you live before you read or type it."
+msgstr "{0} Pred čítaním alebo písaním si overte autorské právo v krajine, kde žijete."

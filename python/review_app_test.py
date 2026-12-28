@@ -119,7 +119,7 @@ class ReviewAppTest(unittest.TestCase):
 	def test_publish_copies_book_cover_and_catalog_entry(self):
 		catalog = self.root / 'src' / 'book' / 'catalog.json'
 		catalog.parent.mkdir()
-		catalog.write_text(json.dumps([{'id': 'old', 'title': 'Old', 'author': 'A'}]))
+		catalog.write_text(json.dumps([{'id': 'old', 'title': 'Old', 'author': 'A', 'freeFrom': {'US': 2045}}]))
 		model, state = self.model()
 		with self.assertRaisesRegex(ValueError, 'Approve'):
 			review_app.publish(self.directory, state, 'book', 'en')
@@ -136,7 +136,10 @@ class ReviewAppTest(unittest.TestCase):
 		self.assertEqual((public / 'old.html').read_text(), review_app.output_path(self.directory).read_text())
 		# The test EPUB has no cover, so the replaced book's cover goes away.
 		self.assertFalse((public / 'old.jpg').exists())
-		self.assertEqual(json.loads(catalog.read_text()), [{'id': 'old', 'title': 'Book', 'author': '', 'language': 'de'}])
+		parsed = review_app.parse_book(review_app.output_path(self.directory).read_text())
+		# Newlines between chapters are not book characters.
+		characters = len(parsed['text']) - (len(parsed['chapters']) - 1)
+		self.assertEqual(json.loads(catalog.read_text()), [{'id': 'old', 'title': 'Book', 'author': '', 'freeFrom': {'US': 2045}, 'language': 'de', 'words': len(parsed['text'].split()), 'characters': characters}])
 		self.assertEqual(review_app.published_books(['book']), ['book'])
 		# A saved output that differs from the published copy still needs publishing.
 		(public / 'old.html').write_text('changed')

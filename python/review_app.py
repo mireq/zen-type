@@ -470,6 +470,11 @@ def approve(directory, model, state):
 	return approved
 
 
+def book_counts(book):
+	"""Catalog word and character counts; characters sum the chapters in UTF-16 units, like the app's book page."""
+	return {'words': len(book['text'].split()), 'characters': sum(chapter['end'] - chapter['start'] for chapter in book['chapters'])}
+
+
 def publish(directory, state, target, language):
 	"""Copy the approved book and its cover to `public/books/<target>` and list it in the app catalog; `npm run build` ships them."""
 	if not state['approved'] or not output_path(directory).is_file():
@@ -483,7 +488,7 @@ def publish(directory, state, target, language):
 	catalog_path = add_book.ROOT / 'src' / 'book' / 'catalog.json'
 	book = parse_book(output_path(directory).read_text(encoding='utf-8'))
 	article = book['article']
-	entry = {'id': target, 'title': article.get('data-title'), 'author': article.get('data-author'), 'language': language}
+	entry = {'id': target, 'title': article.get('data-title'), 'author': article.get('data-author'), 'language': language, **book_counts(book)}
 	catalog =json.loads(catalog_path.read_text(encoding='utf-8'))
 	replaced = any(item['id'] == target for item in catalog)
 	public.mkdir(parents=True, exist_ok=True)
@@ -500,7 +505,8 @@ def publish(directory, state, target, language):
 	else:
 		# A replaced book must not keep the old book's cover; the library falls back to a generated one.
 		(public / f'{target}.jpg').unlink(missing_ok=True)
-	catalog = [entry if item['id'] == target else item for item in catalog] if replaced else [*catalog, entry]
+	# Hand-edited fields such as `freeFrom` survive a republish.
+	catalog = [{**item, **entry} if item['id'] == target else item for item in catalog] if replaced else [*catalog, entry]
 	with tempfile.NamedTemporaryFile('w', encoding='utf-8', dir=catalog_path.parent, delete=False, suffix='.tmp') as output:
 		output.write(json.dumps(catalog, ensure_ascii=False, indent='\t') + '\n')
 	os.replace(output.name, catalog_path)

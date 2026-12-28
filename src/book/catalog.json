@@ -3,126 +3,171 @@
 		"id": "pride-and-prejudice-demo",
 		"title": "Pride and Prejudice Demo",
 		"author": "Jane Austen",
-		"language": "en"
+		"language": "en",
+		"words": 707,
+		"characters": 3642
 	},
 	{
 		"id": "lewis-carroll-alices-adventures-in-wonderland",
 		"title": "Alice's Adventures in Wonderland",
 		"author": "Lewis Carroll",
-		"language": "en"
+		"language": "en",
+		"words": 26281,
+		"characters": 141484
 	},
 	{
 		"id": "jane-austen-pride-and-prejudice",
 		"title": "Pride and Prejudice",
 		"author": "Jane Austen",
-		"language": "en"
+		"language": "en",
+		"words": 125983,
+		"characters": 707345
 	},
 	{
 		"id": "george-orwell-nineteen-eighty-four",
 		"title": "Nineteen eighty-four",
 		"author": "George Orwell",
-		"language": "en"
+		"language": "en",
+		"words": 103318,
+		"characters": 584424,
+		"freeFrom": {
+			"US": 2045
+		}
 	},
 	{
 		"id": "graf-leo-tolstoy-anna-karenina",
 		"title": "Anna Karenina",
 		"author": "graf Leo Tolstoy",
-		"language": "en"
+		"language": "en",
+		"words": 349736,
+		"characters": 1955634
 	},
 	{
 		"id": "fyodor-dostoyevsky-the-brothers-karamazov",
 		"title": "The Brothers Karamazov",
 		"author": "Fyodor Dostoyevsky",
-		"language": "en"
+		"language": "en",
+		"words": 349983,
+		"characters": 1923194
 	},
 	{
 		"id": "l-m-montgomery-anne-of-green-gables",
 		"title": "Anne of Green Gables",
 		"author": "L. M. Montgomery",
-		"language": "en"
+		"language": "en",
+		"words": 102226,
+		"characters": 555611
 	},
 	{
 		"id": "h-c-andersen-andersens-fairy-tales",
 		"title": "Andersen's Fairy Tales",
 		"author": "H. C. Andersen",
-		"language": "en"
+		"language": "en",
+		"words": 54547,
+		"characters": 292346
 	},
 	{
 		"id": "jules-verne-around-the-world-in-eighty-days",
 		"title": "Around the World in Eighty Days",
 		"author": "Jules Verne",
-		"language": "en"
+		"language": "en",
+		"words": 62747,
+		"characters": 363636
 	},
 	{
 		"id": "active-6th-century-b-c-sunzi-the-art-of-war",
 		"title": "The Art of War",
 		"author": "active 6th century B.C. Sunzi",
-		"language": "en"
+		"language": "en",
+		"words": 53426,
+		"characters": 301547
 	},
 	{
 		"id": "james-allen-as-a-man-thinketh",
 		"title": "As a man thinketh",
 		"author": "James Allen",
-		"language": "en"
+		"language": "en",
+		"words": 7515,
+		"characters": 44175
 	},
 	{
 		"id": "soseki-natsume-botchan-master-darling",
 		"title": "Botchan (Master Darling)",
 		"author": "Soseki Natsume",
-		"language": "en"
+		"language": "en",
+		"words": 47419,
+		"characters": 252860
 	},
 	{
 		"id": "h-p-lovecraft-the-call-of-cthulhu",
 		"title": "The call of Cthulhu",
 		"author": "H. P. Lovecraft",
-		"language": "en"
+		"language": "en",
+		"words": 11785,
+		"characters": 69196
 	},
 	{
 		"id": "bozena-nemcova-babicka",
 		"title": "Babička",
 		"author": "Božena Němcová",
-		"language": "cs"
+		"language": "cs",
+		"words": 74019,
+		"characters": 424389
 	},
 	{
 		"id": "herman-melville-bartleby-the-scrivener-a-story-of-wall-stree",
 		"title": "Bartleby, the Scrivener: A Story of Wall-Street",
 		"author": "Herman Melville",
-		"language": "en"
+		"language": "en",
+		"words": 14348,
+		"characters": 81448
 	},
 	{
 		"id": "anna-sewell-black-beauty",
 		"title": "Black Beauty",
 		"author": "Anna Sewell",
-		"language": "en"
+		"language": "en",
+		"words": 59656,
+		"characters": 300397
 	},
 	{
 		"id": "charles-dickens-bleak-house",
 		"title": "Bleak House",
 		"author": "Charles Dickens",
-		"language": "en"
+		"language": "en",
+		"words": 353157,
+		"characters": 1928937
 	},
 	{
 		"id": "kakuzo-okakura-the-book-of-tea",
 		"title": "The Book of Tea",
 		"author": "Kakuzo Okakura",
-		"language": "en"
+		"language": "en",
+		"words": 17969,
+		"characters": 104680
 	},
 	{
 		"id": "jack-london-the-call-of-the-wild",
 		"title": "The call of the wild",
 		"author": "Jack London",
-		"language": "en"
+		"language": "en",
+		"words": 31765,
+		"characters": 174880
 	},
 	{
 		"id": "voltaire-candide",
 		"title": "Candide",
 		"author": "Voltaire",
-		"language": "en"
+		"language": "en",
+		"words": 33638,
+		"characters": 188529
 	},
 	{
 		"id": "geoffrey-chaucer-the-canterbury-tales-and-other-poems",
 		"title": "The Canterbury Tales, and Other Poems",
 		"author": "Geoffrey Chaucer",
-		"language": "en"
+		"language": "en",
+		"words": 232689,
+		"characters": 1221883
 	}
 ]
