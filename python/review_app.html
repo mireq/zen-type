@@ -105,6 +105,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .task__progress .meter { max-width: 16rem; }
 .task__log { max-width: none; font: italic var(--text-xs)/1.4 var(--font-serif); color: var(--color-ink-muted); overflow-wrap: anywhere; }
 .task__log:empty { display: none; }
+.task__hide { margin-left: var(--space-2); }
+.agents { display: grid; gap: var(--space-1); margin: 0; padding: 0; list-style: none; font-size: var(--text-xs); }
+.agent { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); }
+.agent__name { min-width: 8rem; font-weight: 600; }
+.agent[data-running="false"] .agent__name { font-weight: 400; color: var(--color-ink-muted); }
+.agent__summary { flex: 1 1 12rem; min-width: 0; overflow: hidden; color: var(--color-ink-muted); text-overflow: ellipsis; white-space: nowrap; }
 
 .message { grid-template-columns: auto 1fr auto; margin: var(--space-3) var(--space-6); max-height: 30vh; overflow: auto; white-space: pre-wrap; }
 .message__close { align-self: start; }
@@ -223,7 +229,7 @@ h2.label, h3.label { font-family: var(--font-sans); line-height: 1.4; }
 	</ol>
 	<section id="tasks-drawer" class="drawer" hidden aria-label="Tasks">
 		<span class="drawer__title">Tasks</span>
-		<span class="muted" id="tasks-empty">No task has run since the review app started.</span>
+		<span class="muted" id="tasks-empty">No task to show. Running tasks always show; finished ones hide with Hide.</span>
 		<button class="button button--ghost button--small" type="button" id="close-tasks">Close</button>
 		<ol class="tasks drawer__wide" id="tasks"></ol>
 	</section>
@@ -757,9 +763,41 @@ function stat(value, label, title) {
 	return element('span', { class: 'stat stat--inline', ...(title ? { title } : {}) }, element('span', { class: 'stat__value' }, value), element('span', { class: 'stat__label' }, label));
 }
 
+// Finished tasks the reviewer hid; keys carry the start time, so a stale key never hides a new run.
+const hiddenTasks = new Set(JSON.parse(localStorage.getItem('review-hidden-tasks') || '[]'));
+
+function hideTask(task) {
+	hiddenTasks.add(taskKey(task));
+	localStorage.setItem('review-hidden-tasks', JSON.stringify([...hiddenTasks].filter((key) => taskList.some((other) => taskKey(other) === key))));
+	renderTasks();
+}
+
+// [0, 1, 2, 5] reads "0–2, 5".
+function chapterRanges(chapters) {
+	const ranges = [];
+	for (const chapter of chapters) {
+		const last = ranges.at(-1);
+		if (last && last[1] === chapter - 1) last[1] = chapter;
+		else ranges.push([chapter, chapter]);
+	}
+	return ranges.map(([first, last]) => first === last ? String(first) : `${first}–${last}`).join(', ');
+}
+
+function agentRow(agent) {
+	const name = agent.agent === '/root' ? 'Main' : `${agent.nickname || agent.agent.split('/').at(-1)} (${agent.agent.split('/').at(-1)})`;
+	const chapters = agent.chapters.length ? `chapters ${chapterRanges(agent.chapters)}, ${agent.proposed} of ${agent.chapters.length} proposed` : 'no chapter yet';
+	return element('li', { class: 'agent', 'data-running': String(agent.running) },
+		element('span', { class: 'agent__name' }, name),
+		element('span', {}, agent.running ? 'running' : 'idle'),
+		element('span', {}, chapters),
+		element('span', { title: 'Output tokens' }, `${compact.format(agent.outputTokens)} out`),
+		agent.summary ? element('span', { class: 'agent__summary', title: agent.summary }, agent.summary) : null);
+}
+
 function renderTasks() {
-	$('tasks-empty').hidden = taskList.length > 0;
-	$('tasks').replaceChildren(...taskList.map((task) => {
+	const visible = taskList.filter((task) => task.status === 'running' || !hiddenTasks.has(taskKey(task)));
+	$('tasks-empty').hidden = visible.length > 0;
+	$('tasks').replaceChildren(...visible.map((task) => {
 		const stats = [stat(clock(task.elapsed), task.status === 'running' ? 'running' : 'took')];
 		if (task.status === 'running') stats[0].firstChild.dataset.elapsed = String(task.elapsed);
 		if (task.usage) {
@@ -775,9 +813,11 @@ function renderTasks() {
 			`${task.progress.proposals} proposed, ${task.progress.accepted} checked of ${task.progress.chapters} chapters`) : null;
 		const book = task.book ? element('button', { class: 'task__book', type: 'button', onclick: () => act(() => loadBooks(task.book)) }, task.book) : null;
 		return element('li', { class: 'task', 'data-status': task.status },
-			element('div', { class: 'task__head' }, element('span', { class: 'task__name' }, taskNames[task.task] || task.task), book, element('span', { class: `tag task__status${task.status === 'failed' ? ' tag--accent' : ''}` }, task.status)),
+			element('div', { class: 'task__head' }, element('span', { class: 'task__name' }, taskNames[task.task] || task.task), book, element('span', { class: `tag task__status${task.status === 'failed' ? ' tag--accent' : ''}` }, task.status),
+				task.status === 'running' ? null : element('button', { class: 'button button--ghost button--small task__hide', type: 'button', 'aria-label': `Hide ${taskNames[task.task] || task.task}`, onclick: () => hideTask(task) }, 'Hide')),
 			element('div', { class: 'task__stats' }, ...stats),
 			progress,
+			task.agents && task.agents.length > 1 ? element('ol', { class: 'agents', 'aria-label': 'Codex sessions' }, ...task.agents.map(agentRow)) : null,
 			element('p', { class: 'task__log', title: 'Last log line' }, task.error || task.summary || task.log || ''));
 	}));
 	const running = taskList.filter((task) => task.status === 'running').length;

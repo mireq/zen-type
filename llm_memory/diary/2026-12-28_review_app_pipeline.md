@@ -39,3 +39,10 @@
 - A real codex run with live counters (no credits spent).
 - The real `npm run build` task.
 - The Open in app link against a running dev server. The route `#/book/<id>` comes from `src/ui/router.ts`.
+
+## Later: closable notices, per-session task view, heading check
+
+- Message notice and Tasks drawer got Close buttons; finished tasks get Hide (keys in localStorage `review-hidden-tasks`).
+- `rollout()` now also records agent path, nickname, running state (task_started vs task_complete/turn_aborted), last agent message and chapters named in tool calls. `task_view` returns `agents` with `proposed` per session; the drawer lists them when a task has more than one session.
+- Codex subagent task payloads are encrypted in rollouts, so the chapter assignment is guessed from `chapter-N` / `chapter-{a..b}` in commands. It is noisy: sessions that look up shared chapters show extra numbers.
+- `validate_text` (Python and TS) allowed no text before an unchanged heading; fixed so restored front matter (Communist Manifesto chapter 1 preamble) validates. Tests: refine_test, review_app_test, scripts/refine.test.ts pass.

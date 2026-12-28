@@ -44,6 +44,8 @@ PRESENTATION = Path(__file__).resolve().parents[1] / 'presentation'
 CODEX_SESSIONS = Path.home() / '.codex' / 'sessions'
 # Seconds of token samples behind the live tokens per second.
 RATE_WINDOW = 15
+# `chapter-7` or a shell range `chapter-{0..10}` in a codex command.
+CHAPTER_REFERENCE = re.compile(r'chapter-(?:(\d+)|\{(\d+)\.\.(\d+)\})')
 APP_URL = 'http://localhost:5173/app/'
 STATE = 'editor.json'
 MAX_UPLOAD = 200 * 1024 * 1024
@@ -601,7 +603,7 @@ def rollout(path):
 		with open(path, encoding='utf-8') as file:
 			meta = json.loads(file.readline()).get('payload') or {}
 		started = datetime.fromisoformat(meta['timestamp'].replace('Z', '+00:00')).timestamp() if meta.get('timestamp') else path.stat().st_mtime
-		record = codex_logs[path] = {'cwd': meta.get('cwd'), 'started': started, 'offset': 0, 'usage': None}
+		record = codex_logs[path] = {'cwd': meta.get('cwd'), 'started': started, 'offset': 0, 'usage': None, 'agent': meta.get('agent_path') or '/root', 'nickname': meta.get('agent_nickname'), 'running': False, 'summary': None, 'chapters': set()}
 	if path.stat().st_size > record['offset']:
 		with open(path, 'rb') as file:
 			file.seek(record['offset'])
@@ -613,13 +615,22 @@ def rollout(path):
 				info = (json.loads(line).get('payload') or {}).get('info')
 				if info and info.get('total_token_usage'):
 					record['usage'] = info['total_token_usage']
+			elif b'"task_started"' in line or b'"task_complete"' in line or b'"turn_aborted"' in line:
+				payload = json.loads(line).get('payload') or {}
+				if payload.get('type') in ('task_started', 'task_complete', 'turn_aborted'):
+					record['running'] = payload['type'] == 'task_started'
+					record['summary'] = payload.get('last_agent_message') or record['summary']
+			elif b'"custom_tool_call"' in line or b'"function_call"' in line:
+				# shortcut: a session's chapters are the ones its commands name, reads included; upgrade if the agent prompt starts naming its assignment.
+				for single, first, last in CHAPTER_REFERENCE.findall(line.decode('utf-8', errors='replace')):
+					record['chapters'].update([int(single)] if single else range(int(first), int(last) + 1))
 		record['offset'] += complete
 	return record
 
 
 def codex_usage(directory, started, ended):
 	"""Summed token totals of the codex sessions, subagents included, that started in `directory` while the task ran."""
-	total = {'sessions': 0, 'input_tokens': 0, 'cached_input_tokens': 0, 'output_tokens': 0, 'reasoning_output_tokens': 0, 'total_tokens': 0}
+	total = {'sessions': 0, 'input_tokens': 0, 'cached_input_tokens': 0, 'output_tokens': 0, 'reasoning_output_tokens': 0, 'total_tokens': 0, 'agents': []}
 	folder = str(directory.resolve())
 	# Session folders are named by date; a day either side covers time zones and midnight.
 	day, last = datetime.fromtimestamp(started).date() - timedelta(days=1), date.today() + timedelta(days=1)
@@ -638,6 +649,7 @@ def codex_usage(directory, started, ended):
 				for key, value in (record['usage'] or {}).items():
 					if key in total and isinstance(value, int):
 						total[key] += value
+				total['agents'].append({'agent': record['agent'], 'nickname': record['nickname'], 'started': record['started'], 'running': record['running'], 'summary': record['summary'], 'chapters': sorted(record['chapters']), 'outputTokens': (record['usage'] or {}).get('output_tokens', 0)})
 			day += timedelta(days=1)
 	return total
 
@@ -657,6 +669,10 @@ def task_view(name, task):
 		samples.append((now, usage['output_tokens']))
 		samples[:] = [sample for sample in samples if sample[0] >= now - RATE_WINDOW]
 	span = samples[-1][0] - samples[0][0] if len(samples) > 1 else 0
+	agents = usage.pop('agents')
+	proposed = {int(path.stem.removeprefix('chapter-')) for path in (directory / 'proposals').glob('chapter-*.json') if path.stem.removeprefix('chapter-').isdigit()}
+	# A session the task outlived stopped without logging it, for example when codex was killed.
+	view['agents'] = [{**agent, 'running': running and agent['running'], 'proposed': len(proposed.intersection(agent['chapters']))} for agent in sorted(agents, key=lambda agent: agent['started'])]
 	view['usage'] = usage
 	view['rate'] = (samples[-1][1] - samples[0][1]) / span if running and span else 0
 	view['log'] = last_log_line(directory)

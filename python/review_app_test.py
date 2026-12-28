@@ -175,6 +175,23 @@ class ReviewAppTest(unittest.TestCase):
 			archive.writestr('book.opf', '<package xmlns:dc="http://purl.org/dc/elements/1.1/"><metadata><dc:title>Alice’s Adventures in Wonderland</dc:title><dc:creator>Lewis Carroll</dc:creator></metadata></package>')
 		self.assertEqual(review_app.suggest_id(epub), {'id': 'lewis-carroll-alices-adventures-in-wonderland', 'creator': 'Lewis Carroll', 'title': 'Alice’s Adventures in Wonderland'})
 
+	def test_codex_sessions_report_state_and_chapters(self):
+		sessions = self.root / 'codex'
+		now = datetime.now(timezone.utc)
+		folder = sessions / f'{now:%Y/%m/%d}'
+		folder.mkdir(parents=True)
+		meta = {'type': 'session_meta', 'payload': {'timestamp': now.isoformat(), 'cwd': str(self.directory.resolve()), 'agent_path': '/root/first', 'agent_nickname': 'Hume'}}
+		lines = [meta, {'type': 'event_msg', 'payload': {'type': 'task_started'}}, {'type': 'response_item', 'payload': {'type': 'custom_tool_call', 'input': 'wc -l chapters/chapter-{0..2}.html chapters/chapter-5.html'}}, {'type': 'event_msg', 'payload': {'type': 'token_count', 'info': {'total_token_usage': {'output_tokens': 40}}}}]
+		log = folder / 'rollout-test.jsonl'
+		log.write_text(''.join(json.dumps(line) + '\n' for line in lines))
+		with patch.object(review_app, 'CODEX_SESSIONS', sessions):
+			agent = review_app.codex_usage(self.directory, now.timestamp() - 5, time.time() + 5)['agents'][0]
+			self.assertEqual((agent['nickname'], agent['running'], agent['chapters'], agent['outputTokens']), ('Hume', True, [0, 1, 2, 5], 40))
+			with log.open('a') as file:
+				file.write(json.dumps({'type': 'event_msg', 'payload': {'type': 'task_complete', 'last_agent_message': 'Done'}}) + '\n')
+			agent = review_app.codex_usage(self.directory, now.timestamp() - 5, time.time() + 5)['agents'][0]
+			self.assertEqual((agent['running'], agent['summary']), (False, 'Done'))
+
 	def test_changes_that_only_validate_together_can_be_decided(self):
 		# Heading edit and title change: either one alone leaves heading and title different.
 		(self.directory / 'accepted' / 'chapter-0.json').write_text(json.dumps({'index': 0, 'title': 'Chapter One', 'edits': [{'find': '<h2>Chapter I</h2>', 'replace': '<h2>Chapter One</h2>', 'reason': 'Heading'}]}))
