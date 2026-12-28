@@ -23,6 +23,11 @@ OPENING = set('([{—–-/“‘')
 CONTEXT = 60
 # A modified spot stays a typography fix, never a rewrite.
 MAX_REPLACEMENT = 4
+ISSUE_PROMPT = 'ISSUES.md'
+ISSUE_ANSWERS = 'issue-answers.json'
+# An issue fix replaces a short piece, never a paragraph.
+MAX_ISSUE_FIX = 200
+MAX_ISSUE_CONTEXT = 1200
 
 
 def visible_units(line):
@@ -136,15 +141,112 @@ Write `{VERDICTS}` in the working directory: a JSON array with exactly {len(spot
 
 {listing}
 """, encoding='utf-8')
-	(directory / VERDICTS).unlink(missing_ok=True)
+	return run_codex(directory, PROMPT, VERDICTS, model_name)
+
+
+def run_codex(directory, prompt, answers, model_name):
+	"""Run codex on a prompt file with low reasoning effort; its answers by id."""
+	(directory / answers).unlink(missing_ok=True)
 	options = ['-c', 'model_reasoning_effort="low"'] + (['-m', model_name] if model_name else [])
 	with open(directory / 'agent.log', 'a', encoding='utf-8') as log:
-		add_book.run_agent(directory, log, PROMPT, options)
+		add_book.run_agent(directory, log, prompt, options)
 	try:
-		verdicts = json.loads((directory / VERDICTS).read_text(encoding='utf-8'))
+		verdicts = json.loads((directory / answers).read_text(encoding='utf-8'))
 	except (OSError, ValueError):
 		return {}
 	return {item['id']: item for item in verdicts if isinstance(item, dict) and isinstance(item.get('id'), str)} if isinstance(verdicts, list) else {}
+
+
+def comparable(text):
+	"""Text with quote styles, line-break hyphens and spacing evened out, so an issue still matches after polishing."""
+	text = html.unescape(text).translate(str.maketrans('“”‘’', '""\'\''))
+	return ' '.join(text.replace('- ', '-').split())
+
+
+def find_issue(lines, text):
+	"""Line range of an issue's text: exact, else the one line whose plain text holds its longest line, compared loosely."""
+	place = review_app.locate(lines, text)
+	if place or not isinstance(text, str):
+		return place
+	key = comparable(max((review_app.line_text(part) for part in text.split('\n')), key=len, default=''))
+	matches = [number for number, line in enumerate(lines) if key and key in comparable(review_app.line_text(line))]
+	return (matches[0], matches[0] + 1) if len(matches) == 1 else None
+
+
+def open_issues(directory, model):
+	"""Unresolved agent issues as (chapter index, issue index, issue, line range in the chapter after agent edits, those lines)."""
+	found = []
+	for index, proposal in sorted(review_app.read_proposals(directory).items()):
+		if not 0 <= index < len(model['chapters']) or not isinstance(proposal.get('issues'), list):
+			continue
+		lines = chapter_markup(model['chapters'][index], proposal).split('\n')
+		for number, issue in enumerate(proposal['issues']):
+			if isinstance(issue, dict) and not issue.get('resolved'):
+				place = find_issue(lines, issue.get('text'))
+				found.append((index, number, issue, place, lines[place[0]:place[1]] if place else None))
+	return found
+
+
+def issue_edit(lines, answer):
+	"""New lines for a codex fix, or None when the fix does not match exactly once or touches markup."""
+	find, replace = answer.get('find'), answer.get('replace')
+	if not isinstance(find, str) or not find or not isinstance(replace, str) or find == replace or re.search(r'[<>\n]', find + replace) or len(find) > MAX_ISSUE_FIX:
+		return None
+	joined = '\n'.join(lines)
+	# Codex sees plain text; the book HTML may escape it or write quotes as `&quot;`.
+	for transform in (lambda text: text, lambda text: html.escape(text, quote=False), lambda text: html.escape(text, quote=False).replace('"', '&quot;')):
+		if joined.count(transform(find)) == 1:
+			return joined.replace(transform(find), transform(replace), 1).split('\n')
+	return None
+
+
+def fix_issues(directory, model, model_name, report, dry_run=False):
+	"""Codex proposes a fix or keeps the text for each open agent issue; fixes become pending `issue fix` changes for the reviewer."""
+	every = open_issues(directory, model)
+	issues = [entry for entry in every if entry[3]]
+	report['issues'] = {'asked': len(issues), 'fixed': 0, 'kept': 0, 'unanswered': 0, 'not found': len(every) - len(issues), 'skipped': []}
+	if not issues or dry_run:
+		return
+	listing = '\n'.join(json.dumps({'id': f'{index}:{number}', 'note': str(issue.get('note') or ''), 'issue': issue.get('text'), 'paragraph': review_app.line_text('\n'.join(lines))[:MAX_ISSUE_CONTEXT]}, ensure_ascii=False) for index, number, issue, _, lines in issues)
+	(directory / ISSUE_PROMPT).write_text(f"""# Open review issues
+
+An earlier review of this published book against its source EPUB left the issues below open; most say the source has the same flaw.
+Decide each one from the given text alone. Do not open other files, run commands or spawn subagents.
+
+- `fix`: a clear error with one evident correction (a typo, a stray or misplaced bracket or quote, a broken word). Give `find`, an exact piece of the paragraph text, and `replace`, its corrected form. Change as little as possible; never reword, modernize or translate.
+- `keep`: anything else: the author's own spelling, an archaic form, or a flaw whose correction is a guess.
+
+Write `{ISSUE_ANSWERS}` in the working directory: a JSON array with exactly {len(issues)} objects, `{{"id": "...", "action": "fix|keep", "find": "...", "replace": "...", "reason": "a few words"}}`. Reply only "done".
+
+## Issues
+
+{listing}
+""", encoding='utf-8')
+	answers = run_codex(directory, ISSUE_PROMPT, ISSUE_ANSWERS, model_name)
+	proposals = review_app.read_proposals(directory)
+	changed = {}
+	for index, number, issue, (start, end), lines in issues:
+		answer = answers.get(f'{index}:{number}')
+		if not answer or answer.get('action') not in ('fix', 'keep'):
+			report['issues']['unanswered'] += 1
+			continue
+		target = proposals[index]['issues'][number]
+		if answer['action'] == 'keep':
+			target['resolved'] = {'action': 'keep', 'reason': str(answer.get('reason') or '')}
+			report['issues']['kept'] += 1
+			changed[index] = True
+			continue
+		new = issue_edit(lines, answer)
+		markup = chapter_markup(model['chapters'][index], proposals[index])
+		if new is None or markup.count('\n'.join(lines)) != 1:
+			report['issues']['skipped'].append(f'{index}:{number}: fix does not apply exactly once')
+			continue
+		proposals[index]['edits'] = [*(proposals[index].get('edits') or []), {'find': '\n'.join(lines), 'replace': '\n'.join(new), 'reason': f"Issue: {issue.get('note') or ''} Codex: {answer.get('reason') or 'fix'}", 'kind': 'issue'}]
+		target['resolved'] = {'action': 'fix', 'reason': str(answer.get('reason') or '')}
+		report['issues']['fixed'] += 1
+		changed[index] = True
+	for index in changed:
+		(directory / 'accepted' / f'chapter-{index}.json').write_text(json.dumps(proposals[index], ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
 def judge(spot, verdict):
@@ -170,6 +272,7 @@ def polish(directory, dry_run=False, model_name=None):
 	uncertain = [spot for spot in spots if not spot['certain']]
 	report = {'certain': len(spots) - len(uncertain), 'asked': len(uncertain), 'approved': 0, 'modified': 0, 'rejected': rejected, 'unanswered': [], 'skipped': [], 'accepted hunks': 0, 'pending hunks': []}
 	if dry_run:
+		fix_issues(directory, model, model_name, report, dry_run)
 		return report, spots
 	verdicts = ask_codex(directory, uncertain, model_name) if uncertain else {}
 	chosen = {}
@@ -213,6 +316,8 @@ def polish(directory, dry_run=False, model_name=None):
 			touched.add(chapter['index'])
 	report['rejected'] = rejected
 	report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+	fix_issues(directory, review_app.model_for(directory), model_name, report)
+	report_path.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 	if touched:
 		model = review_app.model_for(directory)
 		state = review_app.read_state(directory, model)
@@ -239,7 +344,8 @@ def summary(report):
 	pending = len(report['pending hunks']) + len(report['skipped'])
 	return (f"Polish: {report['certain']} rule fixes; codex checked {report['asked']}: {report['approved']} approved, {report['modified']} modified, "
 		f"{report['asked'] - report['approved'] - report['modified'] - len(report['unanswered'])} rejected, {len(report['unanswered'])} unanswered. "
-		f"{report['accepted hunks']} changes accepted{f', {pending} left for review (see {REPORT})' if pending else ''}.")
+		f"{report['accepted hunks']} changes accepted{f', {pending} left for review (see {REPORT})' if pending else ''}."
+		+ (f" Issues: {issues['asked']} asked, {issues['fixed']} fixes to review (type \"issue fix\"), {issues['kept']} kept, {issues['unanswered']} unanswered, {len(issues['skipped'])} not applied, {issues['not found']} not found in the text." if (issues := report.get('issues')) else ''))
 
 
 def main():

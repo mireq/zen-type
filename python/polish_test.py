@@ -11,7 +11,7 @@ import review_app
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PAGE = '<html><body><h2>Chapter I</h2><p>He said, “Go.” Then "Stay," she said.</p><p>Mei Yao- Chen and North- West.</p><p>Plain.</p><p>Page 7</p><h2>Chapter II</h2><p>“More” story.</p></body></html>'
+PAGE = '<html><body><h2>Chapter I</h2><p>He said, “Go.” Then "Stay," she said.</p><p>Mei Yao- Chen and North- West.</p><p>Plain.</p><p>Page 7</p><h2>Chapter II</h2><p>“More” storry.</p></body></html>'
 CURLY = {'"': True, "'": True}
 
 
@@ -66,6 +66,28 @@ class PolishTest(unittest.TestCase):
 		with patch.object(add_book, 'run_agent', codex):
 			again, _ = polish.polish(self.directory)
 		self.assertEqual((again['certain'], again['asked']), (0, 0))
+
+	def test_codex_fixes_or_keeps_open_issues(self):
+		proposal = {'index': 1, 'edits': [], 'issues': [{'text': 'storry', 'note': 'Typo in the source'}, {'text': 'More', 'note': 'Odd word'}, {'text': 'missing text', 'note': 'Gone'}]}
+		(self.directory / 'accepted' / 'chapter-1.json').write_text(json.dumps(proposal))
+
+		def codex(directory, output, prompt, options):
+			if prompt == polish.ISSUE_PROMPT:
+				self.assertNotIn('missing text', (directory / prompt).read_text(encoding='utf-8'))
+				(directory / polish.ISSUE_ANSWERS).write_text(json.dumps([{'id': '1:0', 'action': 'fix', 'find': 'storry', 'replace': 'story', 'reason': 'typo'}, {'id': '1:1', 'action': 'keep', 'reason': 'author word'}]))
+			else:
+				(directory / polish.VERDICTS).write_text('[]')
+		with patch.object(add_book, 'run_agent', codex):
+			report, _ = polish.polish(self.directory)
+		self.assertEqual({key: report['issues'][key] for key in ('asked', 'fixed', 'kept', 'not found')}, {'asked': 2, 'fixed': 1, 'kept': 1, 'not found': 1})
+		model = review_app.model_for(self.directory)
+		fix = next(item for item in model['chapters'][1]['hunks'] if 'issue fix' in item['types'])
+		self.assertEqual(fix['proposal'], ['<p>“More” story.</p>'])
+		self.assertIn(fix['id'], review_app.blocking(model, review_app.read_state(self.directory, model)))
+		# Only the issue codex could not see stays open.
+		self.assertEqual([item['source'] for hunk in model['chapters'][1]['hunks'] for item in hunk['items'] if item['type'] == 'agent issue'], ['missing text'])
+		self.assertEqual([entry[2]['text'] for entry in polish.open_issues(self.directory, model)], ['missing text'])
+		self.assertEqual(sorted(item['source'] for hunk in model['chapters'][1]['hunks'] for item in hunk['items'] if item['type'] == 'closed issue'), ['More', 'storry'])
 
 	def test_review_app_runs_polish_in_the_background(self):
 		with patch.object(add_book, 'run_agent', lambda directory, output, prompt, options: (directory / polish.VERDICTS).write_text('[]')):

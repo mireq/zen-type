@@ -45,6 +45,7 @@ class BlocksTest(unittest.TestCase):
 			write_remap(path, {'textHash': 'b', 'text': 'xy'}, {'textHash': 'c', 'text': 'y'})
 			write_remap(path, {'textHash': 'a', 'text': 'x'}, {'textHash': 'c', 'text': 'y'})
 			self.assertEqual(json.loads(path.read_text()), [{'from': 'b', 'to': 'c', 'blocks': [[1, 0, 1]]}, {'from': 'a', 'to': 'c', 'blocks': []}])
+			self.assertEqual(path.stat().st_mode & 0o777, 0o644)
 
 
 if __name__ == '__main__':

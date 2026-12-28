@@ -126,7 +126,7 @@ aside a { color: var(--accent); text-decoration: none; }
 	</div>
 	<ol class="steps">
 		<li id="step-clean"><span class="number">1</span><div><strong>Clean EPUB</strong><span class="detail" id="clean-detail"></span></div><button id="show-split" title="Compare chapter modes, ask the agent, re-split">Chapters…</button></li>
-		<li id="step-agent"><span class="number">2</span><div><strong>Agent review</strong><span class="detail" id="agent-status"></span></div><button id="run-agent">Run agent</button><button id="polish" title="Fix straight quotes and line-break hyphens; codex checks the uncertain fixes, the rest are accepted by rule">Polish</button></li>
+		<li id="step-agent"><span class="number">2</span><div><strong>Agent review</strong><span class="detail" id="agent-status"></span></div><button id="run-agent">Run agent</button><button id="polish" title="Fix straight quotes and line-break hyphens; codex checks the uncertain fixes, the rest are accepted by rule. Codex also proposes fixes for open agent issues, as &quot;issue fix&quot; changes to review">Polish</button></li>
 		<li id="step-review"><span class="number">3</span><div><strong>Review changes</strong><span class="detail" id="progress"></span></div><button id="next-pending" title="Next change not reviewed yet (u)">Next unreviewed</button></li>
 		<li id="step-approve"><span class="number">4</span><div><strong>Approve and save</strong><span class="detail" id="approve-detail"></span></div><button id="approve">Approve</button></li>
 		<li id="step-publish"><span class="number">5</span><div><strong>Publish</strong><span class="detail" id="publish-detail"></span></div><button id="publish">Publish to project</button></li>
@@ -584,7 +584,7 @@ $('run-agent').addEventListener('click', () => act(async () => {
 	await load(model.id);
 }));
 $('polish').addEventListener('click', () => act(async () => {
-	if (!confirm('Polish the book? Rule fixes are accepted directly; codex checks only the uncertain ones, with low reasoning effort.')) return;
+	if (!confirm('Polish the book? Rule fixes are accepted directly; codex checks only the uncertain ones and proposes fixes for open issues, with low reasoning effort. Issue fixes wait for your decision.')) return;
 	await api(`/api/books/${model.id}/polish`, {});
 	await load(model.id);
 }));

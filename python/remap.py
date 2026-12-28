@@ -46,5 +46,7 @@ def write_remap(path, old, new):
 	remaps = [remap for remap in remaps if remap['from'] != entry['from']] + [entry]
 	with tempfile.NamedTemporaryFile('w', encoding='utf-8', dir=path.parent, delete=False, suffix='.tmp') as output:
 		output.write(json.dumps(remaps, separators=(',', ':')) + '\n')
+	# The temporary file is owner-only; the web server must read the published copy, and rsync keeps the mode.
+	os.chmod(output.name, 0o644)
 	os.replace(output.name, path)
 	return entry

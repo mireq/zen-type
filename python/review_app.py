@@ -39,7 +39,7 @@ STATE = 'editor.json'
 MAX_UPLOAD = 200 * 1024 * 1024
 SOURCE_BLOCKS = {'p', 'div', 'li', 'dd', 'dt', 'blockquote', 'pre', 'td', 'th', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'}
 # Types that change the text; each needs a decision before the book can be approved. Other types only flag lines.
-CHANGE_TYPES = {'agent edit', 'polish edit', 'agent title', 'cleaner removal', 'cleaner change', 'cleaner addition'}
+CHANGE_TYPES = {'agent edit', 'polish edit', 'issue fix', 'agent title', 'cleaner removal', 'cleaner change', 'cleaner addition'}
 DECISIONS = {'pending', 'accepted', 'rejected', 'revised'}
 # Diff token of a scene break; no text line can equal it.
 SCENE = '\0hr'
@@ -167,7 +167,7 @@ def chapter_hunks(index, title, base, source_markup, proposal, curly, typable=fr
 	agent_pieces = list(pieces)
 	for edit in edits:
 		found = locate(base, edit.get('find'))
-		item = {'type': 'polish edit' if edit.get('kind') == 'polish' else 'agent edit', 'note': edit.get('reason') or 'Agent edit', 'source': edit.get('source')}
+		item = {'type': {'polish': 'polish edit', 'issue': 'issue fix'}.get(edit.get('kind'), 'agent edit'),'note': edit.get('reason') or 'Agent edit', 'source': edit.get('source')}
 		target = next((piece for piece in agent_pieces if found and touches(*found, piece['start'], piece['end'])), None)
 		target = target or next((piece for piece in agent_pieces if isinstance(edit.get('replace'), str) and edit['replace'] and edit['replace'] in '\n'.join(piece['lines'])), None)
 		if target:
@@ -181,6 +181,9 @@ def chapter_hunks(index, title, base, source_markup, proposal, curly, typable=fr
 		if not isinstance(issue, dict):
 			continue
 		item = {'type': 'agent issue', 'note': str(issue.get('note') or issue.get('reason') or 'Agent issue'), 'source': issue.get('text')}
+		# A closed issue still flags its lines, so the hunks around it and their decisions stay the same.
+		if isinstance(issue.get('resolved'), dict):
+			item = {**item, 'type': 'closed issue', 'note': f"{item['note']} Codex: {issue['resolved'].get('action')}, {issue['resolved'].get('reason')}"}
 		found = locate(base, issue.get('text'))
 		if found:
 			pieces.append({'start': found[0], 'end': found[1], 'kind': 'flag', 'items': [item]})

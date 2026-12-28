@@ -6,7 +6,7 @@ The cleaner runs in the browser for user uploads and in an agent-assisted workfl
 
 ## Suggested order
 Done for now: B1–B4, B6, B11, B12, B5 except B5.3, B9.4, B9.8–B9.9, B10 except B10.3. — [diary](../diary/2026-12-23_roadmap.md)
-1. B9.5–B9.7 quality rounds — the gate before more books ship (B7.6 decision).
+1. ~~B9.6–B9.7 quality rounds~~ — done 2026-12-28. — [diary](../diary/2026-12-28_quality_rounds.md)
 2. B7.3 and B7.5 legal — needed before any book beyond the demo is published.
 3. B10.3 upload quick fixes — B6 remap is ready, direct user value.
 4. B5.3 size fallback — only books without a usable TOC or headings need it.
@@ -102,8 +102,8 @@ Done for now: B1–B4, B6, B11, B12, B5 except B5.3, B9.4, B9.8–B9.9, B10 exce
     - [x] Verse in `<pre>` blocks — [diary](../diary/2026-12-09_cleaner.md). Decision: every `<pre>` newline stays typed; no wrap guessing; `<pre>` is verse only when centered; avoid complicated heuristics (user, 2026-12-09).
     - [x] Drop publisher pages and note sections marked by `epub:type` (Standard Ebooks) — [diary](../diary/2026-12-09_cleaner.md)
     - [x] Gutenberg HTML footnotes, "Footnotes" and "Transcriber’s Notes" sections — [diary](../diary/2026-12-09_cleaner.md)
-- [ ] B9.6 Track progress per round in the diary: issues found, fixed and remaining.
-- [ ] B9.7 Repeat corpus lint and source review until 0 lint errors and under 1 reviewer issue per 100K chars; golden tests freeze the result. Lint gate met 2026-12-28 (0 errors, 33 books). Unchecked: reviewer issues per 100K. — [diary](../diary/2026-12-28_quality_rounds.md)
+- [x] B9.6 Track progress per round in the diary: issues found, fixed and remaining. Rounds 1–3 recorded; later rounds append to the same diary. — [round 1](../diary/2026-12-24_quality_rounds.md), [rounds 2–3](../diary/2026-12-28_quality_rounds.md)
+- [x] B9.7 Repeat corpus lint and source review until 0 lint errors and under 1 reviewer issue per 100K chars; golden tests freeze the result. Lint: 0 errors in 33 corpus books. Decision: issue gate counts only open issues in the published books (user, 2026-12-28); all under 1, total 27 open, 0.23 per 100K. Decision: size-split titles such as `(1/2)` stay (user, 2026-12-28). — [diary](../diary/2026-12-28_quality_rounds.md) — [diary](../diary/2026-12-28_quality_rounds.md)
     - [x] Codex swarm trial on two clean books: setup works, results verified — [diary](../diary/2026-12-09_cleaner.md). Decision: trials use one codex process with its own subagents (user, 2026-12-09).
     - [x] One command for a prebuilt book: `node scripts/add-book.ts <book.epub>` (cleaner, codex review, merge, validate) — [diary](../diary/2026-12-09_cleaner.md)
     - [x] Swarm review of a messy book: proposal merging works, including deletions — [diary](../diary/2026-12-09_cleaner.md). Decision: no book-specific entries in the shared cleaner; such fixes stay in agent review or `overrides/` (user, 2026-12-09).

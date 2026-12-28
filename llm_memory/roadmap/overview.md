@@ -88,7 +88,7 @@ Calm, non-competitive typing trainer in the browser. User opens page, picks a cl
 10. Unmapped characters are reviewed (B9.8). — [diary](../diary/2026-12-23_unmapped_characters.md) Remap files for replaced published texts are complete (B6, S7.2). — [diary](../diary/2026-12-23_book_versioning.md)
 11. ~~TXT, Markdown and PDF uploads (B12), then the PDF view (U18)~~ — done 2026-12-24. — [diary](../diary/2026-12-24_pdf_page_view.md)
 12. ~~Test automation (U9)~~ — done 2026-12-28. — [diary](../diary/2026-12-28_test_automation.md) Typing engine E1 to E6 complete 2026-12-28.
-13. Book quality rounds (B9.6, B9.7) — the gate before more books ship.
+13. ~~Book quality rounds (B9.6, B9.7)~~ — done 2026-12-28. — [diary](../diary/2026-12-28_quality_rounds.md) Next: legal (B7.3, B7.5) before more books ship.
 14. Catalog and content selection (B7) — late.
 
 Independent work: accessibility (U7), touch reading (U14.4), typing consistency (U12.11), query checks (S8) and engine recovery tests (E3.5). Tune S4.5 after four weeks of real data (collected since 2026-12-17). Live Drive sync is verified on real data (S6.8, S6.10).
