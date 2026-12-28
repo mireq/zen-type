@@ -265,8 +265,12 @@ img { display: block; max-width: 100%; height: auto; }
 
 /* ---------- Book page (typing demo, reader preview) ---------- */
 .hero__demo { display: flex; flex-direction: column; gap: var(--space-2); }
-.hero__demo > .button { align-self: flex-end; }
-.book-page { position: relative; background: var(--color-surface); border: var(--rule); border-radius: var(--radius-sm); box-shadow: var(--shadow-page); text-decoration: none; }
+.hero__demo-foot { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); }
+.hero__demo-foot > .button { margin-left: auto; }
+.hero__hint { font-size: var(--text-sm); color: var(--color-ink-muted); }
+.book-page { position: relative; background: var(--color-surface); border: var(--rule); border-radius: var(--radius-sm); box-shadow: var(--shadow-page); text-decoration: none; transition: transform var(--duration) var(--ease-out), border-color var(--duration-fast) ease-out; }
+/* The preview reads as an illustration; the lift tells it is a link. */
+@media (hover: hover) { .book-page:hover { transform: translateY(-3px); border-color: var(--color-rule-strong); } }
 .book-page:focus-visible { box-shadow: var(--focus-ring); }
 .book-page__ribbon { position: absolute; top: -6px; right: var(--space-10); width: 22px; height: 76px; background: var(--color-leaf); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%); }
 .book-page__head, .book-page__foot { display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-5) var(--space-10) 0; font-size: var(--text-xs); letter-spacing: .09em; text-transform: uppercase; color: var(--color-ink-muted); }

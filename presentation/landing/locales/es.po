@@ -49,11 +49,11 @@ msgstr "Información del sitio"
 msgid "Home"
 msgstr "Inicio"
 
-msgid "Zen-type turns whole books into calm typing practice. Forgiving by design, private by default, and it works offline."
-msgstr "Zen-type convierte libros enteros en una práctica de mecanografía tranquila. Tolerante por diseño, privado por defecto y funciona sin conexión."
+msgid "Improve your typing speed and accuracy by retyping classic books or your own EPUB, PDF and TXT files. Free, private and offline. No account required."
+msgstr "Mejore su velocidad y precisión al escribir copiando libros clásicos o sus propios archivos EPUB, PDF y TXT. Gratis, privado y sin conexión. Sin cuenta."
 
-msgid "Typing practice with classic books"
-msgstr "Práctica de mecanografía con libros clásicos"
+msgid "Free Typing Practice with Books"
+msgstr "Práctica de mecanografía gratis con libros"
 
 msgid "Zen-type: type your way through a good book"
 msgstr "Zen-type: recorra un buen libro tecleando"
@@ -76,32 +76,35 @@ msgstr "Progreso"
 msgid "Your data"
 msgstr "Sus datos"
 
-msgid "Practice typing by retyping a <em>good book.</em>"
-msgstr "Practique mecanografía copiando un <em>buen libro.</em>"
+msgid "Practice typing with <em>books you love.</em>"
+msgstr "Practique mecanografía con <em>los libros que le encantan.</em>"
 
-msgid "Choose a classic novel or import your own EPUB, PDF, TXT or Markdown file. Type at your own pace, keep going even when you make mistakes, and pick up where you left off. Zen-type tracks your progress and creates practice exercises using words you find difficult. Type to relax or try to beat your personal best."
-msgstr "Elija una novela clásica o importe su propio archivo EPUB, PDF, TXT o Markdown. Escriba a su ritmo, siga adelante aunque se equivoque y retome donde lo dejó. Zen-type sigue su progreso y crea ejercicios con las palabras que le cuestan. Escriba para relajarse o intente superar su mejor marca."
+msgid "Read a novel while improving your typing speed and accuracy. Make mistakes, keep going, and pick up where you left off."
+msgstr "Lea una novela mientras mejora su velocidad y precisión al escribir. Equivóquese, siga adelante y continúe donde lo dejó."
 
-msgid "Start typing, it’s free"
-msgstr "Empezar a escribir, es gratis"
+msgid "Start typing for free"
+msgstr "Empezar a escribir gratis"
 
-msgid "See how it works"
-msgstr "Ver cómo funciona"
+msgid "Try a short demo"
+msgstr "Probar una demo corta"
 
-msgid "No account required. No install. Works offline once loaded."
-msgstr "Sin cuenta. Sin instalación. Funciona sin conexión una vez cargado."
+msgid "No account required. Works offline. Your data stays yours."
+msgstr "Sin cuenta. Funciona sin conexión. Sus datos siguen siendo suyos."
 
 msgid "Start typing Pride and Prejudice Demo, Chapter 1"
 msgstr "Empezar a escribir Pride and Prejudice Demo, capítulo 1"
 
-msgid "Demonstration"
-msgstr "Demostración"
+msgid "Try typing"
+msgstr "Probar a escribir"
 
 msgid "Your place is saved as you type"
 msgstr "Su posición se guarda mientras escribe"
 
 msgid "An animated demonstration of typing the opening line of Pride and Prejudice. Typed letters turn to full ink, and a slip gets a soft wavy underline while the cursor keeps going. Your place is saved as you type."
 msgstr "Una demostración animada de cómo se escribe la primera frase de Pride and Prejudice. Las letras escritas se tiñen de tinta plena, un desliz recibe un suave subrayado ondulado y el cursor sigue avanzando. Su posición se guarda mientras escribe."
+
+msgid "Click to start typing"
+msgstr "Haga clic para empezar a escribir"
 
 msgid "Pause animation"
 msgstr "Pausar animación"
@@ -330,6 +333,48 @@ msgstr "Exporte todo a un archivo y restáurelo en otro dispositivo. La sincroni
 
 msgid "Typing on a tablet or phone? Pair a Bluetooth keyboard and the page follows you there too."
 msgstr "¿Escribe en una tableta o un móvil? Empareje un teclado Bluetooth y la página le acompaña también allí."
+
+msgid "Questions"
+msgstr "Preguntas"
+
+msgid "Frequently asked questions"
+msgstr "Preguntas frecuentes"
+
+msgid "Can I practice typing with my own books?"
+msgstr "¿Puedo practicar con mis propios libros?"
+
+msgid "Yes. Import an EPUB, PDF, TXT or Markdown file. Zen-type prepares it right in your browser, and it stays on your device."
+msgstr "Sí. Importe un archivo EPUB, PDF, TXT o Markdown. Zen-type lo prepara en su navegador, y el archivo se queda en su dispositivo."
+
+msgid "Can I use Zen-type without an internet connection?"
+msgstr "¿Puedo usar Zen-type sin conexión a internet?"
+
+msgid "Yes. Once the page has loaded, it works offline. Add it to your home screen or dock, and download the books you want to type."
+msgstr "Sí. Una vez cargada la página, funciona sin conexión. Añádalo a la pantalla de inicio o al Dock y descargue los libros que quiera escribir."
+
+msgid "What happens when I make a typing mistake?"
+msgstr "¿Qué pasa si me equivoco al escribir?"
+
+msgid "It counts as one mistake, and you keep typing. Fix it with Backspace or let it go. If you lose your place, Zen-type finds you again a few words later."
+msgstr "Cuenta como un solo error, y usted sigue escribiendo. Corríjalo con la tecla de retroceso o déjelo pasar. Si pierde el punto, Zen-type lo encuentra unas palabras más adelante."
+
+msgid "Can I practice typing in different languages?"
+msgstr "¿Puedo practicar en distintos idiomas?"
+
+msgid "Yes. Choose a keyboard language: English, Czech, Slovak, German, French or Spanish. You also choose which accents you want to type. The app is available in the same six languages."
+msgstr "Sí. Elija un idioma de teclado: inglés, checo, eslovaco, alemán, francés o español. También elige qué acentos quiere escribir. La aplicación está disponible en esos mismos seis idiomas."
+
+msgid "How does Zen-type calculate typing speed?"
+msgstr "¿Cómo calcula Zen-type la velocidad de escritura?"
+
+msgid "It counts correctly typed characters per minute of active typing, and five characters make one word. The timer starts with your first keystroke and pauses when you stop."
+msgstr "Cuenta los caracteres escritos correctamente por minuto de escritura activa, y cinco caracteres forman una palabra. El tiempo empieza con la primera pulsación y se detiene cuando usted para."
+
+msgid "Is Zen-type completely free?"
+msgstr "¿Zen-type es totalmente gratis?"
+
+msgid "Yes. Zen-type is free to use, and you need no account."
+msgstr "Sí. Zen-type es gratis, y no necesita ninguna cuenta."
 
 msgid "Your next chapter is waiting."
 msgstr "Su próximo capítulo le espera."

@@ -49,11 +49,11 @@ msgstr "Informácie o webe"
 msgid "Home"
 msgstr "Úvod"
 
-msgid "Zen-type turns whole books into calm typing practice. Forgiving by design, private by default, and it works offline."
-msgstr "Zen-type premení celé knihy na pokojný tréning písania na klávesnici. Zhovievavý k chybám, súkromný od základu a funguje aj offline."
+msgid "Improve your typing speed and accuracy by retyping classic books or your own EPUB, PDF and TXT files. Free, private and offline. No account required."
+msgstr "Zlepšite rýchlosť a presnosť písania prepisovaním klasických kníh alebo vlastných súborov EPUB, PDF a TXT. Zadarmo, súkromne a offline. Bez účtu."
 
-msgid "Typing practice with classic books"
-msgstr "Tréning písania na klávesnici s klasickými knihami"
+msgid "Free Typing Practice with Books"
+msgstr "Tréning písania na klávesnici zadarmo s knihami"
 
 msgid "Zen-type: type your way through a good book"
 msgstr "Zen-type: prepíšte sa dobrou knihou"
@@ -76,32 +76,35 @@ msgstr "Pokrok"
 msgid "Your data"
 msgstr "Vaše dáta"
 
-msgid "Practice typing by retyping a <em>good book.</em>"
-msgstr "Trénujte písanie prepisovaním <em>dobrej knihy.</em>"
+msgid "Practice typing with <em>books you love.</em>"
+msgstr "Trénujte písanie s <em>knihami, ktoré máte radi.</em>"
 
-msgid "Choose a classic novel or import your own EPUB, PDF, TXT or Markdown file. Type at your own pace, keep going even when you make mistakes, and pick up where you left off. Zen-type tracks your progress and creates practice exercises using words you find difficult. Type to relax or try to beat your personal best."
-msgstr "Vyberte si klasický román alebo importujte vlastný súbor EPUB, PDF, TXT či Markdown. Píšte vlastným tempom, pokračujte aj po chybách a nadviažte tam, kde ste skončili. Zen-type sleduje váš pokrok a vytvára cvičenia zo slov, ktoré vám robia problémy. Píšte pre uvoľnenie alebo skúste prekonať svoj osobný rekord."
+msgid "Read a novel while improving your typing speed and accuracy. Make mistakes, keep going, and pick up where you left off."
+msgstr "Čítajte román a zlepšujte pritom rýchlosť a presnosť písania. Chyby nevadia, pokračujte ďalej a nabudúce nadviažte tam, kde ste skončili."
 
-msgid "Start typing, it’s free"
-msgstr "Začať písať, je to zadarmo"
+msgid "Start typing for free"
+msgstr "Začať písať zadarmo"
 
-msgid "See how it works"
-msgstr "Pozrieť, ako to funguje"
+msgid "Try a short demo"
+msgstr "Vyskúšať krátke demo"
 
-msgid "No account required. No install. Works offline once loaded."
-msgstr "Bez účtu. Bez inštalácie. Po načítaní funguje aj offline."
+msgid "No account required. Works offline. Your data stays yours."
+msgstr "Bez účtu. Funguje offline. Vaše dáta zostávajú vaše."
 
 msgid "Start typing Pride and Prejudice Demo, Chapter 1"
 msgstr "Začať písať Pride and Prejudice Demo, kapitola 1"
 
-msgid "Demonstration"
-msgstr "Ukážka"
+msgid "Try typing"
+msgstr "Vyskúšať písanie"
 
 msgid "Your place is saved as you type"
 msgstr "Vaše miesto sa ukladá priebežne"
 
 msgid "An animated demonstration of typing the opening line of Pride and Prejudice. Typed letters turn to full ink, and a slip gets a soft wavy underline while the cursor keeps going. Your place is saved as you type."
 msgstr "Animovaná ukážka písania úvodnej vety knihy Pride and Prejudice. Napísané písmená stmavnú do plnej farby, preklep dostane jemné vlnité podčiarknutie a kurzor pokračuje ďalej. Vaše miesto sa ukladá priebežne."
+
+msgid "Click to start typing"
+msgstr "Kliknite a začnite písať"
 
 msgid "Pause animation"
 msgstr "Pozastaviť animáciu"
@@ -330,6 +333,48 @@ msgstr "Exportujte všetko do jedného súboru a obnovte to na inom zariadení. 
 
 msgid "Typing on a tablet or phone? Pair a Bluetooth keyboard and the page follows you there too."
 msgstr "Píšete na tablete alebo telefóne? Spárujte Bluetooth klávesnicu a stránka vás nasleduje aj tam."
+
+msgid "Questions"
+msgstr "Otázky"
+
+msgid "Frequently asked questions"
+msgstr "Časté otázky"
+
+msgid "Can I practice typing with my own books?"
+msgstr "Môžem trénovať písanie s vlastnými knihami?"
+
+msgid "Yes. Import an EPUB, PDF, TXT or Markdown file. Zen-type prepares it right in your browser, and it stays on your device."
+msgstr "Áno. Importujte súbor EPUB, PDF, TXT alebo Markdown. Zen-type ho pripraví priamo v prehliadači a súbor zostane vo vašom zariadení."
+
+msgid "Can I use Zen-type without an internet connection?"
+msgstr "Môžem Zen-type používať bez pripojenia na internet?"
+
+msgid "Yes. Once the page has loaded, it works offline. Add it to your home screen or dock, and download the books you want to type."
+msgstr "Áno. Po načítaní stránky funguje offline. Pridajte si ho na plochu alebo do Docku a stiahnite si knihy, ktoré chcete písať."
+
+msgid "What happens when I make a typing mistake?"
+msgstr "Čo sa stane, keď sa pomýlim?"
+
+msgid "It counts as one mistake, and you keep typing. Fix it with Backspace or let it go. If you lose your place, Zen-type finds you again a few words later."
+msgstr "Počíta sa ako jedna chyba a píšete ďalej. Opravte ju klávesom Backspace, alebo ju nechajte tak. Keď stratíte miesto v texte, Zen-type vás o pár slov ďalej znova nájde."
+
+msgid "Can I practice typing in different languages?"
+msgstr "Môžem trénovať písanie v rôznych jazykoch?"
+
+msgid "Yes. Choose a keyboard language: English, Czech, Slovak, German, French or Spanish. You also choose which accents you want to type. The app is available in the same six languages."
+msgstr "Áno. Zvoľte jazyk klávesnice: angličtinu, češtinu, slovenčinu, nemčinu, francúzštinu alebo španielčinu. Zvolíte aj to, akú diakritiku chcete písať. Aplikácia je dostupná v rovnakých šiestich jazykoch."
+
+msgid "How does Zen-type calculate typing speed?"
+msgstr "Ako Zen-type počíta rýchlosť písania?"
+
+msgid "It counts correctly typed characters per minute of active typing, and five characters make one word. The timer starts with your first keystroke and pauses when you stop."
+msgstr "Počíta správne napísané znaky za minútu aktívneho písania, pričom päť znakov tvorí jedno slovo. Čas beží od prvého stlačenia klávesu a zastaví sa, keď prestanete písať."
+
+msgid "Is Zen-type completely free?"
+msgstr "Je Zen-type úplne zadarmo?"
+
+msgid "Yes. Zen-type is free to use, and you need no account."
+msgstr "Áno. Zen-type je zadarmo a nepotrebujete žiadny účet."
 
 msgid "Your next chapter is waiting."
 msgstr "Vaša ďalšia kapitola čaká."

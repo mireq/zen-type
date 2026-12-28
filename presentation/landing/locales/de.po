@@ -49,11 +49,11 @@ msgstr "Informationen zur Website"
 msgid "Home"
 msgstr "Startseite"
 
-msgid "Zen-type turns whole books into calm typing practice. Forgiving by design, private by default, and it works offline."
-msgstr "Zen-type macht aus ganzen Büchern ruhiges Tipptraining. Nachsichtig bei Fehlern, privat von Anfang an und auch offline nutzbar."
+msgid "Improve your typing speed and accuracy by retyping classic books or your own EPUB, PDF and TXT files. Free, private and offline. No account required."
+msgstr "Verbessern Sie Tippgeschwindigkeit und Genauigkeit, indem Sie klassische Bücher oder eigene EPUB-, PDF- und TXT-Dateien abtippen. Kostenlos, privat und offline. Kein Konto nötig."
 
-msgid "Typing practice with classic books"
-msgstr "Tippen üben mit klassischen Büchern"
+msgid "Free Typing Practice with Books"
+msgstr "Kostenloses Tipptraining mit Büchern"
 
 msgid "Zen-type: type your way through a good book"
 msgstr "Zen-type: Tippen Sie sich durch ein gutes Buch"
@@ -76,32 +76,35 @@ msgstr "Fortschritt"
 msgid "Your data"
 msgstr "Ihre Daten"
 
-msgid "Practice typing by retyping a <em>good book.</em>"
-msgstr "Lernen Sie Tippen, indem Sie ein <em>gutes Buch abtippen.</em>"
+msgid "Practice typing with <em>books you love.</em>"
+msgstr "Tippen üben mit <em>Büchern, die Sie lieben.</em>"
 
-msgid "Choose a classic novel or import your own EPUB, PDF, TXT or Markdown file. Type at your own pace, keep going even when you make mistakes, and pick up where you left off. Zen-type tracks your progress and creates practice exercises using words you find difficult. Type to relax or try to beat your personal best."
-msgstr "Wählen Sie einen klassischen Roman oder importieren Sie Ihre eigene EPUB-, PDF-, TXT- oder Markdown-Datei. Tippen Sie in Ihrem eigenen Tempo, machen Sie auch nach Fehlern einfach weiter und setzen Sie dort fort, wo Sie aufgehört haben. Zen-type verfolgt Ihren Fortschritt und erstellt Übungen aus Wörtern, die Ihnen schwerfallen. Tippen Sie zur Entspannung oder versuchen Sie, Ihre Bestleistung zu schlagen."
+msgid "Read a novel while improving your typing speed and accuracy. Make mistakes, keep going, and pick up where you left off."
+msgstr "Lesen Sie einen Roman und verbessern Sie dabei Tempo und Genauigkeit beim Tippen. Fehler sind erlaubt: Tippen Sie weiter und machen Sie später dort weiter, wo Sie aufgehört haben."
 
-msgid "Start typing, it’s free"
+msgid "Start typing for free"
 msgstr "Kostenlos lostippen"
 
-msgid "See how it works"
-msgstr "So funktioniert’s"
+msgid "Try a short demo"
+msgstr "Kurze Demo ausprobieren"
 
-msgid "No account required. No install. Works offline once loaded."
-msgstr "Kein Konto nötig. Keine Installation. Funktioniert nach dem ersten Laden auch offline."
+msgid "No account required. Works offline. Your data stays yours."
+msgstr "Kein Konto nötig. Funktioniert offline. Ihre Daten bleiben Ihre."
 
 msgid "Start typing Pride and Prejudice Demo, Chapter 1"
 msgstr "Pride and Prejudice Demo tippen, Kapitel 1"
 
-msgid "Demonstration"
-msgstr "Vorführung"
+msgid "Try typing"
+msgstr "Tippen ausprobieren"
 
 msgid "Your place is saved as you type"
 msgstr "Ihre Stelle wird beim Tippen gespeichert"
 
 msgid "An animated demonstration of typing the opening line of Pride and Prejudice. Typed letters turn to full ink, and a slip gets a soft wavy underline while the cursor keeps going. Your place is saved as you type."
 msgstr "Eine animierte Vorführung, wie der erste Satz von Pride and Prejudice getippt wird. Getippte Buchstaben werden voll eingefärbt, ein Vertipper bekommt eine sanfte Wellenlinie, und der Cursor läuft weiter. Ihre Stelle wird beim Tippen gespeichert."
+
+msgid "Click to start typing"
+msgstr "Zum Lostippen klicken"
 
 msgid "Pause animation"
 msgstr "Animation anhalten"
@@ -330,6 +333,48 @@ msgstr "Exportieren Sie alles in eine Datei und stellen Sie es auf einem anderen
 
 msgid "Typing on a tablet or phone? Pair a Bluetooth keyboard and the page follows you there too."
 msgstr "Tippen Sie auf einem Tablet oder Smartphone? Verbinden Sie eine Bluetooth-Tastatur, und die Seite folgt Ihnen auch dorthin."
+
+msgid "Questions"
+msgstr "Fragen"
+
+msgid "Frequently asked questions"
+msgstr "Häufige Fragen"
+
+msgid "Can I practice typing with my own books?"
+msgstr "Kann ich mit eigenen Büchern üben?"
+
+msgid "Yes. Import an EPUB, PDF, TXT or Markdown file. Zen-type prepares it right in your browser, and it stays on your device."
+msgstr "Ja. Importieren Sie eine EPUB-, PDF-, TXT- oder Markdown-Datei. Zen-type bereitet sie direkt im Browser auf, und sie bleibt auf Ihrem Gerät."
+
+msgid "Can I use Zen-type without an internet connection?"
+msgstr "Funktioniert Zen-type ohne Internetverbindung?"
+
+msgid "Yes. Once the page has loaded, it works offline. Add it to your home screen or dock, and download the books you want to type."
+msgstr "Ja. Nach dem ersten Laden funktioniert es offline. Legen Sie es auf den Startbildschirm oder ins Dock und laden Sie die Bücher herunter, die Sie tippen möchten."
+
+msgid "What happens when I make a typing mistake?"
+msgstr "Was passiert, wenn ich mich vertippe?"
+
+msgid "It counts as one mistake, and you keep typing. Fix it with Backspace or let it go. If you lose your place, Zen-type finds you again a few words later."
+msgstr "Es zählt als ein Fehler, und Sie tippen einfach weiter. Korrigieren Sie ihn mit der Rücktaste oder lassen Sie ihn stehen. Wenn Sie die Stelle verlieren, findet Zen-type Sie ein paar Wörter später wieder."
+
+msgid "Can I practice typing in different languages?"
+msgstr "Kann ich in verschiedenen Sprachen üben?"
+
+msgid "Yes. Choose a keyboard language: English, Czech, Slovak, German, French or Spanish. You also choose which accents you want to type. The app is available in the same six languages."
+msgstr "Ja. Wählen Sie eine Tastatursprache: Englisch, Tschechisch, Slowakisch, Deutsch, Französisch oder Spanisch. Sie entscheiden auch, welche Akzente Sie tippen möchten. Die App gibt es in denselben sechs Sprachen."
+
+msgid "How does Zen-type calculate typing speed?"
+msgstr "Wie berechnet Zen-type die Tippgeschwindigkeit?"
+
+msgid "It counts correctly typed characters per minute of active typing, and five characters make one word. The timer starts with your first keystroke and pauses when you stop."
+msgstr "Es zählt richtig getippte Zeichen pro Minute aktiven Tippens, und fünf Zeichen ergeben ein Wort. Die Zeit läuft ab dem ersten Tastendruck und hält an, wenn Sie aufhören."
+
+msgid "Is Zen-type completely free?"
+msgstr "Ist Zen-type völlig kostenlos?"
+
+msgid "Yes. Zen-type is free to use, and you need no account."
+msgstr "Ja. Zen-type ist kostenlos, und Sie brauchen kein Konto."
 
 msgid "Your next chapter is waiting."
 msgstr "Ihr nächstes Kapitel wartet."
