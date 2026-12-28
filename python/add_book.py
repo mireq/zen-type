@@ -250,8 +250,8 @@ def prepare(input_path, book_id, chapters=None, selector=None):
 	return directory
 
 
-def run_agent(directory, output=None, prompt='PROMPT.md'):
-	subprocess.run(['codex', 'exec', '--skip-git-repo-check', '-s', 'workspace-write', '-C', str(directory), f'Read {prompt} in the working directory and do the task it describes.'], stdin=subprocess.DEVNULL, stdout=output, stderr=output, check=True)
+def run_agent(directory, output=None, prompt='PROMPT.md', options=()):
+	subprocess.run(['codex', 'exec', '--skip-git-repo-check', '-s', 'workspace-write', *options, '-C', str(directory), f'Read {prompt} in the working directory and do the task it describes.'], stdin=subprocess.DEVNULL, stdout=output, stderr=output, check=True)
 
 
 def outline_lines(chapters):

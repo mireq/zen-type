@@ -39,7 +39,7 @@ STATE = 'editor.json'
 MAX_UPLOAD = 200 * 1024 * 1024
 SOURCE_BLOCKS = {'p', 'div', 'li', 'dd', 'dt', 'blockquote', 'pre', 'td', 'th', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6'}
 # Types that change the text; each needs a decision before the book can be approved. Other types only flag lines.
-CHANGE_TYPES = {'agent edit', 'agent title', 'cleaner removal', 'cleaner change', 'cleaner addition'}
+CHANGE_TYPES = {'agent edit', 'polish edit', 'agent title', 'cleaner removal', 'cleaner change', 'cleaner addition'}
 DECISIONS = {'pending', 'accepted', 'rejected', 'revised'}
 # Diff token of a scene break; no text line can equal it.
 SCENE = '\0hr'
@@ -167,7 +167,7 @@ def chapter_hunks(index, title, base, source_markup, proposal, curly, typable=fr
 	agent_pieces = list(pieces)
 	for edit in edits:
 		found = locate(base, edit.get('find'))
-		item = {'type': 'agent edit', 'note': edit.get('reason') or 'Agent edit', 'source': edit.get('source')}
+		item = {'type': 'polish edit' if edit.get('kind') == 'polish' else 'agent edit', 'note': edit.get('reason') or 'Agent edit', 'source': edit.get('source')}
 		target = next((piece for piece in agent_pieces if found and touches(*found, piece['start'], piece['end'])), None)
 		target = target or next((piece for piece in agent_pieces if isinstance(edit.get('replace'), str) and edit['replace'] and edit['replace'] in '\n'.join(piece['lines'])), None)
 		if target:
@@ -520,16 +520,21 @@ def agent_progress(directory, chapters):
 	"""Subagent proposals and main-agent checks written so far, and the last line codex logged."""
 	log = directory / 'agent.log'
 	lines = log.read_text(encoding='utf-8', errors='replace').strip().splitlines() if log.exists() else []
-	return {'status': agent_status(directory, chapters), 'task': agents.get(directory.name, {}).get('task', 'review'), 'chapters': chapters, 'proposals': len(list((directory / 'proposals').glob('*.json'))), 'accepted': len(read_proposals(directory)), 'log': lines[-1][:300] if lines else ''}
+	return {'status': agent_status(directory, chapters), 'task': agents.get(directory.name, {}).get('task', 'review'), 'summary': agents.get(directory.name, {}).get('summary'),'chapters': chapters, 'proposals': len(list((directory / 'proposals').glob('*.json'))), 'accepted': len(read_proposals(directory)), 'log': lines[-1][:300] if lines else ''}
 
 
 def start_agent(directory, task='review'):
-	"""Run the review agent, or with task 'structure' the agent that checks the chapter split."""
+	"""Run the review agent, with task 'structure' the agent that checks the chapter split, or with 'polish' the typography fixes (`polish.py`)."""
 	if agent_status(directory, 0) == 'running':
 		raise ValueError('The agent is already running')
 
 	def run():
 		try:
+			if task == 'polish':
+				# Imported here: polish builds on this module.
+				import polish
+				agents[directory.name]['summary'] = polish.summary(polish.polish(directory)[0])
+				return
 			with open(directory / 'agent.log', 'a', encoding='utf-8') as log:
 				(add_book.run_structure_agent if task == 'structure' else add_book.run_agent)(directory, log)
 		except Exception as error:
@@ -632,7 +637,7 @@ class Handler(BaseHTTPRequestHandler):
 					return self.send(HTTPStatus.OK, suggest_id(io.BytesIO(body)))
 				except (BadZipFile, KeyError, etree.XMLSyntaxError) as error:
 					raise ValueError(f'Not a readable EPUB: {error}') from error
-			match = re.fullmatch(r'/api/books/([a-z0-9-]+)/(agent|structure|resplit|decision|decide-type|approve|publish)', url.path)
+			match = re.fullmatch(r'/api/books/([a-z0-9-]+)/(agent|structure|polish|resplit|decision|decide-type|approve|publish)', url.path)
 			if not match:
 				raise LookupError('Not found')
 			directory = self.book(match[1])
@@ -653,6 +658,9 @@ class Handler(BaseHTTPRequestHandler):
 					write_state(directory, state)
 				elif state['approved']:
 					raise ValueError('The book is approved; withdraw the approval to edit it')
+				elif match[2] == 'polish':
+					start_agent(directory, 'polish')
+					return self.send(HTTPStatus.OK, {'agent': 'running'})
 				elif match[2] == 'resplit':
 					try:
 						add_book.resplit(directory.name, request.get('chapters'), request.get('selector'))
