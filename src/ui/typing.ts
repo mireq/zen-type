@@ -37,13 +37,13 @@ app.innerHTML = `<div class="typing"><header class="wrap typing__bar"><a class="
 	<span class="tag"><strong id="live-errors"></strong> <span id="error-label"></span></span>
 </div>
 <nav class="typing__menu" aria-label="${/* @wc-include */ 'Menu'}">
-<a class="app-bar__link" href="#/" title="${/* @wc-include */ 'Home'}" aria-label="${/* @wc-include */ 'Home'}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-8 9 8v11h-7v-7h-4v7H3z"/></svg></a>
-<a class="app-bar__link" href="#/library" title="${/* @wc-include */ 'Books'}" aria-label="${/* @wc-include */ 'Books'}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v16M7 4v16M11 6v14M15 5l5 15"/></svg></a>
-<a class="app-bar__link" id="chapters-link" href="#/library" title="${/* @wc-include */ 'Chapters'}" aria-label="${/* @wc-include */ 'Chapters'}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11"/></svg></a>
+<a class="app-bar__link typing__nav-link" href="#/" title="${/* @wc-include */ 'Home'}" aria-label="${/* @wc-include */ 'Home'}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10l9-8 9 8v11h-7v-7h-4v7H3z"/></svg></a>
+<a class="app-bar__link typing__nav-link" href="#/library" title="${/* @wc-include */ 'Books'}" aria-label="${/* @wc-include */ 'Books'}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4v16M7 4v16M11 6v14M15 5l5 15"/></svg></a>
+<a class="app-bar__link typing__nav-link" id="chapters-link" href="#/library" title="${/* @wc-include */ 'Chapters'}" aria-label="${/* @wc-include */ 'Chapters'}"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11"/></svg></a>
 <button class="app-bar__link" id="session-stats" type="button" title="${'Session statistics'}" aria-label="${'Session statistics'}" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l5-6 4 3 5-7 4 4"/></svg></button>
 <button class="app-bar__link" id="settings-toggle" title="${/* @wc-include */ 'Settings'}" aria-label="${/* @wc-include */ 'Settings'}" type="button" aria-expanded="false" aria-controls="settings"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
 <button class="app-bar__link" id="more-toggle" popovertarget="more-menu" title="${/* @wc-include */ 'More'}" aria-label="${/* @wc-include */ 'More'}" type="button"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.5" fill="currentColor"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><circle cx="19" cy="12" r="1.5" fill="currentColor"/></svg></button>
-<div id="more-menu" popover><button type="button" id="start-over">${'Start chapter over'}</button></div>
+<div id="more-menu" popover><a class="more-menu__nav" href="#/">${/* @wc-include */ 'Home'}</a><a class="more-menu__nav" href="#/library">${/* @wc-include */ 'Books'}</a><a class="more-menu__nav" id="chapters-menu-link" href="#/library">${/* @wc-include */ 'Chapters'}</a><button type="button" id="start-over">${'Start chapter over'}</button></div>
 <button class="app-bar__link" id="fullscreen-toggle" type="button" aria-pressed="false" aria-label="${/* @wc-include */ 'Fullscreen'}" title="${/* @wc-include */ 'Fullscreen'}" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 <button class="app-bar__link account-toggle" id="account-toggle" type="button" aria-haspopup="dialog" hidden></button></nav></header>
 <main class="typing__page"><h1 class="visually-hidden" id="typing-heading">${/* @wc-include */ 'Typing'}</h1><p id="readonly" hidden>${'This book is open for typing in another tab.'} <button id="takeover" type="button">${'Continue here'}</button></p><p id="outdated" hidden>${'Zen-type was updated in another tab.'} <button id="reload" type="button">${/* @wc-include */ 'Reload'}</button></p>
@@ -90,8 +90,9 @@ app.innerHTML = `<div class="typing"><header class="wrap typing__bar"><a class="
 </dialog></div>`;
 
 const menuBar = document.querySelector<HTMLElement>('.typing__bar')!;
-const menuEntry = menuBar.querySelector<HTMLElement>('.typing__menu a')!;
-const chaptersLink = document.querySelector<HTMLAnchorElement>('#chapters-link')!;
+const menuItems = [...menuBar.querySelectorAll<HTMLElement>('.typing__menu > .app-bar__link')];
+const focusMenu = () => menuItems.find((item) => item.checkVisibility())?.focus();
+const chaptersLinks = document.querySelectorAll<HTMLAnchorElement>('#chapters-link, #chapters-menu-link');
 /** Window event that opens the session popup in the shell; `detail` is a session id, or undefined for the newest session. */
 export const SESSION_STATS_EVENT = 'zen-type:session-stats';
 // The stats page reads on mount, before the route change blurs the input and saves, so save on click first.
@@ -312,7 +313,7 @@ export function setTypingSync(enabled: boolean): void {
 	clearTimeout(syncIdle);
 	syncInterval = enabled ? window.setInterval(save, SYNC_INTERVAL_MS) : undefined;
 }
-const reader = createReader({ inputAdapter, menuEntry, isShown: () => typingShown, isReading: () => readChapter !== undefined, touchSession, onBatch: recordInput, onCorrectKey: () => keySound.play(), readAhead: () => settings.values.readAhead, onPaginationChange: updatePagination, onPageChange: updatePageButtons,
+const reader = createReader({ inputAdapter, focusMenu, isShown: () => typingShown, isReading: () => readChapter !== undefined, touchSession, onBatch: recordInput, onCorrectKey: () => keySound.play(), readAhead: () => settings.values.readAhead, onPaginationChange: updatePagination, onPageChange: updatePageButtons,
 	loadOps: async index => {
 		const source = book.chapters[index]!;
 		return fromRecord(await loadProgress(bookId, index), book.textHash, source.start, source.end)?.ops;
@@ -653,7 +654,7 @@ async function loadBook(id: string, chapter: number | undefined): Promise<void> 
 		const loaded = await fetchBook(id);
 		chapter ??= await loadLastChapter(id) ?? 0;
 		if (version !== loadVersion) return;
-		chaptersLink.href = routeHash({ screen: 'book', bookId: id });
+		for (const link of chaptersLinks) link.href = routeHash({ screen: 'book', bookId: id });
 		await openChapter(loaded, id, loaded.chapters[chapter] ? chapter : 0);
 	}
 	catch (error) {
@@ -958,6 +959,8 @@ const startOverButton = document.querySelector<HTMLButtonElement>('#start-over')
 const startOverConfirm = document.querySelector<HTMLDialogElement>('#start-over-confirm')!;
 // The writer tab's chapter state in memory would overwrite a reset made in a reader tab on its next flush.
 moreMenu.ontoggle = () => { startOverButton.disabled = input.readOnly || !engine; };
+// A popover stays in the top layer after its page hides, so links close it.
+for (const link of moreMenu.querySelectorAll('a')) link.onclick = () => moreMenu.hidePopover();
 startOverButton.onclick = async () => {
 	moreMenu.hidePopover();
 	startOverConfirm.returnValue = '';

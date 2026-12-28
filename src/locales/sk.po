@@ -24,6 +24,7 @@ msgstr "Aplikácia"
 #: src/ui/BookPage.svelte
 #: src/ui/typing.ts
 #: src/ui/typing.ts
+#: src/ui/typing.ts
 msgid "Chapters"
 msgstr "Kapitoly"
 
@@ -34,11 +35,13 @@ msgstr "Nainštalovať"
 #: src/ui/App.svelte
 #: src/ui/typing.ts
 #: src/ui/typing.ts
+#: src/ui/typing.ts
 msgid "Home"
 msgstr "Úvod"
 
 #: src/ui/App.svelte
 #: src/ui/LibraryPage.svelte
+#: src/ui/typing.ts
 #: src/ui/typing.ts
 #: src/ui/typing.ts
 msgid "Books"

@@ -6,8 +6,7 @@ Cursor never freezes on extra/missing letters or spaces, errors mark single char
 Emits committed per-character events that the statistics layer (S) stores.
 
 ## Suggested order
-Complete: E1 alignment, E2 commit and backspace, E3 recovery, E6 integration and snapshots. — [diary](../diary/2026-12-23_roadmap.md)
-1. E5.5 Measure on the target laptop and Android phone. Desktop harness results alone cannot close this task.
+Complete: all epics E1 to E6. — [diary](../diary/2026-12-23_roadmap.md), [E5.3](../diary/2026-12-28_stability_metric.md), [E5.5](../diary/2026-12-28_browser_bench.md)
 
 ## E1. Core incremental alignment
 - [x] E1.1 Banded semi-global OSA-Damerau DP, one row per typed char (spec below) — [diary](../diary/2026-12-09_poc.md)
@@ -47,7 +46,7 @@ Complete: E1 alignment, E2 commit and backspace, E3 recovery, E6 integration and
 - [x] E5.2 Fuzz: seeded typo injection into real book text; assert cursor within 2 of truth outside 16-key error windows — [diary](../diary/2026-12-09_poc.md)
 - [x] E5.3 Stability metric: count flips of already-passed characters; regression threshold — [diary](../diary/2026-12-28_stability_metric.md)
 - [x] E5.4 Perf bench: p50/p99/p99.9 per keystroke incl. live view; CI fails above 100 us p99.9 on dev machine — [diary](../diary/2026-12-09_poc.md)
-- [ ] E5.5 Browser measurement in Chromium and Firefox on a mid-range laptop, plus one mid-range Android phone (secondary target, user 2026-12-09).
+- [x] E5.5 Browser measurement in Chromium and Firefox on a mid-range laptop, plus one mid-range Android phone (secondary target, user 2026-12-09). Bench page `/engine-bench.html`. Decision: the user's 16-core Linux machine is the target laptop (user, 2026-12-28). — [diary](../diary/2026-12-28_browser_bench.md)
 
 ## E6. API, serialization, integration
 - [x] E6.1 ES module API (sketch below), zero dependencies, no DOM — [diary](../diary/2026-12-09_poc.md)
@@ -193,7 +192,7 @@ Also garbage bursts of 4 to 9 chars (0.2%), skipped words (0.1%) and skipped 30 
 - Display flicker on ties (about 2% of keys). Possible mitigation: render uncommitted errors softly and show only the current char strongly (U).
 - Over 256 keys of garbage force a commit of a nonsense alignment. Acceptable; it should never happen in practice.
 - UTF-16 code units: non-BMP chars must not appear in typeable text (B).
-- Timing measured on a server CPU and in Node, not in a browser (E5.5).
+- Timing in browsers checked on the user's old 16-core laptop (Chrome, Firefox) and an Android 10 phone (Chrome); slower phones remain unmeasured (E5.5).
 - Backspace behind the DP anchor re-anchors without replay.
 - Rewind and retype events make the recorder logic harder (S3); needs tests with long wipes.
 - 1:N alternatives add a DP term; live view may flicker on the first char of `ae` before the second resolves it.

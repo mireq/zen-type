@@ -14,7 +14,8 @@ type RenderedParagraph = { blocks: ChildNode[]; nodes: TextRun[]; ranges: Painte
 
 interface ReaderOptions {
 	inputAdapter: InputAdapter;
-	menuEntry: HTMLElement;
+	/** A callback, not an element: narrow layouts hide some menu items. */
+	focusMenu: () => void;
 	isShown: () => boolean;
 	/** Reader mode (U11): clicks and keys on the page do not start typing. */
 	isReading: () => boolean;
@@ -59,7 +60,7 @@ export function announce(message: string): void {
 	requestAnimationFrame(() => announcer.textContent = message);
 }
 
-export function createReader({ inputAdapter, menuEntry, isShown, isReading, touchSession, onBatch, onCorrectKey, readAhead, onPaginationChange, onPageChange, loadOps }: ReaderOptions) {
+export function createReader({ inputAdapter, focusMenu, isShown, isReading, touchSession, onBatch, onCorrectKey, readAhead, onPaginationChange, onPageChange, loadOps }: ReaderOptions) {
 	const reader = document.querySelector<HTMLElement>('#reader')!;
 	const writingArea = reader.parentElement!;
 	const text = document.querySelector<HTMLElement>('#text')!;
@@ -808,7 +809,7 @@ export function createReader({ inputAdapter, menuEntry, isShown, isReading, touc
 		// Escape opens the reader menu; the focus move blurs the sink, which pauses. During composition Escape cancels the IME instead.
 		if (event.key === 'Escape' && !event.isComposing) {
 			event.preventDefault();
-			menuEntry.focus();
+			focusMenu();
 			return;
 		}
 		// F2 types nothing on any layout, so it can read the sentence to screen readers without taking a user shortcut.

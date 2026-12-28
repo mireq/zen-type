@@ -1,6 +1,6 @@
 # Project roadmap
 
-- [Overview](roadmap/overview.md) — Product goals, decisions, contracts and suggested order. Next: test automation (U9), see its suggested order.
+- [Overview](roadmap/overview.md) — Product goals, decisions, contracts and suggested order. Next: book quality rounds (B9.6, B9.7).
 - [Typing engine](roadmap/typing-engine.md) — Forgiving alignment algorithm over a whole book, tests, benchmarks.
 - [Statistics and storage](roadmap/statistics-storage.md) — Recorded events, weak keys, IndexedDB, backups, Google Drive sync and its optional authorization backend.
 - [Book pipeline](roadmap/book-pipeline.md) — EPUB cleaner, agent-driven hardening, chapters, user uploads (EPUB, TXT, Markdown, PDF).

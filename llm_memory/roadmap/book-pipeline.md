@@ -103,7 +103,7 @@ Done for now: B1–B4, B6, B11, B12, B5 except B5.3, B9.4, B9.8–B9.9, B10 exce
     - [x] Drop publisher pages and note sections marked by `epub:type` (Standard Ebooks) — [diary](../diary/2026-12-09_cleaner.md)
     - [x] Gutenberg HTML footnotes, "Footnotes" and "Transcriber’s Notes" sections — [diary](../diary/2026-12-09_cleaner.md)
 - [ ] B9.6 Track progress per round in the diary: issues found, fixed and remaining.
-- [ ] B9.7 Repeat corpus lint and source review until 0 lint errors and under 1 reviewer issue per 100K chars; golden tests freeze the result.
+- [ ] B9.7 Repeat corpus lint and source review until 0 lint errors and under 1 reviewer issue per 100K chars; golden tests freeze the result. Lint gate met 2026-12-28 (0 errors, 33 books). Unchecked: reviewer issues per 100K. — [diary](../diary/2026-12-28_quality_rounds.md)
     - [x] Codex swarm trial on two clean books: setup works, results verified — [diary](../diary/2026-12-09_cleaner.md). Decision: trials use one codex process with its own subagents (user, 2026-12-09).
     - [x] One command for a prebuilt book: `node scripts/add-book.ts <book.epub>` (cleaner, codex review, merge, validate) — [diary](../diary/2026-12-09_cleaner.md)
     - [x] Swarm review of a messy book: proposal merging works, including deletions — [diary](../diary/2026-12-09_cleaner.md). Decision: no book-specific entries in the shared cleaner; such fixes stay in agent review or `overrides/` (user, 2026-12-09).

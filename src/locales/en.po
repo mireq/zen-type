@@ -24,6 +24,7 @@ msgstr "App"
 #: src/ui/BookPage.svelte
 #: src/ui/typing.ts
 #: src/ui/typing.ts
+#: src/ui/typing.ts
 msgid "Chapters"
 msgstr "Chapters"
 
@@ -34,11 +35,13 @@ msgstr "Install"
 #: src/ui/App.svelte
 #: src/ui/typing.ts
 #: src/ui/typing.ts
+#: src/ui/typing.ts
 msgid "Home"
 msgstr "Home"
 
 #: src/ui/App.svelte
 #: src/ui/LibraryPage.svelte
+#: src/ui/typing.ts
 #: src/ui/typing.ts
 #: src/ui/typing.ts
 msgid "Books"
