@@ -176,7 +176,8 @@ def validate_text(title, text, original_title, original_text, number):
 		raise ValueError(f'Invalid title in chapter {number}')
 	if not isinstance(text, str) or not text or text != unicodedata.normalize('NFC', text):
 		raise ValueError(f'Invalid text in chapter {number}')
-	if original_text.split('\n')[0] == original_title and text.split('\n')[0] != title and (original_title in text.split('\n') or title not in text.split('\n')):
+	# Text may go before an unchanged heading (restored front matter); a renamed title must not leave the old heading behind.
+	if original_text.split('\n')[0] == original_title and text.split('\n')[0] != title and ((title != original_title and original_title in text.split('\n')) or title not in text.split('\n')):
 		raise ValueError(f'Heading and title differ in chapter {number}')
 	if regex.search(r'\n\n|  | \n|\n |[^\S \n]', text) or regex.search(r'[\p{Cc}\p{Cf}\p{Cs}\ufe00-\ufe0f\U00010000-\U0010ffff]', text.replace('\n', '')) or text.strip() != text:
 		raise ValueError(f'Invalid whitespace or characters in chapter {number}')

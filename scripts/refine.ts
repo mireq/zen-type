@@ -154,7 +154,8 @@ function validateText(chapter: { title: string; text: string }, originalTitle: s
 	if (typeof chapter.text !== 'string' || !chapter.text || chapter.text !== chapter.text.normalize('NFC')) {
 		throw new Error(`Invalid text in chapter ${index + 1}`);
 	}
-	if (originalText.split('\n')[0] === originalTitle && chapter.text.split('\n')[0] !== chapter.title && (chapter.text.split('\n').includes(originalTitle) || !chapter.text.split('\n').includes(chapter.title))) throw new Error(`Heading and title differ in chapter ${index + 1}`);
+	// Text may go before an unchanged heading (restored front matter); a renamed title must not leave the old heading behind.
+	if (originalText.split('\n')[0] === originalTitle && chapter.text.split('\n')[0] !== chapter.title && ((chapter.title !== originalTitle && chapter.text.split('\n').includes(originalTitle)) || !chapter.text.split('\n').includes(chapter.title))) throw new Error(`Heading and title differ in chapter ${index + 1}`);
 	if (/\n\n|  | \n|\n |[^\S \n]/u.test(chapter.text) || /[\p{Cc}\p{Cf}\p{Cs}\u{fe00}-\u{fe0f}\u{10000}-\u{10ffff}]/u.test(chapter.text.replace(/\n/g, '')) || chapter.text.trim() !== chapter.text) throw new Error(`Invalid whitespace or characters in chapter ${index + 1}`);
 }
 

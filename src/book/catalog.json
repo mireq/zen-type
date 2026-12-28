@@ -177,5 +177,21 @@
 		"language": "en",
 		"words": 9337,
 		"characters": 51038
+	},
+	{
+		"id": "karl-marx-the-communist-manifesto",
+		"title": "The Communist Manifesto",
+		"author": "Karl Marx",
+		"language": "en",
+		"words": 11421,
+		"characters": 72285
+	},
+	{
+		"id": "mark-twain-a-connecticut-yankee-in-king-arthurs-court",
+		"title": "A Connecticut Yankee in King Arthur's Court",
+		"author": "Mark Twain",
+		"language": "en",
+		"words": 117191,
+		"characters": 632291
 	}
 ]

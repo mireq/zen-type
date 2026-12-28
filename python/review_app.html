@@ -106,7 +106,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .task__log { max-width: none; font: italic var(--text-xs)/1.4 var(--font-serif); color: var(--color-ink-muted); overflow-wrap: anywhere; }
 .task__log:empty { display: none; }
 
-.message { margin: var(--space-3) var(--space-6); max-height: 30vh; overflow: auto; white-space: pre-wrap; }
+.message { grid-template-columns: auto 1fr auto; margin: var(--space-3) var(--space-6); max-height: 30vh; overflow: auto; white-space: pre-wrap; }
+.message__close { align-self: start; }
 h2.label, h3.label { font-family: var(--font-sans); line-height: 1.4; }
 .message[hidden] { display: none; }
 
@@ -223,6 +224,7 @@ h2.label, h3.label { font-family: var(--font-sans); line-height: 1.4; }
 	<section id="tasks-drawer" class="drawer" hidden aria-label="Tasks">
 		<span class="drawer__title">Tasks</span>
 		<span class="muted" id="tasks-empty">No task has run since the review app started.</span>
+		<button class="button button--ghost button--small" type="button" id="close-tasks">Close</button>
 		<ol class="tasks drawer__wide" id="tasks"></ol>
 	</section>
 	<form id="upload" class="drawer" hidden>
@@ -270,7 +272,7 @@ h2.label, h3.label { font-family: var(--font-sans); line-height: 1.4; }
 		<ol id="split-attempts" class="attempts drawer__wide" aria-label="Splits the agent tested"></ol>
 		<ol id="split-preview" class="outline drawer__wide"></ol>
 	</form>
-	<div id="message" class="notice message" role="status" hidden><span class="notice__icon" id="message-icon"></span><span class="notice__title" id="message-text"></span></div>
+	<div id="message" class="notice message" role="status" hidden><span class="notice__icon" id="message-icon"></span><span class="notice__title" id="message-text"></span><button class="button button--ghost button--small message__close" type="button" id="close-message" aria-label="Close message">Close</button></div>
 </div>
 <main class="review">
 	<aside class="sidebar">
@@ -974,6 +976,8 @@ function renderSplit() {
 
 $('show-split').addEventListener('click', () => act(showSplit));
 $('close-split').addEventListener('click', () => { $('split').hidden = true; });
+$('close-message').addEventListener('click', () => show(''));
+$('close-tasks').addEventListener('click', () => $('show-tasks').click());
 $('split-mode').addEventListener('change', renderSplit);
 $('ask-agent').addEventListener('click', () => act(async () => {
 	await api(`/api/books/${model.id}/structure`, {});

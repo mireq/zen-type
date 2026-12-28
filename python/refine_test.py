@@ -11,7 +11,7 @@ from zipfile import ZipFile
 
 import add_book
 from book_html import parse_chapter
-from refine import apply_review, export_review, merge_proposal
+from refine import apply_review, export_review, merge_proposal, validate_text
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -102,6 +102,13 @@ class RefineTest(unittest.TestCase):
 			result = subprocess.run(command, capture_output=True, text=True)
 			self.assertNotEqual(result.returncode, 0)
 			self.assertEqual((root / 'output.json').read_bytes(), original)
+
+	def test_heading_and_title_check(self):
+		validate_text('Title', 'Front matter\nTitle\nStory', 'Title', 'Title\nStory', 1)
+		validate_text('Preface', 'Dedication\nPreface\nStory', 'Title', 'Title\nDedication\nPreface\nStory', 1)
+		for title, text in (('Changed', 'Front\nTitle\nStory'), ('Title', 'Front\nStory'), ('Wrong', 'Dedication\nPreface\nStory')):
+			with self.subTest(title=title), self.assertRaisesRegex(ValueError, 'differ'):
+				validate_text(title, text, 'Title', 'Title\nDedication\nPreface\nStory', 1)
 
 	def test_reject_invalid_review_markup(self):
 		for markup in (
