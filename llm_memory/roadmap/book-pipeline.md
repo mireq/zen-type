@@ -84,6 +84,7 @@ Done for now: B1–B4, B6, B11, B12, B5 except B5.3, B9.4, B9.8–B9.9, B10 exce
 ## B8. Non-English books
 - [x] B8.1 Per-language typable-char table and stand-ins (« » to `"`). Decision: book-language keyboard letters are exact, no lint warning. — [diary](../diary/2026-12-28_non_english_books.md)
 - [x] B8.2 Typable set per keyboard layout. Decision: `keyboard` setting, default app language. Unchecked: browser. — [diary](../diary/2026-12-28_non_english_books.md)
+- [x] B8.3 typelit.io non-English books in staging (de, es, fi, fr, it, nl, pt; not ru). — [diary](../diary/2026-12-28_typelit_languages.md)
 
 ## B9. Agent-assisted cleaning and cleaner development
 - [x] B9.1 Corpus: about 30 diverse EPUBs (novels, verse, plays, footnote-heavy, old PG files, Standard Ebooks) under `~/temp/<project>/epub-corpus/` — [diary](../diary/2026-12-09_cleaner.md).
