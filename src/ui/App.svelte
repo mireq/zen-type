@@ -19,7 +19,8 @@
 	let account = $state('');
 	let displayName = $state('');
 	let syncFailed = $state(false);
-	$effect(() => onroute(route));
+	// Pre-effect: leaving typing blurs and flushes before the next page mounts and reads progress.
+	$effect.pre(() => onroute(route));
 
 	let waitingWorker = $state<ServiceWorker | null>(null);
 	// The shell mounts once with the registration, so one subscription is enough.
