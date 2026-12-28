@@ -2390,3 +2390,13 @@ msgstr "El idioma del teclado no tiene letras con acento, así que no se exige n
 #: src/ui/SettingsPanel.svelte
 msgid "Keyboard language only: letters with accents of the keyboard language need their accent. Other accented letters count without it, such as o for ø."
 msgstr "Solo el idioma del teclado: las letras con acento del idioma del teclado necesitan su acento. Las demás letras con acento cuentan sin él, como o por ø."
+
+#. 0: Math.max(1, Math.round(minutes))
+#: src/ui/chapters.ts
+msgid "~ {0} min left"
+msgstr "faltan ~ {0} min"
+
+#. 0: Math.round(minutes / 60)
+#: src/ui/chapters.ts
+msgid "~ {0} h left"
+msgstr "faltan ~ {0} h"

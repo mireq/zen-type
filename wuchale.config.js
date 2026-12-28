@@ -37,7 +37,7 @@ export default defineConfig({
 		typing: vanilla({
 			loader: 'vite',
 			// Error messages from `store/` and `book/` reach the UI; Node scripts and tests import those files untransformed.
-			files: ['src/ui/typing.ts', 'src/ui/session.ts', 'src/ui/upload.ts', 'src/store/{backup,storage,rebuild,rawlog}.ts', 'src/book/{cleaner,html,pdf}.ts'],
+			files: ['src/ui/typing.ts', 'src/ui/session.ts', 'src/ui/upload.ts', 'src/ui/chapters.ts','src/store/{backup,storage,rebuild,rawlog}.ts', 'src/book/{cleaner,html,pdf}.ts'],
 			heuristic: heuristic((text, file) => defaultHeuristic({ ...text, path: [{ type: 'function', name: 'module' }, ...text.path] }, file)),
 		}),
 	},

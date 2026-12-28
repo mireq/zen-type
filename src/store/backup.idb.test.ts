@@ -8,7 +8,7 @@ import { bookHtml } from '../book/html.ts';
 import { Engine } from '../engine/engine.ts';
 import { decodeBackup, encodeBackup } from './backup.ts';
 import { recordFlush, Recorder } from './recorder.ts';
-import { CharStats } from './stats.ts';
+import { CharStats, PHYSICAL_KEY_ORDER, type DayKeysRecord, type DayUnitRecord } from './stats.ts';
 import { DB_VERSION, exportBackup, importBackup, loadLastChapter, loadProgress, loadStoredCover, localDay, pruneRawChunks, rebuildAggregates, recordBackupExport, removeStoredBook, requestPersistence, saveFlush, saveLastChapter, saveStoredBook, saveStoredCover, saveStoredPdf, SessionClock, storageHistory, toRecord } from './storage.ts';
 
 const text = 'Title\naaaa\nNext';
@@ -123,16 +123,23 @@ test('backups of every shipped schema version import', async () => {
 		const json = readFileSync(new URL(file, fixtures), 'utf8');
 		await importBackup(new Blob([json]));
 		const stores = await readStores();
-		assert.equal(Object.keys(stores).length, 13, file);
+		assert.equal(Object.keys(stores).length, 14, file);
 		const { header, stores: saved } = await decodeBackup(new Blob([json]), DB_VERSION);
 		for (const [, unit] of stores.units!) {
 			const { attemptCounters } = unit as { attemptCounters: number[] };
 			assert.ok(Array.isArray(attemptCounters));
 			if (header.schemaVersion < 5) assert.deepEqual(attemptCounters, []);
 		}
+		// Schema 7 moved the physical keys of `dayUnits` into one `dayKeys` record per day, with the same counts.
+		const movedKeys = header.schemaVersion < 7 ? (saved.dayUnits ?? []).filter(([key]) => (key as [string, number])[1] === PHYSICAL_KEY_ORDER) : [];
 		for (const [name, records] of Object.entries(saved)) {
 			if (name === 'meta') continue;
-			assert.equal(stores[name]!.length, records.length, `${file} ${name} (schema ${header.schemaVersion})`);
+			assert.equal(stores[name]!.length, records.length - (name === 'dayUnits' ? movedKeys.length : 0), `${file} ${name} (schema ${header.schemaVersion})`);
+		}
+		if (movedKeys.length) {
+			const keyAttempts = (records: [unknown, unknown][]) => records.reduce((sum, [, value]) => sum + (value as DayUnitRecord).attempts, 0);
+			assert.equal(stores.dayKeys!.length, new Set(movedKeys.map(([key]) => (key as [string])[0])).size, file);
+			assert.equal(stores.dayKeys!.reduce((sum, [, value]) => sum + (value as DayKeysRecord).keys.reduce((total, key) => total + key.attempts, 0), 0), keyAttempts(movedKeys), file);
 		}
 	}
 });
@@ -184,6 +191,27 @@ test('damaged records never reach the restore prompt or replace local data', asy
 	await rejectDamaged(({ stores }) => { stores.progress![0]![0] = ['other', 0]; });
 	await rejectDamaged(({ header }) => { header.exportedAt = NaN; });
 	assert.equal(prompts, 0);
+	assert.deepEqual(await readStores(), before);
+});
+
+test('a current backup skips staging only when its records pass the staging checks', async () => {
+	const before = await readStores();
+	const original = await decodeBackup(new Blob([readFileSync(new URL(`v${DB_VERSION}.json`, fixtures), 'utf8')]), DB_VERSION);
+	const imported = async (change: (backup: typeof original) => void) => {
+		const backup = structuredClone(original);
+		change(backup);
+		let preview: unknown;
+		await importBackup(await encodeBackup(backup), value => { preview = value; return false; });
+		return preview;
+	};
+	await assert.rejects(imported(({ stores }) => { stores.books!.push(stores.books![0]!); }), /duplicate records/);
+	await assert.rejects(imported(({ stores }) => { stores.units!.push(stores.units![0]!); }), /duplicate records/);
+	await assert.rejects(imported(({ stores }) => { stores.progress![0]![0] = ['other', 0]; }), /Mismatched key/);
+	await assert.rejects(imported(({ stores }) => { delete stores.dayKeys; }), /missing stores: dayKeys/);
+	await assert.rejects(imported(({ stores }) => { stores.covers![0]![0] = {} as IDBValidKey; }), /damaged record/);
+	// Records out of key order are valid; they go through staging, which sorts them.
+	assert.ok(await imported(({ stores }) => { stores.units!.reverse(); }));
+	assert.ok(await imported(() => {}));
 	assert.deepEqual(await readStores(), before);
 });
 

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { LATENCY_BUCKETS, latencyBucket, PHYSICAL_KEY_ORDER, WORD_ORDER, type ChapterRecord, type DailyRecord, type DayUnitRecord } from './stats.ts';
+import { LATENCY_BUCKETS, latencyBucket, WORD_ORDER, type ChapterRecord, type DailyRecord, type DayUnitRecord, type PhysicalKeyCounts } from './stats.ts';
 import type { SessionHeader } from './storage.ts';
 import { ACTIVITY_LEVELS, activityCuts, activityDays, chapterRecordsSinceReset, combinations, dayTotals, drillText, defaultRange, errorTypeBreakdown, hesitationPoints, joinSessions, keyboardMap, MIN_WORD_ATTEMPTS, niceFloor, PAGE_CHARS, problemWords, warmUpCurve, MIN_KEY_SAMPLES, progressPoints, sampleWords, sessionChart, sessionInChapter, sortProgress } from './views.ts';
 import type { TrainingNeeds } from './weakKeys.ts';
@@ -42,12 +42,10 @@ test('default range is the last 365 local days', () => {
 
 test('keyboard map sums days per key and shades only keys with enough samples', () => {
 	const histogram = (ms: number, count: number) => Object.assign(new Array<number>(LATENCY_BUCKETS).fill(0), { [latencyBucket(ms)]: count });
-	const key = (day: string, code: string, attempts: number, errors: number, ms: number): DayUnitRecord => ({ day, order: PHYSICAL_KEY_ORDER, gram: code, attempts, errors, latencyHistogram: histogram(ms, attempts) });
+	const key = (code: string, attempts: number, errors: number, ms: number): PhysicalKeyCounts => ({ code, attempts, errors, latencyHistogram: histogram(ms, attempts) });
 	const keys = keyboardMap([
-		key('2026-12-21', 'KeyA', 15, 0, 100), key('2026-12-22', 'KeyA', 15, 3, 100),
-		key('2026-12-22', 'KeyB', 40, 0, 300),
-		key('2026-12-22', 'KeyC', 40, 4, 200),
-		key('2026-12-22', 'KeyD', MIN_KEY_SAMPLES - 1, 0, 900),
+		{ day: '2026-12-21', keys: [key('KeyA', 15, 0, 100)] },
+		{ day: '2026-12-22', keys: [key('KeyA', 15, 3, 100), key('KeyB', 40, 0, 300), key('KeyC', 40, 4, 200), key('KeyD', MIN_KEY_SAMPLES - 1, 0, 900)] },
 	]);
 	assert.deepEqual(keys.map(({ code, n }) => [code, n]), [['KeyA', 30], ['KeyB', 40], ['KeyC', 40], ['KeyD', 19]]);
 	assert.equal(keys[0]!.errorRate, 0.1);
@@ -57,15 +55,15 @@ test('keyboard map sums days per key and shades only keys with enough samples', 
 });
 
 test('keyboard speed ranks medians after excluding fast and slow outliers per key', () => {
-	const key = (gram: string, samples: [number, number][]): DayUnitRecord => {
+	const key = (code: string, samples: [number, number][]): PhysicalKeyCounts => {
 		const latencyHistogram = new Array<number>(LATENCY_BUCKETS).fill(0);
 		for (const [milliseconds, count] of samples) latencyHistogram[latencyBucket(milliseconds)] = count;
-		return { day: '2026-12-22', order: PHYSICAL_KEY_ORDER, gram, attempts: 24, errors: 0, latencyHistogram };
+		return { code, attempts: 24, errors: 0, latencyHistogram };
 	};
 	const fast = key('KeyA', [[10, 4], [100, 9], [160, 11]]);
 	const slow = key('KeyB', [[100, 11], [160, 9], [2000, 4]]);
 	const middle = key('KeyC', [[115, 24]]);
-	const keys = keyboardMap([fast, slow, middle]);
+	const keys = keyboardMap([{ day: '2026-12-22', keys: [fast, slow, middle] }]);
 	assert.deepEqual(keys.map(key => key.speedShade), [1, 0, 0.5]);
 	assert.equal(fast.latencyHistogram[latencyBucket(10)], 4);
 	assert.equal(slow.latencyHistogram[latencyBucket(2000)], 4);

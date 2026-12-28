@@ -10,7 +10,7 @@ Record every keystroke and every committed alignment op cheaply and durably, kee
 4. ~~S6.3 and U6.7 Backup validation and restore preview~~ — [diary](../diary/2026-12-23_backup.md)
 5. ~~S7.4 Preserve aggregates when book text changes~~ — [diary](../diary/2026-12-23_book_versioning.md)
 6. ~~S5 Durability and quota~~ — [diary](../diary/2026-12-23_storage_persistence.md)
-7. S8.2 Time the key map, training and word queries in a real browser on a 1M-char history; speed up the ones over 50 ms. S8.1 is done. — [diary](../diary/2026-12-28_stats_queries.md)
+7. ~~S8.2 Stats queries under 50 ms on a 1M-char history~~ — [diary](../diary/2026-12-28_stats_queries.md)
 8. S4.5 Tune weak-key scoring after four weeks of real data. S4.1–S4.4 already produce rankings. Real data so far covers 2026-12-17 to 2026-12-27. — [diary](../diary/2026-12-27_takeout_check.md)
 9. ~~S6.8 and S6.10 Verify live Drive sync and external sign-in~~ — [diary](../diary/2026-12-27_takeout_check.md)
 10. ~~S6.11 Drive schema migrations~~ — [diary](../diary/2026-12-25_drive_migrations.md)
@@ -107,6 +107,7 @@ Record every keystroke and every committed alignment op cheaply and durably, kee
 - [x] S6.12 Let the user delete all their data from Google Drive. Decision: confirm in an alert dialog, then log this device out so it does not upload again. — [diary](../diary/2026-12-25_drive_migrations.md)
 - [x] S6.13 Let the user download a takeout archive with all their Drive data. Decision (user, 2026-12-25): the archive holds the raw Drive files as stored, not the backup format. Real download checked: all 8 files decode. — [diary](../diary/2026-12-26_drive_takeout.md), [check](../diary/2026-12-27_takeout_check.md)
 - [x] S6.14 Keep one Drive file per installation: tabs sync one at a time, and sync removes extra copies once merged (found in the real takeout). — [diary](../diary/2026-12-27_takeout_check.md)
+- [x] S6.15 Faster backup export and restore, with every older backup still importable. Decision (user, 2026-12-28): a sync encoder, and no staging database for current backups in export order. — [diary](../diary/2026-12-28_stats_queries.md)
 
 ## S7. Book versioning
 - [x] S7.1 Every session, raw chunk and progress record stores bookId + contentHash (needs B1.3). — [diary](../diary/2026-12-22_book_versioning.md)
@@ -126,8 +127,11 @@ Record every keystroke and every committed alignment op cheaply and durably, kee
 
 ## S8. Stats query API for UI
 - [x] S8.1 Pure read functions for the view contracts below. Decision: combinations and chapter totals stay lifetime; the other queries take the date range. — [diary](../diary/2026-12-28_stats_queries.md)
-- [ ] S8.2 Queries read aggregates only, never scan raw; each under 50 ms on a 1M-char history. No query reads raw. Blocker: in fake IndexedDB the key map (213 ms), training (88 ms) and word query (1.8 s) miss 50 ms; needs a real-browser timing first. — [diary](../diary/2026-12-28_stats_queries.md)
+- [x] S8.2 Queries read aggregates only, never scan raw; each under 50 ms on a 1M-char history. No query reads raw. Decision: option 1 first (per-day reads, cached training), no schema change. Problem words have no screen, so they are out of scope. Decision: option 2 done (schema 7: `dayKeys` store, progress `offsets` index, training warmed after a typing pause). Measured in Chrome with the profile on tmpfs: every query is under 50 ms (key map 24 ms). Decision (user, 2026-12-28): warm the training cache when the page is idle after load; cold it takes 89 ms. — [diary](../diary/2026-12-28_stats_queries.md)
 
+## Suggestions
+- Pack dayUnits per day in a schema step: restore writes 19× faster (now its whole cost). The extra cost to each save after a typing pause is unmeasured.
+- Show restore progress: a large restore still takes several seconds with no feedback.
 ## Technical spec
 
 ### Keystroke record (raw log, packed)
@@ -179,9 +183,10 @@ Names below are the code names. Fields of one unit live in its `units` record.
 |---|---|---|---|
 | meta | name | none | schemaVersion, deviceId, persistGranted, lastExportAt, globalCharCounter |
 | books | bookId | none | title, version, contentHash, length, addedAt |
-| progress | [bookId, chapter] | bookId | contentHash, offset, engineSnapshot, context64, updatedAt, sessionId |
+| progress | [bookId, chapter] | bookId, offsets [bookId, chapter, textHash, offset] (v7) | contentHash, offset, engineSnapshot, context64, updatedAt, sessionId |
 | chapters | [bookId, chapter] | bookId | per-chapter aggregate (S3.12) |
-| dayUnits | [day, order, gram] | day | per-day unit counts (S3.13) |
+| dayUnits | [day, order, gram] | day | per-day unit and word counts (S3.13); physical keys moved to dayKeys in v7 |
+| dayKeys | day | none | all physical keys of one day: code, attempts, errors, latency histogram (v7, S8.2) |
 | sessions | sessionId (ULID) | [bookId, startedAt], day | session summary above |
 | rawChunks | [sessionId, seq] | day | firstOffset, firstKey, nEvents, `keys` bytes, `ops` bytes, contentHash; one chunk per flush |
 | daily | [day, deviceId] | day | daily aggregate above |

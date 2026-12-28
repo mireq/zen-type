@@ -527,31 +527,42 @@ export function mergeChapter(record: ChapterRecord | undefined, bookId: string, 
 	};
 }
 
-/** `dayUnits` order of physical keys; their `gram` is the `KeyboardEvent.code`. */
+/** Former `dayUnits` order of physical keys, gram `KeyboardEvent.code`; schema version 7 moved them to `dayKeys`, so the order stays reserved. */
 export const PHYSICAL_KEY_ORDER = 0;
 /** `dayUnits` order of words (S9.5); their `gram` is the lowercase word. Negative, since word lengths would collide with gram orders. */
 export const WORD_ORDER = -1;
 /** A finished day keeps only its most typed trigrams. */
 export const DAY_TRIGRAM_CAP = 2000;
 
-/** Record of the `dayUnits` store, key [day, order, gram] (S3.13): counts of one char, gram or physical key on one local day, so views filter by any date range. */
+/** Record of the `dayUnits` store, key [day, order, gram] (S3.13): counts of one char, gram or word on one local day, so views filter by any date range. */
 export interface DayUnitRecord {
 	day: string; // local date YYYY-MM-DD
-	order: number; // gram length, PHYSICAL_KEY_ORDER or WORD_ORDER
+	order: number; // gram length or WORD_ORDER; PHYSICAL_KEY_ORDER only before schema version 7
 	gram: string;
 	attempts: number;
 	errors: number;
 	latencyHistogram: number[];
 }
 
-/** Day records of one flush: chars, bigrams and trigrams of `units`, plus physical keys and words. */
+/** Day records of one flush: chars, bigrams and trigrams of `units`, plus words. */
 // shortcut: words are not capped like trigrams; cap them per day if `dayUnits` grows too large.
 export function dayUnitDeltas(stats: StatsDelta, day: string): DayUnitRecord[] {
 	return [
 		...Array.from(stats.units, ([gram, { attempts, errors, latencyHistogram }]) => ({ day, order: gram.length, gram, attempts, errors, latencyHistogram })),
-		...Array.from(stats.physicalKeys.values(), ({ code, attempts, errors, latencyHistogram }) => ({ day, order: PHYSICAL_KEY_ORDER, gram: code, attempts, errors, latencyHistogram })),
 		...Array.from(stats.words, ([word, { attempts, errors, latencyHistogram }]) => ({ day, order: WORD_ORDER, gram: word, attempts, errors, latencyHistogram })),
 	];
+}
+
+/** Record of the `dayKeys` store, key `day`: every physical key typed on one local day. One record per day keeps a year of the keyboard map to 365 reads (S8.2). */
+export interface DayKeysRecord {
+	day: string; // local date YYYY-MM-DD
+	keys: PhysicalKeyCounts[];
+}
+
+export function mergeDayKeys(record: DayKeysRecord | undefined, day: string, deltas: Iterable<PhysicalKeyCounts>): DayKeysRecord {
+	const keys = new Map(record?.keys.map(key => [key.code, key]));
+	for (const delta of deltas) keys.set(delta.code, mergePhysicalKey(keys.get(delta.code), delta));
+	return { day, keys: [...keys.values()] };
 }
 
 export function mergeDayUnit(record: DayUnitRecord | undefined, delta: DayUnitRecord): DayUnitRecord {

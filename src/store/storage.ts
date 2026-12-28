@@ -7,7 +7,7 @@ import type { RawChunk } from './recorder.ts';
 import { decodeKeys, decodeOps } from './rawlog.ts';
 import { scoreWeakKeys, type TrainingNeeds } from './weakKeys.ts';
 import { replayChunks, type RebuiltAggregates } from './rebuild.ts';
-import { addSeriesActiveTime, dayUnitDeltas, LATENCY_BUCKETS, mergeChapter, mergeConfusion, mergeDaily, mergeDayUnit, mergePhysicalKey, mergeUnit, trigramsOverCap, type ChapterRecord, type ConfusionRecord, type DailyCounts, type DailyRecord, type DayUnitRecord, type ErrorType, type PhysicalKeyCounts, type SessionSeries, type StatsDelta, type UnitRecord } from './stats.ts';
+import { addSeriesActiveTime, dayUnitDeltas, LATENCY_BUCKETS, mergeChapter, mergeConfusion, mergeDaily, mergeDayKeys, mergeDayUnit, mergePhysicalKey, mergeUnit, PHYSICAL_KEY_ORDER, trigramsOverCap, type ChapterRecord, type ConfusionRecord, type DailyCounts, type DailyRecord, type DayKeysRecord, type DayUnitRecord, type ErrorType, type PhysicalKeyCounts, type SessionSeries, type StatsDelta, type UnitRecord } from './stats.ts';
 
 /** `meta` record name of the global committed-char counter that drives decay. */
 const CHAR_COUNTER_NAME = 'globalCharCounter';
@@ -405,6 +405,28 @@ const migrations: Migration[] = [
 	(db) => {
 		db.createObjectStore('pdfs');
 	},
+	// Version 7: stats views read fewer and smaller records (S8.2). Physical keys of a day move from `dayUnits` into one `dayKeys` record.
+	// The `offsets` index lets the book page read saved cursors without the progress key logs; a record without an offset is left out of it.
+	(db, transaction) => {
+		transaction.objectStore('progress').createIndex('offsets', ['bookId', 'chapter', 'textHash', 'offset']);
+		const dayKeys = db.createObjectStore('dayKeys', { keyPath: 'day' });
+		const dayUnits = transaction.objectStore('dayUnits');
+		const records = new Map<string, DayKeysRecord>();
+		const request = dayUnits.openCursor();
+		request.onsuccess = () => {
+			const cursor = request.result;
+			if (!cursor) {
+				for (const record of records.values()) dayKeys.put(record);
+				return;
+			}
+			const { day, order, gram, attempts, errors, latencyHistogram } = cursor.value as DayUnitRecord;
+			if (order === PHYSICAL_KEY_ORDER) {
+				records.set(day, mergeDayKeys(records.get(day), day, [{ code: gram, attempts, errors, latencyHistogram }]));
+				cursor.delete();
+			}
+			cursor.continue();
+		};
+	},
 ];
 
 export const DB_VERSION = migrations.length;
@@ -493,18 +515,32 @@ export async function restartChapterAt(bookId: string, chapter: number, textHash
 	return put([['progress', progress]]);
 }
 
+// Reading every unit is the slow part of the stats page (S8.2), so the last result is kept while its inputs stay the same.
+let trainingCache: { counter: number; weakGrams: string; training: TrainingNeeds } | undefined;
+
 export async function loadTrainingNeeds(): Promise<TrainingNeeds> {
 	let training!: TrainingNeeds;
 	await put([], ['meta', 'units', 'confusion'], transaction => {
 		const meta = transaction.objectStore('meta');
-		const counter = meta.get(CHAR_COUNTER_NAME);
+		const counterRequest = meta.get(CHAR_COUNTER_NAME);
 		const previous = meta.get(WEAK_GRAMS_NAME);
-		const units = transaction.objectStore('units').getAll();
-		const confusion = transaction.objectStore('confusion').getAll();
-		confusion.onsuccess = () => {
-			const result = scoreWeakKeys(units.result, confusion.result, counter.result?.value ?? 0, new Set(previous.result?.value));
-			meta.put({ name: WEAK_GRAMS_NAME, value: result.weakGrams });
-			training = result.training;
+		previous.onsuccess = () => {
+			const counter: number = counterRequest.result?.value ?? 0;
+			// Flushes raise the counter; rebuilds delete the weak list, and imports replace both.
+			// shortcut: a units change that keeps the counter and the weak list serves the old result; add a units version to meta if one appears.
+			const weakGrams = JSON.stringify(previous.result?.value ?? null);
+			if (trainingCache?.counter === counter && trainingCache.weakGrams === weakGrams) {
+				training = trainingCache.training;
+				return;
+			}
+			const units = transaction.objectStore('units').getAll();
+			const confusion = transaction.objectStore('confusion').getAll();
+			confusion.onsuccess = () => {
+				const result = scoreWeakKeys(units.result, confusion.result, counter, new Set(previous.result?.value));
+				meta.put({ name: WEAK_GRAMS_NAME, value: result.weakGrams });
+				training = result.training;
+				trainingCache = { counter, weakGrams: JSON.stringify(result.weakGrams), training };
+			};
 		};
 	});
 	return training;
@@ -545,32 +581,35 @@ export async function loadDaily(from: string, to: string): Promise<DailyRecord[]
 	});
 }
 
-/** Day records of one unit order on local days `from` to `to`, inclusive (S9.3); the cursor skips the other orders of each day. */
+/** Day records of one unit order on local days `from` to `to`, inclusive (S9.3). */
 export async function loadDayUnits(from: string, to: string, order: number): Promise<DayUnitRecord[]> {
-	const request = (await db()).transaction('dayUnits').objectStore('dayUnits').openCursor(IDBKeyRange.bound([from, order], [to, Infinity]));
-	const records: DayUnitRecord[] = [];
+	const store = (await db()).transaction('dayUnits').objectStore('dayUnits');
+	const days: string[] = [];
+	for (const date = new Date(`${from}T00:00`); localDay(date.getTime()) <= to; date.setDate(date.getDate() + 1)) days.push(localDay(date.getTime()));
+	// One getAll per day beats a cursor step per record (S8.2). An array sorts after every string gram, so [day, order, []] closes the order.
+	// shortcut: one read per calendar day, so a range of many years sends thousands of empty reads; read the typed days from `daily` first if wide ranges get slow.
+	const perDay = await Promise.all(days.map(day => requestResult<DayUnitRecord[]>(store.getAll(IDBKeyRange.bound([day, order], [day, order, []])))));
+	return perDay.flat();
+}
+
+/** Physical keys typed on local days `from` to `to`, inclusive, one record per day (S9.3). */
+export async function loadDayKeys(from: string, to: string): Promise<DayKeysRecord[]> {
+	return requestResult<DayKeysRecord[]>((await db()).transaction('dayKeys').objectStore('dayKeys').getAll(IDBKeyRange.bound(from, to)));
+}
+
+/** Saved cursor of each chapter of a book that has one, for the book page (U6.3). */
+export async function loadChapterOffsets(bookId: string): Promise<Required<Pick<ProgressRecord, 'chapter' | 'textHash' | 'offset'>>[]> {
+	// A key cursor reads only the index keys, not the progress records with their key logs (S8.2).
+	const request = (await db()).transaction('progress').objectStore('progress').index('offsets').openKeyCursor(IDBKeyRange.bound([bookId], [bookId, []]));
+	const offsets: Required<Pick<ProgressRecord, 'chapter' | 'textHash' | 'offset'>>[] = [];
 	return new Promise((resolve, reject) => {
 		request.onsuccess = () => {
 			const cursor = request.result;
-			if (!cursor) return resolve(records);
-			const [day, recordOrder] = cursor.key as [string, number];
-			if (recordOrder === order) {
-				records.push(cursor.value as DayUnitRecord);
-				cursor.continue();
-			}
-			// [day, Infinity] sorts after every record of that day.
-			else cursor.continue(recordOrder < order ? [day, order] : [day, Infinity]);
+			if (!cursor) return resolve(offsets);
+			const [, chapter, textHash, offset] = cursor.key as [string, number, string, number];
+			offsets.push({ chapter, textHash, offset });
+			cursor.continue();
 		};
-		request.onerror = () => reject(request.error);
-	});
-}
-
-/** Saved cursor of each chapter of a book, for the book page (U6.3). */
-// shortcut: reads whole records with their key logs; keep offsets in a small store if the book page gets slow on long books.
-export async function loadChapterOffsets(bookId: string): Promise<Pick<ProgressRecord, 'chapter' | 'textHash' | 'offset'>[]> {
-	const request = (await db()).transaction('progress').objectStore('progress').index('bookId').getAll(bookId);
-	return new Promise((resolve, reject) => {
-		request.onsuccess = () => resolve((request.result as ProgressRecord[]).map(({ chapter, textHash, offset }) => ({ chapter, textHash, ...(offset !== undefined && { offset }) })));
 		request.onerror = () => reject(request.error);
 	});
 }
@@ -642,7 +681,7 @@ export async function saveProgressOnly(progress: ProgressRecord): Promise<void> 
 export async function saveFlush(progress: ProgressRecord, session: SessionHeader, chunk: RawChunk | undefined, stats: StatsDelta | undefined, day: string): Promise<ChapterRecord> {
 	const writes: Write[] = [['progress', progress], ...(chunk ? [['rawChunks', chunk] as Write] : [])];
 	let chapter!: ChapterRecord;
-	const commit = () => put(writes, ['meta', 'sessions', 'daily', 'chapters', 'units', 'confusion', 'physKeys', 'dayUnits'], (transaction) => {
+	const commit = () => put(writes, ['meta', 'sessions', 'daily', 'chapters', 'units', 'confusion', 'physKeys', 'dayKeys', 'dayUnits'], (transaction) => {
 		const meta = transaction.objectStore('meta');
 		const sessions = transaction.objectStore('sessions');
 		const daily = transaction.objectStore('daily');
@@ -692,6 +731,11 @@ export async function saveFlush(progress: ProgressRecord, session: SessionHeader
 		for (const delta of stats.physicalKeys.values()) {
 			const recordRequest = physicalKeys.get(delta.code);
 			recordRequest.onsuccess = () => physicalKeys.put(mergePhysicalKey(recordRequest.result as PhysicalKeyCounts | undefined, delta));
+		}
+		if (stats.physicalKeys.size) {
+			const dayKeys = transaction.objectStore('dayKeys');
+			const dayKeysRequest = dayKeys.get(day);
+			dayKeysRequest.onsuccess = () => dayKeys.put(mergeDayKeys(dayKeysRequest.result as DayKeysRecord | undefined, day, stats.physicalKeys.values()));
 		}
 		const dayUnits = transaction.objectStore('dayUnits');
 		for (const delta of dayUnitDeltas(stats, day)) {
@@ -761,7 +805,7 @@ async function loadReplayBooks(loadBook: LoadBook, syncing: boolean, incoming: S
 }
 
 function writeAggregates(transaction: IDBTransaction, result: RebuiltAggregates, keepDaily: boolean): void {
-	for (const [name, records] of [['units', result.units], ['confusion', result.confusions], ['physKeys', result.physicalKeys], ['daily', result.daily], ['chapters', result.chapters], ['dayUnits', result.dayUnits]] as const) {
+	for (const [name, records] of [['units', result.units], ['confusion', result.confusions], ['physKeys', result.physicalKeys], ['dayKeys', result.dayKeys], ['daily', result.daily], ['chapters', result.chapters], ['dayUnits', result.dayUnits]] as const) {
 		if (keepDaily && name === 'daily') continue;
 		const store = transaction.objectStore(name);
 		store.clear();
@@ -775,13 +819,13 @@ function writeAggregates(transaction: IDBTransaction, result: RebuiltAggregates,
 }
 
 /**
- * Rebuild from raw (S3.10): replaces `units`, `confusion`, `physKeys`, `daily`, `chapters`, `dayUnits`, the global char counter and the session summaries with a replay of `rawChunks`, in one transaction.
+ * Rebuild from raw (S3.10): replaces `units`, `confusion`, `physKeys`, `dayKeys`, `daily`, `chapters`, `dayUnits`, the global char counter and the session summaries with a replay of `rawChunks`, in one transaction.
  * Run it in the writer tab before typing: the open session's header in memory still holds the old summary. Returns the sessions that could not be replayed.
  */
 export async function rebuildAggregates(loadBook: LoadBook, syncing = false): Promise<{ replayed: number; skipped: RebuiltAggregates['skipped'] }> {
 	const bookOf = await loadReplayBooks(loadBook, syncing);
 	const summary: { replayed: number; skipped: RebuiltAggregates['skipped'] } = { replayed: 0, skipped: [] };
-	await put([], ['meta', 'sessions', 'rawChunks', 'daily', 'chapters', 'units', 'confusion', 'physKeys', 'dayUnits'], (transaction) => {
+	await put([], ['meta', 'sessions', 'rawChunks', 'daily', 'chapters', 'units', 'confusion', 'physKeys', 'dayKeys', 'dayUnits'], (transaction) => {
 		const meta = transaction.objectStore('meta');
 		const sessions = transaction.objectStore('sessions');
 		// Read again inside the transaction, so a flush saved after the first read is not lost.
@@ -1093,6 +1137,8 @@ function validBackupRecord(name: string, key: IDBValidKey, value: unknown): bool
 		case 'confusion':
 			return typeof record.expected === 'string' && typeof record.typed === 'string' && count(record.count)
 				&& Number.isFinite(record.decayedCount) && count(record.charCounterAtUpdate);
+		case 'dayKeys':
+			return validDay(record.day) && Array.isArray(record.keys) && record.keys.every(key => validBackupRecord('physKeys', key?.code, key));
 		case 'physKeys':
 		case 'dayUnits':
 		case 'units':
@@ -1214,6 +1260,16 @@ export async function importBackup(file: Blob, confirmRestore?: (preview: Backup
 
 /** Every store at `DB_VERSION`, after `migrations` upgraded `stores` saved at `schemaVersion`; stores absent from `stores` come back empty unless `complete` rejects them. */
 async function upgradeStores(stores: Record<string, StoreRecords>, schemaVersion: number, complete: boolean): Promise<Record<string, StoreRecords>> {
+	if (schemaVersion === DB_VERSION) {
+		// Each staging pass writes every record once more; a current backup in export order needs no migration and passes the same checks in memory.
+		const database = await db();
+		const names = Array.from(database.objectStoreNames);
+		const known = Object.keys(stores).every(name => names.includes(name)) && (!complete || names.every(name => Object.hasOwn(stores, name)));
+		const transaction = known ? database.transaction(names) : undefined;
+		if (transaction && names.every(name => !stores[name] || exportOrder(transaction.objectStore(name).keyPath, stores[name]))) {
+			return Object.fromEntries(names.map(name => [name, stores[name] ?? []]));
+		}
+	}
 	// Concurrent restores in different tabs must never share staged records.
 	const stagingName = `${IMPORT_DATABASE}-${ulid(Date.now())}`;
 	try {
@@ -1261,6 +1317,27 @@ async function readStores(database: IDBDatabase, names = Array.from(database.obj
 	return Object.fromEntries(names.map((name, i) => [name, read[i]![0].map((key, j): StoreRecords[number] => [key, read[i]![1][j]])]));
 }
 
+function keyPathFields(keyPath: string | string[], value: object): unknown {
+	return Array.isArray(keyPath) ? keyPath.map(field => Reflect.get(value, field)) : Reflect.get(value, keyPath);
+}
+
+/** Whether `records` have valid keys in strictly ascending order that match their key path, as `readStores` exports them; then they hold no duplicates. */
+function exportOrder(keyPath: string | string[] | null, records: StoreRecords): boolean {
+	try {
+		let previous: IDBValidKey | undefined;
+		for (const [key, value] of records) {
+			if (keyPath !== null && (!value || typeof value !== 'object' || indexedDB.cmp(key, keyPathFields(keyPath, value)))) return false;
+			if (previous === undefined ? indexedDB.cmp(key, key) : indexedDB.cmp(previous, key) >= 0) return false;
+			previous = key;
+		}
+		return true;
+	}
+	catch {
+		// An invalid key: the staging database reports it.
+		return false;
+	}
+}
+
 function putRecords(transaction: IDBTransaction, stores: Record<string, StoreRecords>): void {
 	for (const [name, records] of Object.entries(stores)) {
 		const store = transaction.objectStore(name);
@@ -1269,8 +1346,7 @@ function putRecords(transaction: IDBTransaction, stores: Record<string, StoreRec
 			if (store.keyPath === null) store.add(value, key);
 			else {
 				if (!value || typeof value !== 'object') throw new Error(`Invalid value in ${name}.`);
-				const fields = Array.isArray(store.keyPath) ? store.keyPath.map(field => Reflect.get(value, field)) : Reflect.get(value, store.keyPath);
-				if (indexedDB.cmp(key, fields)) throw new Error(`Mismatched key in ${name}.`);
+				if (indexedDB.cmp(key, keyPathFields(store.keyPath, value))) throw new Error(`Mismatched key in ${name}.`);
 				store.add(value);
 			}
 		}

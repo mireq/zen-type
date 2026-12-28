@@ -1,3 +1,4 @@
 - [Open work](OPEN.md)
 - [Project roadmap](ROADMAP.md)
 - [Project lessons](MISTAKES.md)
+- [Screenshots](screenshots.md) — `npm run screenshots`, seeded profile, RESEED, pitfalls

@@ -17,7 +17,8 @@
 		"test": "node --test",
 		"bench": "node scripts/engine.bench.ts",
 		"bench:reader": "node scripts/reader.bench.ts",
-		"golden": "node scripts/corpus-golden.ts"
+		"golden": "node scripts/corpus-golden.ts",
+		"screenshots": "node scripts/screenshots.ts"
 	},
 	"dependencies": {
 		"fflate": "^0.8.2",

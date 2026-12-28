@@ -13,7 +13,7 @@ export interface ChapterRow {
 export function timeLeft(remainingChars: number, cpm: number): string | undefined {
 	if (!(cpm > 0)) return undefined;
 	const minutes = remainingChars / cpm;
-	return minutes < 60 ? `~ ${Math.max(1, Math.round(minutes))} min left` : `~ ${Math.round(minutes / 60)} h left`;
+	return minutes < 60 ? /* @wc-include */ `~ ${Math.max(1, Math.round(minutes))} min left` : /* @wc-include */ `~ ${Math.round(minutes / 60)} h left`;
 }
 
 /** Rows of the book page (U6.3) and the share of the whole book typed. */

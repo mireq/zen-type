@@ -2394,3 +2394,13 @@ msgstr "Jazyk klávesnice nemá písmená s diakritikou, preto sa diakritika nev
 #: src/ui/SettingsPanel.svelte
 msgid "Keyboard language only: letters with accents of the keyboard language need their accent. Other accented letters count without it, such as o for ø."
 msgstr "Len jazyk klávesnice: písmená s diakritikou z jazyka klávesnice treba písať s diakritikou. Ostatné písmená s diakritikou platia aj bez nej, napríklad o za ø."
+
+#. 0: Math.max(1, Math.round(minutes))
+#: src/ui/chapters.ts
+msgid "~ {0} min left"
+msgstr "zostáva ~ {0} min"
+
+#. 0: Math.round(minutes / 60)
+#: src/ui/chapters.ts
+msgid "~ {0} h left"
+msgstr "zostáva ~ {0} h"

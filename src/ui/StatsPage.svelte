@@ -1,8 +1,8 @@
 <script lang="ts">
 	import { untrack } from 'svelte';
 	import { defaultBookId, loadBook, loadRemaps } from '../book/books.ts';
-	import { PHYSICAL_KEY_ORDER, speed } from '../store/stats.ts';
-	import { loadBookSessions, loadChapterResets, loadChapterStats, loadDaily, loadDayUnits, loadSessions, loadTrainingNeeds } from '../store/storage.ts';
+	import { speed } from '../store/stats.ts';
+	import { loadBookSessions, loadChapterResets, loadChapterStats, loadDaily, loadDayKeys, loadSessions, loadTrainingNeeds } from '../store/storage.ts';
 	import { ACTIVITY_LEVELS, activityCuts, activityDays, chapterRecordsSinceReset, combinations, dayTotals, defaultRange, drillText, keyboardMap, MIN_KEY_SAMPLES, progressPoints, sessionInChapter, sortProgress, type ActivityDay, type Combination, type DayRange, type ProgressColumn } from '../store/views.ts';
 	import Chart, { axis, fromZero, round, speedFill, type ChartOptions } from './Chart.svelte';
 	import { heatLevel, KEYBOARD_ROWS, layoutLabels } from './keyboard.ts';
@@ -66,7 +66,7 @@
 
 	async function load({ from, to }: DayRange) {
 		if (scope) return loadChapter(scope, from, to);
-		const [sessions, physicalKeyDays, training, text] = await Promise.all([loadSessions(from, to), loadDayUnits(from, to, PHYSICAL_KEY_ORDER), loadTrainingNeeds(), sampleText()]);
+		const [sessions, physicalKeyDays, training, text] = await Promise.all([loadSessions(from, to), loadDayKeys(from, to), loadTrainingNeeds(), sampleText()]);
 		const typed = sessions.filter(session => session.activeMs > 0).toSorted((a, b) => b.startedAt - a.startedAt);
 		return { sessions: typed, progress: progressPoints(typed), keys: new Map(keyboardMap(physicalKeyDays).map(key => [key.code, key])), combos: combinations(training, text), chapter: undefined };
 	}

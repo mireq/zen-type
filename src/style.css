@@ -651,8 +651,13 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 .chapter-list__item--current .chapter-list__number { color: var(--color-cta); }
 .chapter-list__item--done .meter__fill { background: var(--color-rule-strong); }
 .chapter-list__head { padding-block: var(--space-2); border-bottom: var(--rule); }
-.chapter-list__head .chapter-list__stat { font-size: inherit; }
+.chapter-list__head .chapter-list__stat { font-size: inherit; white-space: normal; }
 .chapter-list__head:hover { background: none; }
+/* The date column leaves the title too little room below this width. */
+@media (max-width: 960px) {
+	.chapter-list__item { grid-template-columns: 3rem 1fr 9rem 4.5rem 5.5rem 2.5rem; }
+	.chapter-list__stat--last { display: none; }
+}
 @media (max-width: 600px) {
 	.chapter-list__item { grid-template-columns: 2rem 1fr 4.5rem; gap: var(--space-3); padding-inline: var(--space-2); }
 	.chapter-list { padding-inline: var(--space-2); }
@@ -830,7 +835,8 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 
 /* ---------- Settings panel ---------- */
 /* Beside the book while 20rem fits in half the screen, under it otherwise (U6.6); the page makes room, so no text hides. */
-:root { --settings-width: clamp(20rem, 37vw, 28rem); }
+/* German and Slovak labels need the extra width next to three-option segments. */
+:root { --settings-width: clamp(20rem, 42vw, 36rem); }
 .settings-panel { --panel-gutter: clamp(var(--space-3), 1.5vw, var(--space-6)); position: fixed; inset: 0 0 0 auto; z-index: 2; width: var(--settings-width); border-left: var(--rule-strong); background: var(--color-paper); color: var(--color-ink); font-size: var(--text-sm); }
 .settings-panel:not([hidden]) { display: grid; grid-template-columns: clamp(3rem, 5vw, 4.5rem) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
 .settings-tabs { grid-row: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: var(--space-2); padding-block: 4.5rem var(--space-3); overflow-y: auto; border-right: var(--rule-strong); }
@@ -994,7 +1000,7 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 .scheme-preview__error { color: var(--error-color); background: var(--error-background); }
 .scheme-preview__caret { display: inline-block; width: var(--caret-width); height: 1.2em; vertical-align: text-bottom; background: var(--caret-color); }
 .scheme-preview__foot { display: flex; align-items: center; gap: var(--space-1); color: var(--color-ink-muted); font-variant-numeric: tabular-nums; }
-.settings-panel select { min-width: 0; max-width: min(12rem, 100cqi - 6rem); }
+.settings-panel select { min-width: 0; max-width: min(15rem, 100cqi - 6rem); }
 .settings-panel input { height: 40px; padding-inline: var(--space-2); background: var(--color-surface); color: var(--color-ink); border: var(--rule-strong); border-radius: var(--radius); font: inherit; }
 .settings-panel input[type="number"] { width: 5rem; }
 .settings-panel input[type="color"] { width: 3rem; padding: 3px; cursor: pointer; }

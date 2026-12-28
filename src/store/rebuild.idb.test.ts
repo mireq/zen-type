@@ -11,7 +11,7 @@ import { localDay, rebuildAggregates, saveFlush, SessionClock, SESSION_IDLE_MS, 
 
 const text = 'Title\nIt was the best of times, it was the worst of times, it was the age of wisdom.\nNext';
 const book = { title: 'Book', text, chapters: [{ title: 'One', start: 6, end: 88 }], marks: [], textHash: 'hash' } as unknown as CleanBook;
-const statsStores = ['units', 'confusion', 'physKeys', 'daily', 'chapters', 'dayUnits', 'sessions', 'rawChunks', 'meta'];
+const statsStores = ['units', 'confusion', 'physKeys', 'dayKeys', 'daily', 'chapters', 'dayUnits', 'sessions', 'rawChunks', 'meta'];
 
 async function readAll(): Promise<Record<string, unknown[]>> {
 	const database = await new Promise<IDBDatabase>((resolve, reject) => {
@@ -89,6 +89,7 @@ test('rebuild from raw gives the same aggregates as the live flushes', async () 
 	assert.ok(live.confusion!.length > 0);
 	assert.equal(live.chapters!.length, 1);
 	assert.ok(live.dayUnits!.length > 0);
+	assert.ok(live.dayKeys!.length > 0);
 
 	// A wrong record, as an aggregator bug would leave it, is dropped by the rebuild.
 	const database = await new Promise<IDBDatabase>((resolve) => {

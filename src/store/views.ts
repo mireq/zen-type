@@ -1,6 +1,6 @@
 // Data for the statistics views (S9): pure functions over stored aggregates, never raw chunks. Charts render them in U12.
 
-import { addErrorCounts, consistency, medianLogLatency, SERIES_BUCKET_MS, speed, type ChapterRecord, type DailyRecord, type DayUnitRecord, type ErrorType, type SessionSeries } from './stats.ts';
+import { addErrorCounts, consistency, medianLogLatency, SERIES_BUCKET_MS, speed, type ChapterRecord, type DailyRecord, type DayKeysRecord, type DayUnitRecord, type ErrorType, type SessionSeries } from './stats.ts';
 import { localDay, type SessionHeader } from './storage.ts';
 import type { TrainingNeeds } from './weakKeys.ts';
 import { remapOffset, type Remap } from '../book/remap.ts';
@@ -131,12 +131,12 @@ function keyMedianLogLatency(histogram: readonly number[]): number | undefined {
 	return medianLogLatency(histogram.map((count, bucket) => bucket < lower - margin || bucket > upper + margin ? 0 : count));
 }
 
-/** Keyboard map (S9.3): physical key records of the range summed per key, shaded by quantiles within the range. */
-export function keyboardMap(physicalKeyDays: readonly DayUnitRecord[]): KeyboardKey[] {
+/** Keyboard map (S9.3): physical keys of the range's days summed per key, shaded by quantiles within the range. */
+export function keyboardMap(physicalKeyDays: readonly DayKeysRecord[]): KeyboardKey[] {
 	const totals = new Map<string, { attempts: number; errors: number; latencyHistogram: number[] }>();
-	for (const { gram, attempts, errors, latencyHistogram } of physicalKeyDays) {
-		const total = totals.get(gram);
-		if (!total) totals.set(gram, { attempts, errors, latencyHistogram: [...latencyHistogram] });
+	for (const { code, attempts, errors, latencyHistogram } of physicalKeyDays.flatMap(record => record.keys)) {
+		const total = totals.get(code);
+		if (!total) totals.set(code, { attempts, errors, latencyHistogram: [...latencyHistogram] });
 		else {
 			total.attempts += attempts;
 			total.errors += errors;

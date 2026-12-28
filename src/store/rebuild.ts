@@ -5,7 +5,7 @@ import type { BookText } from '../book/html.ts';
 import { BACKSPACE, OP, WORD_DELETE, type KeyEvent, type OpEvent } from '../engine/engine.ts';
 import { decodeKeys, decodeOps, KEY_CODES, KIND, MARKER, MARKER_BY_PAUSE_REASON, MOD, REWIND } from './rawlog.ts';
 import { type RawChunk, withFlushCounts } from './recorder.ts';
-import { addSeriesActiveTime, CharStats, dayUnitDeltas, LATENCY_BUCKETS, mergeChapter, mergeConfusion, mergeDaily, mergeDayUnit, mergePhysicalKey, mergeUnit, trigramsOverCap, type ChapterRecord, type ConfusionRecord, type DailyRecord, type DayUnitRecord, type PhysicalKeyCounts, type StatsDelta, type UnitRecord } from './stats.ts';
+import { addSeriesActiveTime, CharStats, dayUnitDeltas, LATENCY_BUCKETS, mergeChapter, mergeConfusion, mergeDaily, mergeDayKeys, mergeDayUnit, mergePhysicalKey, mergeUnit, trigramsOverCap, type ChapterRecord, type ConfusionRecord, type DailyRecord, type DayKeysRecord, type DayUnitRecord, type PhysicalKeyCounts, type StatsDelta, type UnitRecord } from './stats.ts';
 import { IdleDetector, localDay, type SessionHeader } from './storage.ts';
 
 /** Smallest gap between replayed keys: stored dt is whole ms, and CharStats drops a key that is not later than the one before. */
@@ -18,6 +18,7 @@ export interface RebuiltAggregates {
 	units: Map<string, UnitRecord>; // by gram
 	confusions: Map<string, ConfusionRecord>; // by expected + typed
 	physicalKeys: Map<string, PhysicalKeyCounts>; // by code
+	dayKeys: Map<string, DayKeysRecord>; // by day
 	chapters: Map<string, ChapterRecord>; // by JSON [bookId, chapter]
 	dayUnits: Map<string, DayUnitRecord>; // by JSON [day, order, gram]
 	lastUnitDay: string | undefined; // day of the last flush with units; the only day with uncapped trigrams
@@ -44,7 +45,7 @@ export function replayChunks(sessions: readonly SessionHeader[], chunks: readonl
 		list.push(chunk);
 		chunksBySession.set(chunk.sessionId, list);
 	}
-	const result: RebuiltAggregates = { sessions: [], skipped: [], daily: new Map(), units: new Map(), confusions: new Map(), physicalKeys: new Map(), chapters: new Map(), dayUnits: new Map(), lastUnitDay: undefined, charCounter: 0 };
+	const result: RebuiltAggregates = { sessions: [], skipped: [], daily: new Map(), units: new Map(), confusions: new Map(), physicalKeys: new Map(), dayKeys: new Map(), chapters: new Map(), dayUnits: new Map(), lastUnitDay: undefined, charCounter: 0 };
 	// CharStats counted flags by book text, carried across sessions as the progress record carries them across page loads.
 	const flagsByText = new Map<string, Uint8Array>();
 	// Decay depends on the order of attempts, so sessions replay in start order.
@@ -81,6 +82,7 @@ export function replayChunks(sessions: readonly SessionHeader[], chunks: readonl
 			// Same as saveFlush: a flush without units leaves the counter and the key stats alone.
 			if (!stats.units.size) return;
 			for (const delta of stats.physicalKeys.values()) result.physicalKeys.set(delta.code, mergePhysicalKey(result.physicalKeys.get(delta.code), delta));
+			if (stats.physicalKeys.size) result.dayKeys.set(day, mergeDayKeys(result.dayKeys.get(day), day, stats.physicalKeys.values()));
 			for (const delta of dayUnitDeltas(stats, day)) {
 				const dayUnitKey = JSON.stringify([day, delta.order, delta.gram]);
 				result.dayUnits.set(dayUnitKey, mergeDayUnit(result.dayUnits.get(dayUnitKey), delta));

@@ -33,17 +33,31 @@ const BLOB_TAG = '$blob';
 
 /** JSON-safe copy of an IndexedDB value: typed arrays and Blobs become tagged base64 objects. */
 export async function toJsonValue(value: unknown): Promise<unknown> {
-	if (value instanceof Blob) return { [BLOB_TAG]: toBase64(new Uint8Array(await value.arrayBuffer())), type: value.type };
+	const blobReads: Promise<void>[] = [];
+	const result = toJson(value, blobReads);
+	await Promise.all(blobReads);
+	return result;
+}
+
+// Synchronous walk: awaiting every nested value made a 100k-record export take seconds; only Blob bytes need a read.
+function toJson(value: unknown, blobReads: Promise<void>[]): unknown {
+	if (value instanceof Blob) {
+		const tagged = { [BLOB_TAG]: '', type: value.type };
+		blobReads.push(value.arrayBuffer().then((buffer) => {
+			tagged[BLOB_TAG] = toBase64(new Uint8Array(buffer));
+		}));
+		return tagged;
+	}
 	if (ArrayBuffer.isView(value)) {
 		const name = value.constructor.name;
 		if (!(name in TYPED_ARRAYS)) throw new Error(`Cannot back up a ${name}`);
 		// shortcut: multi-byte arrays keep the platform byte order, little-endian on every browser platform; write big-endian explicitly if one appears.
 		return { [BYTES_TAG]: toBase64(new Uint8Array(value.buffer, value.byteOffset, value.byteLength)), type: name };
 	}
-	if (Array.isArray(value)) return Promise.all(value.map(toJsonValue));
+	if (Array.isArray(value)) return value.map((item) => toJson(item, blobReads));
 	if (value !== null && typeof value === 'object') {
 		const result: Record<string, unknown> = {};
-		for (const [key, item] of Object.entries(value)) result[key] = await toJsonValue(item);
+		for (const [key, item] of Object.entries(value)) result[key] = toJson(item, blobReads);
 		return result;
 	}
 	return value;

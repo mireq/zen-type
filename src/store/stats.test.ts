@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Engine, OP, type Op, type OpEvent } from '../engine/engine.ts';
 import { MARKER } from './rawlog.ts';
-import { addSeriesActiveTime, CharStats, consistency,DAY_TRIGRAM_CAP, dayUnitDeltas, HALF_LIFE, LATENCY_BUCKETS, latencyBucket, mergeChapter, mergeConfusion, mergeDaily, mergeDayUnit, mergePhysicalKey, mergeUnit, PHYSICAL_KEY_ORDER, rhythm, SERIES_BUCKET_MS, speed, trigramsOverCap, withSeriesCounts, WORD_ORDER, type StatsDelta, type UnitDelta } from './stats.ts';
+import { addSeriesActiveTime, CharStats, consistency,DAY_TRIGRAM_CAP, dayUnitDeltas, HALF_LIFE, LATENCY_BUCKETS, latencyBucket, mergeChapter, mergeConfusion, mergeDaily, mergeDayKeys, mergeDayUnit, mergePhysicalKey, mergeUnit, PHYSICAL_KEY_ORDER, rhythm, SERIES_BUCKET_MS, speed, trigramsOverCap, withSeriesCounts, WORD_ORDER, type StatsDelta, type UnitDelta } from './stats.ts';
 
 const text = 'Title\nIt was the best of times, it was the worst of times, it was the age of wisdom.\nNext';
 const chapter = [6, 88] as const;
@@ -232,19 +232,27 @@ test('chapter counts add up and keep the latest typed day', () => {
 	assert.equal(first.attempts, 100, 'merge does not change the old record');
 });
 
-test('day units hold chars, grams and physical keys of a flush', () => {
+test('day units hold chars and grams of a flush; day keys hold its physical keys', () => {
 	const engine = new Engine(text, { chapter });
 	let t = 1000;
 	for (const ch of 'It xas the best of times, it was the worst') engine.key(ch, t += 100, { code: ch === ' ' ? 'Space' : `Key${ch.toUpperCase()}`, shift: false, alt: false, repeat: false, composed: false });
 	const delta = new CharStats().add(engine.drain());
 	const records = dayUnitDeltas(delta, '2026-12-14');
-	const keyX = records.find(({ order, gram }) => order === PHYSICAL_KEY_ORDER && gram === 'KeyX')!;
-	assert.deepEqual([keyX.attempts, keyX.errors], [1, 1]);
+	assert.ok(!records.some(({ order }) => order === PHYSICAL_KEY_ORDER));
 	const w = records.find(({ order, gram }) => order === 1 && gram === 'w')!;
 	assert.deepEqual([w.attempts, w.errors], [delta.units.get('w')!.attempts, 1]);
 	assert.ok(records.some(({ order, gram }) => order === 3 && gram === 'the'));
-	const merged = mergeDayUnit(keyX, keyX);
-	assert.deepEqual([merged.attempts, histogramTotal(merged.latencyHistogram)], [2, 2 * histogramTotal(keyX.latencyHistogram)]);
+	const mergedUnit = mergeDayUnit(w, w);
+	assert.deepEqual([mergedUnit.attempts, histogramTotal(mergedUnit.latencyHistogram)], [2 * w.attempts, 2 * histogramTotal(w.latencyHistogram)]);
+	assert.equal(w.attempts, delta.units.get('w')!.attempts, 'merge does not change the old record');
+
+	const day = mergeDayKeys(undefined, '2026-12-14', delta.physicalKeys.values());
+	const keyX = day.keys.find(({ code }) => code === 'KeyX')!;
+	assert.deepEqual([keyX.attempts, keyX.errors], [1, 1]);
+	const twice = mergeDayKeys(day, '2026-12-14', delta.physicalKeys.values());
+	assert.equal(twice.keys.length, day.keys.length, 'one entry per key');
+	const keyXTwice = twice.keys.find(({ code }) => code === 'KeyX')!;
+	assert.deepEqual([keyXTwice.attempts, histogramTotal(keyXTwice.latencyHistogram)], [2, 2 * histogramTotal(keyX.latencyHistogram)]);
 	assert.equal(keyX.attempts, 1, 'merge does not change the old record');
 });
 

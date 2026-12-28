@@ -3,7 +3,7 @@ import type { PdfView } from './pdf-view.ts';
 import { remapOffset } from '../book/remap.ts';
 import { type Alternatives, Engine, ENGINE_VERSION, OP } from '../engine/engine.ts';
 import { bookHtml, parseBook, type ReaderBook } from '../book/html.ts';
-import { databaseEvents, flagsFromRecord, fromRecord, loadLastChapter, loadProgress, loadStoredPdf, localDay, mirrorJson, PROGRESS_CONTEXT_CHARS, PROGRESS_MIRROR_KEY, pruneRawChunks, quotaExceeded, rebuildAggregates, remapProgress, requestPersistence, resetChapter, restartChapterAt, saveFlush, saveLastChapter, saveProgressOnly, SessionClock, skippedState, stateFromMirror, toRecord, WriteBuffer, type ProgressRecord } from '../store/storage.ts';
+import { databaseEvents, flagsFromRecord, fromRecord, loadLastChapter, loadProgress, loadStoredPdf, loadTrainingNeeds, localDay, mirrorJson, PROGRESS_CONTEXT_CHARS, PROGRESS_MIRROR_KEY, pruneRawChunks, quotaExceeded, rebuildAggregates, remapProgress, requestPersistence, resetChapter, restartChapterAt, saveFlush, saveLastChapter, saveProgressOnly, SessionClock, skippedState, stateFromMirror, toRecord, WriteBuffer, type ProgressRecord } from '../store/storage.ts';
 import { MARKER, PAUSE_REASON_BY_MARKER, type PauseMarker } from '../store/rawlog.ts';
 import { recordFlush, Recorder } from '../store/recorder.ts';
 import { CharStats, speed } from '../store/stats.ts';
@@ -210,6 +210,11 @@ addEventListener('storage', (event) => {
 	if (event.key === SETTINGS_STORAGE_KEY || event.key === null) settings.replaceAll(loadSettings(settingsStorage));
 });
 
+// A cold training score takes about 90 ms on a long history; compute it once the page is idle, so the first stats open finds it cached (S8.2).
+const warmTraining = () => void loadTrainingNeeds().catch(console.error);
+if (typeof requestIdleCallback === 'function') requestIdleCallback(warmTraining, { timeout: 5000 });
+else setTimeout(warmTraining, 1000);
+
 const sessions = new SessionClock();
 function checkPersistence(): void {
 	if (!input.readOnly && document.visibilityState === 'visible') void requestPersistence().catch(console.error);
@@ -253,7 +258,11 @@ const buffer = new WriteBuffer(
 					saveWarning = '';
 				}
 				if (chapterReport && chapter.bookId === bookId && chapter.chapter === chapterIndex && offset === state.end) chapterReport.saved.resolve();
-				if (paused) checkPersistence();
+				if (paused) {
+					checkPersistence();
+					// Scoring every unit takes about 90 ms on a long history; do it while the reader pauses, so the stats page finds it cached (S8.2).
+					loadTrainingNeeds().catch(console.error);
+				}
 				tabs.postMessage({ type: 'progress', bookId: record.bookId, chapter: record.chapter } satisfies TabMessage);
 			});
 	},

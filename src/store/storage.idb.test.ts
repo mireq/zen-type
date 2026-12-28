@@ -2,9 +2,9 @@ import 'fake-indexeddb/auto';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Engine } from '../engine/engine.ts';
-import { CharStats, DAY_TRIGRAM_CAP, PHYSICAL_KEY_ORDER, type ChapterRecord, type ConfusionRecord, type DailyRecord, type DayUnitRecord, type PhysicalKeyCounts, type UnitRecord } from './stats.ts';
+import { CharStats, DAY_TRIGRAM_CAP, PHYSICAL_KEY_ORDER, type ChapterRecord, type ConfusionRecord, type DailyRecord, type DayKeysRecord, type DayUnitRecord, type PhysicalKeyCounts, type UnitRecord } from './stats.ts';
 import { decodeBackup } from './backup.ts';
-import { CHAPTER_RESET_PREFIX, DB_VERSION, fromRecord, LAST_CHAPTER_PREFIX, listRecentBookIds, loadBookSessions, loadChapterResets, loadChapterStats, loadDayUnits, loadLastChapter, loadProgress, loadSessions, loadTrainingNeeds, mergeSnapshot, PROGRESS_CONTEXT_CHARS, resetChapter, saveFlush, saveLastChapter, SessionClock, syncSnapshot, toRecord, upgradeSnapshot, type SessionHeader } from './storage.ts';
+import { CHAPTER_RESET_PREFIX, DB_VERSION, fromRecord, LAST_CHAPTER_PREFIX, listRecentBookIds, loadBookSessions, loadChapterOffsets, loadChapterResets, loadChapterStats, loadDayUnits, loadLastChapter, loadProgress, loadSessions, loadTrainingNeeds, mergeSnapshot, PROGRESS_CONTEXT_CHARS, resetChapter, saveFlush, saveLastChapter, SessionClock, syncSnapshot, toRecord, upgradeSnapshot, type SessionHeader } from './storage.ts';
 
 const text = 'Title\nIt was the best of times, it was the worst of times, it was the age of wisdom.\nNext';
 const chapter = [6, 88] as const;
@@ -80,7 +80,8 @@ test('flushes merge daily, unit and confusion records once per saved batch', asy
 	// The chapter of the progress record gets the same counts as the day.
 	const chapterRecord = (await read<ChapterRecord>('chapters', ['book', 0]))!;
 	assert.deepEqual([chapterRecord.attempts, chapterRecord.errors, chapterRecord.matchedChars, chapterRecord.activeMs, chapterRecord.lastTypedDay], [third.attempts, third.errors, third.matchedChars, third.activeMs, day]);
-	assert.equal((await read<DayUnitRecord>('dayUnits', [day, PHYSICAL_KEY_ORDER, 'KeyX']))!.errors, 1);
+	assert.equal((await read<DayKeysRecord>('dayKeys', day))!.keys.find(({ code }) => code === 'KeyX')!.errors, 1);
+	assert.equal(await read('dayUnits', [day, PHYSICAL_KEY_ORDER, 'KeyX']), undefined);
 	assert.equal((await read<DayUnitRecord>('dayUnits', [day, 1, 'w']))!.errors, 1);
 
 	// A write to the next day caps the trigrams of the finished day.
@@ -191,6 +192,19 @@ test('training needs use committed positions across flushes and persist weak gra
 	assert.equal(training.trigrams[0]!.gram, 'bcq');
 	assert.ok((await read<{ value: string[] }>('meta', 'weakGrams'))!.value.includes('bcq'));
 	assert.deepEqual(await loadTrainingNeeds(), training);
+
+	// A rebuild deletes the weak list, so the cached result is not served for the rewritten units.
+	await new Promise<void>((resolve, reject) => {
+		const request = indexedDB.open('zen-type');
+		request.onsuccess = () => {
+			const transaction = request.result.transaction(['units', 'meta'], 'readwrite');
+			transaction.objectStore('units').clear();
+			transaction.objectStore('meta').delete('weakGrams');
+			transaction.oncomplete = () => { request.result.close(); resolve(); };
+			transaction.onerror = () => reject(transaction.error);
+		};
+	});
+	assert.deepEqual((await loadTrainingNeeds()).chars, []);
 });
 
 test('range loaders read sessions by day and one unit order per day (S9)', async () => {
@@ -257,4 +271,22 @@ test('sync snapshots from an older schema upgrade before they merge (S6.11)', as
 	assert.equal(await mergeSnapshot(oldHistory, false), true);
 	assert.equal(await loadLastChapter('old-book'), 2);
 	await assert.rejects(upgradeSnapshot({ books: [], covers: [], pdfs: [] }, 5, true), /unknown stores: pdfs/);
+});
+
+test('chapter offsets come from the progress index of one book, without records lacking an offset (S8.2)', async () => {
+	await loadChapterOffsets('offsets-book');
+	await new Promise<void>((resolve, reject) => {
+		const request = indexedDB.open('zen-type');
+		request.onsuccess = () => {
+			const transaction = request.result.transaction('progress', 'readwrite');
+			const progress = transaction.objectStore('progress');
+			progress.put({ bookId: 'offsets-book', chapter: 2, textHash: 'new', offset: 40, keys: 'large key log' });
+			progress.put({ bookId: 'offsets-book', chapter: 0, textHash: 'old', offset: 7 });
+			progress.put({ bookId: 'offsets-book', chapter: 1, textHash: 'new' });
+			progress.put({ bookId: 'offsets-book-2', chapter: 0, textHash: 'new', offset: 3 });
+			transaction.oncomplete = () => { request.result.close(); resolve(); };
+			transaction.onerror = () => reject(transaction.error);
+		};
+	});
+	assert.deepEqual(await loadChapterOffsets('offsets-book'), [{ chapter: 0, textHash: 'old', offset: 7 }, { chapter: 2, textHash: 'new', offset: 40 }]);
 });
