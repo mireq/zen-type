@@ -1,95 +1,98 @@
-# Zen-type
+# Zen-type: free typing practice with books
 
-Practice typing by retyping a good book. Zen-type is a calm typing trainer that runs in the browser: pick a classic novel or import your own EPUB, PDF, TXT or Markdown file, and type it chapter by chapter at your own pace.
+**Improve your typing speed and accuracy by retyping books you love.**
 
-No account, no install, no telemetry. Everything stays in your browser, and the app works offline once loaded. Try it at [zen-type.com](https://zen-type.com).
+Zen-type is a free typing trainer that runs in your browser. Pick a classic novel or import your own book, then type it chapter by chapter. It works offline, needs no account, and keeps your data on your device.
 
-![Typing a chapter of Pride and Prejudice](screenshots/typing.png)
+**[Start typing at zen-type.com](https://zen-type.com)**
 
-## Features
+![Zen-type typing practice: a chapter of Pride and Prejudice with typed text, a slip and live speed](https://raw.githubusercontent.com/wiki/mireq/zen-type/screenshots/typing.png)
 
-### Forgiving typing
+## Why Zen-type?
 
-One typo won't stop you. A skipped letter, an extra letter or a missed space counts as one mistake, and you keep typing. If you lose your place entirely, Zen-type finds you again a few words later, and the skipped part is never counted against you.
+- **Real books, not random words.** Practice typing with whole novels and enjoy the story while you train.
+- **Forgiving by design.** A typo does not stop you. You keep typing, and Zen-type keeps up.
+- **Your progress is saved.** Close the page and pick up where you left off.
+- **Free and private.** No account and no tracking.
+- **Works offline.** Once loaded, it runs on a train, a plane or in a cabin with no signal.
 
-- Type what looks closest on your keyboard: `-` for —, `...` for …, `ae` for æ.
-- Choose which accents you want to type: all of them, only those of your native language, or none.
-- Press Backspace to fix a mistake, or let it go.
+## Type the books you love
 
-### Your books
+Choose from built-in classics such as *Pride and Prejudice*, *Alice's Adventures in Wonderland* or *The Call of the Wild*. You can also import your own EPUB, PDF, TXT or Markdown file. Your books stay in your browser.
 
-Choose from the built-in classics or import your own book. Imported books are prepared right in your browser and stay on your device. Each chapter keeps its own progress, speed and accuracy.
+![Zen-type library with classic books to practice typing](https://raw.githubusercontent.com/wiki/mireq/zen-type/screenshots/library.png)
 
-![Library](screenshots/library.png)
+Every chapter has its own progress, speed and accuracy. Start with any chapter and switch at any time.
 
-![Book page with chapter list](screenshots/book.png)
+![Book page with chapter progress, typing speed and accuracy](https://raw.githubusercontent.com/wiki/mireq/zen-type/screenshots/book.png)
 
-### Statistics and practice
+## Mistakes are part of the practice
 
-Every keystroke is measured, even when the stats are hidden. A calendar shows how much you typed each day. Charts show speed and accuracy over any date range. A keyboard map shows your slow and slippery keys, and the trickiest letter pairs come with a short drill built from sentences in your own book.
+You can type without watching the cursor. A missing letter, an extra letter or a missed space counts as one mistake. If you lose your place, Zen-type finds you again a few words later.
 
-![Statistics](screenshots/stats.png)
+- Type `-` for a long dash or `...` for an ellipsis. No need to hunt for special characters.
+- Choose which accents you want to type.
+- Fix a mistake with Backspace, or let it go.
 
-Each session and each chapter has its own report.
+## See your progress
 
-![Session report](screenshots/session.png)
+Zen-type measures every keystroke, even when the stats are hidden. A calendar shows how much you typed each day. Charts show your typing speed in words per minute (WPM) and your accuracy over time.
 
-![Chapter statistics](screenshots/chapter-stats.png)
+![Typing statistics: activity calendar, WPM and accuracy chart, keyboard heat map](https://raw.githubusercontent.com/wiki/mireq/zen-type/screenshots/stats.png)
 
-### Views and settings
+A keyboard map shows your slowest keys. The trickiest letter pairs come with a short drill made from sentences in your book. Each session ends with a short report.
 
-Type in continuous, paged or fragment view, or read without typing. Change the font, text size, spacing and colors, with light, sepia, dark and custom color schemes. Pick an I-beam, block or underline cursor. Live speed and accuracy, a pace ghost, a metronome, key sounds and word praise are all off until you want them.
+![Session report with typing speed, accuracy and slips](https://raw.githubusercontent.com/wiki/mireq/zen-type/screenshots/session.png)
+## Make it yours
 
-![Settings panel](screenshots/settings.png)
+Change the font, text size, spacing and colors. Pick a light, sepia or dark theme. Choose your cursor style. Live speed, a pace cursor, a metronome and key sounds are off until you want them.
 
-![Dark theme](screenshots/typing-dark.png)
+![Settings panel with color schemes and typing options](https://raw.githubusercontent.com/wiki/mireq/zen-type/screenshots/settings.png)
 
-### Your data
+![Typing practice in dark mode](https://raw.githubusercontent.com/wiki/mireq/zen-type/screenshots/typing-dark.png)
+## Your data stays yours
 
-Progress, statistics and books live in IndexedDB in your browser. Export everything to one file and restore it on another device, or connect Google Drive: your browser syncs directly with Drive, and the server only keeps a session and an encrypted token. The interface is available in English, German, French, Spanish, Czech and Slovak.
+Your books, progress and statistics live in your browser. Export everything to one file and restore it on another device. You can also sync with Google Drive. Your browser talks to Drive directly.
 
-## Development
+Zen-type is available in English, German, French, Spanish, Czech and Slovak.
 
-Requires Node.js with built-in TypeScript support (Node runs the `.ts` scripts and tests directly) and npm.
+## Frequently asked questions
+
+**Is Zen-type free?**
+Yes. It is free to use, and you need no account.
+
+**Can I practice typing with my own books?**
+Yes. Import an EPUB, PDF, TXT or Markdown file.
+
+**Does it work without internet?**
+Yes. Once the page has loaded, it works offline.
+
+**How is typing speed calculated?**
+Zen-type counts correctly typed characters per minute of active typing. Five characters make one word.
+
+## More screenshots
+
+| Home page | Welcome back |
+| --- | --- |
+| [![Zen-type home page: practice typing with books you love](https://raw.githubusercontent.com/wiki/mireq/zen-type/screenshots/landing.png)](https://raw.githubusercontent.com/wiki/mireq/zen-type/screenshots/landing.png) | [![Recently opened books with reading progress](https://raw.githubusercontent.com/wiki/mireq/zen-type/screenshots/home.png)](https://raw.githubusercontent.com/wiki/mireq/zen-type/screenshots/home.png) |
+| **Chapter statistics** | **Statistics in dark mode** |
+| [![Chapter statistics with typing sessions, WPM and accuracy](https://raw.githubusercontent.com/wiki/mireq/zen-type/screenshots/chapter-stats.png)](https://raw.githubusercontent.com/wiki/mireq/zen-type/screenshots/chapter-stats.png) | [![Typing statistics in dark mode](https://raw.githubusercontent.com/wiki/mireq/zen-type/screenshots/stats-dark.png)](https://raw.githubusercontent.com/wiki/mireq/zen-type/screenshots/stats-dark.png) |
+
+## For developers
+
+Zen-type is a browser app built with TypeScript and Svelte. You need Node.js and npm.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-The dev server downloads the web fonts to `src/fonts/` first. Prebuilt books are served from `public/books/`.
+- Test one file: `node --test src/<folder>/<name>.test.ts`
+- Type check: `npx tsc --noEmit`
+- Build: `npm run build`
+- Screenshots: `npm run screenshots` (needs Chrome; images go to the wiki clone in `wiki/screenshots/`)
 
-| Task | Command |
-| --- | --- |
-| Test one file | `node --test src/<folder>/<name>.test.ts` |
-| Type check | `npx tsc --noEmit` |
-| Production build | `npm run build` |
-| Engine benchmark | `npm run bench` |
-| Golden corpus | `npm run golden` |
-
-### Project layout
-
-- `src/engine/`: typing engine, key map and a simulated typist for tests.
-- `src/store/`: recorder, statistics, raw key log and IndexedDB storage.
-- `src/book/`: book cleaner, lint, covers and book loading.
-- `src/reader/`: input, rendering and layout, without a framework.
-- `src/ui/`: Svelte app shell, router, typing screen and pages.
-- `src/settings/`: typed settings registry, applied live as CSS variables.
-- `src/locales/`: app translations (gettext `.po` catalogs, extracted by Wuchale).
-- `presentation/`: landing page templates, styles and design rules.
-- `python/`: offline book pipeline: cleaner, agent review and a review web app.
-- `scripts/`: Node scripts for the corpus, benchmarks, browser checks and screenshots.
-- `backend/`: small Flask service for Google Drive sign-in.
-
-See [AGENTS.md](AGENTS.md) for code rules, [CLEANING.md](CLEANING.md) for the book pipeline and [INSTALL.md](INSTALL.md) for deployment.
-
-### Screenshots
-
-```sh
-npm run screenshots
-```
-
-The script needs Chrome and a free port 5199. Its first run replays about three months of simulated typing through the engine, recorder and storage code in Node, then restores the result as a backup into a browser profile in `screenshots/.profile/`. This takes a few minutes. Later runs reuse the profile and only take the shots. `RESEED=1 npm run screenshots` starts again from an empty profile. Framed images go to `screenshots/`, plain ones to `screenshots/raw/`; neither is tracked.
+Code rules are in [AGENTS.md](AGENTS.md), the book pipeline in [CLEANING.md](CLEANING.md), and deployment in [INSTALL.md](INSTALL.md).
 
 ## License
 

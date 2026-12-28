@@ -5,10 +5,10 @@ metadata:
   node_type: memory
   type: project
   originSessionId: 45c6ca8b-4ee2-4991-8a73-fca346a4b415
-  modified: 2026-12-28T11:29:59.466Z
+  modified: 2026-12-28T11:47:45.016Z
 ---
 
-README screenshots come from `npm run screenshots` (`scripts/screenshots.ts`). Output goes to `screenshots/` (gitignored): framed images in the root, plain ones in `raw/`.
+README screenshots come from `npm run screenshots` (`scripts/screenshots.ts`). Framed images go to `wiki/screenshots/`. `wiki/` is a clone of the GitHub wiki repo `mireq/zen-type.wiki.git`, excluded from the main repo via `.git/info/exclude`. The README links them as `https://raw.githubusercontent.com/wiki/mireq/zen-type/screenshots/<name>.png`. Plain shots, the profile and the seed backup stay in `screenshots/` (gitignored).
 
 - Seed: replays ~3 months (65 practice days) of `typist.ts` sessions in Node through Engine, SessionClock, Recorder, recordFlush and saveFlush on fake-indexeddb. It exports a backup (`screenshots/seed-backup.zip`) and restores it with `importBackup` in `app/` of the browser profile `screenshots/.profile/`. The restore stages ~100k dayUnits and takes ~3 minutes. `.profile/.seeded` marks it done.
 - Later runs skip the seed. The shoot copies the profile to `.shoot-profile/` each run, so the live typing session never accumulates in the seed. `RESEED=1` rebuilds from scratch.

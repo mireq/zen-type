@@ -118,5 +118,11 @@
 		"title": "Candide",
 		"author": "Voltaire",
 		"language": "en"
+	},
+	{
+		"id": "geoffrey-chaucer-the-canterbury-tales-and-other-poems",
+		"title": "The Canterbury Tales, and Other Poems",
+		"author": "Geoffrey Chaucer",
+		"language": "en"
 	}
 ]

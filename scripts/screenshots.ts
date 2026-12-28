@@ -1,4 +1,4 @@
-// Run node scripts/screenshots.ts with Chrome installed: README screenshots in screenshots/ (gitignored).
+// Run node scripts/screenshots.ts with Chrome installed: framed README screenshots go to wiki/screenshots/, plain ones and the seeded profile to screenshots/ (gitignored).
 // The first run replays about three months of simulated sessions through the engine, recorder and flushes in Node,
 // so stats come from the same aggregates as real use, and imports them as a backup. RESEED=1 starts from an empty profile.
 import 'fake-indexeddb/auto';
@@ -17,6 +17,8 @@ import { CharStats } from '../src/store/stats.ts';
 import { exportBackup, localDay, PROGRESS_CONTEXT_CHARS, saveFlush, saveLastChapter, SessionClock, toRecord } from '../src/store/storage.ts';
 
 const OUTPUT = new URL('../screenshots/', import.meta.url);
+// The README links the framed images from the GitHub wiki repository, cloned into `wiki/`.
+const PUBLISHED = new URL('../wiki/screenshots/', import.meta.url);
 const PROFILE = new URL('.profile/', OUTPUT);
 const SEEDED = new URL('.seeded', PROFILE);
 const SHOOT_PROFILE = new URL('.shoot-profile/', OUTPUT);
@@ -262,8 +264,8 @@ async function frame(image: Buffer, dark: boolean): Promise<Buffer> {
 
 async function save(name: string, image: Buffer, dark = false): Promise<void> {
 	writeFileSync(new URL(`raw/${name}.png`, OUTPUT), image);
-	writeFileSync(new URL(`${name}.png`, OUTPUT), await frame(image, dark));
-	console.log(`screenshots/${name}.png`);
+	writeFileSync(new URL(`${name}.png`, PUBLISHED), await frame(image, dark));
+	console.log(`wiki/screenshots/${name}.png`);
 }
 
 async function settle(page: Page): Promise<void> {
@@ -276,6 +278,7 @@ async function settle(page: Page): Promise<void> {
 
 async function shoot(context: BrowserContext, base: string): Promise<void> {
 	mkdirSync(new URL('raw/', OUTPUT), { recursive: true });
+	mkdirSync(PUBLISHED, { recursive: true });
 	const page = await context.newPage();
 	page.setDefaultTimeout(30000);
 	const app = `${base}app/`;
@@ -306,7 +309,8 @@ async function shoot(context: BrowserContext, base: string): Promise<void> {
 	await page.waitForTimeout(800);
 	await save('session', await page.screenshot());
 	await page.keyboard.press('Escape');
-	await page.goto(`${app}#/stats/${MAIN_BOOK}/${chapter + 1}`);
+	// A finished chapter typed over several days; the current one holds only the short live session.
+	await page.goto(`${app}#/stats/lewis-carroll-alices-adventures-in-wonderland/1`);
 	await settle(page);
 	await save('chapter-stats', await page.screenshot({ fullPage: true }));
 	await page.goto(`${app}#/book/${MAIN_BOOK}/${chapter + 1}?settings`);
