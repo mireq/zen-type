@@ -121,6 +121,7 @@ aside a { color: var(--accent); text-decoration: none; }
 	<div class="group">
 		<label for="books">Book</label>
 		<select id="books"></select>
+		<label title="Books whose saved file already matches the published one"><input type="checkbox" id="show-published"> Show published</label>
 		<button id="new-book">New book…</button>
 	</div>
 	<ol class="steps">
@@ -552,6 +553,7 @@ function move(step, pendingOnly = $('pending-only').checked) {
 // The header wraps on narrow screens; the sticky sidebar starts below it.
 new ResizeObserver(([entry]) => document.documentElement.style.setProperty('--header', `${entry.target.offsetHeight}px`)).observe(document.querySelector('header'));
 $('books').addEventListener('change', () => act(() => load($('books').value)));
+$('show-published').addEventListener('change', () => act(() => loadBooks(model?.id)));
 $('check-all').addEventListener('click', () => { hidden.clear(); renderAll(); });
 $('uncheck-all').addEventListener('click', () => { hidden = new Set(typeCounts().map(([type]) => type)); renderAll(); });
 $('next').addEventListener('click', () => move(1));
@@ -689,9 +691,12 @@ $('upload').addEventListener('submit', (event) => act(async () => {
 }));
 
 async function loadBooks(selected) {
-	const { books } = await api('/api/books');
-	$('books').replaceChildren(...books.map((id) => element('option', { value: id }, id)));
-	const id = selected || new URLSearchParams(location.search).get('book') || books[0];
+	const { books, published } = await api('/api/books');
+	const wanted = selected || new URLSearchParams(location.search).get('book');
+	// The open or requested book stays listed even when it is published.
+	const shown = $('show-published').checked ? books : books.filter((id) => !published.includes(id) || id === wanted || id === model?.id);
+	$('books').replaceChildren(...shown.map((id) => element('option', { value: id }, id)));
+	const id = wanted || (shown.includes(model?.id) ? model.id : shown[0]);
 	if (id) {
 		$('books').value = id;
 		await load(id);

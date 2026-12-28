@@ -550,6 +550,21 @@ def books():
 	return sorted(path.name for path in root.iterdir() if not path.name.startswith('.') and (path / 'book.html').is_file() and (path / 'chapters').is_dir()) if root.is_dir() else []
 
 
+def published_books(names):
+	"""Books whose saved output is the same file as their copy in `public/books/`, so nothing is left to publish."""
+	result = []
+	for name in names:
+		directory = add_book.book_directory(name)
+		try:
+			target = json.loads((directory / STATE).read_text(encoding='utf-8')).get('published')
+		except (OSError, ValueError):
+			continue
+		published = add_book.ROOT / 'public' / 'books' / f'{target}.html'
+		if isinstance(target, str) and output_path(directory).is_file() and published.is_file() and output_path(directory).read_bytes() == published.read_bytes():
+			result.append(name)
+	return result
+
+
 class Handler(BaseHTTPRequestHandler):
 	def send(self, status, body, content_type='application/json; charset=utf-8'):
 		data = body if isinstance(body, bytes) else json.dumps(body, ensure_ascii=False).encode()
@@ -588,7 +603,8 @@ class Handler(BaseHTTPRequestHandler):
 					raise LookupError('No such font file; run node scripts/fonts.ts')
 				return self.send(HTTPStatus.OK, file.read_bytes(), 'text/css; charset=utf-8' if match[2] == 'css' else 'font/woff2')
 			if path == '/api/books':
-				return self.send(HTTPStatus.OK, {'books': books()})
+				names = books()
+				return self.send(HTTPStatus.OK, {'books': names, 'published': published_books(names)})
 			if match := re.fullmatch(r'/api/books/([a-z0-9-]+)/agent', path):
 				directory = self.book(match[1])
 				chapters = len(parse_book((directory / 'book.html').read_text(encoding='utf-8'))['chapters'])

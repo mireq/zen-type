@@ -109,7 +109,6 @@ Done for now: B1–B4, B6, B11, B12, B5 except B5.3, B9.4, B9.8–B9.9, B10 exce
     - [x] Swarm review of a messy book: proposal merging works, including deletions — [diary](../diary/2026-12-09_cleaner.md). Decision: no book-specific entries in the shared cleaner; such fixes stay in agent review or `overrides/` (user, 2026-12-09).
 
 - [x] B9.10 Polish tool: rule-based typography fixes, codex checks only uncertain ones, decisions recorded automatically; "Polish" button in the review app. — [diary](../diary/2026-12-28_quality_rounds.md)
-    - [ ] Republish The Art of War with the polish (work dir polished; 3 stale cleaner-change decisions left). Deploy: review app publish, then build and rsync.
 - [x] B9.9 Add prebuilt books through a web editor that runs the existing cleaner and AI agent review. Decision: Python, stdlib server in `python/review_app.py`, separate from the public Flask backend (user, 2026-12-23). — [diary](../diary/2026-12-23_review_app.md)
     - [x] Mark every change against the source, including deletions, and flag potential issues even when the agent proposes no edit.
     - [x] Show the original and proposed content for each change. Let the reviewer accept, reject, or revise it and undo approval.

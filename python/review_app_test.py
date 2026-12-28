@@ -137,6 +137,10 @@ class ReviewAppTest(unittest.TestCase):
 		# The test EPUB has no cover, so the replaced book's cover goes away.
 		self.assertFalse((public / 'old.jpg').exists())
 		self.assertEqual(json.loads(catalog.read_text()), [{'id': 'old', 'title': 'Book', 'author': '', 'language': 'de'}])
+		self.assertEqual(review_app.published_books(['book']), ['book'])
+		# A saved output that differs from the published copy still needs publishing.
+		(public / 'old.html').write_text('changed')
+		self.assertEqual(review_app.published_books(['book']), [])
 		review_app.publish(self.directory, state, 'book', 'en')
 		self.assertEqual([item['id'] for item in json.loads(catalog.read_text())], ['old', 'book'])
 		self.assertFalse((public / 'book.remaps.json').exists(), 'a new book has no previous text')
