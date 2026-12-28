@@ -7,8 +7,7 @@ Emits committed per-character events that the statistics layer (S) stores.
 
 ## Suggested order
 Complete: E1 alignment, E2 commit and backspace, E3 recovery, E6 integration and snapshots. — [diary](../diary/2026-12-23_roadmap.md)
-1. E5.3 Measure changes to already-passed characters so recovery regressions are visible.
-2. E5.5 Measure on the target laptop and Android phone. Desktop harness results alone cannot close this task.
+1. E5.5 Measure on the target laptop and Android phone. Desktop harness results alone cannot close this task.
 
 ## E1. Core incremental alignment
 - [x] E1.1 Banded semi-global OSA-Damerau DP, one row per typed char (spec below) — [diary](../diary/2026-12-09_poc.md)
@@ -46,7 +45,7 @@ Complete: E1 alignment, E2 commit and backspace, E3 recovery, E6 integration and
 ## E5. Test suite and benchmarks
 - [x] E5.1 Behavioral table tests (below) as unit tests with expected cursor trace and ops — [diary](../diary/2026-12-09_poc.md)
 - [x] E5.2 Fuzz: seeded typo injection into real book text; assert cursor within 2 of truth outside 16-key error windows — [diary](../diary/2026-12-09_poc.md)
-- [ ] E5.3 Stability metric: count flips of already-passed characters; regression threshold
+- [x] E5.3 Stability metric: count flips of already-passed characters; regression threshold — [diary](../diary/2026-12-28_stability_metric.md)
 - [x] E5.4 Perf bench: p50/p99/p99.9 per keystroke incl. live view; CI fails above 100 us p99.9 on dev machine — [diary](../diary/2026-12-09_poc.md)
 - [ ] E5.5 Browser measurement in Chromium and Firefox on a mid-range laptop, plus one mid-range Android phone (secondary target, user 2026-12-09).
 
