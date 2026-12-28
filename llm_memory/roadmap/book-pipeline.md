@@ -75,7 +75,7 @@ Done for now: B1–B4, B6, B11, B12, B5 except B5.3, B9.4, B9.8–B9.9, B10 exce
     - [x] Staging EPUBs from Gutenberg and Wikisource, one at a time with a delay (`fixtures/staging/fetch.sh`). — [diary](../diary/2026-12-23_staging_books.md)
     - [ ] Standard Ebooks as first source.
 - [x] B7.2 Catalog JSON from source metadata; record the source file sha256 and fetch date. — [diary](../diary/2026-12-23_staging_books.md).
-- [ ] B7.3 Strip "Project Gutenberg" mentions from shipped text; credit sources on the about page.
+- [x] B7.3 Strip "Project Gutenberg" mentions from shipped text; credit sources on the about page. Unchecked: cover images. — [diary](../diary/2026-12-28_source_credits.md)
 - [ ] B7.5 Restrict each catalog book to countries where it is in the public domain, including restrictions on US access. Decision: no illegal content, no data collection. Decision: 1984 (Project Gutenberg Australia) ships hidden in the US until 2045 (user, 2026-12-23); staging `freeFrom.US` holds the year.
 - [ ] B7.6 Content selection and curation (explicitly late). Decision: every book gets a manual review before publishing; only the demo stays published until then (user, 2026-12-23).
 - [ ] B7.7 Offer short typing practice texts alongside full books.
