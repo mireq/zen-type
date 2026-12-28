@@ -23,6 +23,7 @@ Typing trainer that types through whole books in the browser. Browser-only: data
 - Test one file: `node --test src/<folder>/<name>.test.ts` (Node runs TypeScript directly).
 - Type check: `npx tsc --noEmit`.
 - Dev server: `npm run dev`.
+- Python setup (needed by `npm run build`, which renders the site pages): `python3 -m venv venv && ./venv/bin/pip install -r requirements.txt`.
 
 ## Code rules
 

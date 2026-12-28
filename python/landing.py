@@ -126,6 +126,9 @@ def render_all(environment: Environment, messages: list[str]) -> None:
 def write_sitemap() -> None:
 	# The typing app has one English page outside the landing templates.
 	urls = [SITE_URL + locale_prefix(locale) + page for page, _template_name in PAGES for locale, _name, _og_locale in LOCALES] + [SITE_URL + 'app/']
+	# scripts/roadmap.ts skips the page when the planning notes are missing.
+	if (PROJECT_ROOT / 'public' / 'roadmap.html').exists():
+		urls.append(SITE_URL + 'roadmap.html')
 	lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
 	lines += [f'\t<url><loc>{url}</loc></url>' for url in urls]
 	lines.append('</urlset>')
