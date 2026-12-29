@@ -35,6 +35,10 @@ class DriveSessionTest(unittest.TestCase):
 		refresh_url = token_url + "?refresh=1"
 		logout_url = ORIGIN + "/api/oauth/logout"
 
+		self.assertEqual(client.get(ORIGIN + "/api/health").status_code, 200)
+		with patch.object(wsgi.pool, "connection", side_effect=psycopg.OperationalError):
+			self.assertEqual(client.get(ORIGIN + "/api/health").status_code, 503)
+
 		def connect():
 			login = client.get(ORIGIN + "/api/oauth/login")
 			query = parse_qs(urlsplit(login.location).query)

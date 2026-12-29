@@ -6,6 +6,7 @@ import secrets
 import time
 from urllib.parse import urlencode, urlsplit
 
+import psycopg
 import requests
 from cryptography.fernet import Fernet
 from flask import Flask, abort, jsonify, redirect, request
@@ -77,6 +78,17 @@ def google_token(**grant):
 	if token.get("scope", DRIVE_SCOPE) != DRIVE_SCOPE:
 		return None
 	return token
+
+
+@app.get("/api/health")
+def health():
+	# For uptime monitors: token renewal needs PostgreSQL, so an unreachable database fails the check.
+	try:
+		with pool.connection() as connection:
+			connection.execute("SELECT 1")
+	except psycopg.Error:
+		return "unavailable", 503
+	return "ok"
 
 
 @app.get("/api/oauth/login")
