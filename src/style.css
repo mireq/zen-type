@@ -81,7 +81,8 @@
 	--theme-caret-color: var(--color-primary);
 	/* As strong as typed text: the eye reads the next word while the hands finish the current one. */
 	--theme-next-word-color: var(--typed-text-color);
-	--theme-error-color: var(--color-accent);
+	/* Darker than the accent in light themes, so error text keeps 4.5:1 on the error background (WCAG 1.4.3). */
+	--theme-error-color: light-dark(color-mix(in oklch, var(--color-accent), black 10%), var(--color-accent));
 	--theme-error-background: light-dark(#f6c9b1, #3d2522);
 	--theme-skipped-color: var(--typed-text-color);
 	--theme-extra-color: var(--color-accent);
@@ -223,6 +224,8 @@
 	--theme-color-rule-strong: #55ffff;
 	--theme-typed-text-color: #ffff55;
 	--theme-caret-color: #ffff55;
+	/* Lighter than the accent, so error text keeps 4.5:1 on the red error background. */
+	--theme-error-color: color-mix(in oklch, var(--color-accent), white 55%);
 	--theme-error-background: #aa0000;
 	--theme-extra-background: #aa0000;
 	--theme-praise-color: #55ff55;
@@ -264,6 +267,8 @@
 	--theme-color-rule: #44475a;
 	--theme-color-rule-strong: #6272a4;
 	--theme-caret-color: #ff79c6;
+	/* Lighter than the accent, so error text keeps 4.5:1 on the error background. */
+	--theme-error-color: color-mix(in oklch, var(--color-accent), white 18%);
 	--theme-error-background: #4d2a36;
 	--theme-extra-background: #4d2a36;
 	--theme-praise-color: #50fa7b;
@@ -304,6 +309,8 @@
 	--theme-color-rule: light-dark(#eee8d5, #073642);
 	--theme-color-rule-strong: light-dark(#657b83, #839496);
 	--theme-caret-color: light-dark(#cb4b16, #b58900);
+	/* Further from the accent than the default, so error text keeps 4.5:1 on the error background. */
+	--theme-error-color: light-dark(color-mix(in oklch, var(--color-accent), black 16%), color-mix(in oklch, var(--color-accent), white 30%));
 	--theme-error-background: light-dark(#f5d5c8, #3b2a2a);
 	--theme-extra-background: light-dark(#f5d5c8, #3b2a2a);
 	--theme-praise-color: #859900;

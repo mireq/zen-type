@@ -117,9 +117,7 @@ async function checkContrast(page: Page): Promise<void> {
 		return rows;
 	}, { schemes: SETTINGS.colorScheme.choices, themes: ['light', 'dark'] });
 	for (const row of results) {
-		for (const key of ['pending', 'typed'] as const) if (row[key] < TEXT_CONTRAST) failures.push(`contrast ${row.name}: ${key} text ${row[key].toFixed(2)}:1`);
-		// shortcut: a warning until the scheme error colors are reworked; the underline already marks errors at 3:1.
-		if (row.error < TEXT_CONTRAST) console.warn(`warning: contrast ${row.name}: error text ${row.error.toFixed(2)}:1`);
+		for (const key of ['pending', 'typed', 'error'] as const) if (row[key] < TEXT_CONTRAST) failures.push(`contrast ${row.name}: ${key} text ${row[key].toFixed(2)}:1`);
 		if (row.underline < NON_TEXT_CONTRAST) failures.push(`contrast ${row.name}: error underline ${row.underline.toFixed(2)}:1`);
 	}
 }

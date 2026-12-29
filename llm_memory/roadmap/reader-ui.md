@@ -181,7 +181,8 @@ Ticks show finished epics. Counts include tasks and subtasks (2026-12-23).
     - [x] Offer Atkinson Hyperlegible Next. — [diary](../diary/2026-12-23_roadmap.md)
 - [x] U7.8 axe-core scan in Playwright on every screen. — [diary](../diary/2026-12-23_accessibility.md)
 - [x] U7.9 Audit the landing page and app against WCAG 2.2 Level AA and record failures by success criterion. — [diary](../diary/2026-12-23_accessibility.md)
-- [x] U7.10 Configurable F2 read-aloud: a setting for the number of words, read from the cursor, so only untyped text is spoken (user feedback, 2026-12-27). Decision: rest of the sentence is the default, word counts 1, 2, 3, 5, 10 (user, 2026-12-27). Unchecked: screen reader by hand. — [diary](../diary/2026-12-27_read_ahead.md)
+- [x] U7.10 Configurable F2 read-aloud: a setting for the number of words, read from the cursor, so only untyped text is spoken (user feedback, 2026-12-27). Decision: rest of the sentence is the default, word counts 1, 2, 3, 5, 10 (user, 2026-12-27). Screen reader checked by a blind tester (2026-12-29). — [diary](../diary/2026-12-27_read_ahead.md)
+- [x] U7.11 Error text reaches 4.5:1 on the error background in every scheme and variant (WCAG 1.4.3). Decision: shift the error text color, not the background, so the highlight stays visible. — [diary](../diary/2026-12-29_error_contrast.md)
 
 ## U8. Offline / PWA
 - [x] U8.1 Web app manifest, icons, `display: standalone`. — [diary](../diary/2026-12-23_offline_shell.md)
@@ -390,4 +391,3 @@ Decision: no iOS-specific work.
 
 ## Suggestions
 - Colorize typed words by their speed relative to the user (user idea, 2026-12-09, "maybe in future").
-- Raise error text contrast to 4.5:1 on the error background in all schemes; 18 variants fail WCAG 1.4.3 (U7.9 audit).
