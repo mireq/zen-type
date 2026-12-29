@@ -52,12 +52,14 @@ export class Recorder {
 			return { dt, kind, key: isChar ? event.key.charCodeAt(0) : 0, code, mods: pauseReason ?? mods, offset: event.pos };
 		});
 		const opRecords: OpRecord[] = ops.map((event) => event.type === 'rewind'
-			? { op: REWIND, pos: event.pos, retype: false, corrected: false, ksIdx: null, typed: 0 }
+			? { op: REWIND, pos: event.pos, retype: false, corrected: false, erasedKind: 0, erasedTyped: 0, ksIdx: null, typed: 0 }
 			: {
 					op: event.op,
 					pos: event.pos,
 					retype: event.retype,
 					corrected: event.erased,
+					erasedKind: event.erasedKind,
+					erasedTyped: event.erasedTyped ? event.erasedTyped.charCodeAt(0) : 0,
 					// Keys typed before this session (resumed open keys) are not in its log.
 					ksIdx: event.t === null ? null : this.keyByTime.get(event.t) ?? null,
 					typed: (event.op === OP.SUB || event.op === OP.INS) && event.typed ? event.typed.charCodeAt(0) : 0,

@@ -160,6 +160,8 @@ function replaySession(session: SessionHeader, chunks: readonly RawChunk[], book
 					typed: record.typed ? String.fromCharCode(record.typed) : null,
 					t: record.ksIdx === null ? null : keyTimes[record.ksIdx] ?? null,
 					erased: record.corrected,
+					erasedKind: record.erasedKind,
+					erasedTyped: record.erasedTyped ? String.fromCharCode(record.erasedTyped) : null,
 					retype: record.retype,
 				});
 		const stats = charStats.add({ ops, keys });

@@ -49,12 +49,14 @@ export interface ProgressRecord extends Partial<ProgressPosition> {
 	keys: { code: Uint16Array; t: Float64Array; pos: Uint32Array; op: Uint8Array };
 	open: { code: Uint16Array; t: Float64Array };
 	positionFlags?: Uint8Array; // `CharStats` counted flags of [start, end) (S1.8); missing in records saved before them
+	erasedCodes?: { pos: Uint32Array; code: Uint16Array }; // engine `erasedCodes`; missing in records saved before them
 }
 
 export function toRecord(bookId: string, chapter: number, textHash: string, state: ChapterState, positionFlags?: Uint8Array, position?: ProgressPosition): ProgressRecord {
-	const { start, end, anchor, emittedEnd, ops, keys, open } = state;
+	const { start, end, anchor, emittedEnd, ops, keys, open, erasedCodes } = state;
 	return {
 		...(positionFlags && { positionFlags }),
+		...(erasedCodes?.pos.length && { erasedCodes: { pos: Uint32Array.from(erasedCodes.pos), code: Uint16Array.from(erasedCodes.code) } }),
 		...position,
 		bookId,
 		chapter,
@@ -80,7 +82,9 @@ function validSnapshot({ start, end, anchor, emittedEnd, ops, keys, open }: Prog
 /** Engine state of chapter [start, end), or null when missing, malformed, or saved for another text or range. */
 export function fromRecord(record: ProgressRecord | undefined, textHash: string, start: number, end: number): ChapterState | null {
 	if (!record || record.textHash !== textHash || record.start !== start || record.end !== end || !validSnapshot(record)) return null;
-	const { anchor, emittedEnd, ops, keys, open } = record;
+	const { anchor, emittedEnd, ops, keys, open, erasedCodes } = record;
+	// A malformed list only loses confusion pairs, so it is dropped instead of the whole state.
+	const validErasedCodes = erasedCodes?.pos instanceof Uint32Array && erasedCodes.code instanceof Uint16Array && erasedCodes.pos.length === erasedCodes.code.length;
 	return {
 		start,
 		end,
@@ -89,6 +93,7 @@ export function fromRecord(record: ProgressRecord | undefined, textHash: string,
 		ops,
 		keys: { code: Array.from(keys.code), t: Array.from(keys.t), pos: Array.from(keys.pos), op: Array.from(keys.op) },
 		open: { code: Array.from(open.code), t: Array.from(open.t) },
+		...(validErasedCodes && { erasedCodes: { pos: Array.from(erasedCodes.pos), code: Array.from(erasedCodes.code) } }),
 	};
 }
 

@@ -160,6 +160,8 @@
 							{/each}
 						</tbody>
 					</table></div>
+				{:else if slips}
+					<p class="muted">Slips fixed by backspace before this version have no recorded kind.</p>
 				{:else}
 					<p class="no-slips"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7 12 3 3 7-7"/></svg>{chapter ? 'No slips in this chapter.' : 'No slips in this session.'}</p>
 				{/if}

@@ -2552,3 +2552,7 @@ msgstr "Animation"
 #: src/ui/SettingsPanel.svelte
 msgid "Ambience"
 msgstr "Ambience"
+
+#: src/ui/SessionDialog.svelte
+msgid "Slips fixed by backspace before this version have no recorded kind."
+msgstr "Slips fixed by backspace before this version have no recorded kind."

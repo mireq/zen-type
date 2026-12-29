@@ -4,7 +4,7 @@
 // Persisted format: never reorder KIND, MOD, PAUSE_REASON or KEY_CODES; only append.
 // Commit op records (encodeOps) store engine OP values, so those are persisted too.
 
-import { OP, type Op } from '../engine/engine.ts';
+import { ERASED_KIND, OP, type Op } from '../engine/engine.ts';
 
 export const KIND = {
 	CHAR: 0,
@@ -128,14 +128,16 @@ export interface OpRecord {
 	pos: number; // reference position; for a rewind the position typing restarts from
 	retype: boolean; // position typed again after a rewind
 	corrected: boolean; // engine `erased`: a mistake here was fixed by backspace, still an error
+	erasedKind: number; // engine ERASED_KIND of the erased key; UNKNOWN in chunks saved before kinds were stored
+	erasedTyped: number; // erased wrong char code of an erased SUB, 0 when not known
 	ksIdx: number | null; // session keystroke index that produced the op; null without a key in this session (DEL, SKIP, resumed keys) and for a rewind
 	typed: number; // codepoint for SUB and INS, else 0
 }
 
 /**
- * Packs op records. Layout: header byte (op in bits 0-2, retype bit 3, corrected bit 4, no-key bit 5, bits 6-7 zero),
- * then for a rewind a zigzag varint pos delta; else a zigzag varint ksIdx delta from the last stored ksIdx (absent with no-key)
- * and, for SUB and INS, a varint typed codepoint.
+ * Packs op records. Layout: header byte (op in bits 0-2, retype bit 3, corrected bit 4, no-key bit 5, erased-kind bit 6, bit 7 zero),
+ * then for a rewind a zigzag varint pos delta; else a zigzag varint ksIdx delta from the last stored ksIdx (absent with no-key),
+ * for SUB and INS a varint typed codepoint, and with the erased-kind bit a varint erased kind, followed for an erased SUB by a varint erased char code.
  * Throws when an op record is not at the next sequential position.
  */
 export function encodeOps(records: readonly OpRecord[], startOffset: number, startKsIdx: number): Uint8Array {
@@ -144,7 +146,8 @@ export function encodeOps(records: readonly OpRecord[], startOffset: number, sta
 	let ksIdx = startKsIdx;
 	for (const r of records) {
 		const noKey = r.op !== REWIND && r.ksIdx === null;
-		out.push(r.op | (r.retype ? 8 : 0) | (r.corrected ? 16 : 0) | (noKey ? 32 : 0));
+		const hasErasedKind = r.op !== REWIND && r.erasedKind !== 0;
+		out.push(r.op | (r.retype ? 8 : 0) | (r.corrected ? 16 : 0) | (noKey ? 32 : 0) | (hasErasedKind ? 64 : 0));
 		if (r.op === REWIND) {
 			writeZigzag(out, r.pos - pos);
 			pos = r.pos;
@@ -159,6 +162,10 @@ export function encodeOps(records: readonly OpRecord[], startOffset: number, sta
 		}
 		if (r.op === OP.SUB || r.op === OP.INS) {
 			writeVarint(out, r.typed);
+		}
+		if (hasErasedKind) {
+			writeVarint(out, r.erasedKind);
+			if (r.erasedKind === ERASED_KIND.SUB) writeVarint(out, r.erasedTyped);
 		}
 		if (r.op !== OP.INS) {
 			pos++;
@@ -176,21 +183,23 @@ export function decodeOps(bytes: Uint8Array, startOffset: number, startKsIdx: nu
 	while (at.i < bytes.length) {
 		const header = bytes[at.i++]!;
 		const op = (header & 7) as Op;
-		if (header >> 6 || (op === REWIND && header & 32)) {
+		if (header >> 7 || (op === REWIND && header & (32 | 64))) {
 			throw new Error(`Bad op record header ${header} at byte ${at.i - 1}`);
 		}
 		const retype = (header & 8) !== 0;
 		const corrected = (header & 16) !== 0;
 		if (op === REWIND) {
 			pos += readZigzag(bytes, at);
-			records.push({ op, pos, retype, corrected, ksIdx: null, typed: 0 });
+			records.push({ op, pos, retype, corrected, erasedKind: 0, erasedTyped: 0, ksIdx: null, typed: 0 });
 			continue;
 		}
 		if (!(header & 32)) {
 			ksIdx += readZigzag(bytes, at);
 		}
 		const typed = op === OP.SUB || op === OP.INS ? readVarint(bytes, at) : 0;
-		records.push({ op, pos, retype, corrected, ksIdx: header & 32 ? null : ksIdx, typed });
+		const erasedKind = header & 64 ? readVarint(bytes, at) : 0;
+		const erasedTyped = erasedKind === ERASED_KIND.SUB ? readVarint(bytes, at) : 0;
+		records.push({ op, pos, retype, corrected, erasedKind, erasedTyped, ksIdx: header & 32 ? null : ksIdx, typed });
 		if (op !== OP.INS) {
 			pos++;
 		}

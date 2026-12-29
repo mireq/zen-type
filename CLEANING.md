@@ -86,6 +86,30 @@ The review web app runs the same steps with a human decision on every change. It
 
 Open `http://127.0.0.1:8765/` and follow the five numbered steps at the top: clean the EPUB, run the agent review, review the changes, approve and save, publish. "New book…" suggests the book id from the EPUB author and title. The app lists every agent edit, every difference between the cleaner output and the chapter source (including dropped text), agent issues and per-line lint findings. A source block of only decoration (`* * *`, `⁂`) counts as a scene break, the same as `<hr>`. Accept, reject or revise each change, or use "Accept all" or "Reject all" for one type; double-click any other paragraph to edit it. Issue type checkboxes only hide changes and limit Previous and Next; they never approve anything. "Skip reviewed changes" and "Next unreviewed" (key `u`) jump only to changes without a decision. Decisions are saved in `fixtures/books/<id>/editor.json`. "Approve and save book" stays disabled until every change has a decision; it validates and lints the whole book, and only then writes `<id>.html`. "Publish to project" then copies `<id>.html` and its cover to `public/books/` under a book id you choose, and adds or replaces the entry in `src/book/catalog.json`, the library's list of built-in books. Run `npm run build` to ship it. Replacing an existing id changes its text hash: saved reading positions fall back to the context search (B6.4) until offset remaps exist.
 
+### Review app from the command line
+
+`python/review_client.py` drives a running review app through its API, so batches need no clicking and the page shows the same state. Pass `--url` for another port.
+
+```sh
+C="./venv/bin/python python/review_client.py"
+$C load fixtures/staging/epub/demian.epub other.epub=my-id   # upload; the id defaults to the app's suggestion
+$C structure ID...            # structure agent picks a chapter split
+$C wait ID...                 # block until no agent of these books runs; prints each result
+$C chapters ID                # current split, agent advice, outline of every mode
+$C resplit ID selector 'h2'   # or: resplit ID toc; drops the agent review
+$C split-ok ID...             # keep the current split
+$C review ID...               # review agent; needs split-ok
+$C polish ID...               # typography fixes and open issues
+$C changes ID [--type T] [--chapter N]   # undecided changes as diffs
+$C decide ID CHANGE... --as accepted|rejected|revised|pending [--text LINES]
+$C decide-type ID TYPE accepted|rejected
+$C status [ID...]             # chapters, agent, undecided changes, done steps
+```
+
+Approve and publish stay in the page.
+
+Batches of staging books: load the next EPUBs in alphabetical order, and after publishing run `sh fixtures/staging/mv_to_finished.sh` (`--dry-run` lists only). It moves every staging EPUB that is byte-identical to a loaded `fixtures/books/<id>/book.epub` to `fixtures/staging/finished/`; `fetch.sh` does not download those again. Overrides are keyed by book id: copy `overrides/<staging name>.json` to `overrides/<review app id>.json` before loading.
+
 ## Agent review loop
 
 1. Run the shared cleaner and inspect the report and chapter list. Export chapter review chunks:

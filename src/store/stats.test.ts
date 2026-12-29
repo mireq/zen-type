@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Engine, OP, type Op, type OpEvent } from '../engine/engine.ts';
 import { MARKER } from './rawlog.ts';
+import { fromRecord, toRecord } from './storage.ts';
 import { addSeriesActiveTime, CharStats, consistency,DAY_TRIGRAM_CAP, dayUnitDeltas, HALF_LIFE, LATENCY_BUCKETS, latencyBucket, mergeChapter, mergeConfusion, mergeDaily, mergeDayKeys, mergeDayUnit, mergePhysicalKey, mergeUnit, PHYSICAL_KEY_ORDER, rhythm, SERIES_BUCKET_MS, speed, trigramsOverCap, withSeriesCounts, WORD_ORDER, type StatsDelta, type UnitDelta } from './stats.ts';
 
 const text = 'Title\nIt was the best of times, it was the worst of times, it was the age of wisdom.\nNext';
@@ -61,12 +62,49 @@ test('a mistake fixed by backspace is an error and a correction', () => {
 	assert.equal(sumOverUnits(delta, 'errors'), 1);
 	assert.equal(sumOverUnits(delta, 'corrected'), 1);
 	assert.equal(histogramTotal(a.latencyHistogram), a.attempts - 1, 'the key after a backspace has no latency');
+	assert.deepEqual(errorsByType(delta), { substitution: 1 });
+});
+
+test('a mistake fixed by backspace keeps its kind, also when erased behind the anchor', () => {
+	const engine = new Engine(text, { chapter });
+	const stats = new CharStats();
+	let t = 1000;
+	const type = (keys: string): void => {
+		for (const ch of keys) {
+			if (ch === '\b') engine.backspace(t += 100);
+			else engine.key(ch, t += 100);
+		}
+	};
+	// One substitution erased in the open region, one committed by a long run and erased by wiping back to it.
+	type('It wax\bs the bezt of times, it was the worst');
+	const committed = stats.add(engine.drain());
+	assert.deepEqual(errorsByType(committed), { substitution: 2 });
+	assert.deepEqual([...committed.confusions.values()].map(({ expected, typed, count }) => [expected, typed, count]), [['s', 'x', 1], ['s', 'z', 1]]);
+	type('\b'.repeat(' of times, it was the worst'.length + 2));
+	type('st of times, it was the worst of times,');
+	const retyped = stats.add(engine.drain());
+	assert.deepEqual(errorsByType(retyped), {}, 'the retyped substitution is not counted again');
+	assert.equal(retyped.confusions.size, 0);
+});
+
+test('the erased char of a substitution survives a reload before its commit', () => {
+	const before = new Engine(text, { chapter });
+	let t = 1000;
+	for (const ch of 'It wax') before.key(ch, t += 100);
+	before.backspace(t += 100);
+	assert.equal(before.drain().ops.length, 0, 'nothing committed before the reload');
+	const saved = fromRecord(toRecord('book', 0, 'hash', before.state()), 'hash', ...chapter)!;
+	const after = new Engine(text, { chapter, state: saved });
+	for (const ch of 's the best of times, it was the') after.key(ch, t += 100);
+	const delta = new CharStats().add(after.drain());
+	assert.deepEqual([...delta.confusions.values()].map(({ expected, typed }) => [expected, typed]), [['s', 'x']]);
+	assert.deepEqual(after.state().erasedCodes, { pos: [], code: [] }, 'an emitted char is dropped from the state');
 });
 
 test('a retyped position counts its error and its correction at most once, also after a reload (S1.8)', () => {
 	let stats = new CharStats();
 	const op = (op: Op, pos: number, expected: string, erased: boolean, retype: boolean): OpEvent =>
-		({ type: 'op', op, pos, expected, typed: op === OP.DEL ? null : expected, t: null, erased, retype });
+		({ type: 'op', op, pos, expected, typed: op === OP.DEL ? null : expected, t: null, erased, erasedKind: 0, erasedTyped: null, retype });
 	const rewind: OpEvent = { type: 'rewind', pos: 10 };
 	const totals = { attempts: 0, errors: 0, corrected: 0, bigramErrors: 0 };
 	const add = (ops: OpEvent[]): void => {
@@ -269,7 +307,7 @@ test('words count once per finished occurrence, lowercase, with one error and th
 
 test('a word ends at a non-word char, keeps inner apostrophes and is not counted again when retyped', () => {
 	const stats = new CharStats();
-	const op = (pos: number, expected: string, retype = false, code: Op = OP.MATCH): OpEvent => ({ type: 'op', op: code, pos, expected, typed: expected, t: null, erased: false, retype });
+	const op = (pos: number, expected: string, retype = false, code: Op = OP.MATCH): OpEvent => ({ type: 'op', op: code, pos, expected, typed: expected, t: null, erased: false, erasedKind: 0, erasedTyped: null, retype });
 	const word = (start: number, retype = false) => [..."Don't' "].map((ch, i) => op(start + i, ch, retype));
 	assert.deepEqual([...stats.add({ ops: word(10), keys: [] }).words.keys()], ["don't"]);
 	assert.equal(stats.add({ ops: [{ type: 'rewind', pos: 10 }, ...word(10, true)], keys: [] }).words.size, 0);

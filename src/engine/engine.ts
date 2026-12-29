@@ -21,6 +21,16 @@ export type Op = (typeof OP)[keyof typeof OP];
 export const OP_MASK = 0x0f;
 /** Position flag: a wrong key at this position was erased later. One error per position. */
 export const ERASED = 0x80;
+/** Per-position bits 4-6: what the first erased wrong key at the position was (ERASED_KIND). Persisted with progress and raw ops: never renumber, only append. */
+export const ERASED_KIND_SHIFT = 4;
+const ERASED_BITS = ERASED | (7 << ERASED_KIND_SHIFT);
+export const ERASED_KIND = {
+	UNKNOWN: 0, // not erased, or erased before kinds were saved
+	SUB: 1,
+	INS: 2,
+	EXTRA_SPACE: 3, // INS of a space
+	TRANS: 4,
+} as const;
 export const BACKSPACE = 'BS';
 export const WORD_DELETE = 'WD';
 
@@ -57,6 +67,7 @@ export interface ChapterState {
 	ops: Uint8Array; // committed op per position (index pos - start), plus ERASED
 	keys: { code: number[]; t: number[]; pos: number[]; op: number[] }; // committed keystrokes, pos non-decreasing
 	open: { code: number[]; t: number[] }; // uncommitted keystrokes, replayed on resume
+	erasedCodes?: { pos: number[]; code: number[] }; // erased wrong char of a substituted position until it is emitted; missing in states saved before it
 }
 
 export type OpEvent =
@@ -68,6 +79,8 @@ export type OpEvent =
 			typed: string | null;
 			t: number | null;
 			erased: boolean;
+			erasedKind: number; // ERASED_KIND of the erased wrong key, UNKNOWN when not erased or not known
+			erasedTyped: string | null; // erased wrong char of an erased SUB, at its first emit only
 			retype: boolean;
 	  }
 	| { type: 'rewind'; pos: number };
@@ -329,7 +342,7 @@ export class Engine {
 		if (rowIndex > 0) {
 			const lastStep = this.traceLastKey(rowIndex, this.rows[rowIndex]!.cursor);
 			if (isError(lastStep.op)) {
-				this.markErased(lastStep.op === OP.INS ? lastStep.referenceEnd : lastStep.referenceEnd - 1);
+				this.markErased(lastStep.op === OP.INS ? lastStep.referenceEnd : lastStep.referenceEnd - 1, lastStep.op, this.typed.at(-1)!);
 			}
 			this.pool.push(this.rows.pop()!);
 			this.typed.pop();
@@ -349,7 +362,7 @@ export class Engine {
 		const { chapterStart, chapterEnd } = this;
 		from = Math.min(Math.max(from, chapterStart), chapterEnd);
 		to = Math.min(Math.max(to, from), chapterEnd);
-		const ops = this.chapterState.ops.slice(from - chapterStart, to - chapterStart);
+		const ops = this.chapterState.ops.slice(from - chapterStart, to - chapterStart).map((value) => value & (OP_MASK | ERASED));
 		const extras: View['extras'] = [];
 		const substitutions: View['substitutions'] = [];
 		const isInView = (position: number): boolean => position >= from && (position < to || position === chapterEnd);
@@ -737,10 +750,10 @@ export class Engine {
 		if (committedKeys.pos.length > 0) {
 			const op = committedKeys.op.pop()! & OP_MASK;
 			const position = committedKeys.pos.pop()!;
-			committedKeys.code.pop();
+			const code = committedKeys.code.pop()!;
 			committedKeys.t.pop();
 			if (isError(op)) {
-				this.markErased(position);
+				this.markErased(position, op, code);
 			}
 			// Keys joined with the popped one (first half of a transposition, start of `ae`) go back to the open region.
 			while (committedKeys.op.length > 0 && (committedKeys.op[committedKeys.op.length - 1]! & JOINED_KEY) !== 0) {
@@ -754,7 +767,7 @@ export class Engine {
 		const newStart = lastKey < 0 ? this.chapterStart : committedKeys.pos[lastKey]! + ((committedKeys.op[lastKey]! & OP_MASK) === OP.INS ? 0 : 1);
 		const ops = this.chapterState.ops;
 		for (let position = newStart; position < this.anchor; position++) {
-			ops[position - this.chapterStart]! &= ERASED;
+			ops[position - this.chapterStart]! &= ERASED_BITS;
 		}
 		this.anchor = newStart;
 		const previousEvent = this.outOps[this.outOps.length - 1];
@@ -778,18 +791,40 @@ export class Engine {
 	private setOp(pos: number, op: Op): void {
 		const ops = this.chapterState.ops;
 		const index = pos - this.chapterStart;
-		ops[index] = op | (ops[index]! & ERASED);
+		ops[index] = op | (ops[index]! & ERASED_BITS);
 	}
 
-	private markErased(pos: number): void {
+	/** Marks `pos` erased; the kind of the first erased key stays, so the position keeps one error type. `code` is the erased key. */
+	private markErased(pos: number, op: number, code: number): void {
 		if (pos >= this.chapterStart && pos < this.chapterEnd) {
-			this.chapterState.ops[pos - this.chapterStart]! |= ERASED;
+			const ops = this.chapterState.ops;
+			const index = pos - this.chapterStart;
+			const kind = op === OP.SUB ? ERASED_KIND.SUB : op === OP.TRANS ? ERASED_KIND.TRANS : code === 32 ? ERASED_KIND.EXTRA_SPACE : ERASED_KIND.INS;
+			if (!(ops[index]! & ERASED_BITS & ~ERASED)) {
+				ops[index]! |= kind << ERASED_KIND_SHIFT;
+				if (kind === ERASED_KIND.SUB) {
+					const erasedCodes = this.chapterState.erasedCodes ??= { pos: [], code: [] };
+					erasedCodes.pos.push(pos);
+					erasedCodes.code.push(code);
+				}
+			}
+			ops[index]! |= ERASED;
 		}
+	}
+
+	/** Erased wrong char at `pos`, removed so the saved state keeps only positions not emitted yet. */
+	private takeErasedCode(pos: number): string | null {
+		const erasedCodes = this.chapterState.erasedCodes;
+		const index = erasedCodes ? erasedCodes.pos.indexOf(pos) : -1;
+		if (index < 0) return null;
+		erasedCodes!.pos.splice(index, 1);
+		return String.fromCharCode(erasedCodes!.code.splice(index, 1)[0]!);
 	}
 
 	// Report the typed keys and flags associated with a reference position.
 	private emit(op: Op, pos: number, firstKey: number, keyCount: number): void {
 		const hasReferencePosition = op !== OP.INS && pos < this.chapterEnd;
+		const erasedKind = hasReferencePosition ? (this.chapterState.ops[pos - this.chapterStart]! & ERASED_BITS & ~ERASED) >> ERASED_KIND_SHIFT : ERASED_KIND.UNKNOWN;
 		this.outOps.push({
 			type: 'op',
 			op,
@@ -798,6 +833,8 @@ export class Engine {
 			typed: keyCount > 0 ? String.fromCharCode(...this.typed.slice(firstKey, firstKey + keyCount)) : null,
 			t: keyCount > 0 ? this.times[firstKey + keyCount - 1]! : null,
 			erased: hasReferencePosition && (this.chapterState.ops[pos - this.chapterStart]! & ERASED) !== 0,
+			erasedKind,
+			erasedTyped: erasedKind === ERASED_KIND.SUB ? this.takeErasedCode(pos) : null,
 			retype: pos < this.chapterState.emittedEnd,
 		});
 	}

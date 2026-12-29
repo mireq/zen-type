@@ -2556,3 +2556,7 @@ msgstr "Animación"
 #: src/ui/SettingsPanel.svelte
 msgid "Ambience"
 msgstr "Ambiente"
+
+#: src/ui/SessionDialog.svelte
+msgid "Slips fixed by backspace before this version have no recorded kind."
+msgstr "Los deslices corregidos con Retroceso antes de esta versión no tienen tipo registrado."

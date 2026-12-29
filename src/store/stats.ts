@@ -1,6 +1,6 @@
 // Per-char, bigram and trigram statistics (S3.2, S3.3), the confusion matrix (S3.4) and per-physical-key stats (S3.9). Pure: drained engine events in, deltas out; storage merges them into `units`, `confusion` and `physKeys` records.
 
-import { BACKSPACE, OP, WORD_DELETE } from '../engine/engine.ts';
+import { BACKSPACE, ERASED_KIND, OP, WORD_DELETE } from '../engine/engine.ts';
 import { MARKER, PAUSE_REASON_BY_MARKER } from './rawlog.ts';
 import { IdleDetector, type Batch } from './storage.ts';
 
@@ -132,6 +132,13 @@ export function latencyBucket(ms: number): number {
 
 const correct = (op: number): boolean => op === OP.MATCH || op === OP.ALT;
 
+const ERASED_TYPES: Partial<Record<number, ErrorType>> = {
+	[ERASED_KIND.SUB]: 'substitution',
+	[ERASED_KIND.INS]: 'insertion',
+	[ERASED_KIND.EXTRA_SPACE]: 'extraSpace',
+	[ERASED_KIND.TRANS]: 'transposition',
+};
+
 /** Position flags of what is already counted (S1.8): an error, a correction. */
 const ERRORED = 1;
 const CORRECTED = 2;
@@ -140,10 +147,10 @@ const GRAM_FLAGS_SHIFT = 2;
 
 /**
  * Adds one committed position to a unit; `latency` is 0 when the position gives no sample. `counted` holds the flags of an earlier commit,
- * undefined at the first commit. Returns the flags after this commit.
+ * undefined at the first commit. Returns the flags after this commit. `erasedType` is the kind of the erased key, counted when the commit itself has no error.
  * A retype adds no attempt and no latency, and an error or a correction only if the position had none (S1.8).
  */
-function addPosition(delta: UnitDelta, counted: number | undefined, type: ErrorType | undefined, erased: boolean, latency: number, weight: number, attempt: number): number {
+function addPosition(delta: UnitDelta, counted: number | undefined, type: ErrorType | undefined, erasedType: ErrorType | undefined, erased: boolean, latency: number, weight: number, attempt: number): number {
 	let flags = counted ?? 0;
 	if (counted === undefined) {
 		delta.attemptCounters.push(attempt);
@@ -160,7 +167,8 @@ function addPosition(delta: UnitDelta, counted: number | undefined, type: ErrorT
 		flags |= ERRORED;
 		delta.errors++;
 		delta.decayedErrors += weight;
-		if (type) delta.errorsByType[type] = (delta.errorsByType[type] ?? 0) + 1;
+		const countedType = type ?? erasedType;
+		if (countedType) delta.errorsByType[countedType] = (delta.errorsByType[countedType] ?? 0) + 1;
 	}
 	if (!type && erased && !(flags & CORRECTED)) {
 		flags |= CORRECTED;
@@ -315,7 +323,8 @@ export class CharStats {
 			// Weight relative to the batch start; scaled to the batch end below.
 			const weight = 2 ** (attempts / HALF_LIFE);
 			const latencySample = !event.retype && !error && !afterError && correct(event.op) ? latency : 0;
-			const charFlags = addPosition(unit(event.expected), counted === undefined ? undefined : counted & (ERRORED | CORRECTED), type, event.erased, latencySample, weight, attempts);
+			const erasedType = event.erased ? ERASED_TYPES[event.erasedKind] : undefined;
+			const charFlags = addPosition(unit(event.expected), counted === undefined ? undefined : counted & (ERRORED | CORRECTED), type, erasedType, event.erased, latencySample, weight, attempts);
 			const word = this.word?.end === event.pos ? this.word : undefined;
 			if (WORD_CHAR.test(event.expected) || (word && INNER_WORD_CHAR.test(event.expected))) {
 				this.word = word ?? { text: '', end: event.pos, errored: false, retyped: false, firstLatency: latencySample };
@@ -336,10 +345,11 @@ export class CharStats {
 				this.word = undefined;
 			}
 			// Same rule as the error count: a position typed wrong again after a wipe is not a new error.
-			// shortcut: a substitution fixed by backspace leaves no typed char in the ops, so it is not counted. Read it from the erased keys if corrected confusions matter.
-			if (event.op === OP.SUB && event.typed !== null && countedError) {
-				const pairKey = event.expected + event.typed;
-				const confusion = confusions.get(pairKey) ?? { expected: event.expected, typed: event.typed, count: 0, decayedCount: 0 };
+			// A substitution fixed by backspace counts with the erased char; chunks saved before erased chars were stored give none.
+			const confusedTyped = event.op === OP.SUB ? event.typed : type === undefined && erasedType === 'substitution' ? event.erasedTyped : null;
+			if (confusedTyped !== null && countedError) {
+				const pairKey = event.expected + confusedTyped;
+				const confusion = confusions.get(pairKey) ?? { expected: event.expected, typed: confusedTyped, count: 0, decayedCount: 0 };
 				confusion.count++;
 				confusion.decayedCount += weight;
 				confusions.set(pairKey, confusion);
@@ -363,7 +373,7 @@ export class CharStats {
 				const gram = earlier.map(({ expected }) => expected).join('') + event.expected;
 				if (!GRAM_CHARS.test(gram)) continue;
 				// Bigram and trigram at one position get the same error, so one flag set covers both.
-				gramFlags |= addPosition(unit(gram), countedGrams, gramType, event.erased, earlier.every(({ clean }) => clean) ? latencySample : 0, weight, attempts);
+				gramFlags |= addPosition(unit(gram), countedGrams, gramType, firstSwapped ? undefined : erasedType, event.erased, earlier.every(({ clean }) => clean) ? latencySample : 0, weight, attempts);
 			}
 			this.positionFlags[event.pos] = charFlags | (gramFlags << GRAM_FLAGS_SHIFT);
 			this.recent.push({ pos: event.pos, expected: event.expected, clean: !error && correct(event.op) });

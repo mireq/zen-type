@@ -2560,3 +2560,7 @@ msgstr "Animace"
 #: src/ui/SettingsPanel.svelte
 msgid "Ambience"
 msgstr "Atmosféra"
+
+#: src/ui/SessionDialog.svelte
+msgid "Slips fixed by backspace before this version have no recorded kind."
+msgstr "Chyby opravené Backspacem před touto verzí nemají zaznamenaný druh."

@@ -37,10 +37,10 @@ test('code table fits a byte and has unique entries', () => {
 });
 
 test('op records round-trip with implicit positions, rewinds and retypes', () => {
-	const op = (o: Partial<OpRecord> & Pick<OpRecord, 'op' | 'pos' | 'ksIdx'>): OpRecord => ({ retype: false, corrected: false, typed: 0, ...o });
+	const op = (o: Partial<OpRecord> & Pick<OpRecord, 'op' | 'pos' | 'ksIdx'>): OpRecord => ({ retype: false, corrected: false, erasedKind: 0, erasedTyped: 0, typed: 0, ...o });
 	const records: OpRecord[] = [
 		op({ op: OP.MATCH, pos: 500, ksIdx: 40 }),
-		op({ op: OP.SUB, pos: 501, ksIdx: 41, typed: 'ž'.codePointAt(0)!, corrected: true }),
+		op({ op: OP.SUB, pos: 501, ksIdx: 41, typed: 'ž'.codePointAt(0)!, corrected: true, erasedKind: 3 }),
 		op({ op: OP.INS, pos: 502, ksIdx: 42, typed: ' '.codePointAt(0)! }),
 		op({ op: OP.DEL, pos: 502, ksIdx: null }),
 		op({ op: OP.TRANS, pos: 503, ksIdx: 43 }),
@@ -48,7 +48,7 @@ test('op records round-trip with implicit positions, rewinds and retypes', () =>
 		op({ op: OP.ALT, pos: 505, ksIdx: 46 }),
 		op({ op: OP.SKIP, pos: 506, ksIdx: null }),
 		op({ op: REWIND, pos: 501, ksIdx: null }),
-		op({ op: OP.MATCH, pos: 501, ksIdx: null, retype: true, corrected: true }),
+		op({ op: OP.MATCH, pos: 501, ksIdx: null, retype: true, corrected: true, erasedKind: 1, erasedTyped: 'ř'.charCodeAt(0) }),
 		op({ op: OP.MATCH, pos: 502, ksIdx: 52, retype: true }),
 		op({ op: OP.INS, pos: 503, ksIdx: 53, typed: '😀'.codePointAt(0)!, retype: true }),
 	];
@@ -59,10 +59,11 @@ test('op records round-trip with implicit positions, rewinds and retypes', () =>
 });
 
 test('op decoder rejects truncated and malformed chunks', () => {
-	const bytes = encodeOps([{ op: OP.SUB, pos: 0, retype: false, corrected: false, ksIdx: 300, typed: 0x10ffff }], 0, 0);
+	const bytes = encodeOps([{ op: OP.SUB, pos: 0, retype: false, corrected: true, erasedKind: 1, erasedTyped: 0xffff, ksIdx: 300, typed: 0x10ffff }], 0, 0);
 	for (let n = 1; n < bytes.length; n++) {
 		assert.throws(() => decodeOps(bytes.subarray(0, n), 0, 0));
 	}
 	assert.throws(() => decodeOps(Uint8Array.of(0x20, 0), 0, 0), /Bad op/, 'rewind with no-key bit');
-	assert.throws(() => decodeOps(Uint8Array.of(0x41, 0), 0, 0), /Bad op/, 'reserved bit 6');
+	assert.throws(() => decodeOps(Uint8Array.of(0x81, 0), 0, 0), /Bad op/, 'reserved bit 7');
+	assert.throws(() => decodeOps(Uint8Array.of(0x40, 0), 0, 0), /Bad op/, 'rewind with erased-kind bit');
 });

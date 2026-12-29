@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { BACKSPACE, Engine, ERASED, OP, OP_MASK, type OpEvent, WORD_DELETE } from './engine.ts';
+import { BACKSPACE, Engine, ERASED, ERASED_KIND, OP, OP_MASK, type OpEvent, WORD_DELETE } from './engine.ts';
 import typingMap from './typing-map.json' with { type: 'json' };
 
 // Op chars by op: none, match, sub, extra, missing, transposition, skip, alternative.
@@ -210,7 +210,7 @@ test('drain reports key log and committed op fields; partial rewind flags only r
 		{ t: 1100, key: BACKSPACE, pos: 7, verdict: OP.NONE },
 	]);
 	assert.deepEqual(ops.map((x) => x.type === 'op' && x.pos), Array.from(ops, (_, i) => i));
-	assert.deepEqual(ops[7], { type: 'op', op: OP.MATCH, pos: 7, expected: 'c', typed: 'c', t: 1200, erased: true, retype: false });
+	assert.deepEqual(ops[7], { type: 'op', op: OP.MATCH, pos: 7, expected: 'c', typed: 'c', t: 1200, erased: true, erasedKind: ERASED_KIND.SUB, erasedTyped: 'x', retype: false });
 	const emittedEnd = ops.length;
 	// Wipe back past the emitted point, then retype further than before.
 	let presses = 0;

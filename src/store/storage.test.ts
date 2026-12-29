@@ -130,7 +130,7 @@ test('write buffer flushes at the commit limit, after idle, on demand, and retri
 			written.push(batch);
 		};
 	}, (error) => { errors.push(error); }, 3, 5000);
-	const op = (pos: number): OpEvent => ({ type: 'op', op: OP.MATCH, pos, expected: 'a', typed: null, t: pos, erased: false, retype: false });
+	const op = (pos: number): OpEvent => ({ type: 'op', op: OP.MATCH, pos, expected: 'a', typed: null, t: pos, erased: false, erasedKind: 0, erasedTyped: null, retype: false });
 	const key = (pos: number): KeyEvent => ({ t: pos, key: 'a', pos, verdict: OP.MATCH });
 
 	buffer.add({ ops: [op(0), { type: 'rewind', pos: 0 }], keys: [key(1)] });
