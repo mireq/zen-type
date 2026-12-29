@@ -1,0 +1,160 @@
+/* Windows ambience: Windows 2000 Notepad at its real pixel sizes. The 3D edges use the system colors of that theme:
+   face #d4d0c8, highlight #fff, shadow #808080, dark shadow #404040, title gradient #0a246a to #a6caf0, desktop #3a6ea5.
+   A raised edge paints its dark lines first, so the corner pixels belong to the dark side, as Windows draws them. */
+@font-face { font-family: "W95FA Zen"; src: url("./fonts/w95fa-zen.woff2") format("woff2"); font-display: block; }
+:root[data-ambience="windows"] {
+	--desktop-gap: clamp(0px, 3vw, 24px);
+	/* MS Sans Serif look on a pixel grid of 1/12.5 em (python/win95_font.py); Cyrillic and Greek come from Ahmi Pixel. */
+	--windows-font: "W95FA Zen", "Ahmi Pixel", var(--font-sans);
+	--raised: inset -1px -1px #404040, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #d4d0c8;
+	--sunken: inset 1px 1px #808080, inset -1px -1px #fff, inset 2px 2px #404040, inset -2px -2px #d4d0c8;
+	--pane: inset 1px 1px #808080, inset -1px -1px #fff;
+	--pixel-icon-size: 12px;
+	--status-bar-height: 24px;
+	/* Window edges from the viewport, for the status bar and the session line, which are fixed to the window bottom. */
+	--window-left: var(--desktop-gap);
+	--window-right: var(--desktop-gap);
+	--window-bottom: var(--desktop-gap);
+}
+/* The open settings panel takes the right side (or the lower half on a phone); the window shrinks beside it, so its
+   frame stays whole. Rounding up keeps the window on whole pixels next to a fractional panel width. */
+:root[data-ambience="windows"]:has(.settings-panel:not([hidden])) { --window-right: calc(round(up, var(--settings-width), 1px) + var(--desktop-gap)); }
+@media (max-width: 40rem) {
+	:root[data-ambience="windows"]:has(.settings-panel:not([hidden])) { --window-right: var(--desktop-gap); --window-bottom: calc(50dvh + var(--desktop-gap)); }
+	:root[data-ambience="windows"] #app .typing:has(> .settings-panel:not([hidden])) { min-height: calc(50dvh - 2 * var(--desktop-gap)); padding-bottom: 0; }
+}
+:root[data-ambience="windows"] #app .typing:has(> .settings-panel:not([hidden])) { padding-right: 0; margin-right: var(--window-right); margin-bottom: var(--window-bottom); }
+/* `#app` outranks the app's full-height rule for the typing screen. */
+:root[data-ambience="windows"] #app .typing {
+	color-scheme: light;
+	--ambience-paper: #ffffff;
+	--ambience-typed-text: #000000;
+	--ambience-caret: #000000;
+	--color-surface: #d4d0c8;
+	--color-ink: #000000;
+	--color-ink-muted: #000000;
+	/* Windows draws grayed text in #808080; a little darker keeps the text ahead readable (4.5:1 and up). */
+	--color-pending: #6d6d6d;
+	--color-primary: #0a246a;
+	--color-primary-strong: #0a246a;
+	--color-on-primary: #ffffff;
+	--color-accent: #c00000;
+	--color-wash: #d4d0c8;
+	/* An edit control has no rules around the text. */
+	--color-rule: transparent;
+	--color-rule-strong: #808080;
+	--error-background: #ffe0e0;
+	--praise-color: #0a246a;
+	--radius: 0;
+	--radius-sm: 0;
+	position: relative;
+	min-height: calc(100dvh - 2 * var(--desktop-gap));
+	margin: var(--desktop-gap);
+	border: 4px solid #d4d0c8;
+	background: #d4d0c8;
+}
+:root[data-ambience="windows"] .ambience { background: #3a6ea5; }
+:root[data-ambience="windows"] .typing::before { content: ""; position: absolute; inset: -4px; pointer-events: none; box-shadow: inset -1px -1px #404040, inset 1px 1px #d4d0c8, inset -2px -2px #808080, inset 2px 2px #fff; }
+:root[data-ambience="windows"] .window-title { display: flex; align-items: flex-start; height: 18px; padding: 0 2px; background: linear-gradient(to right, #0a246a, #a6caf0); color: #fff; font: 12.5px var(--windows-font); }
+/* Caption text is bold; doubling each pixel column is how a bitmap font goes bold. */
+:root[data-ambience="windows"] .window-title__text { flex: 1; min-width: 0; margin: 1px 0 0 3px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 15px; letter-spacing: 1px; text-shadow: 1px 0 #fff; }
+:root[data-ambience="windows"] .window-title__icon { order: -1; margin-top: 1px; }
+:root[data-ambience="windows"] .window-title svg { display: block; }
+:root[data-ambience="windows"] .window-title__button { width: 16px; height: 14px; margin-top: 2px; background: #d4d0c8; box-shadow: var(--raised); }
+:root[data-ambience="windows"] .window-title__button:nth-child(3) svg { margin: 4px 0 0 3px; }
+:root[data-ambience="windows"] .window-title__button:nth-child(4) svg { margin: 2px 0 0 3px; }
+:root[data-ambience="windows"] .window-title__button--close { margin-left: 2px; }
+:root[data-ambience="windows"] .window-title__button--close svg { margin: 3px 0 0 4px; }
+/* The app bar is a toolbar: the book, progress and the app buttons as flat toolbar buttons. Every item in the 21px row
+   has an odd height, so the 15px text lines center on whole pixels. */
+:root[data-ambience="windows"] .typing__bar { width: auto; margin: 0; padding: 1px 0 1px 6px; gap: 0 var(--space-2); background: #d4d0c8; backdrop-filter: none; font: 12.5px var(--windows-font); color: #000; }
+:root[data-ambience="windows"] .typing__bar #status { font-size: 12.5px; line-height: 15px; color: #000; }
+:root[data-ambience="windows"] .typing__bar #status:has(#book-title) { text-transform: none; letter-spacing: 0; }
+/* Live numbers as status bar panes. */
+:root[data-ambience="windows"] #live-aids .tag { padding: 2px 4px 2px; background: transparent; box-shadow: inset 1px 1px #808080, inset -1px -1px #fff; line-height: 15px; }
+:root[data-ambience="windows"] #live-aids strong { font-size: 12.5px; line-height: 15px; }
+/* Whole-character widths: fractional ones shift the panes after them off the pixel grid. */
+:root[data-ambience="windows"] #live-accuracy { min-width: 5ch; }
+:root[data-ambience="windows"] #error-label { min-width: 6ch; }
+:root[data-ambience="windows"] #live-aids .tag:has(#live-wpm) { background: #0a246a; color: #fff; }
+:root[data-ambience="windows"] .typing__menu { gap: 0; }
+:root[data-ambience="windows"] .typing__menu .app-bar__link:not([hidden]) { width: 23px; height: 21px; font-size: 16px; color: #000; transition: none; }
+:root[data-ambience="windows"] .typing__menu .app-bar__link:is(:hover, [aria-expanded="true"]) { background: transparent; box-shadow: inset -1px -1px #808080, inset 1px 1px #fff; }
+:root[data-ambience="windows"] .typing__menu .app-bar__link[aria-pressed="true"] { background: transparent; box-shadow: inset 1px 1px #808080, inset -1px -1px #fff; }
+/* Progress bar of that era: navy blocks in a sunken well, filled whole blocks at a time. */
+:root[data-ambience="windows"] .typing__bar .meter { height: 15px; padding: 2px; border-radius: 0; background: #d4d0c8; box-shadow: inset 1px 1px #808080, inset -1px -1px #fff; }
+:root[data-ambience="windows"] .meter__fill { transform: none; clip-path: inset(0 calc(100% - round(down, 100% * var(--value, 0), 10px)) 0 0); background: repeating-linear-gradient(to right, #0a246a 0 8px, transparent 8px 10px); }
+/* The edit control: a sunken white field across the window with a vertical scroll bar; the text column stays centered. */
+:root[data-ambience="windows"] #app .typing__page {
+	width: auto;
+	margin: 0;
+	padding: 2px calc(18px + max(var(--page-gutter), (100% - 18px - var(--line-width)) / 2)) var(--status-bar-height) max(var(--page-gutter), (100% - 18px - var(--line-width)) / 2);
+	background:
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath fill='%23d4d0c8' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23404040' d='M15 0h1v16h-1zM0 15h15v1H0z'/%3E%3Cpath fill='%23fff' d='M1 1h13v1H1zM1 2h1v12H1z'/%3E%3Cpath fill='%23808080' d='M14 1h1v14h-1zM1 14h13v1H1z'/%3E%3Cpath d='M7 6h1v1H7zM6 7h3v1H6zM5 8h5v1H5zM4 9h7v1H4z'/%3E%3C/svg%3E") right 2px top 2px / 16px 16px no-repeat,
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='40' shape-rendering='crispEdges'%3E%3Cpath fill='%23d4d0c8' d='M0 0h16v40H0z'/%3E%3Cpath fill='%23404040' d='M15 0h1v40h-1zM0 39h15v1H0z'/%3E%3Cpath fill='%23fff' d='M1 1h13v1H1zM1 2h1v36H1z'/%3E%3Cpath fill='%23808080' d='M14 1h1v38h-1zM1 38h13v1H1z'/%3E%3C/svg%3E") right 2px top 18px / 16px 40px no-repeat,
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath fill='%23d4d0c8' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23404040' d='M15 0h1v16h-1zM0 15h15v1H0z'/%3E%3Cpath fill='%23fff' d='M1 1h13v1H1zM1 2h1v12H1z'/%3E%3Cpath fill='%23808080' d='M14 1h1v14h-1zM1 14h13v1H1z'/%3E%3Cpath d='M4 6h7v1H4zM5 7h5v1H5zM6 8h3v1H6zM7 9h1v1H7z'/%3E%3C/svg%3E") right 2px bottom var(--status-bar-height) / 16px 16px no-repeat,
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='2' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M0 0h16v2H0z'/%3E%3Cpath fill='%23d4d0c8' d='M1 0h1v1H1zM3 0h1v1H3zM5 0h1v1H5zM7 0h1v1H7zM9 0h1v1H9zM11 0h1v1h-1zM13 0h1v1h-1zM15 0h1v1h-1zM0 1h1v1H0zM2 1h1v1H2zM4 1h1v1H4zM6 1h1v1H6zM8 1h1v1H8zM10 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1z'/%3E%3C/svg%3E") right 2px top 0 / 16px 2px repeat-y,
+		#fff;
+	box-shadow: var(--sunken);
+}
+:root[data-ambience="windows"] .typing__page > p, :root[data-ambience="windows"] :is(.book-page__head, .book-page__foot) { font-family: var(--windows-font); font-size: 12.5px; letter-spacing: 0; text-transform: none; }
+:root[data-ambience="windows"] #chapter-name { font: inherit; }
+/* The page foot is the window's status bar, as in Explorer: the hint in a wide sunken pane on the left, the page
+   controls in panes after it and the size grip in the corner. It is fixed to the window bottom because it spans the
+   whole window, wider than the text column it sits in. The top rows finish the sunken edge of the text field. */
+:root[data-ambience="windows"] .book-page__foot {
+	position: fixed;
+	z-index: 1;
+	left: calc(var(--window-left) + 4px);
+	right: calc(var(--window-right) + 4px);
+	bottom: calc(var(--window-bottom) + 4px);
+	justify-content: flex-start;
+	align-items: stretch;
+	gap: 2px;
+	height: var(--status-bar-height);
+	padding: 4px 14px 1px 2px;
+	background:
+		linear-gradient(#fff, #fff) 0 1px / 100% 1px no-repeat,
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M0 11h1v1H0zM1 10h1v1H1zM2 9h1v1H2zM3 8h1v1H3zM4 7h1v1H4zM5 6h1v1H5zM6 5h1v1H6zM7 4h1v1H7zM8 3h1v1H8zM9 2h1v1H9zM10 1h1v1H10zM11 0h1v1H11zM4 11h1v1H4zM5 10h1v1H5zM6 9h1v1H6zM7 8h1v1H7zM8 7h1v1H8zM9 6h1v1H9zM10 5h1v1H10zM11 4h1v1H11zM8 11h1v1H8zM9 10h1v1H9zM10 9h1v1H10zM11 8h1v1H11z'/%3E%3Cpath fill='%23808080' d='M1 11h1v1H1zM2 10h1v1H2zM3 9h1v1H3zM4 8h1v1H4zM5 7h1v1H5zM6 6h1v1H6zM7 5h1v1H7zM8 4h1v1H8zM9 3h1v1H9zM10 2h1v1H10zM11 1h1v1H11zM2 11h1v1H2zM3 10h1v1H3zM4 9h1v1H4zM5 8h1v1H5zM6 7h1v1H6zM7 6h1v1H7zM8 5h1v1H8zM9 4h1v1H9zM10 3h1v1H10zM11 2h1v1H11zM5 11h1v1H5zM6 10h1v1H6zM7 9h1v1H7zM8 8h1v1H8zM9 7h1v1H9zM10 6h1v1H10zM11 5h1v1H11zM6 11h1v1H6zM7 10h1v1H7zM8 9h1v1H8zM9 8h1v1H9zM10 7h1v1H10zM11 6h1v1H11zM9 11h1v1H9zM10 10h1v1H10zM11 9h1v1H11zM10 11h1v1H10zM11 10h1v1H11z'/%3E%3C/svg%3E") right 0 bottom 0 / 12px 12px no-repeat,
+		#d4d0c8;
+	border: 0;
+	backdrop-filter: none;
+	line-height: 15px;
+	color: #000;
+}
+:root[data-ambience="windows"] .book-page__foot button:not(.button) { min-height: 0; height: auto; padding: 2px 6px; box-shadow: var(--pane); font: 12.5px/15px var(--windows-font); transition: none; }
+:root[data-ambience="windows"] :is(#previous-page, #next-page) { min-width: 0; font: 12.5px/15px var(--windows-font); }
+:root[data-ambience="windows"] .book-page__foot button:enabled:hover { color: #0a246a; }
+/* Grayed text of that era: dark gray with a white shadow, as if etched. */
+:root[data-ambience="windows"] .book-page__foot button:disabled { opacity: 1; color: #808080; text-shadow: 1px 1px #fff; }
+/* The hint no longer covers the controls; its pane stays, only the text goes while typing or while the session line shows. */
+:root[data-ambience="windows"] #app .book-page__foot .hint:not(#capslock) { position: static; order: -1; flex: 1; min-width: 0; display: block; margin: 0; padding: 2px 4px; overflow: hidden; font-size: 12.5px; white-space: nowrap; text-overflow: ellipsis; text-align: left; background: transparent; box-shadow: var(--pane); opacity: 1; visibility: visible; }
+:root[data-ambience="windows"] #app:is(:has(#reader.focused), :has(+ .session-line:not(:empty))) .book-page__foot .hint:not(#capslock) { color: transparent; }
+/* The session line takes over the status bar, as the app's line takes over the foot, until the pointer comes. */
+:root[data-ambience="windows"] #app:not([hidden]) + .session-line { z-index: 1; left: calc(var(--window-left) + 6px); right: calc(var(--window-right) + 18px); bottom: calc(var(--window-bottom) + 5px); min-height: 0; height: 19px; padding: 2px 4px; border: 0; background: #d4d0c8; backdrop-filter: none; box-shadow: var(--pane); text-align: left; font: 12.5px/15px var(--windows-font); color: #000; }
+/* An edit control clips the text at its edges, without a fade. */
+:root[data-ambience="windows"] .book-page__body { mask-image: none; }
+:root[data-ambience="windows"] #reader { text-shadow: none; }
+:root[data-ambience="windows"] #reader::highlight(correct) { text-shadow: none; }
+/* Book text in the pixel font, sized to whole font pixels (12.5px per pixel row set, so 25px, 37.5px…). Each line keeps
+   the 15-pixel glyph box on whole screen pixels, so the extra leading is a whole number of font pixels on each side. */
+:root[data-ambience="windows"] :is(#reader, .reader-pages) {
+	--pixel-font-size: max(12.5px, round(var(--reader-font-size), 12.5px));
+	--font-pixel: calc(var(--pixel-font-size) / 12.5);
+	--paragraph-spacing: round(1.3em, var(--font-pixel));
+	font-family: var(--windows-font);
+	font-size: var(--pixel-font-size);
+	line-height: calc(var(--font-pixel) * 15 + round(var(--pixel-font-size) * var(--reader-line-height) - var(--font-pixel) * 15, var(--font-pixel) * 2));
+	letter-spacing: round(var(--letter-spacing), var(--font-pixel));
+	word-spacing: round(var(--word-spacing), var(--font-pixel));
+	font-synthesis: none;
+}
+@media (max-width: 650px) {
+	:root[data-ambience="windows"] :is(#reader, .reader-pages) { --pixel-font-size: max(12.5px, round(calc(var(--reader-font-size) * .8), 12.5px)); }
+	/* A small screen shows the window maximized. */
+	:root[data-ambience="windows"] { --desktop-gap: 0px; }
+}
+:root[data-ambience="windows"] :is(#text, .reader-pages) > :is(h1, h2, h3, h4, h5, h6):not(.chapter-title) { font-size: round(up, 1.12em, 12.5px); font-weight: 400; letter-spacing: 0; line-height: 1.2; margin-block: round(.45em, 1px) round(1.25em, 1px); }
+:root[data-ambience="windows"] :is(#text, .reader-pages) > :is(h1, h2):not(.chapter-title) { font-size: round(up, 1.4em, 12.5px); }
+/* The running chapter title keeps its small size, in the pixel font. */
+:root[data-ambience="windows"] :is(#text, .reader-pages) > .chapter-title { font: 12.5px/15px var(--windows-font); letter-spacing: 1px; }

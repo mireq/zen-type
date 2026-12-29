@@ -1,0 +1,25 @@
+/* Shared by the desktop ambiences (desktop.ts): pixel versions of the app bar icons, 12 by 12 pixels drawn as masks in
+   the button color, so hover and pressed states recolor them. Each scene sets `--pixel-icon-size` to a whole multiple of
+   12px. */
+:root:is([data-ambience="windows"], [data-ambience="macintosh"]) {
+	--pixel-icon-home: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath d='M5 0h2v1H5zM4 1h4v1H4zM3 2h6v1H3zM2 3h8v1H2zM1 4h10v1H1zM0 5h12v1H0zM1 6h1v1H1zM10 6h1v1H10zM1 7h1v1H1zM4 7h2v1H4zM7 7h2v1H7zM10 7h1v1H10zM1 8h1v1H1zM4 8h2v1H4zM7 8h2v1H7zM10 8h1v1H10zM1 9h1v1H1zM4 9h2v1H4zM10 9h1v1H10zM1 10h1v1H1zM4 10h2v1H4zM10 10h1v1H10zM1 11h10v1H1z'/%3E%3C/svg%3E");
+	--pixel-icon-books: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h3v1H0zM4 0h3v1H4zM0 1h1v1H0zM2 1h1v1H2zM4 1h1v1H4zM6 1h1v1H6zM9 1h3v1H9zM0 2h3v1H0zM4 2h3v1H4zM9 2h1v1H9zM11 2h1v1H11zM0 3h1v1H0zM2 3h1v1H2zM4 3h1v1H4zM6 3h1v1H6zM9 3h1v1H9zM11 3h1v1H11zM0 4h1v1H0zM2 4h1v1H2zM4 4h1v1H4zM6 4h1v1H6zM9 4h3v1H9zM0 5h1v1H0zM2 5h1v1H2zM4 5h1v1H4zM6 5h1v1H6zM9 5h1v1H9zM11 5h1v1H11zM0 6h1v1H0zM2 6h1v1H2zM4 6h1v1H4zM6 6h1v1H6zM9 6h1v1H9zM11 6h1v1H11zM0 7h1v1H0zM2 7h1v1H2zM4 7h1v1H4zM6 7h1v1H6zM9 7h1v1H9zM11 7h1v1H11zM0 8h3v1H0zM4 8h3v1H4zM9 8h3v1H9zM0 9h1v1H0zM2 9h1v1H2zM4 9h1v1H4zM6 9h1v1H6zM9 9h1v1H9zM11 9h1v1H11zM0 10h3v1H0zM4 10h3v1H4zM9 10h3v1H9zM0 11h12v1H0z'/%3E%3C/svg%3E");
+	--pixel-icon-chapters: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath d='M0 1h2v1H0zM3 1h9v1H3zM0 2h2v1H0zM0 5h2v1H0zM3 5h9v1H3zM0 6h2v1H0zM0 9h2v1H0zM3 9h9v1H3zM0 10h2v1H0z'/%3E%3C/svg%3E");
+	--pixel-icon-stats: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1H0zM0 1h1v1H0zM10 1h2v1H10zM0 2h1v1H0zM10 2h2v1H10zM0 3h1v1H0zM6 3h2v1H6zM10 3h2v1H10zM0 4h1v1H0zM6 4h2v1H6zM10 4h2v1H10zM0 5h1v1H0zM6 5h2v1H6zM10 5h2v1H10zM0 6h1v1H0zM2 6h2v1H2zM6 6h2v1H6zM10 6h2v1H10zM0 7h1v1H0zM2 7h2v1H2zM6 7h2v1H6zM10 7h2v1H10zM0 8h1v1H0zM2 8h2v1H2zM6 8h2v1H6zM10 8h2v1H10zM0 9h1v1H0zM2 9h2v1H2zM6 9h2v1H6zM10 9h2v1H10zM0 10h1v1H0zM2 10h2v1H2zM6 10h2v1H6zM10 10h2v1H10zM0 11h12v1H0z'/%3E%3C/svg%3E");
+	/* The gear is 13 by 13: its hole and teeth are 3 pixels wide, which only center on an odd grid. */
+	--pixel-icon-settings: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 13' shape-rendering='crispEdges'%3E%3Cpath d='M5 0h3v1H5zM2 1h2v1H2zM5 1h3v1H5zM9 1h2v1H9zM1 2h11v1H1zM1 3h11v1H1zM2 4h9v1H2zM0 5h5v1H0zM8 5h5v1H8zM0 6h5v1H0zM8 6h5v1H8zM0 7h5v1H0zM8 7h5v1H8zM2 8h9v1H2zM1 9h11v1H1zM1 10h11v1H1zM2 11h2v1H2zM5 11h3v1H5zM9 11h2v1H9zM5 12h3v1H5z'/%3E%3C/svg%3E");
+	--pixel-icon-more: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath d='M1 5h2v1H1zM5 5h2v1H5zM9 5h2v1H9zM1 6h2v1H1zM5 6h2v1H5zM9 6h2v1H9z'/%3E%3C/svg%3E");
+	--pixel-icon-fullscreen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h4v1H0zM8 0h4v1H8zM0 1h1v1H0zM11 1h1v1H11zM0 2h1v1H0zM11 2h1v1H11zM0 3h1v1H0zM11 3h1v1H11zM0 8h1v1H0zM11 8h1v1H11zM0 9h1v1H0zM11 9h1v1H11zM0 10h1v1H0zM11 10h1v1H11zM0 11h4v1H0zM8 11h4v1H8z'/%3E%3C/svg%3E");
+	--pixel-icon-person: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath d='M4 0h4v1H4zM3 1h1v1H3zM8 1h1v1H8zM3 2h1v1H3zM8 2h1v1H8zM3 3h1v1H3zM8 3h1v1H8zM4 4h4v1H4zM2 6h8v1H2zM1 7h1v1H1zM10 7h1v1H10zM0 8h1v1H0zM11 8h1v1H11zM0 9h1v1H0zM11 9h1v1H11zM0 10h1v1H0zM11 10h1v1H11zM0 11h12v1H0z'/%3E%3C/svg%3E");
+}
+:root:is([data-ambience="windows"], [data-ambience="macintosh"]) .typing__menu .app-bar__link > svg.icon { display: none; }
+:root:is([data-ambience="windows"], [data-ambience="macintosh"]) .typing__menu .app-bar__link:has(> svg.icon)::before { content: ""; width: var(--pixel-icon-size); height: var(--pixel-icon-size); background: currentColor; mask: var(--pixel-icon) center / 100% no-repeat; }
+:root:is([data-ambience="windows"], [data-ambience="macintosh"]) .typing__menu #settings-toggle:has(> svg.icon)::before { width: calc(var(--pixel-icon-size) / 12 * 13); height: calc(var(--pixel-icon-size) / 12 * 13); }
+.typing__menu a[href="#/"] { --pixel-icon: var(--pixel-icon-home); }
+.typing__menu a[href="#/library"] { --pixel-icon: var(--pixel-icon-books); }
+.typing__menu #chapters-link { --pixel-icon: var(--pixel-icon-chapters); }
+#session-stats { --pixel-icon: var(--pixel-icon-stats); }
+#settings-toggle { --pixel-icon: var(--pixel-icon-settings); }
+#more-toggle { --pixel-icon: var(--pixel-icon-more); }
+#fullscreen-toggle { --pixel-icon: var(--pixel-icon-fullscreen); }
+#account-toggle { --pixel-icon: var(--pixel-icon-person); }

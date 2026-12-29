@@ -1,5 +1,7 @@
 # Python packages for python/; install with: python3 -m venv venv && ./venv/bin/pip install -r requirements.txt
 babel==2.19.0
+brotli==1.2.1
+fonttools==4.69.1
 cssselect==1.6.0
 jinja2==3.1.6
 lxml==6.2.1

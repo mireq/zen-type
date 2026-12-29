@@ -14,6 +14,8 @@ const scenes: Record<AmbienceName, () => Promise<{ start: StartScene }>> = {
 	forest: lazy(() => import('./forest.ts')),
 	'pixel-city': lazy(() => import('./pixel-city.ts')),
 	matrix: lazy(() => import('./matrix.ts')),
+	windows: lazy(() => import('./windows.ts')),
+	macintosh: lazy(() => import('./macintosh.ts')),
 };
 
 /** True while the chosen ambience could not start, so the settings panel unlocks the color settings again. */

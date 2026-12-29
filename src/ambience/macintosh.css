@@ -1,0 +1,130 @@
+/* Macintosh ambience: a black and white classic Mac OS screen with every Mac pixel drawn as 2 by 2 screen pixels, which
+   matches Ahmi Pixel at 16px (one font pixel is 1/8 em). Pixel art is drawn in Mac pixels and scaled by 2. */
+:root[data-ambience="macintosh"] {
+	--desktop-gap: clamp(0px, 3vw, 24px);
+	--mac-font: "Ahmi Pixel", var(--font-sans);
+	/* 15 Mac pixels and the line under them. */
+	--menu-bar-height: 32px;
+	--pixel-icon-size: 24px;
+}
+/* The open settings panel takes the right side (or the lower half on a phone); the window shrinks beside it, so its
+   frame stays whole. */
+:root[data-ambience="macintosh"] #app .typing:has(> .settings-panel:not([hidden])) { padding-right: 0; margin-right: calc(round(up, var(--settings-width), 1px) + var(--desktop-gap) + 2px); }
+@media (max-width: 40rem) {
+	:root[data-ambience="macintosh"] #app .typing:has(> .settings-panel:not([hidden])) { min-height: calc(50dvh - var(--menu-bar-height) - 2 * var(--desktop-gap) - 2px); margin-right: calc(var(--desktop-gap) + 2px); margin-bottom: calc(50dvh + var(--desktop-gap) + 2px); padding-bottom: 0; }
+}
+/* `#app` outranks the app's full-height rule for the typing screen. */
+:root[data-ambience="macintosh"] #app .typing {
+	color-scheme: light;
+	--ambience-paper: #ffffff;
+	--ambience-typed-text: #000000;
+	--ambience-caret: #000000;
+	--color-surface: #ffffff;
+	--color-ink: #000000;
+	--color-ink-muted: #000000;
+	/* A one-bit screen has no gray text; this gray only tells the text ahead from typed text and stays readable (7:1). */
+	--color-pending: #555555;
+	--color-primary: #000000;
+	--color-primary-strong: #000000;
+	--color-on-primary: #ffffff;
+	--color-accent: #000000;
+	--color-wash: #ffffff;
+	/* The app's 1px rules would be half a Mac pixel; the window needs none around the text. */
+	--color-rule: transparent;
+	--color-rule-strong: #000000;
+	--error-background: #000000;
+	--praise-color: #000000;
+	--radius: 0;
+	--radius-sm: 0;
+	/* Mistakes show inverted, the way the Mac highlights text. */
+	--error-color: #ffffff;
+	--extra-color: #ffffff;
+	min-height: calc(100dvh - var(--menu-bar-height) - 2 * var(--desktop-gap) - 2px);
+	margin: calc(var(--menu-bar-height) + var(--desktop-gap)) calc(var(--desktop-gap) + 2px) calc(var(--desktop-gap) + 2px) var(--desktop-gap);
+	border: 2px solid #000;
+	background: #fff;
+	box-shadow: 2px 2px 0 #000;
+}
+/* The desktop: the 50% gray dither of a one-bit screen. */
+:root[data-ambience="macintosh"] .ambience { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M0 0h2v2H0z'/%3E%3Cpath d='M0 0h1v1H0zM1 1h1v1H1z'/%3E%3C/svg%3E") 0 0 / 4px 4px; }
+/* Title bar: six pinstripes, a white gap around the title and the close and zoom boxes. */
+:root[data-ambience="macintosh"] .window-title {
+	position: relative;
+	display: flex;
+	justify-content: center;
+	align-items: flex-start;
+	height: 30px;
+	border-bottom: 2px solid #000;
+	background: repeating-linear-gradient(#000 0 2px, #fff 2px 4px) 2px 4px / calc(100% - 4px) 22px no-repeat, #fff;
+	font: 16px/18px var(--mac-font);
+	color: #000;
+}
+:root[data-ambience="macintosh"] .window-title__text { max-width: calc(100% - 112px); height: 22px; margin-top: 4px; padding: 4px 12px 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; background: #fff; }
+:root[data-ambience="macintosh"] .window-title__button { position: absolute; top: 4px; width: 22px; height: 22px; box-shadow: 0 0 0 2px #fff; }
+:root[data-ambience="macintosh"] .window-title__button svg { display: block; width: 22px; height: 22px; }
+:root[data-ambience="macintosh"] .window-title__button--close { left: 16px; }
+:root[data-ambience="macintosh"] .window-title__button--zoom { right: 16px; }
+/* The app bar is the screen menu bar; the logo takes the place of the system menu. */
+:root[data-ambience="macintosh"] .typing__bar { position: fixed; inset: 0 0 auto; width: auto; height: var(--menu-bar-height); margin: 0; padding: 0 16px; flex-wrap: nowrap; gap: 0 var(--space-3); border-bottom: 2px solid #000; background: #fff; backdrop-filter: none; font: 16px/18px var(--mac-font); color: #000; }
+:root[data-ambience="macintosh"] .typing:has(> .settings-panel:not([hidden])) .typing__bar { right: var(--settings-width); }
+@media (max-width: 40rem) { :root[data-ambience="macintosh"] .typing:has(> .settings-panel:not([hidden])) .typing__bar { right: 0; } }
+:root[data-ambience="macintosh"] .typing__brand { display: flex; align-items: center; color: #000; }
+/* One bit: the colored logo turns black. */
+:root[data-ambience="macintosh"] .typing__brand .brand__logo { display: flex; filter: brightness(0); }
+:root[data-ambience="macintosh"] .typing__brand svg { width: 24px; height: 24px; }
+:root[data-ambience="macintosh"] .typing__bar #status { font-size: 16px; line-height: 18px; color: #000; }
+:root[data-ambience="macintosh"] .typing__bar #status:has(#book-title) { text-transform: none; letter-spacing: 0; }
+:root[data-ambience="macintosh"] #live-aids .tag { align-items: center; height: 30px; padding: 0 8px; background: transparent; line-height: 18px; }
+:root[data-ambience="macintosh"] #live-aids strong { font-size: 16px; line-height: 18px; }
+:root[data-ambience="macintosh"] #live-aids .tag:has(#live-wpm) { background: #000; color: #fff; }
+/* Whole-character widths: fractional ones shift the items after them off the pixel grid. */
+:root[data-ambience="macintosh"] #live-accuracy { min-width: 5ch; }
+:root[data-ambience="macintosh"] #error-label { min-width: 6ch; }
+:root[data-ambience="macintosh"] .typing__menu { gap: 0; }
+:root[data-ambience="macintosh"] .typing__menu .app-bar__link:not([hidden]) { width: 36px; height: 30px; font-size: 20px; color: #000; transition: none; }
+/* A chosen menu title shows inverted. */
+:root[data-ambience="macintosh"] .typing__menu .app-bar__link:is(:hover, [aria-expanded="true"], [aria-pressed="true"]) { background: #000; color: #fff; }
+:root[data-ambience="macintosh"] .typing__bar .meter { height: 12px; border: 2px solid #000; border-radius: 0; background: #fff; }
+:root[data-ambience="macintosh"] .meter__fill { background: #000; }
+/* Document area with the vertical scroll bar: arrows, the scroll box, the gray track and the size box. */
+:root[data-ambience="macintosh"] #app .typing__page {
+	width: auto;
+	margin: 0;
+	padding: 0 calc(32px + max(var(--page-gutter), (100% - 32px - var(--line-width)) / 2)) 0 max(var(--page-gutter), (100% - 32px - var(--line-width)) / 2);
+	background:
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M0 0h16v16H0z'/%3E%3Cpath d='M0 0h1v16H0zM1 15h15v1H1zM8 3h1v1H8zM7 4h1v1H7zM9 4h1v1H9zM6 5h1v1H6zM10 5h1v1h-1zM5 6h1v1H5zM11 6h1v1h-1zM4 7h1v1H4zM12 7h1v1h-1zM3 8h4v1H3zM10 8h4v1h-4zM6 9h1v2H6zM10 9h1v2h-1zM6 11h5v1H6z'/%3E%3C/svg%3E") right 0 top 0 / 32px 32px no-repeat,
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M0 0h16v16H0z'/%3E%3Cpath d='M0 0h16v1H0zM0 1h1v15H0zM1 15h15v1H1zM15 1h1v14h-1z'/%3E%3C/svg%3E") right 0 top 30px / 32px 32px no-repeat,
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M0 0h16v16H0z'/%3E%3Cpath d='M0 0h16v1H0zM0 1h1v15H0zM1 15h15v1H1zM6 4h5v1H6zM6 5h1v2H6zM10 5h1v2h-1zM3 7h4v1H3zM10 7h4v1h-4zM4 8h1v1H4zM12 8h1v1h-1zM5 9h1v1H5zM11 9h1v1h-1zM6 10h1v1H6zM10 10h1v1h-1zM7 11h1v1H7zM9 11h1v1H9zM8 12h1v1H8z'/%3E%3C/svg%3E") right 0 bottom 30px / 32px 32px no-repeat,
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M0 0h16v16H0z'/%3E%3Cpath d='M0 0h16v1H0zM0 1h1v15H0zM3 3h6v1H3zM3 4h1v5H3zM8 4h1v1H8zM4 8h1v1H4z'/%3E%3Cpath fill='%23fff' d='M5 5h8v8H5z'/%3E%3Cpath d='M5 5h8v1H5zM5 12h8v1H5zM5 6h1v6H5zM12 6h1v6h-1z'/%3E%3C/svg%3E") right 0 bottom 0 / 32px 32px no-repeat,
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 2' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M0 0h16v2H0z'/%3E%3Cpath d='M0 0h1v2H0zM2 0h1v1H2zM4 0h1v1H4zM6 0h1v1H6zM8 0h1v1H8zM10 0h1v1h-1zM12 0h1v1h-1zM14 0h1v1h-1zM1 1h1v1H1zM3 1h1v1H3zM5 1h1v1H5zM7 1h1v1H7zM9 1h1v1H9zM11 1h1v1h-1zM13 1h1v1h-1zM15 1h1v1h-1z'/%3E%3C/svg%3E") right 0 top 0 / 32px 4px repeat-y,
+		#fff;
+}
+:root[data-ambience="macintosh"] .typing__page > p, :root[data-ambience="macintosh"] :is(.book-page__head, .book-page__foot) { font-family: var(--mac-font); font-size: 16px; letter-spacing: 0; text-transform: none; }
+:root[data-ambience="macintosh"] #chapter-name { font: inherit; }
+:root[data-ambience="macintosh"] .book-page__foot { background: #fff; backdrop-filter: none; }
+:root[data-ambience="macintosh"] .book-page__foot button:not(.button) { font-family: var(--mac-font); }
+:root[data-ambience="macintosh"] .book-page__body { mask-image: none; }
+:root[data-ambience="macintosh"] #reader { text-shadow: none; }
+:root[data-ambience="macintosh"] #reader::highlight(correct) { text-shadow: none; }
+/* Book text on whole font pixels: sizes in steps of 8px, and leading that keeps the 9-pixel glyph box on the pixel grid. */
+:root[data-ambience="macintosh"] :is(#reader, .reader-pages) {
+	--pixel-font-size: max(16px, round(var(--reader-font-size), 8px));
+	--font-pixel: calc(var(--pixel-font-size) / 8);
+	--paragraph-spacing: round(1.3em, var(--font-pixel));
+	font-family: var(--mac-font);
+	font-size: var(--pixel-font-size);
+	line-height: calc(var(--font-pixel) * 9 + round(var(--pixel-font-size) * var(--reader-line-height) - var(--font-pixel) * 9, var(--font-pixel) * 2));
+	letter-spacing: round(var(--letter-spacing), var(--font-pixel));
+	word-spacing: round(var(--word-spacing), var(--font-pixel));
+	font-synthesis: none;
+}
+@media (max-width: 650px) {
+	:root[data-ambience="macintosh"] :is(#reader, .reader-pages) { --pixel-font-size: max(16px, round(calc(var(--reader-font-size) * .8), 8px)); }
+	:root[data-ambience="macintosh"] { --desktop-gap: 0px; }
+	/* The menu bar keeps one row, so the title gives way to the app buttons. */
+	:root[data-ambience="macintosh"] .typing__bar #status { min-width: 0; overflow: hidden; }
+}
+:root[data-ambience="macintosh"] :is(#text, .reader-pages) > :is(h1, h2, h3, h4, h5, h6):not(.chapter-title) { font-size: round(up, 1.12em, 8px); font-weight: 400; letter-spacing: 0; line-height: 1.25; margin-block: round(.45em, 1px) round(1.25em, 1px); }
+:root[data-ambience="macintosh"] :is(#text, .reader-pages) > :is(h1, h2):not(.chapter-title) { font-size: round(up, 1.4em, 8px); }
+/* The running chapter title keeps its small size, in the pixel font. */
+:root[data-ambience="macintosh"] :is(#text, .reader-pages) > .chapter-title { font: 16px/18px var(--mac-font); letter-spacing: 0; }

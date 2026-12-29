@@ -53,7 +53,7 @@
 	font-synthesis: none;
 }
 @media (max-width: 650px) { :root[data-ambience="matrix"] :is(#reader, .reader-pages) { --pixel-font-size: max(11px, round(calc(var(--reader-font-size) * .8), 11px)); } }
-:root[data-ambience="matrix"] :is(#text, .reader-pages) > :is(h1, h2, h3, h4, h5, h6) { font-size: round(up, 1.12em, 11px); font-weight: 400; letter-spacing: 0; line-height: round(1.32em, 2px); margin-block: round(.45em, 1px) round(1.25em, 1px); }
-:root[data-ambience="matrix"] :is(#text, .reader-pages) > :is(h1, h2) { font-size: round(up, 1.4em, 11px); }
+:root[data-ambience="matrix"] :is(#text, .reader-pages) > :is(h1, h2, h3, h4, h5, h6):not(.chapter-title) { font-size: round(up, 1.12em, 11px); font-weight: 400; letter-spacing: 0; line-height: round(1.32em, 2px); margin-block: round(.45em, 1px) round(1.25em, 1px); }
+:root[data-ambience="matrix"] :is(#text, .reader-pages) > :is(h1, h2):not(.chapter-title) { font-size: round(up, 1.4em, 11px); }
 :root[data-ambience="matrix"] #reader { text-shadow: 0 0 1px rgb(61 255 110 / .5), 0 0 .45em var(--ambience-glow); }
 :root[data-ambience="matrix"] #reader::highlight(correct) { text-shadow: 0 0 1px #d0ffd8, 0 0 .25em rgb(61 255 110 / .9), 0 0 .8em rgb(61 255 110 / .55); }

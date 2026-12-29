@@ -1080,6 +1080,21 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 		repeating-linear-gradient(90deg, transparent 0 9px, rgb(61 255 110 / .6) 9px 11px, transparent 11px 18px) 0 30% / 100% 55% no-repeat,
 		#020a04;
 }
+.ambience-preview[data-ambience-preview="windows"] {
+	background:
+		linear-gradient(to right, #0a246a, #a6caf0) 12px 26px / calc(100% - 24px) 6px no-repeat,
+		linear-gradient(#fff, #fff) 13px 36px / calc(100% - 26px) calc(100% - 44px) no-repeat,
+		linear-gradient(#d4d0c8, #d4d0c8) 10px 24px / calc(100% - 20px) calc(100% - 30px) no-repeat,
+		#3a6ea5;
+}
+.ambience-preview[data-ambience-preview="macintosh"] {
+	background:
+		repeating-linear-gradient(#000 0 1px, #fff 1px 2px) 13px 27px / calc(100% - 26px) 5px no-repeat,
+		linear-gradient(#000, #000) 11px 33px / calc(100% - 22px) 1px no-repeat,
+		linear-gradient(#fff, #fff) 11px 25px / calc(100% - 22px) calc(100% - 32px) no-repeat,
+		linear-gradient(#000, #000) 10px 24px / calc(100% - 18px) calc(100% - 29px) no-repeat,
+		repeating-conic-gradient(#000 0 25%, #fff 0 50%) 0 0 / 2px 2px;
+}
 .scheme-preview__text { overflow: hidden; white-space: nowrap; font-family: var(--reader-font-family); }
 .scheme-preview__typed { color: var(--typed-text-color); }
 .scheme-preview__error { color: var(--error-color); background: var(--error-background); }

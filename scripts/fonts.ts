@@ -20,7 +20,9 @@ export const fontSheets: FontSheet[] = [
 			'Noto+Sans', 'Open+Sans', 'Lexend+Deca', 'Bitter', 'Fira+Sans', 'Source+Sans+3', 'PT+Sans'],
 		// Departure Mono: pixel font of the Matrix ambience (matrix.css), not a `fontFace` choice; it loads only while Matrix shows.
 		// Picked over VT323 because it also draws Cyrillic and Greek as pixels.
-		fontsource: ['dejavu-sans', 'iosevka', 'opendyslexic', 'departure-mono'],
+		// Ahmi Pixel: Chicago-like pixel font of the Macintosh ambience (macintosh.css), also the Cyrillic and Greek fallback of
+		// the Windows one; like Departure Mono it loads only while its ambience shows.
+		fontsource: ['dejavu-sans', 'iosevka', 'opendyslexic', 'departure-mono', 'ahmi-pixel'],
 	},
 ];
 

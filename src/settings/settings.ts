@@ -35,7 +35,7 @@ export const SETTINGS = {
 	// Palette presets in style.css; a single-variant scheme sets its own `color-scheme` and ignores `theme`.
 	colorScheme: { type: 'choice', group: 'text', label: 'Color scheme', default: 'default', choices: ['default', 'high-contrast', 'sepia', 'green', 'blue', 'purple', 'red', 'yellow', 'gray', 'olive', 'orange', 'turbo-vision', 'matrix', 'dracula', 'catppuccin', 'solarized', 'pink', 'crimson', 'neon', 'pastel'], dataAttribute: 'colorScheme' },
 	// Animated background with its own palette; while one runs, theme and color settings stay saved but do not apply (ambience.ts).
-	ambience: { type: 'choice', group: 'text', label: 'Ambience', default: 'none', choices: ['none', 'vaporwave', 'daylight', 'forest', 'pixel-city', 'matrix'] },
+	ambience: { type: 'choice', group: 'text', label: 'Ambience', default: 'none', choices: ['none', 'vaporwave', 'daylight', 'forest', 'pixel-city', 'matrix', 'windows', 'macintosh'] },
 	// Off shows one still frame; on still yields to the Motion setting, so reduced motion keeps the scene still.
 	ambienceAnimation: { type: 'boolean', group: 'text', label: 'Ambience animation', default: true },
 	// `scheme` shows the color scheme alone; `custom` puts the color settings below over it.

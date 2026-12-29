@@ -375,7 +375,8 @@
 					<button class="scheme-option" type="button" aria-pressed={$settings.ambience === value} onclick={() => settings.set('ambience', value)}><span class="ambience-preview" data-ambience-preview={value}><span class="scheme-preview__name">{choiceLabel(value)}</span></span></button>
 				{/each}
 			</div>
-			<div class="field" hidden={$settings.ambience === 'none'}>
+			<!-- The desktop ambiences have nothing that moves. -->
+			<div class="field" hidden={$settings.ambience === 'none' || $settings.ambience === 'windows' || $settings.ambience === 'macintosh'}>
 				<span class="field__label" id="ambience-animation-label">Animation</span>
 				<div class="field__control"><span class="segmented" role="group" aria-labelledby="ambience-animation-label">
 					{#each [true, false] as animate (animate)}
