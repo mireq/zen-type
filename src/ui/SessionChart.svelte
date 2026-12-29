@@ -21,8 +21,8 @@
 					incrs: [1, 2, 5, 10, 15, 30, 60, 120, 300, 600, 900, 1800, 3600, 7200, 14400, 28800, 86400],
 					values: (_chart, splits) => splits.map(elapsed),
 				}),
-				axis(color, font, { label: /* @wc-include */ 'WPM', size: 44 }),
-				axis(color, font, { scale: 'slips', side: 1, label: /* @wc-include */ 'Slips', size: 36, grid: { show: false }, incrs: [1, 2, 5, 10, 20, 50, 100] }),
+				axis(color, font, { label: /* @wc-include */ 'WPM', stroke: color('--color-primary-strong'), size: 44 }),
+				axis(color, font, { scale: 'slips', side: 1, label: /* @wc-include */ 'Slips', stroke: slipColor, size: 36, grid: { show: false }, incrs: [1, 2, 5, 10, 20, 50, 100] }),
 			],
 			hooks: {
 				drawAxes: [chart => {
@@ -55,14 +55,4 @@
 	const seconds = $derived(points.map(point => (point.t0 - session.startedAt) / 1000));
 </script>
 
-{#if popup}
-	<div class="legend" aria-hidden="true"><span>Speed (WPM)</span><span>Slip</span></div>
-{/if}
-<Chart label="Speed over the last 30 seconds and slips during the session" {options} data={[seconds, points.map(point => point.wpm), points.map(point => point.errors || null)] as uPlot.AlignedData} />
-
-<style>
-	.legend, .legend span { display: flex; align-items: center; gap: var(--space-3); }
-	.legend { column-gap: var(--space-10); flex-wrap: wrap; margin-block: var(--space-4) var(--space-3); font-size: var(--text-sm); }
-	.legend span::before { content: ''; width: var(--space-8); height: 4px; border-radius: var(--radius); background: var(--color-primary-strong); }
-	.legend span:last-child::before { width: .625rem; height: .625rem; border-radius: 50%; background: var(--color-accent); }
-</style>
+<Chart label="Speed over the last 30 seconds and slips during the session" {options} legend={popup} data={[seconds, points.map(point => point.wpm), points.map(point => point.errors || null)] as uPlot.AlignedData} />

@@ -625,8 +625,9 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 .book-hero__cover { flex: none; width: clamp(7rem, 14vw, 10.5rem); transform: rotate(-2deg); box-shadow: inset 5px 0 0 rgb(0 0 0 / .18), var(--shadow-page); }
 .book-hero__cover .book-card__cover-title { font-size: var(--text-lg); }
 .book-hero__text { flex: 1; min-width: 0; }
-.book-hero .page-head__title { font-size: clamp(2.25rem, 4.6vw, 3.9rem); }
-.book-hero__progress { display: flex; align-items: center; gap: var(--space-4); max-width: 34rem; margin: var(--space-4) 0 0; font-size: var(--text-sm); color: var(--color-ink-muted); font-variant-numeric: tabular-nums; }
+.book-hero .page-head__title { font-size: clamp(1.875rem, 4.6vw, 3.9rem); }
+.book-hero__progress { display: flex; align-items: center; gap: var(--space-4); max-width: 34rem; margin: var(--space-4) 0 0; font-size: var(--text-sm); color: var(--color-ink-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.book-hero__progress .meter { min-width: 4rem; }
 .book-hero__progress .meter, .chapter-list .meter { height: 5px; border-radius: 3px; }
 .book-hero__progress .meter__fill, .chapter-list .meter__fill { background: var(--color-cta); }
 .book-hero .page-head__actions { flex-direction: column; align-self: start; margin-top: var(--space-8); }
@@ -639,7 +640,7 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 /* The table floats as a card on the band fading into the paper. */
 .chapter-list { padding: var(--space-4) var(--space-6) var(--space-6); border: var(--rule); border-radius: var(--radius); background: var(--color-surface); box-shadow: var(--shadow-page); color: var(--color-ink); }
 .chapter-list__items { margin: 0; padding: 0; list-style: none; }
-.chapter-list__item { display: grid; grid-template-columns: 3rem 1fr 9rem 4.5rem 5.5rem 7rem 2.5rem; align-items: center; gap: var(--space-4); padding: var(--space-3); border-bottom: var(--rule); color: inherit; text-decoration: none; font-variant-numeric: tabular-nums; transition: background-color var(--duration-fast) ease-out; }
+.chapter-list__item { display: grid; grid-template-columns: 3rem 1fr 9rem 6.5rem 5.5rem 7rem 2.5rem; align-items: center; gap: var(--space-4); padding: var(--space-3); border-bottom: var(--rule); color: inherit; text-decoration: none; font-variant-numeric: tabular-nums; transition: background-color var(--duration-fast) ease-out; }
 .chapter-list__item:hover { background: var(--color-wash); }
 .chapter-list__pill { padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); background: var(--color-wash); color: var(--color-ink-muted); white-space: nowrap; }
 /* Play mark: a framed triangle; the current chapter gets a filled frame. */
@@ -658,20 +659,27 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 .chapter-list__head:hover { background: none; }
 /* The date column leaves the title too little room below this width. */
 @media (max-width: 960px) {
-	.chapter-list__item { grid-template-columns: 3rem 1fr 9rem 4.5rem 5.5rem 2.5rem; }
+	.chapter-list__item { grid-template-columns: 3rem 1fr 9rem 6.5rem 5.5rem 2.5rem; }
 	.chapter-list__stat--last { display: none; }
 }
-@media (max-width: 600px) {
-	.chapter-list__item { grid-template-columns: 2rem 1fr 4.5rem; gap: var(--space-3); padding-inline: var(--space-2); }
+/* Below this width the title gets squeezed beside the hero actions and the accuracy and play columns. */
+@media (max-width: 800px) {
+	.chapter-list__item { grid-template-columns: 2rem 1fr 6rem 6.5rem; gap: var(--space-3); padding-inline: var(--space-2); }
 	.chapter-list { padding-inline: var(--space-2); }
-	.chapter-list__title { font-size: var(--text-base); }
 	/* The whole row is the link, so the play mark gives its width to the title. */
-	.chapter-list__progress, .chapter-list__stat--accuracy, .chapter-list__stat--last, .chapter-list__play, .chapter-list__head > :last-child { display: none; }
+	.chapter-list__stat--accuracy, .chapter-list__play, .chapter-list__head > :last-child { display: none; }
 	.book-hero { flex-wrap: wrap; }
 	.book-hero__text { flex-basis: 12rem; }
-	.book-hero .page-head__actions { margin-top: 0; }
+	.book-hero .page-head__actions { flex-direction: row; flex-basis: 100%; align-items: start; margin-top: 0; }
+	/* A wrapped row would leave a divider at the start of the second line. */
 	.book-facts { flex-direction: column; align-items: center; }
 	.book-facts > li + li { border-left: 0; }
+}
+@media (max-width: 600px) {
+	.chapter-list__item { grid-template-columns: 2rem 1fr 6.5rem; }
+	.chapter-list__title { font-size: var(--text-base); }
+	.chapter-list__progress { display: none; }
+	.book-hero .page-head__actions { flex-direction: column; align-items: stretch; }
 }
 
 /* ---------- Statistics (U6.5, U12) ---------- */
@@ -760,13 +768,28 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 [aria-sort] .stats__sort-mark { opacity: 1; color: var(--color-primary); }
 .stats__sessions tbody tr { position: relative; transition: background-color var(--duration-fast) ease-out; }
 .stats__sessions tbody tr:hover { background: color-mix(in srgb, var(--color-primary) 8%, transparent); }
-.stats__table .stats__session-link { padding: 0; border: 0; background: none; color: var(--color-primary-strong); font: inherit; text-decoration: underline 1px; text-underline-offset: 3px; cursor: pointer; }
+.stats__table .stats__session-link { padding: 0; border: 0; background: none; color: var(--color-primary-strong); font: inherit; text-align: inherit; text-decoration: underline 1px; text-underline-offset: 3px; cursor: pointer; }
 .stats__session-link::after { content: ""; position: absolute; inset: 0; }
 .stats__session-link:focus-visible { box-shadow: none; }
 .stats__session-link:focus-visible::after { box-shadow: var(--focus-ring); }
+@media (max-width: 36rem) {
+	/* The tables fit the card only without these columns; slips, time and speed rank a row, presses and words only explain it. */
+	.stats__combos :is(th, td):is(:nth-child(2), :nth-child(5)), .stats__sessions :is(th, td):nth-child(5) { display: none; }
+	.stats__table th, .stats__table td { padding-right: var(--space-2); }
+	.stats__table td, .stats__session-link span { white-space: nowrap; }
+	.stats__table th:not([aria-sort]) .stats__sort-mark { display: none; }
+}
+@media (max-width: 25rem) {
+	.stats__table { font-size: var(--text-xs); }
+}
 .stats__pager { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-2); margin-top: var(--space-4); }
 .stats__pager-status { margin-inline: var(--space-3); color: var(--color-ink-muted); font-variant-numeric: tabular-nums; }
-.chart { position: relative; min-height: 260px; color: var(--color-ink-muted); font: var(--text-xs)/1.4 var(--font-sans); }
+/* pan-y: a sideways drag moves the tooltip across the chart, an upward drag still scrolls the page. */
+.chart { position: relative; min-height: 260px; color: var(--color-ink-muted); font: var(--text-xs)/1.4 var(--font-sans); touch-action: pan-y; }
+.chart__legend, .chart__legend-item { display: flex; align-items: center; gap: var(--space-3); }
+.chart__legend { flex-wrap: wrap; column-gap: var(--space-6); margin-bottom: var(--space-3); color: var(--color-ink); font-size: var(--text-sm); }
+.chart__legend-item::before { content: ''; width: .625rem; height: .625rem; border-radius: 50%; background: var(--swatch); }
+.chart__legend-item--line::before { width: var(--space-8); height: 4px; border-radius: var(--radius); }
 .chart__failed { padding: var(--space-8) 0; text-align: center; }
 .chart__anchor { position: absolute; width: 0; height: 0; pointer-events: none; }
 .chart .uplot { font-family: inherit; }

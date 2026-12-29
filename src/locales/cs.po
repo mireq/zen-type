@@ -432,11 +432,9 @@ msgstr "Načítám knihy…"
 msgid "Time (min:sec)"
 msgstr "Čas (min:s)"
 
-#: src/ui/SessionChart.svelte
-msgid "Speed (WPM)"
-msgstr "Rychlost (slov/min)"
+#~ msgid "Speed (WPM)"
+#~ msgstr "Rychlost (slov/min)"
 
-#: src/ui/SessionChart.svelte
 #: src/ui/SessionDialog.svelte
 msgid "Slip"
 msgstr "Chyba"

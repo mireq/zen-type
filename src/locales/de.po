@@ -432,11 +432,9 @@ msgstr "Bücher werden geladen…"
 msgid "Time (min:sec)"
 msgstr "Zeit (min:s)"
 
-#: src/ui/SessionChart.svelte
-msgid "Speed (WPM)"
-msgstr "Tempo (WpM)"
+#~ msgid "Speed (WPM)"
+#~ msgstr "Tempo (WpM)"
 
-#: src/ui/SessionChart.svelte
 #: src/ui/SessionDialog.svelte
 msgid "Slip"
 msgstr "Vertipper"

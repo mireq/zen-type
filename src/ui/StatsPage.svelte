@@ -197,6 +197,7 @@
 	const dateTime = new Intl.DateTimeFormat(document.documentElement.lang, { dateStyle: 'medium', timeStyle: 'short' });
 	const date = new Intl.DateTimeFormat(document.documentElement.lang, { dateStyle: 'medium' });
 	const longDate = new Intl.DateTimeFormat(document.documentElement.lang, { dateStyle: 'full' });
+	const time = new Intl.DateTimeFormat(document.documentElement.lang, { timeStyle: 'short' });
 	const percent = (share: number): string => `${(share * 100).toFixed(1)}%`;
 
 	const progressOptions: ChartOptions = (library, color, font) => ({
@@ -418,14 +419,15 @@
 						</table>
 					</div>
 				{:else}
-					<table class="visually-hidden">
+					<!-- The wrapper hides the table: overflow does not clip a table box, so a hidden table still widens the page. -->
+					<div class="visually-hidden"><table>
 						<thead><tr><th scope="col">Key</th><th scope="col">Presses</th><th scope="col">Median time</th><th scope="col">Slips</th></tr></thead>
 						<tbody>
 							{#each Array.from(keys.values()) as key (key.code)}
 								<tr><th scope="row">{keyName(key.code)}</th><td>{key.n}</td><td>{key.medianMs === undefined ? '·' : `${Math.round(key.medianMs)} ms`}</td><td>{percent(key.errorRate)}</td></tr>
 							{/each}
 						</tbody>
-					</table>
+					</table></div>
 				{/if}
 			</div>
 		</section>
@@ -472,7 +474,7 @@
 					<tbody>
 						{#each sortProgress(progress, tableSort.column, tableSort.descending).slice(currentPage * TABLE_PAGE_SIZE, (currentPage + 1) * TABLE_PAGE_SIZE) as point (point.sessionId)}
 							<!-- The date button stretches over the row, so the whole row opens the session and keyboards reach it as one button. -->
-							<tr><th scope="row"><button class="stats__session-link" type="button" aria-haspopup="dialog" onclick={() => openSession(point.sessionId)}>{dateTime.format(point.startedAt)}</button></th><td>{duration(point.activeMs)}</td><td>{round(point.wpm)} wpm</td><td>{percent(point.accuracy)}</td><td>{point.consistency === undefined ? '·' : percent(point.consistency)}</td></tr>
+							<tr><th scope="row"><button class="stats__session-link" type="button" aria-haspopup="dialog" onclick={() => openSession(point.sessionId)}><span>{date.format(point.startedAt)}</span> <span>{time.format(point.startedAt)}</span></button></th><td>{duration(point.activeMs)}</td><td>{round(point.wpm)} wpm</td><td>{percent(point.accuracy)}</td><td>{point.consistency === undefined ? '·' : percent(point.consistency)}</td></tr>
 						{/each}
 					</tbody>
 				</table>

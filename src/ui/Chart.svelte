@@ -30,12 +30,18 @@
 	import { loadUplot } from './lazy.ts';
 
 	const HEIGHT = 260;
+	// Below this width axis titles take too much of the plot, so a legend above names the series instead.
+	const COMPACT_WIDTH = 480;
 	// The canvas is a picture for sighted users; the table under each chart is its text alternative (U12.6).
-	let { data, options, label }: { data: uPlot.AlignedData; options: ChartOptions; label: string } = $props();
+	let { data, options, label, legend = false }: { data: uPlot.AlignedData; options: ChartOptions; label: string; legend?: boolean } = $props();
 	let host: HTMLDivElement;
 	let anchor: HTMLSpanElement;
 	let tip: HTMLDivElement;
+	let chart: uPlot | undefined;
 	let failed = $state(false);
+	// Set once the width crosses COMPACT_WIDTH after the first build; the chart rebuilds with or without axis titles.
+	let compactWidth = $state<boolean>();
+	let legendItems = $state.raw<{ label: string; color: string; line: boolean }[]>([]);
 	const id = $props.id();
 	// Each chart anchors its own tooltip; anchor names are global to the page.
 	const anchorName = `--chart-tip-${id}`;
@@ -80,21 +86,35 @@
 		return resolved;
 	}
 
+	/** uPlot follows only mouse events, so a touch moves its cursor here; the tip then stays until a tap outside the chart. */
+	function touchCursor(event: PointerEvent) {
+		if (event.pointerType === 'mouse' || !chart) return;
+		const plot = chart.over.getBoundingClientRect();
+		chart.setCursor({ left: event.clientX - plot.left, top: event.clientY - plot.top });
+	}
+
 	$effect(() => {
 		const shown = data;
 		const build = options;
-		let chart: uPlot | undefined;
+		const compact = compactWidth ?? host.clientWidth < COMPACT_WIDTH;
 		let observer: ResizeObserver | undefined;
 		let disposed = false;
 		failed = false;
 		loadUplot().then(library => {
 			if (disposed) return;
 			const { fontSize, fontFamily } = getComputedStyle(host);
-			// No legend: its series toggles and hover values clutter the chart; axis labels name the series.
+			// No uPlot legend: its series toggles and hover values clutter the chart; axis labels or the compact legend name the series.
 			const built = build(library, color, `${fontSize} ${fontFamily}`);
 			const hooks = { ...built.hooks, setCursor: [...built.hooks?.setCursor ?? [], showTip] };
+			if (compact && built.axes) built.axes = built.axes.map(({ label: _label, ...axis }) => axis);
+			// A series without a line width draws points only in these charts.
+			legendItems = legend || compact ? built.series.slice(1).map(series => ({ label: String(series.label ?? ''), color: String(series.stroke ?? ''), line: series.width !== undefined })) : [];
 			chart = new library({ legend: { show: false }, ...built, hooks, width: host.clientWidth, height: HEIGHT }, shown, host);
-			observer = new ResizeObserver(() => chart?.setSize({ width: host.clientWidth, height: HEIGHT }));
+			observer = new ResizeObserver(() => {
+				const nextCompact = host.clientWidth < COMPACT_WIDTH;
+				if (nextCompact !== compact) compactWidth = nextCompact;
+				else chart?.setSize({ width: host.clientWidth, height: HEIGHT });
+			});
 			observer.observe(host);
 		}, (error: unknown) => {
 			console.error(error);
@@ -104,12 +124,22 @@
 			disposed = true;
 			observer?.disconnect();
 			chart?.destroy();
+			chart = undefined;
 			hideTip();
 		};
 	});
 </script>
 
-<div class="chart" bind:this={host} role="img" aria-label={label} onpointerleave={hideTip}>
+<svelte:document onpointerdown={(event) => { if (!host.contains(event.target as Node)) chart?.setCursor({ left: -10, top: -10 }); }} />
+
+<div class="chart" bind:this={host} role="img" aria-label={label} onpointerdown={touchCursor} onpointermove={touchCursor} onpointerleave={(event) => { if (event.pointerType === 'mouse') hideTip(); }}>
+	{#if legendItems.length}
+		<div class="chart__legend" aria-hidden="true">
+			{#each legendItems as item (item.label)}
+				<span class={['chart__legend-item', item.line && 'chart__legend-item--line']} style:--swatch={item.color}>{item.label}</span>
+			{/each}
+		</div>
+	{/if}
 	{#if failed}<p class="chart__failed">The chart could not load. Check the connection and reload the page.</p>{/if}
 	<span class="chart__anchor" bind:this={anchor} style:anchor-name={anchorName}></span>
 	<!-- Same top-layer tooltip as the activity bar; hidden from screen readers, which read the table under the chart. -->
