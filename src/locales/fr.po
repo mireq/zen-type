@@ -2509,3 +2509,50 @@ msgstr "Minuscules"
 #: src/ui/StatsPage.svelte
 msgid "Big"
 msgstr "Majuscules"
+
+#: src/ui/SettingsPanel.svelte
+msgid "None"
+msgstr "Aucune"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Vaporwave"
+msgstr "Vaporwave"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Daylight"
+msgstr "Lumière du jour"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Forest"
+msgstr "Forêt"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Pixel city"
+msgstr "Ville en pixels"
+
+#~ msgid "Ambience (experimental)"
+#~ msgstr "Ambiance (expérimental)"
+
+#: src/ui/SettingsPanel.svelte
+msgid "This ambience cannot run in this browser, so the usual colors show."
+msgstr "Cette ambiance ne fonctionne pas dans ce navigateur, les couleurs habituelles s’affichent donc."
+
+#: src/ui/SettingsPanel.svelte
+msgid "The ambience brings its own colors. Your theme and colors return when you turn it off."
+msgstr "L’ambiance apporte ses propres couleurs. Le thème et les couleurs reviennent quand elle est désactivée."
+
+#: src/ui/SettingsPanel.svelte
+msgid "Animate"
+msgstr "Animer"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Still"
+msgstr "Immobile"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Animation"
+msgstr "Animation"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Ambience"
+msgstr "Ambiance"

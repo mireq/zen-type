@@ -1,0 +1,59 @@
+:root[data-ambience="matrix"] .typing {
+	color-scheme: dark;
+	--ambience-paper: #020a04;
+	--ambience-typed-text: #3dff6e;
+	/* The rain is busy, so it dims more than the other scenes. */
+	--ambience-dim: .45;
+	--ambience-glow: rgb(2 10 4 / .95);
+	--ambience-typed-glow: rgb(61 255 110 / .7);
+	--color-surface: #06140a;
+	--color-ink: #b8ffcc;
+	--color-ink-muted: #4fd36f;
+	--color-pending: #6fcf8a;
+	--color-primary: #22e05a;
+	--color-primary-strong: #7dff9e;
+	--color-on-primary: #020a04;
+	--color-accent: #ffb347;
+	--color-wash: #0c2414;
+	--color-rule: #0f2a17;
+	--color-rule-strong: #2f8f4a;
+	--error-background: #2a2306;
+	--praise-color: #e4ffe0;
+}
+/* CRT glass over the whole screen, text included: scanlines, a dark rim and a faint flicker. Under the settings panel (z-index 2). */
+:root[data-ambience="matrix"] .typing::after {
+	content: "";
+	position: fixed;
+	inset: 0;
+	z-index: 1;
+	pointer-events: none;
+	background:
+		repeating-linear-gradient(rgb(0 0 0 / 0) 0 2px, rgb(0 0 0 / .32) 2px 3px),
+		radial-gradient(ellipse at center, rgb(0 0 0 / 0) 55%, rgb(0 0 0 / .6) 100%);
+	animation: matrix-flicker 6s steps(1) infinite;
+}
+/* Reduced motion stops this animation through the shared `animation: none` rule. */
+@keyframes matrix-flicker { 0%, 100% { opacity: 1; } 41% { opacity: .9; } 42% { opacity: 1; } 77% { opacity: .94; } 78% { opacity: 1; } }
+/* Phosphor text: the glyph core stays sharp, a tight and a wide green halo bloom around it. */
+/* Pixel font on the book text; the user's font returns with the ambience off. Pages relayout when the font arrives
+   (reader.ts listens to font loading). shortcut: polytonic Greek falls back to a smooth monospace face, subset GNU Unifont
+   for those letters if such books matter. */
+/* Departure Mono draws on a grid of 1/11 em, so its pixels stay sharp only at multiples of 11px with every line, gap and
+   margin on whole pixels; elsewhere antialiasing blurs each edge. Sizes snap to that grid instead of the exact setting. */
+:root[data-ambience="matrix"] :is(#reader, .reader-pages) {
+	--pixel-font-size: max(11px, round(var(--reader-font-size), 11px));
+	--paragraph-spacing: round(1.3em, 1px);
+	font-family: "Departure Mono", var(--font-mono);
+	font-size: var(--pixel-font-size);
+	/* The glyph box is 14 font pixels tall, an even number of screen pixels, so an even line height centers it on whole pixels. */
+	line-height: round(calc(var(--pixel-font-size) * var(--reader-line-height)), 2px);
+	letter-spacing: round(var(--letter-spacing), calc(var(--pixel-font-size) / 11));
+	word-spacing: round(var(--word-spacing), calc(var(--pixel-font-size) / 11));
+	/* A faked bold or slant smears the pixels. */
+	font-synthesis: none;
+}
+@media (max-width: 650px) { :root[data-ambience="matrix"] :is(#reader, .reader-pages) { --pixel-font-size: max(11px, round(calc(var(--reader-font-size) * .8), 11px)); } }
+:root[data-ambience="matrix"] :is(#text, .reader-pages) > :is(h1, h2, h3, h4, h5, h6) { font-size: round(up, 1.12em, 11px); font-weight: 400; letter-spacing: 0; line-height: round(1.32em, 2px); margin-block: round(.45em, 1px) round(1.25em, 1px); }
+:root[data-ambience="matrix"] :is(#text, .reader-pages) > :is(h1, h2) { font-size: round(up, 1.4em, 11px); }
+:root[data-ambience="matrix"] #reader { text-shadow: 0 0 1px rgb(61 255 110 / .5), 0 0 .45em var(--ambience-glow); }
+:root[data-ambience="matrix"] #reader::highlight(correct) { text-shadow: 0 0 1px #d0ffd8, 0 0 .25em rgb(61 255 110 / .9), 0 0 .8em rgb(61 255 110 / .55); }

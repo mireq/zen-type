@@ -14,6 +14,7 @@ import { announce, createReader } from '../reader/reader.ts';
 import { lastMinuteWpm, minuteMs, sessionSummary } from './session.ts';
 import { KeySound } from '../reader/sound.ts';
 import { loadSettings, saveSettings, SETTINGS_STORAGE_KEY, SettingsStore, type SettingsStorage } from '../settings/settings.ts';
+import { Ambience } from '../ambience/ambience.ts';
 import { mount, unmount } from 'svelte';
 import SettingsPanel from './SettingsPanel.svelte';
 import SessionDialog from './SessionDialog.svelte';
@@ -208,6 +209,15 @@ settings.subscribe((values) => {
 	inputAdapter.allowWordDelete = values.allowWordDelete;
 	keySound.enabled = values.keySound;
 });
+const ambience = new Ambience(document.documentElement, typingPage.querySelector('.typing')!);
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+// A hidden typing screen stops its scene, so no frames are drawn behind the library or statistics.
+function showAmbience(): void {
+	const { ambience: name, ambienceAnimation, motion } = settings.values;
+	void ambience.show(typingShown ? name : 'none', ambienceAnimation && (motion === 'allow' || (motion === 'system' && !reducedMotion.matches)));
+}
+settings.subscribe(showAmbience);
+reducedMotion.addEventListener('change', showAmbience);
 // Stand-ins, accents and keyboard switch live; keys already typed keep their verdicts. Recompile only on a real change.
 const NO_ALTERNATIVES: Alternatives = {};
 let alternatives: Alternatives = typingMap;
@@ -1040,6 +1050,7 @@ export function showRoute(route: Route): void {
 		input.blur();
 	}
 	typingPage.hidden = route.screen !== 'typing' && route.screen !== 'drill';
+	showAmbience();
 	showPageTitle();
 	if (route.screen === 'drill' && typingShown) {
 		showSettings(false);

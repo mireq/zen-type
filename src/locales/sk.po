@@ -2513,3 +2513,50 @@ msgstr "Malé"
 #: src/ui/StatsPage.svelte
 msgid "Big"
 msgstr "Veľké"
+
+#: src/ui/SettingsPanel.svelte
+msgid "None"
+msgstr "Žiadna"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Vaporwave"
+msgstr "Vaporwave"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Daylight"
+msgstr "Denné svetlo"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Forest"
+msgstr "Les"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Pixel city"
+msgstr "Pixelové mesto"
+
+#~ msgid "Ambience (experimental)"
+#~ msgstr "Atmosféra (experimentálna)"
+
+#: src/ui/SettingsPanel.svelte
+msgid "This ambience cannot run in this browser, so the usual colors show."
+msgstr "Táto atmosféra v tomto prehliadači nefunguje, preto sa zobrazujú obvyklé farby."
+
+#: src/ui/SettingsPanel.svelte
+msgid "The ambience brings its own colors. Your theme and colors return when you turn it off."
+msgstr "Atmosféra má vlastné farby. Motív a farby sa vrátia po jej vypnutí."
+
+#: src/ui/SettingsPanel.svelte
+msgid "Animate"
+msgstr "Animovať"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Still"
+msgstr "Bez pohybu"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Animation"
+msgstr "Animácia"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Ambience"
+msgstr "Atmosféra"

@@ -209,5 +209,21 @@
 		"language": "en",
 		"words": 459429,
 		"characters": 2597905
+	},
+	{
+		"id": "lewis-carroll-alices-abenteuer-im-wunderland",
+		"title": "Alice's Abenteuer im Wunderland",
+		"author": "Lewis Carroll",
+		"language": "de",
+		"words": 25492,
+		"characters": 153577
+	},
+	{
+		"id": "lewis-carroll-liisan-seikkailut-ihmemaassa",
+		"title": "Liisan seikkailut ihmemaassa",
+		"author": "Lewis Carroll",
+		"language": "fi",
+		"words": 18809,
+		"characters": 139623
 	}
 ]

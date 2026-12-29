@@ -34,6 +34,10 @@ export const SETTINGS = {
 	theme: { type: 'choice', group: 'text', label: 'Theme', default: 'system', choices: ['system', 'dark', 'light'], dataAttribute: 'theme' },
 	// Palette presets in style.css; a single-variant scheme sets its own `color-scheme` and ignores `theme`.
 	colorScheme: { type: 'choice', group: 'text', label: 'Color scheme', default: 'default', choices: ['default', 'high-contrast', 'sepia', 'green', 'blue', 'purple', 'red', 'yellow', 'gray', 'olive', 'orange', 'turbo-vision', 'matrix', 'dracula', 'catppuccin', 'solarized', 'pink', 'crimson', 'neon', 'pastel'], dataAttribute: 'colorScheme' },
+	// Animated background with its own palette; while one runs, theme and color settings stay saved but do not apply (ambience.ts).
+	ambience: { type: 'choice', group: 'text', label: 'Ambience', default: 'none', choices: ['none', 'vaporwave', 'daylight', 'forest', 'pixel-city', 'matrix'] },
+	// Off shows one still frame; on still yields to the Motion setting, so reduced motion keeps the scene still.
+	ambienceAnimation: { type: 'boolean', group: 'text', label: 'Ambience animation', default: true },
 	// `scheme` shows the color scheme alone; `custom` puts the color settings below over it.
 	colorMode: { type: 'choice', group: 'text', label: 'Palette', default: 'scheme', choices: ['scheme', 'custom'], dataAttribute: 'colorMode' },
 	// Colors override the theme in the light color scheme, `…Dark` keys in the dark one; the default `''` keeps the theme color.

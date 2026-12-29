@@ -1,0 +1,42 @@
+/* Daylight palettes: light under the day sky, dark at night; the scene sets `data-phase` on its canvas. */
+:root[data-ambience="daylight"] .typing {
+	color-scheme: light;
+	--ambience-paper: #eef4fa;
+	/* Dark text on a light sky: a pale halo instead of a colored glow keeps it readable over hills and sun. */
+	--ambience-dim: 1;
+	--ambience-glow: rgb(255 255 255 / .9);
+	--ambience-typed-glow: rgb(255 255 255 / .95);
+	--color-surface: #f8fbfe;
+	--color-ink: #1d2a38;
+	--color-ink-muted: #46586b;
+	--color-pending: #5d6f82;
+	--color-primary: #2f6fb0;
+	--color-primary-strong: #1f548c;
+	--color-on-primary: #ffffff;
+	--color-accent: #c2410c;
+	--color-wash: #dde8f3;
+	--color-rule: #cfdbe7;
+	--color-rule-strong: #7d90a3;
+	--error-background: #fbd5c5;
+	--praise-color: #2f7a3a;
+}
+:root[data-ambience="daylight"] .typing:has(> .ambience[data-phase="night"]) {
+	color-scheme: dark;
+	--ambience-paper: #0e1626;
+	--ambience-dim: .75;
+	--ambience-glow: rgb(14 22 38 / .9);
+	--ambience-typed-glow: rgb(143 184 240 / .6);
+	--color-surface: #141e31;
+	--color-ink: #e3e9f3;
+	--color-ink-muted: #a9b6c8;
+	--color-pending: #8795aa;
+	--color-primary: #8fb8f0;
+	--color-primary-strong: #b9d3f7;
+	--color-on-primary: #0e1626;
+	--color-accent: #f39a7b;
+	--color-wash: #1d2a42;
+	--color-rule: #26334b;
+	--color-rule-strong: #5e6f8a;
+	--error-background: #3d2526;
+	--praise-color: #9fd39a;
+}

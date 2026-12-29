@@ -1,0 +1,21 @@
+:root[data-ambience="vaporwave"] .typing {
+	color-scheme: dark;
+	--ambience-paper: #1a0b2e;
+	--ambience-typed-text: #a8f4ff;
+	--ambience-dim: .55;
+	--ambience-glow: rgb(255 113 206 / .45);
+	--ambience-typed-glow: rgb(1 205 254 / .85);
+	--color-surface: #241040;
+	--color-ink: #f4e9ff;
+	--color-ink-muted: #c9a6f0;
+	--color-pending: #b393d8;
+	--color-primary: #ff71ce;
+	--color-primary-strong: #ffa6e2;
+	--color-on-primary: #1a0b2e;
+	--color-accent: #ffd319;
+	--color-wash: #3a1a5c;
+	--color-rule: #4b2a70;
+	--color-rule-strong: #9a6fd0;
+	--error-background: #4a1a3a;
+	--praise-color: #01cdfe;
+}

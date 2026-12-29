@@ -1,0 +1,22 @@
+:root[data-ambience="pixel-city"] .typing {
+	color-scheme: dark;
+	--ambience-paper: #12122a;
+	--ambience-dim: .5;
+	--ambience-glow: rgb(18 18 42 / .95);
+	--ambience-typed-glow: rgb(255 204 51 / .6);
+	--color-surface: #1a1a38;
+	--color-ink: #ece8ff;
+	--color-ink-muted: #b0a8e0;
+	--color-pending: #8f89c0;
+	--color-primary: #ffcc33;
+	--color-primary-strong: #ffe080;
+	--color-on-primary: #12122a;
+	--color-accent: #ff5e7e;
+	--color-wash: #262650;
+	--color-rule: #2c2c58;
+	--color-rule-strong: #6a64a8;
+	--error-background: #4a1f33;
+	--praise-color: #6fffb0;
+}
+/* The scene draws one backing pixel per art pixel; the browser scales it up without blur. */
+:root[data-ambience="pixel-city"] .ambience { image-rendering: pixelated; }

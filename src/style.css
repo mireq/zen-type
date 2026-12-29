@@ -895,13 +895,16 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 .settings-search { position: sticky; top: 0; z-index: 1; display: block; padding: var(--panel-gutter) var(--panel-gutter) var(--space-2); background: var(--color-paper); }
 .settings-panel .settings-search input { width: 100%; }
 .settings-no-match { padding: var(--space-4) var(--panel-gutter); }
+/* Not `.hint`: typing hints fade while the reader has focus, and the panel stays open over a focused reader. */
+.settings-note { margin: var(--space-2) 0 0; color: var(--color-ink-muted); font-size: var(--text-xs); }
 .settings-body .search-miss { display: none; }
 .settings-layout { container-type: inline-size; padding: var(--space-4) var(--panel-gutter) var(--space-8); }
 [data-searching] .settings-layout:not(:last-child) { padding-bottom: 0; }
 /* Results come from every tab, so no tab reads as current. */
 [data-searching] .settings-tabs button[aria-selected="true"]:not(:hover) { background: transparent; color: inherit; }
 .settings-layout h3 { margin: 0 0 var(--space-2); font: var(--text-xl)/1.2 var(--font-serif); }
-.settings-layout h3:not(:first-child) { margin-top: var(--space-4); padding-top: var(--space-4); border-top: var(--rule-strong); }
+/* Only hidden rows before a heading, as when an ambience hides Appearance, still make it the first one. */
+.settings-layout h3:is(:not([hidden]) ~ h3) { margin-top: var(--space-4); padding-top: var(--space-4); border-top: var(--rule-strong); }
 .settings-panel .segmented { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; min-width: 8.5rem; padding: 2px; background: var(--color-surface); }
 .settings-panel .segmented:has([data-mode], [data-colors]) { width: min(16rem, 100cqi - 4rem); }
 .settings-panel .field[hidden], .settings-panel [data-reset][hidden] { display: none; }
@@ -922,7 +925,8 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 /* Setting previews: a popover beside the row with one book fragment per choice (U6.6). */
 .settings-panel .field__control:has(.preview-toggle) { gap: var(--space-1); }
 /* Rows without a preview keep their controls in line with the rows that have one. */
-.settings-layout:has(.preview-toggle) .field:not(.field--stacked, :has(.preview-toggle)) > :last-child { margin-inline-end: calc(28px + var(--space-1)); }
+/* A popover such as the font list sits last in its row but out of the layout, so the control before it takes the margin. */
+.settings-layout:has(.preview-toggle) .field:not(.field--stacked, :has(.preview-toggle)) > :is(:last-child:not([popover]), :has(+ [popover]:last-child)) { margin-inline-end: calc(28px + var(--space-1)); }
 .settings-panel .preview-toggle { flex: none; width: 28px; height: 28px; padding: 0; color: var(--color-ink-muted); }
 .settings-panel .preview-toggle:hover { color: var(--color-ink); }
 .setting-preview { width: min(22rem, 100vw - 2 * var(--space-4)); padding: var(--space-3); border: var(--rule-strong); border-radius: var(--radius); background: var(--color-surface); color: var(--color-ink); box-shadow: var(--shadow-popup); font-size: var(--text-sm); }
@@ -1028,6 +1032,8 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 @keyframes caret-walk { 0%, 15% { translate: 0; } 25%, 40% { translate: 1ch; } 50%, 65% { translate: 2ch; } 75%, 100% { translate: 3ch; } }
 /* Scheme previews: each shows the reader in its own palette; the option frame keeps panel colors, so the selection reads on every scheme. */
 .scheme-list:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); margin-top: var(--space-3); }
+/* A row under the boxes keeps the same gap as the one above them. */
+.scheme-list:not([hidden]) + .field { margin-top: var(--space-3); }
 /* Two classes outrank the shared `button:not(.button)` control look. */
 .scheme-list .scheme-option, .setup-presets button[value] { border-radius: calc(var(--radius) + 5px); }
 .scheme-list .scheme-option { display: grid; padding: 3px; border: 2px solid transparent; background: transparent; }
@@ -1040,6 +1046,40 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 .scheme-preview:not([data-single-variant]) .scheme-preview__variant:last-child { color-scheme: dark; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
 .scheme-preview[data-single-variant] .scheme-preview__variant:last-child { display: none; }
 .scheme-preview__name { font-weight: 600; color: var(--color-ink); }
+/* Ambience previews: a still sketch of each scene in gradients; the scenes themselves load only once chosen. */
+.ambience-preview { display: flex; align-items: flex-start; min-height: var(--space-16); padding: var(--space-2) var(--space-3); border: var(--rule); border-radius: var(--radius); background: var(--color-paper); font: var(--text-xs)/1.5 var(--font-sans); text-align: left; }
+.ambience-preview:not([data-ambience-preview="none"]) .scheme-preview__name { color: #ffffff; text-shadow: 0 0 .4em rgb(0 0 0 / .8); }
+.ambience-preview[data-ambience-preview="vaporwave"] {
+	background:
+		repeating-linear-gradient(90deg, rgb(255 80 220 / .7) 0 1px, transparent 1px 14px) 0 100% / 100% 38% no-repeat,
+		radial-gradient(circle at 50% 62%, #ffd45a 0 17%, transparent 18%),
+		linear-gradient(#140533, #f0609a 62%, #2a0640 62%, #120022);
+}
+.ambience-preview[data-ambience-preview="daylight"] {
+	background:
+		radial-gradient(circle at 72% 35%, #fff4d6 0 9%, rgb(255 236 190 / .5) 10%, transparent 30%),
+		linear-gradient(#4f8fd6, #bcdcf5 72%, #8fa3b5 72%, #6c7f92);
+}
+.ambience-preview[data-ambience-preview="forest"] {
+	background:
+		conic-gradient(from 155deg at 50% 0, #10221b 50deg, transparent 0) 0 100% / 18px 45% repeat-x,
+		conic-gradient(from 155deg at 50% 0, #2c4740 50deg, transparent 0) 7px 80% / 12px 35% repeat-x,
+		linear-gradient(#16303d, #4f7470 55%, #c9b98f 80%);
+}
+.ambience-preview[data-ambience-preview="pixel-city"] {
+	background:
+		repeating-linear-gradient(90deg, #0e0d26 0 12px, transparent 12px 15px, #0e0d26 15px 22px, transparent 22px 26px) 0 100% / 100% 32% no-repeat,
+		repeating-linear-gradient(90deg, #1e1b44 0 9px, transparent 9px 11px, #1e1b44 11px 20px) 0 100% / 100% 52% no-repeat,
+		radial-gradient(circle at 80% 22%, #f4ecc8 0 6%, transparent 7%),
+		linear-gradient(#0b0a20, #4a2a62);
+}
+.ambience-preview[data-ambience-preview="matrix"] {
+	background:
+		linear-gradient(transparent, #020a04 90%),
+		repeating-linear-gradient(90deg, transparent 0 5px, rgb(61 255 110 / .8) 5px 7px, transparent 7px 13px, rgb(61 255 110 / .45) 13px 15px, transparent 15px 22px) 0 0 / 100% 70% no-repeat,
+		repeating-linear-gradient(90deg, transparent 0 9px, rgb(61 255 110 / .6) 9px 11px, transparent 11px 18px) 0 30% / 100% 55% no-repeat,
+		#020a04;
+}
 .scheme-preview__text { overflow: hidden; white-space: nowrap; font-family: var(--reader-font-family); }
 .scheme-preview__typed { color: var(--typed-text-color); }
 .scheme-preview__error { color: var(--error-color); background: var(--error-background); }
@@ -1268,6 +1308,8 @@ main.wrap { padding-block: var(--space-12); }
 }
 :root:not([data-writing-mode="pages"], [data-writing-mode="fragment"]) #text > :is(p, blockquote, h1, h2, h3, h4, h5, h6):not(.active) { content-visibility: auto; }
 :is(#text, .reader-pages) > :is(h1, h2, h3, h4, h5, h6) {
+	/* Book headings follow the reader font, not the interface heading font. */
+	font-family: inherit;
 	font-size: 1.12em;
 	font-weight: 600;
 	line-height: 1.32;

@@ -2505,3 +2505,50 @@ msgstr "Small"
 #: src/ui/StatsPage.svelte
 msgid "Big"
 msgstr "Big"
+
+#: src/ui/SettingsPanel.svelte
+msgid "None"
+msgstr "None"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Vaporwave"
+msgstr "Vaporwave"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Daylight"
+msgstr "Daylight"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Forest"
+msgstr "Forest"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Pixel city"
+msgstr "Pixel city"
+
+#~ msgid "Ambience (experimental)"
+#~ msgstr "Ambience (experimental)"
+
+#: src/ui/SettingsPanel.svelte
+msgid "This ambience cannot run in this browser, so the usual colors show."
+msgstr "This ambience cannot run in this browser, so the usual colors show."
+
+#: src/ui/SettingsPanel.svelte
+msgid "The ambience brings its own colors. Your theme and colors return when you turn it off."
+msgstr "The ambience brings its own colors. Your theme and colors return when you turn it off."
+
+#: src/ui/SettingsPanel.svelte
+msgid "Animate"
+msgstr "Animate"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Still"
+msgstr "Still"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Animation"
+msgstr "Animation"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Ambience"
+msgstr "Ambience"

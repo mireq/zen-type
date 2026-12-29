@@ -1,0 +1,29 @@
+/* Shared by every ambience scene; arrives with the first scene chunk. `ambience.ts` sets `data-ambience` only while a scene runs.
+   A scene sheet sets the base colors on `.typing`. The colors derived from them, and the tokens built from those, resolve again
+   here: `:root` resolved them from the user's color settings, which an ambience ignores. */
+/* Dimming the whole scene keeps the text readable without a frame behind it; `--ambience-dim` is set per scene. */
+.ambience { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; filter: brightness(var(--ambience-dim, 1)); }
+:root[data-ambience] .typing {
+	--color-paper: color-mix(in srgb, var(--ambience-paper) 80%, transparent);
+	--typed-text-color: var(--ambience-typed-text, var(--color-ink));
+	--caret-color: var(--ambience-caret, var(--color-primary));
+	--next-word-color: var(--typed-text-color);
+	--error-color: var(--color-accent);
+	--skipped-color: var(--typed-text-color);
+	--extra-color: var(--color-accent);
+	--extra-background: var(--error-background);
+	--praise-badge-color: var(--color-primary);
+	--praise-star-color: var(--color-accent);
+	--rule: 1px solid var(--color-rule);
+	--rule-strong: 1px solid var(--color-rule-strong);
+	--focus-ring: 0 0 0 2px var(--color-paper), 0 0 0 4px var(--color-primary);
+	background: transparent;
+}
+/* Sticky bars stay clear: only a blur separates them from text scrolling under them. */
+:root[data-ambience] :is(.typing__bar, .session-line, .book-page__foot) { background: transparent; }
+/* The foot hint covers the page controls under it until hover, so it stays opaque. */
+:root[data-ambience] .book-page__foot .hint { background: var(--ambience-paper); }
+:root[data-ambience] :is(.typing__bar, .session-line, .book-page__foot) { backdrop-filter: blur(6px); }
+/* Glow: soft on the text ahead, stronger on typed text. `text-shadow` is one of the few properties a highlight may set. */
+:root[data-ambience] #reader { text-shadow: 0 0 .45em var(--ambience-glow, transparent); }
+:root[data-ambience] #reader::highlight(correct) { text-shadow: 0 0 .3em var(--ambience-typed-glow, transparent), 0 0 .9em var(--ambience-typed-glow, transparent); }

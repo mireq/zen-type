@@ -1,0 +1,20 @@
+:root[data-ambience="forest"] .typing {
+	color-scheme: dark;
+	--ambience-paper: #0f1f1a;
+	--ambience-dim: .6;
+	--ambience-glow: rgb(15 31 26 / .9);
+	--ambience-typed-glow: rgb(255 224 130 / .55);
+	--color-surface: #15291f;
+	--color-ink: #e4efe6;
+	--color-ink-muted: #a9c4b0;
+	--color-pending: #8aa894;
+	--color-primary: #9ccc65;
+	--color-primary-strong: #c5e1a5;
+	--color-on-primary: #0f1f1a;
+	--color-accent: #ffb74d;
+	--color-wash: #1d3a2c;
+	--color-rule: #234433;
+	--color-rule-strong: #5d8a6e;
+	--error-background: #3e2a1a;
+	--praise-color: #ffe082;
+}

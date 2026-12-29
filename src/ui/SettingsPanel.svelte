@@ -7,6 +7,7 @@
 	import plural from '../locales/plural.js';
 	import PreviewToggle from './PreviewToggle.svelte';
 	import VisibilityField from './VisibilityField.svelte';
+	import { ambienceFailed } from '../ambience/ambience.ts';
 
 	type Props = {
 		settings: SettingsStore;
@@ -15,6 +16,8 @@
 		onbeat: (beat: boolean) => void;
 	};
 	let { settings, onclose, onbeat }: Props = $props();
+	// A running ambience owns the palette; a failed one leaves the color settings in charge.
+	const colorsLocked = $derived($settings.ambience !== 'none' && !$ambienceFailed);
 
 	const tabs = [
 		{ name: 'appearance', label: 'Appearance', path: 'M12 3a9 9 0 1 0 0 18c3 0-1-5 2-5h3a4 4 0 0 0 4-4 9 9 0 0 0-9-9ZM7 11h.5M10 7.5h.5M15 8h.5M17 12h.5' },
@@ -40,6 +43,7 @@
 		blue: /* @wc-include */ 'Blue', purple: /* @wc-include */ 'Purple', red: /* @wc-include */ 'Red', yellow: /* @wc-include */ 'Yellow',
 		gray: /* @wc-include */ 'Gray', olive: /* @wc-include */ 'Olive', orange: /* @wc-include */ 'Orange', pink: /* @wc-include */ 'Pink',
 		crimson: /* @wc-include */ 'Crimson', neon: /* @wc-include */ 'Neon', pastel: /* @wc-include */ 'Pastel',
+		none: /* @wc-include */ 'None', vaporwave: /* @wc-include */ 'Vaporwave', daylight: /* @wc-include */ 'Daylight', forest: /* @wc-include */ 'Forest', 'pixel-city': 'Pixel city',
 	};
 	const choiceLabel = (value: string) => choiceLabels[value] ?? value.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
 	const appLanguage = document.documentElement.lang;
@@ -303,8 +307,8 @@
 			</div>
 		{/snippet}
 		{#snippet appearance()}
-			<h3>Appearance</h3>
-			<div class="field">
+			<h3 hidden={colorsLocked}>Appearance</h3>
+			<div class="field" hidden={colorsLocked}>
 				<span class="field__label" id="theme-label">Theme</span>
 				<div class="field__control"><span class="segmented" role="group" aria-labelledby="theme-label">
 					{#each SETTINGS.theme.choices as mode (mode)}
@@ -312,7 +316,7 @@
 					{/each}
 				</span></div>
 			</div>
-			<div class="field">
+			<div class="field" hidden={colorsLocked}>
 				<span class="field__label" id="color-mode-label">Palette</span>
 				<div class="field__control"><span class="segmented" role="group" aria-labelledby="color-mode-label">
 					{#each SETTINGS.colorMode.choices as mode (mode)}
@@ -321,13 +325,13 @@
 				</span></div>
 			</div>
 			<!-- Both variants share the markup; CSS gives each its color scheme and cuts the dark one diagonally. -->
-			<div class="scheme-list" id="scheme-list" role="group" aria-label="Color scheme" hidden={$settings.colorMode !== 'scheme'} bind:this={schemeList}>
+			<div class="scheme-list" id="scheme-list" role="group" aria-label="Color scheme" hidden={colorsLocked || $settings.colorMode !== 'scheme'} bind:this={schemeList}>
 				{#each SETTINGS.colorScheme.choices as scheme (scheme)}
 					<button class="scheme-option" type="button" aria-pressed={$settings.colorScheme === scheme} onclick={() => settings.set('colorScheme', scheme)}><span class="visually-hidden">{choiceLabel(scheme)}</span><span class="scheme-preview" aria-hidden="true" data-color-scheme={scheme}>{@render schemeVariant(scheme)}{@render schemeVariant(scheme)}</span></button>
 				{/each}
 			</div>
 			{#each colors as [key, label] (key)}
-				<div class="field" hidden={$settings.colorMode !== 'custom'}><label class="field__label" for={key}>{label}</label>
+				<div class="field" hidden={colorsLocked || $settings.colorMode !== 'custom'}><label class="field__label" for={key}>{label}</label>
 					<div class="field__control"><button class="button button--ghost button--small" type="button" aria-label="Reset {label}" title="Reset to theme color" data-reset={key} hidden onclick={() => settings.set(colorKey(key), '')}><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" /></svg></button>
 						<input type="color" id={key} oninput={event => settings.set(colorKey(key), event.currentTarget.value)}></div></div>
 			{/each}
@@ -365,6 +369,21 @@
 					</PreviewToggle>
 				</div>
 			</div>
+			<h3 id="ambience-heading">Ambience</h3>
+			<div class="scheme-list" role="group" aria-labelledby="ambience-heading" aria-describedby="ambience-note">
+				{#each SETTINGS.ambience.choices as value (value)}
+					<button class="scheme-option" type="button" aria-pressed={$settings.ambience === value} onclick={() => settings.set('ambience', value)}><span class="ambience-preview" data-ambience-preview={value}><span class="scheme-preview__name">{choiceLabel(value)}</span></span></button>
+				{/each}
+			</div>
+			<div class="field" hidden={$settings.ambience === 'none'}>
+				<span class="field__label" id="ambience-animation-label">Animation</span>
+				<div class="field__control"><span class="segmented" role="group" aria-labelledby="ambience-animation-label">
+					{#each [true, false] as animate (animate)}
+						<button class="segmented__option" type="button" aria-pressed={$settings.ambienceAnimation === animate} onclick={() => settings.set('ambienceAnimation', animate)}>{animate ? 'Animate' : 'Still'}</button>
+					{/each}
+				</span></div>
+			</div>
+			<p class="settings-note" id="ambience-note" hidden={$settings.ambience === 'none'}>{#if $ambienceFailed}This ambience cannot run in this browser, so the usual colors show.{:else}The ambience brings its own colors. Your theme and colors return when you turn it off.{/if}</p>
 		{/snippet}
 		{#snippet typing()}
 			<h3>Typing</h3>

@@ -2505,3 +2505,50 @@ msgstr "Klein"
 #: src/ui/StatsPage.svelte
 msgid "Big"
 msgstr "Groß"
+
+#: src/ui/SettingsPanel.svelte
+msgid "None"
+msgstr "Keine"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Vaporwave"
+msgstr "Vaporwave"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Daylight"
+msgstr "Tageslicht"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Forest"
+msgstr "Wald"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Pixel city"
+msgstr "Pixelstadt"
+
+#~ msgid "Ambience (experimental)"
+#~ msgstr "Ambiente (experimentell)"
+
+#: src/ui/SettingsPanel.svelte
+msgid "This ambience cannot run in this browser, so the usual colors show."
+msgstr "Dieses Ambiente läuft in diesem Browser nicht, daher erscheinen die üblichen Farben."
+
+#: src/ui/SettingsPanel.svelte
+msgid "The ambience brings its own colors. Your theme and colors return when you turn it off."
+msgstr "Das Ambiente bringt eigene Farben mit. Design und Farben kehren zurück, sobald es ausgeschaltet ist."
+
+#: src/ui/SettingsPanel.svelte
+msgid "Animate"
+msgstr "Animieren"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Still"
+msgstr "Standbild"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Animation"
+msgstr "Animation"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Ambience"
+msgstr "Ambiente"
