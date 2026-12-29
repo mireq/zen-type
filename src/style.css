@@ -1271,6 +1271,10 @@ main.wrap { padding-block: var(--space-12); }
 .book-page__body:has(.preview) :is(#text, #overlay) { visibility: hidden; }
 [data-show-chapter-progress="false"] .book-page__foot :is(.meter, #chapter-progress),
 .book-page:has(.preview) .book-page__foot :is(.meter, #chapter-progress) { display: none; }
+/* Chapter progress for the Windows and Macintosh scroll boxes; not inherited, so a keystroke restyles only the page, not the text under it. */
+@property --chapter-progress { syntax: '<number>'; inherits: false; initial-value: 0; }
+/* Important beats the inline value the reader writes: with progress off, the scroll box rests at the top. */
+[data-show-chapter-progress="false"] .typing__page { --chapter-progress: 0 !important; }
 .book-page__foot button:not(.button) { padding: 0 var(--space-1); min-height: 32px; border: none; background: transparent; color: inherit; }
 /* The page buttons keep the edges, so the chapter name and its percent stay together in the middle. */
 #previous-page { margin-right: auto; }

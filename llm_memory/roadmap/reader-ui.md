@@ -256,7 +256,7 @@ Ticks show finished epics. Counts include tasks and subtasks (2026-12-23).
     - [x] Give every U5.11 color scheme a next-word color that clearly stands out from pending text. Decision: it should pull the eye; while typing a word the user already looks at the next one (user, 2026-12-22). — [diary](../diary/2026-12-22_next_word.md)
 - [x] U13.8 Error display option that shows errors only in the current and previous word; older errors go back to plain typed text (user, 2026-12-22). Decision: goal is to not irritate the user with old errors. — [diary](../diary/2026-12-22_recent_errors.md)
 - [x] U13.9 Move chapter progress from the top bar to the bottom of the typing screen; the top bar is too crowded. Decision: the foot's top rule is the meter, the percent sits beside the chapter button; Windows shows it as a status bar pane. — [diary](../diary/2026-12-29_chapter_progress_foot.md)
-- [ ] U13.10 In the Windows and Macintosh ambiences, the fake scrollbar shows chapter progress instead of the progress bar.
+- [x] U13.10 In the Windows and Macintosh ambiences, the fake scrollbar shows chapter progress instead of the progress bar. Decision: percent pane stays; with chapter progress off the scroll box rests at the top. — [diary](../diary/2026-12-29_chapter_progress_foot.md)
 - [ ] U13.11 Time left in the chapter and the book at the user's recent pace.
 
 ## U15. Word speed praise (optional, not in PoC)

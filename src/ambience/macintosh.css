@@ -86,17 +86,17 @@
 :root[data-ambience="macintosh"] .typing__menu .app-bar__link:not([hidden]) { width: 36px; height: 30px; font-size: 20px; color: #000; transition: none; }
 /* A chosen menu title shows inverted. */
 :root[data-ambience="macintosh"] .typing__menu .app-bar__link:is(:hover, [aria-expanded="true"], [aria-pressed="true"]) { background: #000; color: #fff; }
-/* The window has no rules, so a dotted 50% gray line shows the meter's track in 1-bit. */
-:root[data-ambience="macintosh"] .book-page__foot > .meter { background: repeating-linear-gradient(to right, #000 0 1px, transparent 1px 2px) 0 1px / 100% 1px no-repeat; }
-:root[data-ambience="macintosh"] .meter__fill { background: #000; }
+/* The scroll box shows chapter progress, so the meter is not needed. */
+:root[data-ambience="macintosh"] .book-page__foot > .meter { display: none; }
 /* Document area with the vertical scroll bar: arrows, the scroll box, the gray track and the size box. */
+/* The scroll box runs between the arrows, overlapping their 2px borders; 100% in its offset is the page height minus the box's 32px. */
 :root[data-ambience="macintosh"] #app .typing__page {
 	width: auto;
 	margin: 0;
 	padding: 0 calc(32px + max(var(--page-gutter), (100% - 32px - var(--line-width)) / 2)) 0 max(var(--page-gutter), (100% - 32px - var(--line-width)) / 2);
 	background:
 		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M0 0h16v16H0z'/%3E%3Cpath d='M0 0h1v16H0zM1 15h15v1H1zM8 3h1v1H8zM7 4h1v1H7zM9 4h1v1H9zM6 5h1v1H6zM10 5h1v1h-1zM5 6h1v1H5zM11 6h1v1h-1zM4 7h1v1H4zM12 7h1v1h-1zM3 8h4v1H3zM10 8h4v1h-4zM6 9h1v2H6zM10 9h1v2h-1zM6 11h5v1H6z'/%3E%3C/svg%3E") right 0 top 0 / 32px 32px no-repeat,
-		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M0 0h16v16H0z'/%3E%3Cpath d='M0 0h16v1H0zM0 1h1v15H0zM1 15h15v1H1zM15 1h1v14h-1z'/%3E%3C/svg%3E") right 0 top 30px / 32px 32px no-repeat,
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M0 0h16v16H0z'/%3E%3Cpath d='M0 0h16v1H0zM0 1h1v15H0zM1 15h15v1H1zM15 1h1v14h-1z'/%3E%3C/svg%3E") right 0 top calc(30px + (100% - 90px) * var(--chapter-progress)) / 32px 32px no-repeat,
 		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M0 0h16v16H0z'/%3E%3Cpath d='M0 0h16v1H0zM0 1h1v15H0zM1 15h15v1H1zM6 4h5v1H6zM6 5h1v2H6zM10 5h1v2h-1zM3 7h4v1H3zM10 7h4v1h-4zM4 8h1v1H4zM12 8h1v1h-1zM5 9h1v1H5zM11 9h1v1h-1zM6 10h1v1H6zM10 10h1v1h-1zM7 11h1v1H7zM9 11h1v1H9zM8 12h1v1H8z'/%3E%3C/svg%3E") right 0 bottom 30px / 32px 32px no-repeat,
 		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M0 0h16v16H0z'/%3E%3Cpath d='M0 0h16v1H0zM0 1h1v15H0zM3 3h6v1H3zM3 4h1v5H3zM8 4h1v1H8zM4 8h1v1H4z'/%3E%3Cpath fill='%23fff' d='M5 5h8v8H5z'/%3E%3Cpath d='M5 5h8v1H5zM5 12h8v1H5zM5 6h1v6H5zM12 6h1v6h-1z'/%3E%3C/svg%3E") right 0 bottom 0 / 32px 32px no-repeat,
 		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 2' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M0 0h16v2H0z'/%3E%3Cpath d='M0 0h1v2H0zM2 0h1v1H2zM4 0h1v1H4zM6 0h1v1H6zM8 0h1v1H8zM10 0h1v1h-1zM12 0h1v1h-1zM14 0h1v1h-1zM1 1h1v1H1zM3 1h1v1H3zM5 1h1v1H5zM7 1h1v1H7zM9 1h1v1H9zM11 1h1v1h-1zM13 1h1v1h-1zM15 1h1v1h-1z'/%3E%3C/svg%3E") right 0 top 0 / 32px 4px repeat-y,

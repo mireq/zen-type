@@ -87,6 +87,8 @@ export function createReader({ inputAdapter, focusMenu, isShown, isReading, touc
 	const capsLockNote = document.querySelector<HTMLElement>('#capslock')!;
 	const chapterMeter = document.querySelector<HTMLElement>('#chapter-meter')!;
 	const chapterProgress = document.querySelector<HTMLElement>('#chapter-progress')!;
+	// Missing in browser checks that mount the reader without the typing page.
+	const typingPage = chapterMeter.closest<HTMLElement>('.typing__page');
 	const capsLockHint = new CapsLockHint();
 	let capsLock = false;
 	let engine: Engine;
@@ -579,6 +581,7 @@ export function createReader({ inputAdapter, focusMenu, isShown, isReading, touc
 		// shortcut: always shown; becomes a U10 setting with the other typing-page items.
 		const progress = chapter.end > chapter.start ? (cursor - chapter.start) / (chapter.end - chapter.start) : 1;
 		chapterMeter.style.setProperty('--value', String(progress));
+		typingPage?.style.setProperty('--chapter-progress', String(progress));
 		const percent = `${Math.floor(progress * 100)}%`;
 		// Any DOM write under `.typing` invalidates its `:has()` rules, so skip unchanged writes.
 		if (chapterProgress.textContent !== percent) chapterProgress.textContent = percent;

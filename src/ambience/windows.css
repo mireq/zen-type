@@ -81,20 +81,19 @@
 :root[data-ambience="windows"] .typing__menu .app-bar__link:not([hidden]) { width: 23px; height: 21px; font-size: 16px; color: #000; transition: none; }
 :root[data-ambience="windows"] .typing__menu .app-bar__link:is(:hover, [aria-expanded="true"]) { background: transparent; box-shadow: inset -1px -1px #808080, inset 1px 1px #fff; }
 :root[data-ambience="windows"] .typing__menu .app-bar__link[aria-pressed="true"] { background: transparent; box-shadow: inset 1px 1px #808080, inset -1px -1px #fff; }
-/* Progress bar of that era: navy blocks in a sunken well, filled whole blocks at a time. */
-/* It sits in its own status bar pane after the hint, as Explorer shows progress, not on the foot's top edge. */
-:root[data-ambience="windows"] .book-page__foot > .meter { position: static; flex: 0 1 10rem; height: auto; padding: 2px; border-radius: 0; background: #d4d0c8; box-shadow: inset 1px 1px #808080, inset -1px -1px #fff; }
+/* The scroll box of the edit control shows chapter progress, so the meter is not needed. */
+:root[data-ambience="windows"] .book-page__foot > .meter { display: none; }
 :root[data-ambience="windows"] #chapter-progress { padding: 2px 6px; box-shadow: var(--pane); }
 :root[data-ambience="windows"] :is(#previous-page, #next-page) { margin: 0; }
-:root[data-ambience="windows"] .meter__fill { transform: none; clip-path: inset(0 calc(100% - round(down, 100% * var(--value, 0), 10px)) 0 0); background: repeating-linear-gradient(to right, #0a246a 0 8px, transparent 8px 10px); }
 /* The edit control: a sunken white field across the window with a vertical scroll bar; the text column stays centered. */
+/* The scroll box runs from the up arrow to the down arrow; 100% in its offset is the page height minus the box's 40px. */
 :root[data-ambience="windows"] #app .typing__page {
 	width: auto;
 	margin: 0;
 	padding: 2px calc(18px + max(var(--page-gutter), (100% - 18px - var(--line-width)) / 2)) var(--status-bar-height) max(var(--page-gutter), (100% - 18px - var(--line-width)) / 2);
 	background:
 		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath fill='%23d4d0c8' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23404040' d='M15 0h1v16h-1zM0 15h15v1H0z'/%3E%3Cpath fill='%23fff' d='M1 1h13v1H1zM1 2h1v12H1z'/%3E%3Cpath fill='%23808080' d='M14 1h1v14h-1zM1 14h13v1H1z'/%3E%3Cpath d='M7 6h1v1H7zM6 7h3v1H6zM5 8h5v1H5zM4 9h7v1H4z'/%3E%3C/svg%3E") right 2px top 2px / 16px 16px no-repeat,
-		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='40' shape-rendering='crispEdges'%3E%3Cpath fill='%23d4d0c8' d='M0 0h16v40H0z'/%3E%3Cpath fill='%23404040' d='M15 0h1v40h-1zM0 39h15v1H0z'/%3E%3Cpath fill='%23fff' d='M1 1h13v1H1zM1 2h1v36H1z'/%3E%3Cpath fill='%23808080' d='M14 1h1v38h-1zM1 38h13v1H1z'/%3E%3C/svg%3E") right 2px top 18px / 16px 40px no-repeat,
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='40' shape-rendering='crispEdges'%3E%3Cpath fill='%23d4d0c8' d='M0 0h16v40H0z'/%3E%3Cpath fill='%23404040' d='M15 0h1v40h-1zM0 39h15v1H0z'/%3E%3Cpath fill='%23fff' d='M1 1h13v1H1zM1 2h1v36H1z'/%3E%3Cpath fill='%23808080' d='M14 1h1v38h-1zM1 38h13v1H1z'/%3E%3C/svg%3E") right 2px top calc(18px + (100% - 34px - var(--status-bar-height)) * var(--chapter-progress)) / 16px 40px no-repeat,
 		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' shape-rendering='crispEdges'%3E%3Cpath fill='%23d4d0c8' d='M0 0h16v16H0z'/%3E%3Cpath fill='%23404040' d='M15 0h1v16h-1zM0 15h15v1H0z'/%3E%3Cpath fill='%23fff' d='M1 1h13v1H1zM1 2h1v12H1z'/%3E%3Cpath fill='%23808080' d='M14 1h1v14h-1zM1 14h13v1H1z'/%3E%3Cpath d='M4 6h7v1H4zM5 7h5v1H5zM6 8h3v1H6zM7 9h1v1H7z'/%3E%3C/svg%3E") right 2px bottom var(--status-bar-height) / 16px 16px no-repeat,
 		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='2' shape-rendering='crispEdges'%3E%3Cpath fill='%23fff' d='M0 0h16v2H0z'/%3E%3Cpath fill='%23d4d0c8' d='M1 0h1v1H1zM3 0h1v1H3zM5 0h1v1H5zM7 0h1v1H7zM9 0h1v1H9zM11 0h1v1h-1zM13 0h1v1h-1zM15 0h1v1h-1zM0 1h1v1H0zM2 1h1v1H2zM4 1h1v1H4zM6 1h1v1H6zM8 1h1v1H8zM10 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1z'/%3E%3C/svg%3E") right 2px top 0 / 16px 2px repeat-y,
 		#fff;

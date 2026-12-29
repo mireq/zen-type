@@ -24,3 +24,11 @@
 - Pagination check fixed: it closes the settings panel before it clicks Books (line 376). `node scripts/pagination.check.ts` now passes (exit 0).
 - 360px (emulated mobile, Slovak): the tags' right edge is at 342px, the same as the head's, and they sit 12px below the head rule. The foot fits: ‹ at 18px, › ends at 342px, chapter label and 40% in the middle. The bar title starts at 20px, but the text starts at 18px, because `--bar-inset` (space-5) differs from `--page-gutter` (5vw). That difference was there before.
 - Shortcut: the float offset assumes the text fills the width minus the gutters (default line width).
+
+## U13.10 Scroll box shows chapter progress (same day)
+- `src/reader/reader.ts`: `render` also writes `--chapter-progress` on `.typing__page` (found with `closest`, optional because `pagination.check.ts` mounts the reader without the page). `#chapter-meter` still gets `--value`, because `reader.bench.ts`, `input.check.ts` and `offline.check.ts` read it.
+- `src/style.css`: `@property --chapter-progress` with `inherits: false`, so a keystroke restyles only the page, not the text below it. `[data-show-chapter-progress="false"] .typing__page` forces 0 with `!important`, which beats the inline value: with the setting off, the scroll box stays at the top.
+- `windows.css`: the meter pane and its block fill are removed, the meter is `display: none`, and the percent pane stays. The scroll box offset is `calc(18px + (100% - 34px - var(--status-bar-height)) * p)`. A percent in `background-position` means the page height minus the image height.
+- `macintosh.css`: the dotted meter track is removed, and the meter is hidden. The offset is `calc(30px + (100% - 90px) * p)`, overlapping the 2px borders of both arrows.
+- Checked in Chrome (1050x861): at p=1 the Windows box ends on the down arrow, and the Mac box shares the arrow's border. Typing a line updates the page and the meter to the same value (0.106). With the setting off, the computed value is 0. Default ambience still shows the meter. `npx tsc --noEmit` clean. `node scripts/pagination.check.ts` exit 0.
+- Not checked: preview pages. The scroll box keeps the caret progress while you preview another page, but the percent is hidden.
