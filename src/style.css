@@ -1093,6 +1093,8 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 .settings-panel .field { padding-block: var(--space-1); border: none; }
 .settings-panel output { font-variant-numeric: tabular-nums; text-align: center; }
 .settings-panel .navigation-select :is(select, button), .text-size { height: 38px; border-radius: var(--radius); }
+/* The 24px line does not fit the 20px left inside the padding, which pushes select text down; the select centers it without. */
+.settings-panel .navigation-select select { padding-block: 0; }
 #font-face, .text-size { width: min(11.5rem, 100cqi - 4.75rem); }
 .text-size { display: grid; grid-template-columns: 2.25rem 1fr 2.25rem; align-items: center; border: var(--rule-strong); }
 .text-size button:not(.button) { padding: 0; height: 100%; border: 0; border-radius: 0; font-size: var(--text-lg); }
