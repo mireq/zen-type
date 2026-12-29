@@ -1248,6 +1248,8 @@ input[type="file"]::file-selector-button { margin-right: var(--space-2); }
 dialog { width: min(var(--dialog-width), 100vw - 2 * var(--page-gutter)); max-height: 85vh; padding: var(--space-6); border: var(--rule-strong); border-radius: var(--radius); background: var(--color-surface); color: var(--color-ink); box-shadow: var(--shadow-popup); }
 dialog[open] { display: flex; flex-direction: column; }
 dialog::backdrop { background: var(--backdrop-color); }
+/* Popups stay scrollable by wheel, touch and keyboard; the bar only adds noise on a small surface. */
+:is(dialog, #fonts, #more-menu), :is(dialog, #fonts, #more-menu) * { scrollbar-width: none; }
 dialog h2 { margin: 0 0 var(--space-4); font-size: var(--text-xl); }
 dialog h3 { margin: var(--space-6) 0 var(--space-2); font-size: var(--text-lg); }
 #review-body { min-height: 0; overflow: auto; font-size: var(--text-sm); overflow-wrap: anywhere; }
