@@ -92,6 +92,11 @@ class ReviewAppTest(unittest.TestCase):
 		state = review_app.decide(self.directory, model, state, {'chapter': 1, 'id': removal['id'], 'decision': 'rejected'})
 		self.assertIn('<p>Lost line.</p>', review_app.chapter_result(model['chapters'][1], state)[1])
 
+	def test_deleted_scene_drops_its_break(self):
+		chapter = {'index': 0, 'title': 'One', 'hunks': [], 'base': ['<hr>', '<p>Front.</p>', '<p>A.</p>', '<hr>', '<p>B.</p>', '<hr>']}
+		manual = {'front': {'chapter': 0, 'start': 1, 'end': 2, 'lines': []}, 'scene': {'chapter': 0, 'start': 4, 'end': 5, 'lines': []}}
+		self.assertEqual(review_app.chapter_result(chapter, {'decisions': {}, 'manual': manual})[1], ['<p>A.</p>', '<hr>'])
+
 	def test_api_requires_own_origin(self):
 		server = review_app.ThreadingHTTPServer(('127.0.0.1', 0), review_app.Handler)
 		threading.Thread(target=server.serve_forever, daemon=True).start()

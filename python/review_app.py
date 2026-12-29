@@ -171,7 +171,8 @@ def chapter_hunks(index, title, base, source_markup, proposal, curly, typable=fr
 			notes.append({'type': 'agent problem', 'note': f"Edit not applied, its text does not match exactly once: {str(find)[:200]}", 'source': edit.get('source')})
 			continue
 		markup = markup.replace(find, replace, 1)
-	final = markup.split('\n')
+	# An edit that deletes a whole line without its line break leaves a blank line; book HTML has none.
+	final = [line for line in markup.split('\n') if line]
 	origins = []
 	for tag, start, end, final_start, final_end in SequenceMatcher(None, base, final, autojunk=False).get_opcodes():
 		if tag == 'equal':
@@ -343,7 +344,9 @@ def chapter_result(chapter, state):
 			title = edit['lines'][0]
 		else:
 			ranges.append(edit)
-	return title, compose(chapter['base'], 0, len(chapter['base']), ranges)
+	lines = compose(chapter['base'], 0, len(chapter['base']), ranges)
+	# Deleting the only paragraph between two scene breaks, or before the first one, leaves a break with no scene; drop it.
+	return title, [line for index, line in enumerate(lines) if line != '<hr>' or (index and lines[index - 1] != '<hr>')]
 
 
 def validate_chapter(chapter, state):
