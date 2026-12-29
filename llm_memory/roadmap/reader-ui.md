@@ -25,6 +25,10 @@ Ticks show finished epics. Counts include tasks and subtasks (2026-12-23).
 18. [x] U14 Mobile layout (4 of 4) — — [diary](../diary/2026-12-24_touch_reader.md)
 19. [x] U9 Test automation (5 of 5) — grows with each epic; the full cross-browser matrix is last. — [diary](../diary/2026-12-28_test_automation.md)
 20. [x] U19 Translation support (7 of 7) — Wuchale chosen for the app. Checked 2026-12-27: `npx wuchale status` shows 0 untranslated in all six catalogs, and `npx wuchale check` reports no errors. — [diary](../diary/2026-12-24_landing_translations.md)
+21. [ ] U13.9–U13.11 Progress at the bottom, scrollbar progress, time left — small changes on the existing typing screen; they free the crowded top bar.
+22. [ ] U6.19, U6.20 Page counts and pasted text — small, independent library additions.
+23. [ ] U20 Finger guide, then U12.12 — finger statistics need the U20.2 finger map.
+24. [ ] U21 Levels — answer the open question first.
 
 ## U1. Project skeleton
 - [x] U1.1 Vite + TypeScript (strict) project, `base: './'` so the build runs from any subpath. — [diary](../diary/2026-12-14_project_skeleton.md)
@@ -161,6 +165,8 @@ Ticks show finished epics. Counts include tasks and subtasks (2026-12-23).
 - [x] U6.16 Make the landing page preview clickable. Open the exact book and chapter shown, ready for typing. — [diary](../diary/2026-12-18_landing_preview.md)
 - [x] U6.17 Reset statistics for one chapter without affecting other chapters. “Start chapter over” also resets that chapter’s position. Overall statistics retain every session. — [diary](../diary/2026-12-23_roadmap.md)
 - [x] U6.18 Chapter end shows session statistics like the U12.8 window: summary, speed and slips chart, kinds of slips (user, 2026-12-23) (needs U6.12, U12.8). Decision: covers the whole chapter across all its sessions and replaces the U6.12 WPM and error rate (user, 2026-12-23). Decision: a chapter change starts a new session, so each session lies in one chapter. — [diary](../diary/2026-12-24_chapter_end_report.md)
+- [ ] U6.19 Library shows each book's approximate page count. Decision: a page is 1800 chars, as in the statistics (S9).
+- [ ] U6.20 Paste any text and start typing it, without a file upload. Covers part of B7.7.
 
 ## U7. Accessibility
 - [x] U7.1 All screens keyboard-only operable; visible focus ring; logical tab order. — [diary](../diary/2026-12-23_accessibility.md)
@@ -234,6 +240,7 @@ Ticks show finished epics. Counts include tasks and subtasks (2026-12-23).
 - [x] U12.9 Chart style: value axes start at 0, smoothed lines, slips as dots, no legend (user, 2026-12-22). — [diary](../diary/2026-12-22_stats_page.md) — [diary](../diary/2026-12-22_stats_page.md)
 - [x] U12.10 Add a GitHub-style daily activity bar to Statistics. Color each day by the number of characters typed. Clicking a day filters all statistics to that day (user, 2026-12-22). Decision: the bar always shows the last year; a second click on the day restores it. Combinations stay all-time. — [diary](../diary/2026-12-22_stats_page.md)
 - [x] U12.11 Show typing consistency in Statistics, like Monkeytype (user, 2026-12-24). Decision: from keystroke rhythm, not speed over time; shown in the session and chapter popup and the progress table, not the progress chart. Unchecked: real browser. — [diary](../diary/2026-12-24_consistency.md)
+- [ ] U12.12 Finger statistics: speed and errors per finger, beside the per-key statistics (needs U20.2).
 
 ## U13. Live aids while typing (all optional)
 - [x] U13.1 Timer starts at the first keystroke and pauses on idle; nothing is shown unless live statistics are on (user, 2026-12-09). — [diary](../diary/2026-12-17_settings_panel.md)
@@ -247,6 +254,9 @@ Ticks show finished epics. Counts include tasks and subtasks (2026-12-23).
 - [x] U13.7 Highlight the next word to type, as an optional U10 setting (user, 2026-12-22). Decision: the word after the one being typed, so the eye can read ahead (user, 2026-12-22). — [diary](../diary/2026-12-22_next_word.md)
     - [x] Give every U5.11 color scheme a next-word color that clearly stands out from pending text. Decision: it should pull the eye; while typing a word the user already looks at the next one (user, 2026-12-22). — [diary](../diary/2026-12-22_next_word.md)
 - [x] U13.8 Error display option that shows errors only in the current and previous word; older errors go back to plain typed text (user, 2026-12-22). Decision: goal is to not irritate the user with old errors. — [diary](../diary/2026-12-22_recent_errors.md)
+- [ ] U13.9 Move chapter progress from the top bar to the bottom of the typing screen; the top bar is too crowded.
+- [ ] U13.10 In the Windows and Macintosh ambiences, the fake scrollbar shows chapter progress instead of the progress bar.
+- [ ] U13.11 Time left in the chapter and the book at the user's recent pace.
 
 ## U15. Word speed praise (optional, not in PoC)
 Idea from TypingClub per-word labels, cut down to stay calm (user, 2026-12-09). Only the word speed label; no other TypingClub UI.
@@ -300,6 +310,15 @@ Decision: no iOS-specific work.
     - [x] Settings panel and first-run setup dialog as Svelte components, translated. — [diary](../diary/2026-12-24_landing_translations.md)
     - [x] Typing screen and session line. Decision (user): Wuchale vanilla adapter, no Svelte rewrite. — [diary](../diary/2026-12-24_landing_translations.md)
     - [x] User-visible error messages from `store/`, `book/` and `ui/upload.ts`. — [diary](../diary/2026-12-24_landing_translations.md)
+
+## U20. Finger guide
+- [ ] U20.1 Touch-typing lessons with a license that allows reuse (public domain, CC0, CC BY); sources and credits recorded.
+- [ ] U20.2 Finger map for each keyboard layout and platform, on the U12.6 layout tables.
+- [ ] U20.3 Optional on-screen keyboard while typing: finger colors, next key highlighted.
+- [ ] U20.4 Type the U20.1 lessons from the app.
+
+## U21. Levels
+- [ ] U21.1 Experience levels like Monkeytype, earned by typing and shown quietly. Constraint: personal only, no leaderboards (overview).
 
 ## Technical spec
 
@@ -364,7 +383,10 @@ Decision: no iOS-specific work.
 - ASCII stand-ins accepted for typographic chars (E4.1, B1.2). 2026-12-08.
 - Errors hidden by default (distraction-free preset, U6.14); configurable (U10.6). Replaces "errors show by default" from 2026-12-08. 2026-12-16.
 - Desktop first; phones secondary with mobile layout, Bluetooth keyboards and PWA. 2026-12-09.
-- Own server only; public hosting out of scope. 2026-12-09.
+
+## Open questions
+- U21.1: what earns experience (typed chars, accuracy, finished chapters), where the level shows, and can it be hidden?
+- U6.20: does pasted text stay in the library like an upload, or is it typed once and dropped?
 
 ## Suggestions
 - Colorize typed words by their speed relative to the user (user idea, 2026-12-09, "maybe in future").

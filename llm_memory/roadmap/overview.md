@@ -13,7 +13,7 @@ Calm, non-competitive typing trainer in the browser. User opens page, picks a cl
 
 ## Architecture (static app with optional Drive authorization backend)
 - Stack: TypeScript strict + Vite. Typing surface is plain TS. Screens use Svelte 5. Charts use uPlot (suggestion).
-- Served from the user's own server as static files. Public hosting is out of scope for now.
+- Served from the user's own server as static files.
 - Browser uploads use the TypeScript cleaner. The local Python pipeline prepares prebuilt books for review and refinement.
 - Layers, each testable without the DOM:
   1. **Book cleaner and model** — EPUB in, a simpler cleaned book format out; model: one text string, chapters, splits, marks.
