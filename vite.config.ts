@@ -65,7 +65,9 @@ export default defineConfig({
 		...Object.fromEntries(readdirSync('presentation/landing/locales').map(file => basename(file, '.po')).flatMap(locale => [
 			[`landing-${locale}`, `${locale}/index.html`],
 			...['about', 'privacy', 'terms'].map(page => [`${page}-${locale}`, `${locale}/${page}/index.html`]),
+			[`not-found-${locale}`, `${locale}/404.html`],
 		])),
+		'not-found': '404.html',
 		about: 'about/index.html',
 		app: 'app/index.html',
 		privacy: 'privacy/index.html',

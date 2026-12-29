@@ -1,3 +1,21 @@
+msgid "Page not found"
+msgstr "Stránka sa nenašla"
+
+msgid "Zen-type home"
+msgstr "Úvodná stránka Zen-type"
+
+msgid "Main"
+msgstr "Hlavná navigácia"
+
+msgid "Start typing"
+msgstr "Začať písať"
+
+msgid "This page does not exist. The address may be mistyped, or the page has moved."
+msgstr "Táto stránka neexistuje. Adresa môže obsahovať preklep alebo bola stránka presunutá."
+
+msgid "Home"
+msgstr "Úvod"
+
 msgid "Language"
 msgstr "Jazyk"
 
@@ -10,20 +28,11 @@ msgstr "O projekte a kontakt"
 msgid "Skip to content"
 msgstr "Prejsť na obsah"
 
-msgid "Zen-type home"
-msgstr "Úvodná stránka Zen-type"
-
-msgid "Main"
-msgstr "Hlavná navigácia"
-
 msgid "Privacy policy"
 msgstr "Zásady ochrany osobných údajov"
 
 msgid "Terms of service"
 msgstr "Podmienky používania"
-
-msgid "Start typing"
-msgstr "Začať písať"
 
 msgid "About Zen-type"
 msgstr "O projekte Zen-type"
@@ -51,9 +60,6 @@ msgstr "S otázkami, spätnou väzbou alebo žiadosťami o ochranu súkromia pí
 
 msgid "Site information"
 msgstr "Informácie o webe"
-
-msgid "Home"
-msgstr "Úvod"
 
 msgid "Improve your typing speed and accuracy by retyping classic books or your own EPUB, PDF and TXT files. Free, private and offline. No account required."
 msgstr "Zlepšite rýchlosť a presnosť písania prepisovaním klasických kníh alebo vlastných súborov EPUB, PDF a TXT. Zadarmo, súkromne a offline. Bez účtu."

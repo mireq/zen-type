@@ -30,6 +30,8 @@ PAGES = [
 	('privacy/', 'privacy.html.j2'),
 	('terms/', 'terms.html.j2'),
 ]
+# Nginx `error_page` file of each locale; a page ending in `.html` is written under that name, and the sitemap skips it.
+NOT_FOUND_PAGE = ('404.html', '404.html.j2')
 SITE_URL = 'https://zen-type.com/'
 DEFAULT_LOCALE = 'en'
 # Code, name in its own language, Open Graph and date format locale. The order is the order of the footer switcher.
@@ -102,7 +104,7 @@ def render_all(environment: Environment, messages: list[str]) -> None:
 			environment.install_null_translations()
 		else:
 			environment.install_gettext_translations(load_translations(locale, messages))
-		for page, template_name in PAGES:
+		for page, template_name in [*PAGES, NOT_FOUND_PAGE]:
 			relative_path = locale_prefix(locale) + page
 			root = '../' * relative_path.count('/') or './'
 			html = environment.get_template(template_name).render(
@@ -110,14 +112,15 @@ def render_all(environment: Environment, messages: list[str]) -> None:
 				og_locale=og_locale,
 				default_locale=DEFAULT_LOCALE,
 				page=page,
+				page_path=relative_path,
 				root=root,
-				home='../' if page else './',
+				home='../' * page.count('/') or './',
 				# `?home` keeps a returning typist on the landing page instead of resuming typing.
 				languages=[(code, name, root + locale_prefix(code) + (page or '?home')) for code, name, _og_locale in LOCALES],
 				urls={code: SITE_URL + locale_prefix(code) + page for code, _name, _og_locale in LOCALES},
 				format_date=lambda iso_date: format_date(date.fromisoformat(iso_date), 'long', locale=og_locale),
 			)
-			path = PROJECT_ROOT / relative_path / 'index.html'
+			path = PROJECT_ROOT / relative_path if page.endswith('.html') else PROJECT_ROOT / relative_path / 'index.html'
 			path.parent.mkdir(parents=True, exist_ok=True)
 			path.write_text(html, encoding='utf-8')
 			print(path.relative_to(PROJECT_ROOT))

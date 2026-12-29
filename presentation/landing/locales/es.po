@@ -1,3 +1,21 @@
+msgid "Page not found"
+msgstr "Página no encontrada"
+
+msgid "Zen-type home"
+msgstr "Inicio de Zen-type"
+
+msgid "Main"
+msgstr "Principal"
+
+msgid "Start typing"
+msgstr "Empezar a escribir"
+
+msgid "This page does not exist. The address may be mistyped, or the page has moved."
+msgstr "Esta página no existe. Es posible que la dirección tenga un error o que la página se haya movido."
+
+msgid "Home"
+msgstr "Inicio"
+
 msgid "Language"
 msgstr "Idioma"
 
@@ -10,20 +28,11 @@ msgstr "Acerca de y contacto"
 msgid "Skip to content"
 msgstr "Saltar al contenido"
 
-msgid "Zen-type home"
-msgstr "Inicio de Zen-type"
-
-msgid "Main"
-msgstr "Principal"
-
 msgid "Privacy policy"
 msgstr "Política de privacidad"
 
 msgid "Terms of service"
 msgstr "Condiciones del servicio"
-
-msgid "Start typing"
-msgstr "Empezar a escribir"
 
 msgid "About Zen-type"
 msgstr "Acerca de Zen-type"
@@ -51,9 +60,6 @@ msgstr "Para preguntas, comentarios o solicitudes de privacidad, escriba a <a hr
 
 msgid "Site information"
 msgstr "Información del sitio"
-
-msgid "Home"
-msgstr "Inicio"
 
 msgid "Improve your typing speed and accuracy by retyping classic books or your own EPUB, PDF and TXT files. Free, private and offline. No account required."
 msgstr "Mejore su velocidad y precisión al escribir copiando libros clásicos o sus propios archivos EPUB, PDF y TXT. Gratis, privado y sin conexión. Sin cuenta."

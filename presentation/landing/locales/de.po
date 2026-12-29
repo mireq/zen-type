@@ -1,3 +1,21 @@
+msgid "Page not found"
+msgstr "Seite nicht gefunden"
+
+msgid "Zen-type home"
+msgstr "Zen-type Startseite"
+
+msgid "Main"
+msgstr "Hauptmenü"
+
+msgid "Start typing"
+msgstr "Los tippen"
+
+msgid "This page does not exist. The address may be mistyped, or the page has moved."
+msgstr "Diese Seite existiert nicht. Die Adresse enthält möglicherweise einen Tippfehler, oder die Seite wurde verschoben."
+
+msgid "Home"
+msgstr "Startseite"
+
 msgid "Language"
 msgstr "Sprache"
 
@@ -10,20 +28,11 @@ msgstr "Über Zen-type und Kontakt"
 msgid "Skip to content"
 msgstr "Zum Inhalt springen"
 
-msgid "Zen-type home"
-msgstr "Zen-type Startseite"
-
-msgid "Main"
-msgstr "Hauptmenü"
-
 msgid "Privacy policy"
 msgstr "Datenschutzerklärung"
 
 msgid "Terms of service"
 msgstr "Nutzungsbedingungen"
-
-msgid "Start typing"
-msgstr "Los tippen"
 
 msgid "About Zen-type"
 msgstr "Über Zen-type"
@@ -51,9 +60,6 @@ msgstr "Für Fragen, Feedback oder Datenschutzanfragen schreiben Sie an <a href=
 
 msgid "Site information"
 msgstr "Informationen zur Website"
-
-msgid "Home"
-msgstr "Startseite"
 
 msgid "Improve your typing speed and accuracy by retyping classic books or your own EPUB, PDF and TXT files. Free, private and offline. No account required."
 msgstr "Verbessern Sie Tippgeschwindigkeit und Genauigkeit, indem Sie klassische Bücher oder eigene EPUB-, PDF- und TXT-Dateien abtippen. Kostenlos, privat und offline. Kein Konto nötig."

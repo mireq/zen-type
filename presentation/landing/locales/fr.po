@@ -1,3 +1,21 @@
+msgid "Page not found"
+msgstr "Page introuvable"
+
+msgid "Zen-type home"
+msgstr "Accueil Zen-type"
+
+msgid "Main"
+msgstr "Navigation principale"
+
+msgid "Start typing"
+msgstr "Commencer à taper"
+
+msgid "This page does not exist. The address may be mistyped, or the page has moved."
+msgstr "Cette page n’existe pas. L’adresse contient peut-être une faute de frappe, ou la page a été déplacée."
+
+msgid "Home"
+msgstr "Accueil"
+
 msgid "Language"
 msgstr "Langue"
 
@@ -10,20 +28,11 @@ msgstr "À propos et contact"
 msgid "Skip to content"
 msgstr "Aller au contenu"
 
-msgid "Zen-type home"
-msgstr "Accueil Zen-type"
-
-msgid "Main"
-msgstr "Navigation principale"
-
 msgid "Privacy policy"
 msgstr "Politique de confidentialité"
 
 msgid "Terms of service"
 msgstr "Conditions d’utilisation"
-
-msgid "Start typing"
-msgstr "Commencer à taper"
 
 msgid "About Zen-type"
 msgstr "À propos de Zen-type"
@@ -51,9 +60,6 @@ msgstr "Pour toute question, remarque ou demande relative à la vie privée, éc
 
 msgid "Site information"
 msgstr "Informations sur le site"
-
-msgid "Home"
-msgstr "Accueil"
 
 msgid "Improve your typing speed and accuracy by retyping classic books or your own EPUB, PDF and TXT files. Free, private and offline. No account required."
 msgstr "Améliorez votre vitesse et votre précision de frappe en recopiant des livres classiques ou vos propres fichiers EPUB, PDF et TXT. Gratuit, privé et hors ligne. Aucun compte requis."

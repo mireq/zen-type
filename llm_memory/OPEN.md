@@ -3,4 +3,5 @@
 - as of 2026-12-09: [Review three Gutenberg books](diary/2026-12-09_gutenberg_review.md) — source comparison and refinement remain.
 - as of 2026-12-10: [Per-chapter source markup for review](diary/2026-12-10_review_source_chunks.md) — check on TOC-mode books, then style traits.
 - as of 2026-12-27: [Structure agent test loop](diary/2026-12-27_structure_agent_loop.md) — try a real codex run on the James Allen book.
+- as of 2026-12-29: [Server hardening](diary/2026-12-29_server_hardening.md) — deploy the nginx config, set up an uptime monitor, check Drive sync under the CSP.
 - as of 2026-12-29: [Staging batch 1](diary/2026-12-29_staging_batch1.md) — 20 books: 3 done, blocked on codex credits; 15 reviews and 2 polish runs remain.

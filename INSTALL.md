@@ -104,12 +104,43 @@ sudo systemctl restart zen-type.service
 
 Check that every subdomain supports HTTPS before enabling `includeSubDomains`. Otherwise omit that directive.
 
+`/etc/nginx/conf.d/zen-type.conf` (http context):
+
+```nginx
+# Sign-in takes three requests and renewal about one per hour. The burst covers a class behind one school NAT signing in together.
+limit_req_zone $binary_remote_addr zone=zen_type_api:10m rate=60r/m;
+
+# Hashed build assets never change. Everything else revalidates, so a deploy reaches users on their next load.
+# Flask sets its own header, and an empty value sends none.
+map $uri $zen_type_cache_control {
+    ~^/assets/ "public, max-age=31536000, immutable";
+    ~^/api/    "";
+    default    "no-cache";
+}
+
+# shortcut: the site pages run inline scripts whose text differs per page, so they allow 'unsafe-inline'; they take no user input. Move the scripts to files or add hashes to drop it.
+map $uri $zen_type_script_src {
+    ~^/app/ "'self'";
+    default "'self' 'unsafe-inline'";
+}
+
+map $uri $zen_type_not_found {
+    ~^/(?<zen_type_locale>de|fr|es|cs|sk)/ /$zen_type_locale/404.html;
+    default /404.html;
+}
+```
+
 Inside the HTTPS server block:
 
 ```nginx
 root /var/www/zen-type.com/web/static_assets;
 index index.html;
+# A location with its own add_header drops all of these, so keep add_header out of locations.
 add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;
+add_header Content-Security-Policy "default-src 'self'; script-src $zen_type_script_src; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://www.googleapis.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'" always;
+add_header X-Content-Type-Options nosniff always;
+add_header Cache-Control $zen_type_cache_control always;
+error_page 404 $zen_type_not_found;
 
 location / {
     try_files $uri $uri/ =404;
@@ -117,6 +148,8 @@ location / {
 
 location ^~ /api/ {
     access_log off;
+    limit_req zone=zen_type_api burst=60 nodelay;
+    limit_req_status 429;
     proxy_pass http://127.0.0.1:8000;
     proxy_set_header Host $host;
     proxy_set_header X-Forwarded-Proto $scheme;
@@ -127,3 +160,18 @@ location ^~ /api/ {
 ```sh
 sudo nginx -t && sudo systemctl reload nginx
 ```
+
+Check the headers after a reload:
+
+```sh
+curl -sI https://zen-type.com/app/ | grep -iE 'content-security|cache-control'
+curl -s -o /dev/null -w '%{http_code}\n' https://zen-type.com/de/missing
+```
+
+The second command prints `404`, and the page is the German one.
+
+## Monitoring
+
+Point an uptime monitor at `https://zen-type.com/api/health` and at `https://zen-type.com/`. Any service that checks a URL every few minutes works.
+
+`/api/health` returns `200 ok` when Flask reaches PostgreSQL and `503` when it cannot. Nginx returns `502` when Flask is down. Without the backend, Drive sync still works, but it asks the user to sign in again every hour.
