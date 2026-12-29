@@ -1038,7 +1038,6 @@ startHere.onclick = async () => {
 };
 
 export function showRoute(route: Route): void {
-	if (!typingShown || route.screen === 'typing') sessionLine.textContent = '';
 	typingShown = (route.screen === 'typing' || route.screen === 'drill') && !!CSS.highlights;
 	// Blur pauses the session before the typing page hides.
 	if (!typingShown) {
@@ -1049,6 +1048,8 @@ export function showRoute(route: Route): void {
 		closeChapterReport();
 		input.blur();
 	}
+	// After the blur: the pause it causes, or the click on a menu link before it, writes a summary that belongs to the typing page only.
+	sessionLine.textContent = '';
 	typingPage.hidden = route.screen !== 'typing' && route.screen !== 'drill';
 	showAmbience();
 	showPageTitle();

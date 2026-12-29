@@ -13,4 +13,14 @@
 - `node scripts/pagination.check.ts`: progress asserts (lines 305, 362) pass; fails later at line 376, clicking `.typing__menu a[href="#/library"]` while the settings panel is open: the bar is under the 47rem container width, so nav links are hidden. Not caused by this change (container query untouched); not verified against a clean tree.
 
 ## Warnings
-- Narrow screens with live stats on: before the first keystroke the second bar row is blank, because `#live-aids` reserves its space with `visibility: hidden`. The meter used to fill that row.
+- Narrow screens with live stats on: before the first keystroke the second bar row is blank, because `#live-aids` reserves its space with `visibility: hidden`. The meter used to fill that row. Fixed in the follow-up below.
+
+## Follow-up (same day)
+- Pagination check: it fails at `scripts/pagination.check.ts:376` on fb6f2dc too, run in a worktree with `node_modules`, `src/fonts` and `public/books` symlinked. The check clicks the Books link while the settings panel is open, and the bar is then under 47rem, so the link is hidden. The failure was there before this change. The check is not fixed.
+- Session line on Home: clicking a menu link blurs the input first, and the pause writes the summary while `typingShown` is still true. `showRoute` cleared the line only when coming from a non-typing screen. Now it always clears the line after the blur block (`src/ui/typing.ts`). The summary no longer appears on the first page after leaving typing.
+- Percent: no own color; it inherits the foot's muted ink, like the chapter button.
+- Live statistics: the 47rem container rules that forced them into a second row are gone. Down to 42rem they share row 1. Below 42rem they float (`position: absolute`) under the page head, `--space-3` below the rule, with their right edge on the text edge. `--bar-inset` (space-5 below 600px, space-8 by default) gives the right offset. With `#book-position` shown they move below it. On short screens (max-height 500px) they stay static in the bar, where the title is hidden. Measured: right edges match the head (475/475 at 500px), with a 12px gap below the rule.
+- Windows and Macintosh: only `#live-aids { position: static }`, by the user's decision that those ambiences are separate designs. Mac at 500px overflows the menu bar (stats 305px plus icons 140px). It did so before the change too (checked on fb6f2dc).
+- Pagination check fixed: it closes the settings panel before it clicks Books (line 376). `node scripts/pagination.check.ts` now passes (exit 0).
+- 360px (emulated mobile, Slovak): the tags' right edge is at 342px, the same as the head's, and they sit 12px below the head rule. The foot fits: ‹ at 18px, › ends at 342px, chapter label and 40% in the middle. The bar title starts at 20px, but the text starts at 18px, because `--bar-inset` (space-5) differs from `--page-gutter` (5vw). That difference was there before.
+- Shortcut: the float offset assumes the text fills the width minus the gutters (default line width).

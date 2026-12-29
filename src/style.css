@@ -541,7 +541,7 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 .site-footer__inner > p { margin-block: 0; }
 .site-footer__colophon { margin-left: auto; font: italic var(--text-sm)/1.4 var(--font-serif); }
 @media (max-width: 600px) {
-	.wrap.site-header__inner, .wrap.typing__bar { width: calc(100% - 2 * var(--space-5)); }
+	.wrap.site-header__inner, .wrap.typing__bar { --bar-inset: var(--space-5); width: calc(100% - 2 * var(--bar-inset)); }
 	.typing__menu .app-bar__link { padding-inline: var(--space-1); }
 	.site-header__inner { flex-wrap: wrap; row-gap: var(--space-2); }
 	.site-header__nav { justify-content: flex-start; gap: var(--space-2) var(--space-4); }
@@ -874,11 +874,15 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 	.typing__menu .app-bar__link:not([hidden]) { width: 32px; font-size: 1.1rem; }
 }
 @container (max-width: 47rem) {
-	.typing__bar #status { flex-basis: calc(100% - 12rem); }
-	.typing__menu { order: 1; }
-	#live-aids { order: 2; margin-left: auto; }
 	/* Navigation moves into the More menu, so the icons fit one row beside the title. */
 	.typing__menu .typing__nav-link:not([hidden]) { display: none; }
+}
+/* Below this the title would keep under 9rem beside the statistics and the icons. */
+@container (max-width: 42rem) {
+	/* Too narrow for one row: the live statistics float under the page head at the text's right edge, so the bar keeps its height. */
+	/* shortcut: assumes the text fills the page width minus the gutters, true for the default line width; upgrade if a narrow line width leaves the statistics off the text edge. */
+	#live-aids { position: absolute; top: calc(100% + 1px + var(--space-3)); right: calc(var(--page-gutter) - var(--bar-inset, var(--space-8))); }
+	.typing:has(#book-position:not([hidden])) #live-aids { top: calc(100% + 1px + 1.5 * var(--text-base) + var(--space-2) + var(--space-3)); }
 }
 @container (min-width: 47.01rem) {
 	#more-menu .more-menu__nav { display: none; }
@@ -1222,7 +1226,8 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 	/* Too short for both panes; typing wins. */
 	.pdf-view, .pdf-view__handle { display: none; }
 	.typing__bar, .book-page__foot { padding-block: 0; }
-	#live-aids:not([hidden]) { order: 0; margin-left: 0; justify-content: flex-start; gap: var(--space-1); }
+	/* The title is hidden here, so the statistics fit the bar even on narrow screens. */
+	#live-aids:not([hidden]) { position: static; order: 0; margin-left: 0; justify-content: flex-start; gap: var(--space-1); }
 	#live-aids .tag { padding: var(--space-1) var(--space-2); gap: var(--space-1); }
 	#live-aids strong { font-size: var(--text-base); }
 	#status:has(#book-title), #book-position:not([hidden]) { display: none; }
@@ -1271,7 +1276,7 @@ main.wrap { padding-block: var(--space-12); }
 #previous-page { margin-right: auto; }
 #next-page { margin-left: auto; }
 /* Same inset as the chapter button, so both texts sit at the same distance from the gap. */
-#chapter-progress { padding-inline: var(--space-1); color: var(--color-ink); }
+#chapter-progress { padding-inline: var(--space-1); }
 /* The foot's top rule doubles as the meter, so progress takes no space even on small screens; above the hint, which covers the foot. */
 .book-page__foot > .meter { position: absolute; z-index: 1; inset: -2px 0 auto; height: 3px; border-radius: 0; background: transparent; }
 .book-page__foot button:enabled:hover { color: var(--color-primary); }

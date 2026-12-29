@@ -74,6 +74,8 @@
 :root[data-ambience="macintosh"] .typing__brand svg { width: 24px; height: 24px; }
 :root[data-ambience="macintosh"] .typing__bar #status { font-size: 16px; line-height: 18px; color: #000; }
 :root[data-ambience="macintosh"] .typing__bar #status:has(#book-title) { text-transform: none; letter-spacing: 0; }
+/* The menu bar keeps them on narrow screens too; the floating layout of the plain page would cover the window title. */
+:root[data-ambience="macintosh"] #live-aids { position: static; }
 :root[data-ambience="macintosh"] #live-aids .tag { align-items: center; height: 30px; padding: 0 8px; background: transparent; line-height: 18px; }
 :root[data-ambience="macintosh"] #live-aids strong { font-size: 16px; line-height: 18px; }
 :root[data-ambience="macintosh"] #live-aids .tag:has(#live-wpm) { background: #000; color: #fff; }

@@ -373,6 +373,8 @@ try {
 		await choice('Theme', 'Dark').click();
 		const dark = await backgroundOf('body');
 		assert.notEqual(dark, light);
+		// The open panel narrows the bar below the width where the nav links move into the More menu.
+		await page.click('#settings-close');
 		await page.click('.typing__menu a[href="#/library"]');
 		await page.waitForSelector('.app-page');
 		await page.reload();

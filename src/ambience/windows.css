@@ -69,7 +69,8 @@
 :root[data-ambience="windows"] .typing__bar { width: auto; margin: 0; padding: 1px 0 1px 6px; gap: 0 var(--space-2); background: #d4d0c8; backdrop-filter: none; font: 12.5px var(--windows-font); color: #000; }
 :root[data-ambience="windows"] .typing__bar #status { font-size: 12.5px; line-height: 15px; color: #000; }
 :root[data-ambience="windows"] .typing__bar #status:has(#book-title) { text-transform: none; letter-spacing: 0; }
-/* Live numbers as status bar panes. */
+/* Live numbers as status bar panes. They stay in the menu bar on narrow windows too; floating, they would cover the edit field. */
+:root[data-ambience="windows"] #live-aids { position: static; }
 :root[data-ambience="windows"] #live-aids .tag { padding: 2px 4px 2px; background: transparent; box-shadow: inset 1px 1px #808080, inset -1px -1px #fff; line-height: 15px; }
 :root[data-ambience="windows"] #live-aids strong { font-size: 12.5px; line-height: 15px; }
 /* Whole-character widths: fractional ones shift the panes after them off the pixel grid. */
