@@ -106,11 +106,20 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .task__log { max-width: none; font: italic var(--text-xs)/1.4 var(--font-serif); color: var(--color-ink-muted); overflow-wrap: anywhere; }
 .task__log:empty { display: none; }
 .task__hide { margin-left: var(--space-2); }
-.agents { display: grid; gap: var(--space-1); margin: 0; padding: 0; list-style: none; font-size: var(--text-xs); }
-.agent { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-3); }
-.agent__name { min-width: 8rem; font-weight: 600; }
-.agent[data-running="false"] .agent__name { font-weight: 400; color: var(--color-ink-muted); }
-.agent__summary { flex: 1 1 12rem; min-width: 0; overflow: hidden; color: var(--color-ink-muted); text-overflow: ellipsis; white-space: nowrap; }
+.agents { width: 100%; border-collapse: collapse; font-size: var(--text-xs); }
+.agents th { padding: 0 var(--space-3) var(--space-1) 0; font-size: .6875rem; text-align: left; white-space: nowrap; }
+.agents td { padding: var(--space-1) var(--space-3) var(--space-1) 0; vertical-align: baseline; white-space: nowrap; }
+.agents :is(th, td):first-child { padding-left: var(--space-2); }
+.agents tbody tr:nth-child(odd) { background: var(--color-wash); }
+.agents .agents__number { padding-left: var(--space-4); text-align: right; font-variant-numeric: tabular-nums; }
+.agent__name { font-weight: 600; }
+.agent__role { margin-left: var(--space-2); font: italic var(--text-xs) var(--font-serif); color: var(--color-ink-muted); }
+.agent__state::before { content: ""; display: inline-block; width: .5em; height: .5em; margin-right: var(--space-2); border-radius: 50%; background: var(--color-rule-strong); vertical-align: .05em; }
+.agent[data-running="true"] .agent__state::before { background: var(--color-primary); animation: caret 1s steps(1) infinite; }
+.agent[data-running="false"] :is(.agent__name, .agent__state, .agent__chapters) { font-weight: 400; color: var(--color-ink-muted); }
+.agent__chapters { font-family: var(--font-serif); font-variant-numeric: tabular-nums; }
+/* max-width 0 lets the summary column take the leftover width and truncate instead of widening the table. */
+.agent__summary { width: 100%; max-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--color-ink-muted); }
 
 .message { grid-template-columns: auto 1fr auto; margin: var(--space-3) var(--space-6); max-height: 30vh; overflow: auto; white-space: pre-wrap; }
 .message__close { align-self: start; }
@@ -784,14 +793,22 @@ function chapterRanges(chapters) {
 }
 
 function agentRow(agent) {
-	const name = agent.agent === '/root' ? 'Main' : `${agent.nickname || agent.agent.split('/').at(-1)} (${agent.agent.split('/').at(-1)})`;
-	const chapters = agent.chapters.length ? `chapters ${chapterRanges(agent.chapters)}, ${agent.proposed} of ${agent.chapters.length} proposed` : 'no chapter yet';
-	return element('li', { class: 'agent', 'data-running': String(agent.running) },
-		element('span', { class: 'agent__name' }, name),
-		element('span', {}, agent.running ? 'running' : 'idle'),
-		element('span', {}, chapters),
-		element('span', { title: 'Output tokens' }, `${compact.format(agent.outputTokens)} out`),
-		agent.summary ? element('span', { class: 'agent__summary', title: agent.summary }, agent.summary) : null);
+	const role = agent.agent.split('/').at(-1);
+	const root = agent.agent === '/root';
+	return element('tr', { class: 'agent', 'data-running': String(agent.running) },
+		element('td', {}, element('span', { class: 'agent__name' }, root ? 'Main' : agent.nickname || role), root || !agent.nickname ? null : element('span', { class: 'agent__role' }, role)),
+		element('td', { class: 'agent__state' }, agent.running ? 'running' : 'idle'),
+		element('td', { class: 'agent__chapters' }, agent.chapters.length ? chapterRanges(agent.chapters) : '–'),
+		element('td', { class: 'agents__number' }, agent.chapters.length ? `${agent.proposed} / ${agent.chapters.length}` : '–'),
+		element('td', { class: 'agents__number' }, compact.format(agent.outputTokens)),
+		element('td', { class: 'agent__summary', ...(agent.summary ? { title: agent.summary } : {}) }, agent.summary || ''));
+}
+
+function agentTable(agents) {
+	const heading = (text, number) => element('th', { class: `label${number ? ' agents__number' : ''}`, scope: 'col' }, text);
+	return element('table', { class: 'agents', 'aria-label': 'Codex sessions' },
+		element('thead', {}, element('tr', {}, heading('Agent'), heading('State'), heading('Chapters'), heading('Proposed', true), heading('Out', true), heading('Last message'))),
+		element('tbody', {}, ...agents.map(agentRow)));
 }
 
 function renderTasks() {
@@ -817,7 +834,7 @@ function renderTasks() {
 				task.status === 'running' ? null : element('button', { class: 'button button--ghost button--small task__hide', type: 'button', 'aria-label': `Hide ${taskNames[task.task] || task.task}`, onclick: () => hideTask(task) }, 'Hide')),
 			element('div', { class: 'task__stats' }, ...stats),
 			progress,
-			task.agents && task.agents.length > 1 ? element('ol', { class: 'agents', 'aria-label': 'Codex sessions' }, ...task.agents.map(agentRow)) : null,
+			task.agents && task.agents.length > 1 ? agentTable(task.agents) : null,
 			element('p', { class: 'task__log', title: 'Last log line' }, task.error || task.summary || task.log || ''));
 	}));
 	const running = taskList.filter((task) => task.status === 'running').length;
