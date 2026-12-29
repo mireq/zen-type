@@ -39,7 +39,8 @@ export function settingPreviews(words: { chapter: string; page: string; wpm: str
 			[true, `<span class="sample__head"><span>${words.chapter}</span><span>${words.page}</span></span>${sampleText}`],
 			[false, sampleText],
 		],
-		showChapterProgress: [[true, sampleBar(sampleMeter)], [false, sampleText]],
+		// Below the text, where the typing screen shows it.
+		showChapterProgress: [[true, `${sampleText}<span class="sample__bar">${sampleMeter}</span>`], [false, sampleText]],
 		showLiveStats: [
 			[true, sampleBar(`${sampleStat('64', words.wpm, ' sample__stat--wpm')}${sampleStat('97%', words.accuracy)}`)],
 			[false, sampleText],

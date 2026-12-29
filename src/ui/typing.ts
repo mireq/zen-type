@@ -31,7 +31,6 @@ if (!app) throw new Error('Missing #app element');
 const locale = document.documentElement.lang as Locale;
 // Translations go into this markup unescaped; they come from our own catalogs.
 app.innerHTML = `<div class="typing"><header class="wrap typing__bar"><a class="brand typing__brand" href="#/" aria-label="${'Zen-type home'}"><span class="brand__logo" aria-hidden="true">${logo}</span></a><span id="status" role="status">${'Loading book…'}</span>
-<span class="meter" aria-hidden="true"><span class="meter__fill" id="chapter-meter"></span></span><span id="chapter-progress"></span>
 <div id="live-aids" hidden>
 	<span class="tag"><strong id="live-wpm"></strong> ${/* @wc-include */ 'wpm'}</span>
 	<span class="tag"><strong id="live-accuracy"></strong> ${/* @wc-include */ 'accuracy'}</span>
@@ -58,8 +57,9 @@ app.innerHTML = `<div class="typing"><header class="wrap typing__bar"><a class="
 <p id="announcer" class="visually-hidden" role="status"></p>
 <p id="typing-keys" class="visually-hidden">${'F2 reads the text ahead of the cursor. Escape opens the menu.'}</p>
 <footer class="book-page__foot">
+<span class="meter" aria-hidden="true"><span class="meter__fill" id="chapter-meter"></span></span>
 <button id="previous-page" aria-label="${'Previous page'}" disabled>‹</button>
-<button id="chapter-number" aria-haspopup="dialog" title="${'Table of contents and page navigation'}" disabled></button>
+<button id="chapter-number" aria-haspopup="dialog" title="${'Table of contents and page navigation'}" disabled></button><span id="chapter-progress"></span>
 <button id="return-to-caret" hidden>${'Back to typing'}</button>
 <button id="start-here" aria-haspopup="dialog" hidden>${'Start typing here'}</button>
 <button id="next-page" aria-label="${'Next page'}" disabled>›</button>

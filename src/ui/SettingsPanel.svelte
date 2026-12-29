@@ -37,7 +37,7 @@
 		average: /* @wc-include */ 'Average', 'last-minute': 'Last minute',
 		'ignore-foreign': 'Keyboard language only', app: 'App language', ignore: 'Not required', require: 'Always required',
 		serif: 'Literata (default)', sans: 'Sans serif', mono: /* @wc-include */ 'Monospace',
-		'dejavu-sans': /* @wc-ignore */ 'DejaVu Sans', 'eb-garamond': /* @wc-ignore */ 'EB Garamond', 'ibm-plex-mono': /* @wc-ignore */ 'IBM Plex Mono',
+		'dejavu-sans': /* @wc-ignore */ 'DejaVu Sans', 'eb-garamond': /* @wc-ignore */ 'EB Garamond', 'ibm-plex-mono': /* @wc-ignore */ 'IBM Plex Mono', w95fa: /* @wc-ignore */ 'W95FA',
 		opendyslexic: /* @wc-ignore */ 'OpenDyslexic', 'pt-sans': /* @wc-ignore */ 'PT Sans', 'pt-serif': /* @wc-ignore */ 'PT Serif',
 		default: /* @wc-include */ 'Default', 'high-contrast': 'High contrast', sepia: /* @wc-include */ 'Sepia', green: /* @wc-include */ 'Green',
 		blue: /* @wc-include */ 'Blue', purple: /* @wc-include */ 'Purple', red: /* @wc-include */ 'Red', yellow: /* @wc-include */ 'Yellow',

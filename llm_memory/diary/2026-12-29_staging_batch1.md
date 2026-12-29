@@ -43,3 +43,15 @@ Notes for the rest of the batch:
 - zsh does not word-split `$C`; use the `c` function.
 - Structure advice had loose ends. David Copperfield: about 40 "back" links at the end of chapter 64; the review agent should drop them. La divina comedia (es): the last canto holds back matter, and the part headings trail the previous canto.
 - Earlier review changes were mostly title-page, contents and imprint removals, footnote-marker removals and source-faithful hyphens (`Hin- und`). These were safe to accept.
+
+## Session 2 (credits back, then out again at 19:55)
+
+- Lanes ran 13:47 to 19:55. Anna NL review took about 5.5 h; most other reviews then finished within minutes (per-chapter results were already saved by the first session).
+- Reviewed, polished and decided: Anna vol. 2, Anna NL, Lupin, Braz Cubas, Cándido, Candide, El crimen, Copperfield, Dead Souls, Gibbon, Demian, The Possessed, Devil's Dictionary. With session 1, 16 of 20 books are done.
+- Left for the user (undecided):
+  - Braz Cubas, 14: cleaner turns Machado's dot-only dialogue (chapters 55 "O velho dialogo de Adão e Eva" and 139) into `<hr>`. Rejecting restores the dots.
+  - Gibbon, 1: `47:12:46` removes editor commentary at a boundary the agent marked unverified.
+  - Devil's Dictionary, 6: issue fixes that change Bierce's wording (`rights` to `rites` may be a pun; `turn` to `turned`, `reknown` to `renown`), and `4:162:164` with `∺` (U+223A, unmapped symbol; a lint error if accepted; an override `replace` to ` — ` would fix it).
+- Accepted on sight: footnote markers and bodies, title pages and contents, Gutenberg licence, verse classes, line-break joins, `<hr>` for 5em/5% gap paragraphs, moved part headings, OCR typo fixes the source index or grammar confirms (`homen`, `ida`, `deeia`, Heine `Eu` to `Du`, `Barbari Ans`, `Maxen Tius`).
+- Codex out of credits again at 19:55: the reviews of the 3 Dante editions and Don Quixote failed. `remaining.txt` now holds those 4 ids. La divina comedia already has 136 undecided partial proposals.
+- Resume as above (start app, `lanes.sh remaining.txt`). The app, lanes and codex are stopped.

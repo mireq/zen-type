@@ -436,6 +436,11 @@
 [data-reader-font="pt-sans"] { --reader-font-family: "PT Sans", var(--font-sans); }
 /* shortcut: Verdana is installed only on Windows and macOS (not freely licensed), elsewhere this is the sans stack; upgrade never, it cannot be self-hosted. */
 [data-reader-font="verdana"] { --reader-font-family: Verdana, var(--font-sans); }
+/* shortcut: outside their ambience the pixel fonts do not snap sizes to their pixel grid, so edges blur at most sizes; upgrade if readers pick them often. */
+@font-face { font-family: "W95FA Zen"; src: url("./ambience/fonts/w95fa-zen.woff2") format("woff2"); font-display: block; }
+[data-reader-font="ahmi-pixel"] { --reader-font-family: "Ahmi Pixel", var(--font-sans); }
+[data-reader-font="departure-mono"] { --reader-font-family: "Departure Mono", var(--font-mono); }
+[data-reader-font="w95fa"] { --reader-font-family: "W95FA Zen", "Ahmi Pixel", var(--font-sans); }
 
 /* ---------- Base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -856,8 +861,6 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 .typing__bar { position: sticky; top: 0; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); container-type: inline-size; padding-block: var(--space-3); background: var(--color-paper); font-size: var(--text-sm); color: var(--color-ink-muted); }
 .typing__bar #status { flex: 1; margin: 0; overflow-wrap: anywhere; }
 .typing__bar #status:has(#book-title) { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-transform: uppercase; letter-spacing: .05em; }
-.typing__bar .meter { flex: 0 1 clamp(5rem, 100cqi - 50rem, 12rem); height: 6px; border-radius: 3px; }
-#chapter-progress { font-variant-numeric: tabular-nums; color: var(--color-ink); }
 /* The logo steps back so the book text stays the brightest thing on the page. */
 .typing__brand { display: none; }
 .typing__menu { display: flex; align-items: center; gap: var(--space-1); margin-left: auto; }
@@ -873,9 +876,7 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 @container (max-width: 47rem) {
 	.typing__bar #status { flex-basis: calc(100% - 12rem); }
 	.typing__menu { order: 1; }
-	.typing__bar .meter, #chapter-progress, #live-aids { order: 2; }
-	.typing__bar .meter { flex: 1; }
-	#live-aids { margin-left: auto; }
+	#live-aids { order: 2; margin-left: auto; }
 	/* Navigation moves into the More menu, so the icons fit one row beside the title. */
 	.typing__menu .typing__nav-link:not([hidden]) { display: none; }
 }
@@ -1224,7 +1225,7 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 	#live-aids:not([hidden]) { order: 0; margin-left: 0; justify-content: flex-start; gap: var(--space-1); }
 	#live-aids .tag { padding: var(--space-1) var(--space-2); gap: var(--space-1); }
 	#live-aids strong { font-size: var(--text-base); }
-	.typing__bar .meter, .typing__bar #chapter-progress, #status:has(#book-title), #book-position:not([hidden]) { display: none; }
+	#status:has(#book-title), #book-position:not([hidden]) { display: none; }
 }
 @media (max-height: 200px) {
 	#live-aids:not([hidden]) { display: none; }
@@ -1263,9 +1264,16 @@ main.wrap { padding-block: var(--space-12); }
 /* Horizontal swipes turn pages (U14.4); vertical pans and zoom stay with the browser. */
 .book-page__body:has(.preview) { mask-image: none; touch-action: pan-y pinch-zoom; }
 .book-page__body:has(.preview) :is(#text, #overlay) { visibility: hidden; }
-[data-show-chapter-progress="false"] .typing__bar :is(.meter, #chapter-progress),
-.typing:has(.book-page .preview) .typing__bar :is(.meter, #chapter-progress) { display: none; }
+[data-show-chapter-progress="false"] .book-page__foot :is(.meter, #chapter-progress),
+.book-page:has(.preview) .book-page__foot :is(.meter, #chapter-progress) { display: none; }
 .book-page__foot button:not(.button) { padding: 0 var(--space-1); min-height: 32px; border: none; background: transparent; color: inherit; }
+/* The page buttons keep the edges, so the chapter name and its percent stay together in the middle. */
+#previous-page { margin-right: auto; }
+#next-page { margin-left: auto; }
+/* Same inset as the chapter button, so both texts sit at the same distance from the gap. */
+#chapter-progress { padding-inline: var(--space-1); color: var(--color-ink); }
+/* The foot's top rule doubles as the meter, so progress takes no space even on small screens; above the hint, which covers the foot. */
+.book-page__foot > .meter { position: absolute; z-index: 1; inset: -2px 0 auto; height: 3px; border-radius: 0; background: transparent; }
 .book-page__foot button:enabled:hover { color: var(--color-primary); }
 #previous-page, #next-page { min-width: 32px; font-size: var(--text-xl); line-height: 1; }
 #chapter-number::after { content: ' ▾'; }
@@ -1317,7 +1325,7 @@ main.wrap { padding-block: var(--space-12); }
 .typing:has(#reader.focused) .hint:not(#capslock) { opacity: 0; }
 /* Focus mode: opacity, not `display`, so the text does not reflow; Escape still shows the bar. */
 .book-page__head, .book-page__foot { transition: opacity var(--duration) ease-out; }
-[data-focus-mode="true"] .typing:has(#reader.focused) :is(.book-page__head, .book-page__foot, #status, .typing__bar .meter, #chapter-progress, #live-aids) { opacity: 0; }
+[data-focus-mode="true"] .typing:has(#reader.focused) :is(.book-page__head, .book-page__foot, #status, #live-aids) { opacity: 0; }
 #capslock { color: var(--color-accent); }
 :is(#text, .reader-pages) > :is(p, blockquote, h1, h2, h3, h4, h5, h6) {
 	margin: 0 0 var(--paragraph-spacing);
