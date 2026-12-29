@@ -61,11 +61,7 @@
 	"warnings": {
 		"markup-like character": 4,
 		"number-only paragraph": 9,
-		"paragraph under 3 chars": 7,
-		"unmapped letter ç U+00E7": 1,
-		"unmapped letter é U+00E9": 17,
-		"unmapped letter ê U+00EA": 1,
-		"unmapped letter ô U+00F4": 1
+		"paragraph under 3 chars": 7
 	},
 	"head": "The Great Gatsby by F. Scott Fitzgerald\nOnce again\nto\nZelda\nThen wear the gold hat, if that will move her;\nIf you can bounce high, bounce for her too,\nTill she cry “Lover, gold-hatted, high-bouncing lover,\nI must have you!”\nThomas Parke d’Invilliers\nI\nIn my younger and more vulnerable years my fathe",
 	"tail": "ight.\nGatsby believed in the green light, the orgiastic future that year by year recedes before us. It eluded us then, but that’s no matter—tomorrow we will run faster, stretch out our arms further… And one fine morning—\nSo we beat on, boats against the current, borne back ceaselessly into the past."

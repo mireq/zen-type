@@ -4,6 +4,7 @@ from collections import Counter
 import hashlib
 import json
 from pathlib import Path
+import unicodedata
 
 import icu
 import regex
@@ -13,7 +14,9 @@ from cleaner import MAX_CHAPTER, length
 
 TYPING_MAP = json.loads((Path(__file__).parent.parent / 'src' / 'engine' / 'typing-map.json').read_text())
 KEYBOARD_LETTERS = json.loads((Path(__file__).parent.parent / 'src' / 'engine' / 'keyboard-letters.json').read_text())
-SYMBOL_CATEGORIES = r'[\p{S}\p{P}\p{C}\p{M}\p{N}]'
+ACCENT_RANGES = [(0x00c0, 0x024f), (0x0370, 0x04ff), (0x1e00, 0x1fff)]
+STROKE_LETTERS = 'øØłŁđĐħĦıŧŦŀĿ'
+SYMBOL_CATEGORIES =r'[\p{S}\p{P}\p{C}\p{M}\p{N}]'
 COLLATOR = icu.Collator.createInstance(icu.Locale('en_US'))
 ERRORS = [
 	('astral character', r'[\U00010000-\U0010ffff]'),
@@ -33,10 +36,25 @@ WARNINGS = [
 ]
 
 
+def accented_letters():
+	"""Same letters as `accentedLetters` in `src/engine/accents.ts`: the accent setting can accept their base letter."""
+	letters = set(STROKE_LETTERS)
+	for first, last in ACCENT_RANGES:
+		for code in range(first, last + 1):
+			letter = chr(code)
+			base, *marks = unicodedata.normalize('NFD', letter)
+			if base != letter and marks and unicodedata.category(base).startswith('L') and all(unicodedata.category(mark).startswith('M') for mark in marks):
+				letters.add(letter)
+	return letters
+
+
+ACCENTED_LETTERS = frozenset(accented_letters())
+
+
 def typable_letters(language):
-	"""Letters on the language's keyboard are typed exactly, so only other letters need a language review."""
+	"""Letters with a way to type them besides the typing map: the language's keyboard or a base letter for the accent setting."""
 	letters = KEYBOARD_LETTERS.get((language or '').split('-')[0].lower(), '')
-	return set(letters + letters.upper())
+	return set(letters + letters.upper()) | ACCENTED_LETTERS
 
 
 def lint_book(book):

@@ -1,5 +1,5 @@
 import typingMap from '../engine/typing-map.json' with { type: 'json' };
-import { KEYBOARD_ACCENTS } from '../engine/accents.ts';
+import { accentedLetters, KEYBOARD_ACCENTS } from '../engine/accents.ts';
 import { maxChapter, sha256, type CleanBook, type ReaderBook } from './html.ts';
 
 type LintBook = ReaderBook | CleanBook;
@@ -54,10 +54,10 @@ export function findUnmappedSymbols(book: LintBook): UnmappedCharacter[] {
 	return findUnmapped(book, /[\p{S}\p{P}\p{C}\p{M}\p{N}]/u);
 }
 
-/** Letters on the book language's keyboard are typed exactly, so only other letters need a language review. */
+/** Letters with no way to type them: not on the book language's keyboard, not in the typing map, no base letter for the accent setting. */
 export function findUnmappedLetters(book: LintBook): UnmappedCharacter[] {
 	const letters = KEYBOARD_ACCENTS[book.language.toLowerCase().split('-')[0]!] ?? '';
-	return findUnmapped(book, /\p{L}/u, new Set([...letters, ...letters.toUpperCase()]));
+	return findUnmapped(book, /\p{L}/u, new Set([...letters, ...letters.toUpperCase(), ...accentedLetters().map(([letter]) => letter)]));
 }
 
 // Checks from the cleaned book format spec. Errors block a release; warnings need a look.

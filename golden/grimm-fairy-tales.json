@@ -326,8 +326,7 @@
 	"warnings": {
 		"markup-like character": 5,
 		"all caps run of 4+ words": 29,
-		"paragraph over 5000 chars": 1,
-		"unmapped letter ä U+00E4": 1
+		"paragraph over 5000 chars": 1
 	},
 	"head": "Grimms’ Fairy Tales\nBy Jacob Grimm and Wilhelm Grimm\nPREPARER’S NOTE\nThe text is based on translations from the Grimms’ Kinder und Hausmärchen by Edgar Taylor and Marian Edwardes.\nTHE BROTHERS GRIMM FAIRY TALES\nTHE GOLDEN BIRD\nA certain king had a beautiful garden, and in the garden stood a tree whi",
 	"tail": "soon came into the possession of young readers. This was in part due to Edgar Taylor, who made the first English translation in 1823, selecting about fifty stories ‘with the amusement of some young friends principally in view.’ They have been an essential ingredient of children’s reading ever since."

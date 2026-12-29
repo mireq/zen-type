@@ -321,10 +321,7 @@
 	"warnings": {
 		"number-only paragraph": 61,
 		"paragraph over 5000 chars": 2,
-		"paragraph under 3 chars": 15,
-		"unmapped letter à U+00E0": 4,
-		"unmapped letter é U+00E9": 1,
-		"unmapped letter ê U+00EA": 8
+		"paragraph under 3 chars": 15
 	},
 	"head": "I\nIt is a truth universally acknowledged, that a single man in possession of a good fortune, must be in want of a wife.\nHowever little known the feelings or views of such a man may be on his first entering a neighbourhood, this truth is so well fixed in the minds of the surrounding families, that he",
 	"tail": "f her uncle and aunt from the city.\nWith the Gardiners, they were always on the most intimate terms. Darcy, as well as Elizabeth, really loved them; and they were both ever sensible of the warmest gratitude towards the persons who, by bringing her into Derbyshire, had been the means of uniting them."

@@ -326,11 +326,7 @@
 	"warnings": {
 		"all caps run of 4+ words": 2,
 		"paragraph over 5000 chars": 2,
-		"paragraph under 3 chars": 1,
-		"unmapped letter à U+00E0": 4,
-		"unmapped letter â U+00E2": 1,
-		"unmapped letter é U+00E9": 2,
-		"unmapped letter ê U+00EA": 8
+		"paragraph under 3 chars": 1
 	},
 	"head": "PRIDE. and PREJUDICE\nby\nJane Austen,\nwith a Preface by\nGeorge Saintsbury\nand\nIllustrations by\nHugh Thomson\nCHISWICK PRESS:—CHARLES WHITTINGHAM AND CO.\nTOOKS COURT, CHANCERY LANE, LONDON.\nTo J. Comyns Carr in acknowledgment of all I owe to his friendship and advice, these illustrations are gratefully",
 	"tail": "of her uncle and aunt from the city.\nWith the Gardiners they were always on the most intimate terms. Darcy, as well as Elizabeth, really loved them; and they were both ever sensible of the warmest gratitude towards the persons who, by bringing her into Derbyshire, had been the means of uniting them."

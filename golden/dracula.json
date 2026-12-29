@@ -156,16 +156,7 @@
 	"warnings": {
 		"markup-like character": 2,
 		"all caps run of 4+ words": 18,
-		"paragraph under 3 chars": 3,
-		"unmapped letter á U+00E1": 1,
-		"unmapped letter à U+00E0": 1,
-		"unmapped letter â U+00E2": 2,
-		"unmapped letter é U+00E9": 3,
-		"unmapped letter è U+00E8": 10,
-		"unmapped letter ë U+00EB": 3,
-		"unmapped letter ï U+00EF": 2,
-		"unmapped letter ö U+00F6": 9,
-		"unmapped letter ô U+00F4": 1
+		"paragraph under 3 chars": 3
 	},
 	"head": "D R A C U L A\nby\nBram Stoker\nNEW YORK\nGROSSET & DUNLAP\nPublishers\nCopyright, 1897, in the United States of America, according\nto Act of Congress, by Bram Stoker\n[All rights reserved.]\nPRINTED IN THE UNITED STATES\nAT\nTHE COUNTRY LIFE PRESS, GARDEN CITY, N.Y.\nTO\nMY DEAR FRIEND\nHOMMY-BEG\nD R A C U L A\n",
 	"tail": "T MR. LINTHWAITE\nTHE MILL OF MANY WINDOWS\nTHE HEAVEN-KISSED HILL\nTHE MIDDLE TEMPLE MURDER\nRAVENSDENE COURT\nTHE RAYNER-SLADE AMALGAMATION\nTHE SAFETY PIN\nTHE SECRET WAY\nTHE VALLEY OF HEADSTRONG MEN\nAsk for Complete free list of G. & D. Popular Copyrighted Fiction\nGROSSET & DUNLAP, Publishers, NEW YORK"

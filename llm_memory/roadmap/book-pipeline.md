@@ -38,7 +38,7 @@ Done for now: B1–B4, B6, B11, B12, B5 except B5.3, B9.4, B9.8–B9.9, B10 exce
 - [x] B2.11 Node CLI `clean-epub <in.epub> --override overrides/<id>.json --out <dir>` with a JSON lint report next to the output. — [diary](../diary/2026-12-09_poc.md)
 
 ## B3. Lint and golden tests
-- [x] B3.1 Lint report: errors, warnings, char histogram, per-chapter sizes, first 3 contexts per issue type (rules in spec). The build fails on errors — [diary](../diary/2026-12-09_cleaner.md). Decision: unmapped letters are warnings (accents kept). "Build fails" = CLI exit 2 and `refine.ts apply` error.
+- [x] B3.1 Lint report: errors, warnings, char histogram, per-chapter sizes, first 3 contexts per issue type (rules in spec). The build fails on errors — [diary](../diary/2026-12-09_cleaner.md). Decision: unmapped letters are warnings (accents kept). Decision: letters with a typing path (keyboard, typing map, accent base) are never reported; agents report a character only as bad encoding (user, 2026-12-29) — [diary](../diary/2026-12-29_special_characters.md). "Build fails" = CLI exit 2 and `refine.ts apply` error.
 - [x] B3.6 Local converter reports non-text characters missing from `src/engine/typing-map.json`, including emoji, with occurrences and context. A person or agent decides whether to map, convert, remove or otherwise handle each case; do not silently discard them. This review is for local conversion, not the user upload flow. — [diary](../diary/2026-12-23_roadmap.md)
 - [x] B3.2 Unit tests per cleaning rule on small XHTML fixtures. — [diary](../diary/2026-12-23_roadmap.md)
 - [x] B3.3 Golden tests: snapshot model metadata, lint report and head/tail samples per corpus book. `--update-golden` regenerates them — [diary](../diary/2026-12-09_cleaner.md).

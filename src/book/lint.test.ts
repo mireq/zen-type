@@ -27,12 +27,8 @@ test('reports non-newline control characters', () => {
 	assert.deepEqual(findUnmappedSymbols(book('a\u0001b\nc')).map((item) => item.codePoint), ['U+0001']);
 });
 
-test('reports unmapped letters separately for language review', () => {
-	assert.deepEqual(new Set(findUnmappedLetters(book('tête-à-tête')).map((item) => item.char)), new Set(['ê', 'à']));
-});
-
-test('letters on the book language keyboard are not unmapped', () => {
-	assert.deepEqual(findUnmappedLetters({ ...book('Tête-À-tête, Ørsted'), language: 'fr-FR' }).map((item) => item.char), ['Ø']);
+test('reports only letters with no way to type them', () => {
+	assert.deepEqual(findUnmappedLetters(book('tête-à-tête, Ørsted, Þór, Łódź, Istanbul ı, Москва, Ђорђе, שלום')).map((item) => item.char), ['ו', 'ל', 'ם', 'ש']);
 	assert.deepEqual(findUnmappedSymbols(book('¿Qué? ¡Sí! ‹a›')), []);
 });
 
@@ -42,7 +38,7 @@ test('lint separates errors from warnings and counts chapters and chars', async 
 	const rules = (list: { rule: string; count: number }[]) => Object.fromEntries(list.map((item) => [item.rule, item.count]));
 	assert.deepEqual(rules(report.errors), { 'empty paragraph': 1, 'double space': 1, 'leftover boilerplate': 2, 'unmapped symbol ‽ U+203D': 1 });
 	assert.deepEqual(rules(report.warnings), {
-		'number-only paragraph': 1, 'all caps run of 4+ words': 1, 'paragraph under 3 chars': 1, 'straight double quote in a book with curly quotes': 2, 'chapter under 500 chars': 2, 'unmapped letter ê U+00EA': 1,
+		'number-only paragraph': 1, 'all caps run of 4+ words': 1, 'paragraph under 3 chars': 1, 'straight double quote in a book with curly quotes': 2, 'chapter under 500 chars': 2,
 	});
 	assert.deepEqual(report.chapters, [{ title: 'One', chars: 5 }, { title: 'Two', chars: text.length - 6 }]);
 	assert.deepEqual(report.histogram[0], [' ', text.split(' ').length - 1]);

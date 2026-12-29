@@ -188,11 +188,11 @@ class OverrideReplaceTest(unittest.TestCase):
 		self.assertIsNone(regex.search(boilerplate, 'Murtagh Gutenberg sat down.'))
 		self.assertIsNotNone(regex.search(boilerplate, 'The Project Gutenberg text.'))
 
-	def test_lint_skips_letters_of_the_book_language(self):
+	def test_lint_reports_only_letters_with_no_way_to_type_them(self):
 		from lint import lint_book
-		text = 'Tête-À-tête, Ørsted'
-		book = {'language': 'fr-FR', 'text': text, 'textHash': '', 'chapters': [{'title': 'One', 'start': 0, 'end': len(text)}]}
-		self.assertEqual([item['rule'] for item in lint_book(book)['warnings'] if item['rule'].startswith('unmapped letter')], ['unmapped letter Ø U+00D8'])
+		text = 'Tête-À-tête, Ørsted, Þór, Łódź, ı, Москва, Ђорђе, ש'
+		book = {'language': 'en', 'text': text, 'textHash': '', 'chapters': [{'title': 'One', 'start': 0, 'end': len(text)}]}
+		self.assertEqual([item['rule'] for item in lint_book(book)['warnings'] if item['rule'].startswith('unmapped letter')], ['unmapped letter ש U+05E9'])
 
 
 if __name__ == '__main__':
