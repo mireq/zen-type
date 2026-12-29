@@ -100,15 +100,15 @@ export function fromRecord(record: ProgressRecord | undefined, textHash: string,
 /** localStorage key of the progress mirror (S2.6): the last flushed position, written before the IndexedDB flush, so a lost write keeps the position. */
 export const PROGRESS_MIRROR_KEY = 'zen-type:progress';
 
-/** Progress mirror JSON of `record`, under 1 KB: the committed position only, never the key logs. */
+/** Progress mirror JSON of `record`, under 1 KB: the committed position and the cursor only, never the key logs. */
 export function mirrorJson(record: ProgressRecord): string {
-	const { bookId, chapter, textHash, start, end, anchor, updatedAt } = record;
-	return JSON.stringify({ bookId, chapter, textHash, start, end, anchor, updatedAt });
+	const { bookId, chapter, textHash, start, end, anchor, offset, updatedAt } = record;
+	return JSON.stringify({ bookId, chapter, textHash, start, end, anchor, offset, updatedAt });
 }
 
 /**
- * Engine state at the mirror's committed position when the mirror `json` is newer than `record` for the same chapter and text, else null.
- * The ops before it were lost with the write, so they show as skipped and are not emitted again.
+ * Engine state at the mirror's cursor when the mirror `json` is newer than `record` for the same chapter and text, else null.
+ * Typing saved in `record` before the cursor stays; the ops lost with the write show as skipped and are not emitted again.
  */
 export function stateFromMirror(json: string | null, record: ProgressRecord | undefined, bookId: string, chapter: number, textHash: string, start: number, end: number): ChapterState | null {
 	let mirror: Partial<ProgressRecord> | null;
@@ -119,9 +119,11 @@ export function stateFromMirror(json: string | null, record: ProgressRecord | un
 		return null;
 	}
 	if (!mirror || mirror.bookId !== bookId || mirror.chapter !== chapter || mirror.textHash !== textHash || mirror.start !== start || mirror.end !== end) return null;
-	const { anchor, updatedAt } = mirror;
-	if (!Number.isInteger(anchor) || anchor! < start || anchor! > end || typeof updatedAt !== 'number' || updatedAt <= (record?.updatedAt ?? -Infinity)) return null;
-	return skippedState(start, end, anchor!);
+	// Mirrors written before the cursor was added hold only the committed position.
+	const position = Number.isInteger(mirror.offset) ? mirror.offset : mirror.anchor;
+	const { updatedAt } = mirror;
+	if (!Number.isInteger(position) || position! < start || position! > end || typeof updatedAt !== 'number' || updatedAt <= (record?.updatedAt ?? -Infinity)) return null;
+	return restartedState(fromRecord(record, textHash, start, end), start, end, position!);
 }
 
 /** Engine state of chapter [start, end) at `anchor` with no saved ops: the chars before it show as skipped and are not emitted again. */

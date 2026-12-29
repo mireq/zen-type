@@ -20,18 +20,25 @@ test('saved progress resumes the same cursor, display and keys', () => {
 	assert.deepEqual(b.view(...chapter), a.view(...chapter));
 });
 
-test('a progress mirror newer than the stored record resumes at its committed position', () => {
+test('a progress mirror newer than the stored record resumes at its cursor and keeps the stored typing', () => {
 	const engine = new Engine(text, { chapter });
 	let t = 1000;
-	for (const ch of 'It was the best of times, it was') engine.key(ch, t += 100);
+	for (const ch of 'It was the best of times,') engine.key(ch, t += 100);
+	const stored = toRecord('book', 0, 'hash', engine.state(), undefined, { offset: engine.cursor(), context: '', updatedAt: 1000, sessionId: 's' });
+	const storedOffset = stored.anchor;
+	assert.ok(storedOffset > chapter[0], 'the stored record has committed typing');
+	for (const ch of ' it was the') engine.key(ch, t += 100);
 	const state = engine.state();
 	const position = { offset: engine.cursor(), context: '', updatedAt: 2000, sessionId: 's' };
-	const stored = toRecord('book', 0, 'hash', state, undefined, { ...position, updatedAt: 1000 });
+	assert.ok(position.offset > state.anchor, 'the cursor runs ahead of the committed position');
 	const json = mirrorJson(toRecord('book', 0, 'hash', state, undefined, position));
 	assert.ok(json.length < 1024);
 	const resumed = stateFromMirror(json, stored, 'book', 0, 'hash', ...chapter)!;
-	assert.equal(new Engine(text, { chapter, state: resumed }).cursor(), state.anchor);
-	assert.deepEqual([...resumed.ops.subarray(0, state.anchor - chapter[0])], new Array(state.anchor - chapter[0]).fill(OP.SKIP), 'lost ops show as skipped');
+	assert.equal(new Engine(text, { chapter, state: resumed }).cursor(), position.offset);
+	assert.deepEqual([...resumed.ops.subarray(0, storedOffset - chapter[0])], [...stored.ops.subarray(0, storedOffset - chapter[0])], 'stored typing stays');
+	assert.ok(resumed.ops.subarray(storedOffset - chapter[0], position.offset - chapter[0]).every(op => op === OP.SKIP), 'lost ops show as skipped');
+	const { offset: _, ...oldMirror } = JSON.parse(json);
+	assert.equal(new Engine(text, { chapter, state: stateFromMirror(JSON.stringify(oldMirror), stored, 'book', 0, 'hash', ...chapter)! }).cursor(), state.anchor, 'an old mirror resumes at its committed position');
 	assert.equal(stateFromMirror(json, { ...stored, updatedAt: 2000 }, 'book', 0, 'hash', ...chapter), null, 'the record wins when it is as new');
 	assert.equal(stateFromMirror(json, undefined, 'book', 1, 'hash', ...chapter), null, 'another chapter');
 	assert.equal(stateFromMirror(json, undefined, 'book', 0, 'other', ...chapter), null, 'another text');
