@@ -2,3 +2,4 @@
 - [Project roadmap](ROADMAP.md)
 - [Project lessons](MISTAKES.md)
 - [Screenshots](screenshots.md) — `npm run screenshots`, seeded profile, RESEED, pitfalls
+- [PNG optimization](png-optimization.md) — pngquant, optipng, advpng, pngout on every PNG

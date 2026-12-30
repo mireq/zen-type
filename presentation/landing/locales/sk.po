@@ -19,6 +19,9 @@ msgstr "Úvod"
 msgid "Language"
 msgstr "Jazyk"
 
+msgid "zen-type.com and its tree logo beside the words “Type your way through a good book. Free typing practice with classic books.”"
+msgstr "zen-type.com a jeho logo so stromom vedľa slov „Prepíšte sa dobrou knihou. Tréning písania zadarmo s klasikou.“"
+
 msgid "Learn how Zen-type works and contact Miroslav Bendík, who operates this free typing trainer."
 msgstr "Zistite, ako Zen-type funguje, a spojte sa s Miroslavom Bendíkom, ktorý tento bezplatný tréner písania prevádzkuje."
 
@@ -66,12 +69,6 @@ msgstr "Zlepšite rýchlosť a presnosť písania prepisovaním klasických kní
 
 msgid "Free Typing Practice with Books"
 msgstr "Tréning písania na klávesnici zadarmo s knihami"
-
-msgid "Zen-type: type your way through a good book"
-msgstr "Zen-type: prepíšte sa dobrou knihou"
-
-msgid "zen-type.com and its tree logo beside the words “Type your way through a good book.”"
-msgstr "zen-type.com a jeho logo so stromom vedľa slov „Type your way through a good book.“"
 
 msgid "Practice typing whole books in your browser. Choose a built-in book or import an EPUB, PDF, TXT or Markdown file."
 msgstr "Trénujte písanie celých kníh v prehliadači. Vyberte si vstavanú knihu alebo importujte súbor EPUB, PDF, TXT či Markdown."

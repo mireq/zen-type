@@ -19,6 +19,9 @@ msgstr "Accueil"
 msgid "Language"
 msgstr "Langue"
 
+msgid "zen-type.com and its tree logo beside the words “Type your way through a good book. Free typing practice with classic books.”"
+msgstr "zen-type.com et son logo en forme d’arbre à côté des mots « Parcourez un bon livre au clavier. Dactylo gratuite avec des classiques. »"
+
 msgid "Learn how Zen-type works and contact Miroslav Bendík, who operates this free typing trainer."
 msgstr "Découvrez comment fonctionne Zen-type et contactez Miroslav Bendík, qui exploite cet entraîneur de frappe gratuit."
 
@@ -66,12 +69,6 @@ msgstr "Améliorez votre vitesse et votre précision de frappe en recopiant des 
 
 msgid "Free Typing Practice with Books"
 msgstr "Entraînement gratuit à la dactylographie avec des livres"
-
-msgid "Zen-type: type your way through a good book"
-msgstr "Zen-type : parcourez un bon livre au clavier"
-
-msgid "zen-type.com and its tree logo beside the words “Type your way through a good book.”"
-msgstr "zen-type.com et son logo en forme d’arbre à côté des mots « Type your way through a good book. »"
 
 msgid "Practice typing whole books in your browser. Choose a built-in book or import an EPUB, PDF, TXT or Markdown file."
 msgstr "Entraînez-vous à taper des livres entiers dans votre navigateur. Choisissez un livre intégré ou importez un fichier EPUB, PDF, TXT ou Markdown."

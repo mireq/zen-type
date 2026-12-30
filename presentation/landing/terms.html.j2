@@ -10,6 +10,7 @@
 	<title>{{ _('Terms of service') }} · Zen-type</title>
 {% include '_redirect.html.j2' %}
 {% include '_alternates.html.j2' %}
+{% with og_title=_('Terms of service') ~ ' · Zen-type', og_description=_('Terms of service for Zen-type, a free typing trainer that works with whole books in the browser.') %}{% include '_social.html.j2' %}{% endwith %}
 	<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
 	<link rel="stylesheet" href="{{ root }}presentation/styles.css">
 </head>
