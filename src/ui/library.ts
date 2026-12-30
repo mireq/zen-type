@@ -1,4 +1,4 @@
-import { builtInBooks, downloadedBookSize, loadBook } from '../book/books.ts';
+import { builtInBooks, downloadedBookSize, loadBook, readerCountry, restrictedCountries } from '../book/books.ts';
 import { listProgressBookIds, listRecentBookIds, listStoredBooks, loadChapterOffsets, loadLastChapter, loadStoredCover } from '../store/storage.ts';
 import { chapterRows } from './chapters.ts';
 
@@ -52,7 +52,9 @@ async function withProgress(entry: BookEntry): Promise<BookEntry> {
 
 /** Every book, books in progress first, plus the ids of the most recently typed ones. Revoke `coverUrls` when the screen closes. */
 export async function loadLibrary(includeSizes = false): Promise<{ entries: BookEntry[]; recentIds: string[]; coverUrls: string[] }> {
-	const [uploaded, progressIds, recentIds] = await Promise.all([stored(() => listStoredBooks(includeSizes), []), stored(listProgressBookIds, []), stored(() => listRecentBookIds(RECENT_LIMIT), [])]);
+	const [uploaded, progressIds, recentIds, country] = await Promise.all([stored(() => listStoredBooks(includeSizes), []), stored(listProgressBookIds, []), stored(() => listRecentBookIds(RECENT_LIMIT), []), readerCountry()]);
+	const year = new Date().getFullYear();
+	const available = builtInBooks.filter(book => country === undefined || !restrictedCountries(book.freeFrom, year).includes(country));
 	const coverUrls: string[] = [];
 	const uploadedEntries = await Promise.all(uploaded.map(async (book): Promise<BookEntry> => {
 		const blob = await stored(() => loadStoredCover(book.id), undefined);
@@ -62,7 +64,7 @@ export async function loadLibrary(includeSizes = false): Promise<{ entries: Book
 		// Uploads keep the EPUB value (`en-US`); catalog books already use the primary subtag.
 		return { ...book, language: book.language.replace(/-.*/, '').toLowerCase(), author: '', uploaded: true, ...(cover && { cover }) };
 	}));
-	const books: BookEntry[] = [...builtInBooks.map(book => ({ ...book, uploaded: false, cover: builtInCoverUrl(book.id) })), ...uploadedEntries];
+	const books: BookEntry[] = [...available.map(book => ({ ...book, uploaded: false, cover: builtInCoverUrl(book.id) })), ...uploadedEntries];
 	if (includeSizes) await Promise.all(books.filter(book => !book.uploaded).map(async book => {
 		const bytes = await stored(() => downloadedBookSize(book.id), undefined);
 		if (bytes !== undefined) book.bytes = bytes;

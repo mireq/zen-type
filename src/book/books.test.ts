@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { saveStoredBook, listStoredBooks } from '../store/storage.ts';
 import { bookHtml, parseBook, parseChapter } from './html.ts';
 import { test } from 'node:test';
-import { copyrightRegions, downloadBook, downloadedBookSize, isBookDownloaded, loadBook, removeDownloadedBook } from './books.ts';
+import { copyrightRegions, restrictedCountries, downloadBook, downloadedBookSize, isBookDownloaded, loadBook, removeDownloadedBook } from './books.ts';
 
 Object.assign(globalThis, { document: new DOMParser().parseFromString('', 'text/html') });
 
@@ -89,4 +89,11 @@ test('copyright notice lists regions before their public domain year and unknown
 	assert.deepEqual(copyrightRegions({ US: 2045, EU: 2021, UK: null }, 2026), [{ region: 'US', until: 2045 }, { region: 'UK', until: null }]);
 	assert.deepEqual(copyrightRegions({ US: 2045 }, 2045), []);
 	assert.deepEqual(copyrightRegions(undefined, 2026), []);
+});
+
+test('restricted countries expand regions still under copyright', () => {
+	assert.deepEqual(restrictedCountries({ US: 2045, EU: 2021 }, 2026), ['US', 'PR', 'GU', 'VI', 'AS', 'MP', 'UM']);
+	assert.equal(restrictedCountries({ EU: null }, 2026).length, 27);
+	assert.deepEqual(restrictedCountries({ US: 2045 }, 2045), []);
+	assert.throws(() => restrictedCountries({ UK: 2030 }, 2026), /Unknown copyright region UK/);
 });

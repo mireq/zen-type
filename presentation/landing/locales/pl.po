@@ -452,6 +452,9 @@ msgstr "Google obsługuje logowanie i przechowuje twoje pliki synchronizacji zgo
 msgid "Our hosting provider processes requests to deliver and protect the site. These requests include your IP address, requested path, time and browser information. This can include the title of a built-in book in its download path."
 msgstr "Nasz dostawca hostingu przetwarza żądania, aby dostarczać i chronić stronę. Żądania te obejmują twój adres IP, żądaną ścieżkę, czas i informacje o przeglądarce. Może to obejmować tytuł wbudowanej książki w ścieżce jej pobierania."
 
+msgid "Our server looks up your country from your IP address in a local database, without contacting anyone else. It uses the country only to withhold built-in books that may still be under copyright there, and doesn’t store it."
+msgstr "Nasz serwer ustala kraj na podstawie adresu IP w lokalnej bazie danych, bez kontaktowania się z kimkolwiek innym. Używa go wyłącznie po to, by nie udostępniać wbudowanych książek, które mogą tam nadal być chronione prawem autorskim, i go nie zapisuje."
+
 msgid "We don’t sell Google data, use it for advertising or train AI models with it. We share it only as needed to provide the sync you request, protect the service or comply with law. Our use and transfer of Google data follow the <a href=\"https://developers.google.com/terms/api-services-user-data-policy\">Google API Services User Data Policy</a>, including its Limited Use requirements."
 msgstr "Nie sprzedajemy danych Google, nie używamy ich do reklam ani do trenowania modeli AI. Udostępniamy je tylko w zakresie potrzebnym do zapewnienia synchronizacji, o którą prosisz, ochrony usługi lub zgodności z prawem. Korzystanie z danych Google i ich przekazywanie jest zgodne z <a href=\"https://developers.google.com/terms/api-services-user-data-policy\">Zasadami dotyczącymi danych użytkownika w usługach Google API</a>, w tym z wymogami ograniczonego użytkowania."
 

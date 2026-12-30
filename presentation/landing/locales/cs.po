@@ -452,6 +452,9 @@ msgstr "Google zpracovává přihlášení a ukládá vaše synchronizační sou
 msgid "Our hosting provider processes requests to deliver and protect the site. These requests include your IP address, requested path, time and browser information. This can include the title of a built-in book in its download path."
 msgstr "Náš poskytovatel hostingu zpracovává požadavky, aby mohl web doručovat a chránit. Tyto požadavky obsahují vaši IP adresu, požadovanou cestu, čas a informace o prohlížeči. Může mezi ně patřit i název vestavěné knihy v cestě k jejímu stažení."
 
+msgid "Our server looks up your country from your IP address in a local database, without contacting anyone else. It uses the country only to withhold built-in books that may still be under copyright there, and doesn’t store it."
+msgstr "Náš server zjišťuje vaši zemi z vaší IP adresy v místní databázi, aniž by kontaktoval kohokoli dalšího. Zemi používá jen k tomu, aby nezpřístupnil vestavěné knihy, které tam mohou být ještě chráněny autorským právem, a neukládá ji."
+
 msgid "We don’t sell Google data, use it for advertising or train AI models with it. We share it only as needed to provide the sync you request, protect the service or comply with law. Our use and transfer of Google data follow the <a href=\"https://developers.google.com/terms/api-services-user-data-policy\">Google API Services User Data Policy</a>, including its Limited Use requirements."
 msgstr "Data Google neprodáváme, nepoužíváme je k reklamě a netrénujeme na nich modely umělé inteligence. Sdílíme je jen v rozsahu nutném k poskytnutí synchronizace, o kterou žádáte, k ochraně služby nebo k dodržení zákona. Naše používání a předávání dat Google se řídí dokumentem <a href=\"https://developers.google.com/terms/api-services-user-data-policy\">Google API Services User Data Policy</a>, včetně jeho požadavků na omezené použití (Limited Use)."
 

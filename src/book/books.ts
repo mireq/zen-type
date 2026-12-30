@@ -18,6 +18,32 @@ export function copyrightRegions(freeFrom: FreeFrom | undefined, year: number): 
 	return Object.entries(freeFrom ?? {}).filter(([, until]) => until === null || year < until).map(([region, until]) => ({ region, until }));
 }
 
+/** ISO 3166-1 alpha-2 codes per `FreeFrom` region; US includes its territories. */
+// shortcut: countries outside these regions get no restriction, add regions when a book's status there is known.
+const regionCountries: Readonly<Record<string, readonly string[]>> = {
+	US: ['US', 'PR', 'GU', 'VI', 'AS', 'MP', 'UM'],
+	EU: ['AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE'],
+};
+
+/** Countries where the server withholds a book in `year`; an unknown region throws, so a catalog typo fails the build. */
+export function restrictedCountries(freeFrom: FreeFrom | undefined, year: number): string[] {
+	return copyrightRegions(freeFrom, year).flatMap(({ region }) => {
+		const countries = regionCountries[region];
+		if (!countries) throw new Error(`Unknown copyright region ${region}`);
+		return countries;
+	});
+}
+
+let countryRequest: Promise<string | undefined> | undefined;
+
+/** Reader's country from the server's GeoIP lookup; unknown on the dev server and offline. */
+export function readerCountry(base = '../'): Promise<string | undefined> {
+	countryRequest ??= fetch(`${base}api/country`, { signal: AbortSignal.timeout(5000) })
+		.then(async response => (response.ok ? (await response.json() as { country?: string }).country || undefined : undefined))
+		.catch(() => undefined);
+	return countryRequest;
+}
+
 /** Cache holding the downloaded prebuilt books, keyed by their URL. */
 const bookCacheName = 'zen-type:books';
 const bookUrl = (id: string, base: string): string => `${base}books/${encodeURIComponent(id)}.html`;
