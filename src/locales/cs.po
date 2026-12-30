@@ -174,6 +174,7 @@ msgid "<0/>{0}% typed"
 msgstr "<0/>Napsáno {0} %"
 
 #: src/ui/BookPage.svelte
+#: src/ui/EpubImport.svelte
 msgid "Start typing"
 msgstr "Začít psát"
 
@@ -534,6 +535,7 @@ msgstr "Ponechte si původní soubor nebo zálohu, abyste knihu mohli znovu impo
 msgid "The book will stay in the catalog. You can download it again."
 msgstr "Kniha zůstane v katalogu. Můžete si ji stáhnout znovu."
 
+#: src/ui/EpubImport.svelte
 #: src/ui/GoogleSync.svelte
 #: src/ui/LibraryPage.svelte
 #: src/ui/LibraryPage.svelte
@@ -1236,6 +1238,7 @@ msgstr "Mezery mezi slovy"
 msgid "Letter spacing"
 msgstr "Mezery mezi písmeny"
 
+#: src/ui/EpubImport.svelte
 #: src/ui/SettingsPanel.svelte
 msgid "Text"
 msgstr "Text"
@@ -2640,3 +2643,17 @@ msgstr[0] "# strana"
 msgstr[1] "# strany"
 msgstr[2] "# strany"
 msgstr[3] "# stran"
+
+#: src/ui/EpubImport.svelte
+#: src/ui/EpubImport.svelte
+msgid "Pasted text"
+msgstr "Vložený text"
+
+#: src/ui/EpubImport.svelte
+msgid "Title"
+msgstr "Název"
+
+#: src/ui/EpubImport.svelte
+#: src/ui/EpubImport.svelte
+msgid "Paste text"
+msgstr "Vložit text"

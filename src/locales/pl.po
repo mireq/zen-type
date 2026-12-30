@@ -183,6 +183,7 @@ msgid "<0/>{0}% typed"
 msgstr "<0/>{0}% przepisano"
 
 #: src/ui/BookPage.svelte
+#: src/ui/EpubImport.svelte
 msgid "Start typing"
 msgstr "Zacznij pisać"
 
@@ -555,6 +556,7 @@ msgstr "Zachowaj oryginalny plik lub kopię zapasową, aby zaimportować ją pon
 msgid "The book will stay in the catalog. You can download it again."
 msgstr "Książka zostanie w katalogu. Możesz pobrać ją ponownie."
 
+#: src/ui/EpubImport.svelte
 #: src/ui/GoogleSync.svelte
 #: src/ui/LibraryPage.svelte
 #: src/ui/LibraryPage.svelte
@@ -1272,6 +1274,7 @@ msgstr "Odstęp między słowami"
 msgid "Letter spacing"
 msgstr "Odstęp między literami"
 
+#: src/ui/EpubImport.svelte
 #: src/ui/SettingsPanel.svelte
 msgid "Text"
 msgstr "Tekst"
@@ -2737,3 +2740,17 @@ msgstr[0] "# strona"
 msgstr[1] "# strony"
 msgstr[2] "# stron"
 msgstr[3] "# strony"
+
+#: src/ui/EpubImport.svelte
+#: src/ui/EpubImport.svelte
+msgid "Pasted text"
+msgstr "Wklejony tekst"
+
+#: src/ui/EpubImport.svelte
+msgid "Title"
+msgstr "Tytuł"
+
+#: src/ui/EpubImport.svelte
+#: src/ui/EpubImport.svelte
+msgid "Paste text"
+msgstr "Wklej tekst"

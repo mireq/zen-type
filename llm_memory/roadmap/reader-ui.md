@@ -166,7 +166,7 @@ Ticks show finished epics. Counts include tasks and subtasks (2026-12-23).
 - [x] U6.17 Reset statistics for one chapter without affecting other chapters. “Start chapter over” also resets that chapter’s position. Overall statistics retain every session. — [diary](../diary/2026-12-23_roadmap.md)
 - [x] U6.18 Chapter end shows session statistics like the U12.8 window: summary, speed and slips chart, kinds of slips (user, 2026-12-23) (needs U6.12, U12.8). Decision: covers the whole chapter across all its sessions and replaces the U6.12 WPM and error rate (user, 2026-12-23). Decision: a chapter change starts a new session, so each session lies in one chapter. — [diary](../diary/2026-12-24_chapter_end_report.md)
 - [x] U6.19 Library shows each book's approximate page count. Decision: a page is 1800 chars, as in the statistics (S9). Unchecked: uploads stored in the old raw HTML format show no count. — [diary](../diary/2026-12-30_page_count.md)
-- [ ] U6.20 Paste any text and start typing it, without a file upload. Covers part of B7.7.
+- [x] U6.20 Paste any text and start typing it, without a file upload. Covers part of B7.7. Decision: "Paste text" sits next to "Import book" on home and library; pasted text runs the TXT upload path, including the review dialog, then opens chapter 1 (Claude). — [diary](../diary/2026-12-30_paste_text.md)
 
 ## U7. Accessibility
 - [x] U7.1 All screens keyboard-only operable; visible focus ring; logical tab order. — [diary](../diary/2026-12-23_accessibility.md)
