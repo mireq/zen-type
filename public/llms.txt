@@ -2,26 +2,64 @@
 
 > Zen-type is a free browser-based typing trainer. Practice by typing whole books at your own pace, chapter by chapter. No account or installation is required.
 
-Choose a built-in book or import your own EPUB. Zen-type saves your place in each chapter so you can resume across sessions.
+Zen-type differs from word-list typing tests in one way: you type real books from start to end, and it saves your place in every chapter so you can resume across sessions.
 
-If you skip a letter, add one or miss a space, Zen-type marks the mistake and keeps following the text. Press Backspace to correct it or keep typing.
+## Books
 
-By default, books, progress, practice history, statistics and settings stay in your browser. Export a backup from the library before clearing site data. Restoring a backup replaces local data.
+- The library has 48 public-domain classics plus a short demo, in 9 languages: English, German, French, Spanish, Italian, Portuguese, Dutch, Finnish and Czech.
+- Examples: Pride and Prejudice, Nineteen Eighty-Four, Crime and Punishment, Don Quixote, The Count of Monte Cristo, Alice's Adventures in Wonderland and its German, French, Italian and Finnish translations, and Babička.
+- Each book is available only in countries where it is in the public domain.
+- You can import your own EPUB, PDF, TXT or Markdown file. Zen-type converts it to typing text in the browser and shows a report of chapters and replaced characters before adding it. PDF books show the original page beside the typing text.
+- Scanned PDFs without a text layer and DRM-protected EPUBs cannot be imported.
 
-Optional Google Drive sync has two modes. Progress syncs chapter positions, practice history (including keystrokes), statistics and settings. Progress + books also syncs imported books and covers.
+## Typing
+
+- If you skip a letter, add one or miss a space, Zen-type marks the mistake and keeps following the text. Press Backspace to correct it or keep typing.
+- Special characters have keyboard alternatives: type - for a long dash, ... for an ellipsis or ae for æ.
+- You choose which accents to type: all of them, only those of your own language, or none.
+- Input works with any keyboard layout, including QWERTZ, AZERTY, Dvorak, dead keys, AltGr and input method editors.
+- Writing modes: continuous text, pages, or a fragment of a few lines. Reader mode shows the book without typing.
+- Optional aids: live speed and accuracy, a pace cursor, a metronome, a highlighted next word, space and return marks, and focus mode.
+- Settings cover color schemes, light and dark themes, fonts (including a dyslexia-friendly font), font size, line width and word spacing.
+
+## Statistics
+
+- Speed (WPM) and accuracy for each session, chapter and book.
+- A keyboard map of slow and error-prone keys, and the weakest letter pairs and triplets with a short drill built from sentences in the book.
+- Session charts, a progress chart over any date range, a daily activity bar, typing consistency, and time left in the chapter and book at your recent pace.
+
+## Data and privacy
+
+- By default, books, progress, practice history, statistics and settings stay in your browser.
+- Export a backup from the library before clearing site data. Restoring a backup replaces local data.
+- Optional Google Drive sync has two modes. Progress syncs chapter positions, practice history (including keystrokes), statistics and settings. Progress + books also syncs imported books and covers.
+- Zen-type can be installed as an app. After the first visit, downloaded and imported books open offline.
+
+## Accessibility
+
+- Every screen works with the keyboard alone. The landing page and app were audited against WCAG 2.2 Level AA.
+- Screen reader users can press F2 to hear the next words to type.
 
 ## How Zen-type works
 
 - [Overview](https://zen-type.com/): How to practice typing with a book.
 - [Forgiving typing](https://zen-type.com/#forgiving): Examples of extra letters, missing letters and missed spaces.
+- [Statistics](https://zen-type.com/#progress): Keyboard map, letter combinations and typing charts.
+- [Questions](https://zen-type.com/#faq): Frequently asked questions.
 
 ## Practice in the browser
 
 - [Open Zen-type](https://zen-type.com/app/): Start or resume practice in the JavaScript app.
-- [Library](https://zen-type.com/app/#/library): Choose a book, import an EPUB, export a backup or restore one.
+- [Library](https://zen-type.com/app/#/library): Choose a book, import a book file, export a backup or restore one.
 - [Pride and Prejudice Demo](https://zen-type.com/app/#/book/pride-and-prejudice-demo/1): Start typing the opening of Jane Austen's novel.
 
 ## Policies
 
 - [Privacy policy](https://zen-type.com/privacy/): What Zen-type stores, how Google Drive sync works and how to delete your data.
 - [Terms of service](https://zen-type.com/terms/): Book permissions, backups and account responsibilities.
+
+## Optional
+
+- [About](https://zen-type.com/about/): Who runs Zen-type and where the books come from.
+- Translated pages: [Deutsch](https://zen-type.com/de/), [Français](https://zen-type.com/fr/), [Español](https://zen-type.com/es/), [Čeština](https://zen-type.com/cs/), [Slovenčina](https://zen-type.com/sk/), [Polski](https://zen-type.com/pl/). The app is available in the same languages.
+- [Sitemap](https://zen-type.com/sitemap.xml): All public pages.
