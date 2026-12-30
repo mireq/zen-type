@@ -1,0 +1,6 @@
+V Amerike stojí káva asi 3 $, v Bratislave okolo 2,50 €.
+Programátori v textoch označujú kód obrátenými apostrofmi. Napríklad príkaz `ls` vypíše súbory.
+Príkaz `cd priecinok` prejde do priečinka a `pwd` ukáže, kde sa nachádzame.
+V jazyku Markdown sa slovo v `takýchto` znakoch zobrazí ako kód.
+Na slovenskej klávesnici je tento znak na AltGr + 7.
+Kto ho raz nájde, už ho nehľadá.

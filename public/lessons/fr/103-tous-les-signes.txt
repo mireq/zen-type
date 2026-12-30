@@ -1,0 +1,6 @@
+" - ( ) / % € @ + = & * # _ § ° [ ] { } \ | < > ~ ^ $ £ ` ²
+(a+b) [x=1] {nom} <tag> "phrase" l'eau
+5 € 10 $ 20 % 18 °C § 3 #2 *1 25 m²
+C:\Data | a_b ~5 2^3 `code` eva@mail.fr
+Martin & Fils - prix : (12 €) / pièce = - 50 % !
+1+1=2 ; 3<5 ; 7>4 ; ~10 km

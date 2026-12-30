@@ -1,0 +1,6 @@
+Le tilde ~ veut souvent dire environ. Sur la carte, on lit : ~ 3 km jusqu'au refuge.
+Ce ne sont pas trois kilomètres exacts, mais à peu près.
+L'accent circonflexe ^ indique une puissance sur l'ordinateur. 2^3 veut dire deux fois deux fois deux, donc 2^3 = 8.
+Sur papier, on écrirait le trois petit et en haut.
+Autre curiosité : 2^10 = 1024. C'est pourquoi on comptait autrefois un kilo-octet comme 1024 octets.
+Petits signes, grand travail.

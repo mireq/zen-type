@@ -1,0 +1,6 @@
+Gazeta opublikowała wywiad z burmistrzem.
+"Most naprawimy do lata [tego roku]", powiedział burmistrz.
+"Ludzie pytają, dlaczego to tak długo trwa [śmiech]. Ale robimy, co możemy."
+W nawiasach kwadratowych redakcja dopisuje to, czego rozmówca nie powiedział, a czytelnik powinien wiedzieć.
+Programiści używają ich inaczej: lista[0] to pierwszy element listy, lista[1] drugi.
+Ten sam znak, inne znaczenie. Wszystko zależy od tego, kto pisze i dla kogo.

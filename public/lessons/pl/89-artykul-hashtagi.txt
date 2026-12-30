@@ -1,0 +1,6 @@
+Po wycieczce w Tatry wgrałem zdjęcia na komputer.
+Każde nazwałem tak, żeby je potem znaleźć: rano_nad_stawem.jpg, szczyt.jpg, zachod_slonca.jpg.
+Do folderu wycieczka_tatry dodałem też mapę trasy.
+Najładniejsze zdjęcie udostępniłem z krótkim tekstem i znacznikami #tatry #gory #lato.
+Koleżanka od razu napisała: "Dokąd jedziemy następnym razem? #zima #narty"
+Spacje w nazwach plików zastępuję podkreślnikiem; niektóre programy nie radzą sobie ze spacjami.

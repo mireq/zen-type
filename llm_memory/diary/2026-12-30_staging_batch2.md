@@ -23,3 +23,5 @@ Same workflow as [batch 1](2026-12-29_staging_batch1.md). Scratch dir `S=~/temp/
 - 12:07 codex out of credits again. Decided before that (all sure changes accepted): Gatsby, Dracula (138), Don Quijote (75), Dubliners (9), Elements of Style (65, restored comparison tables the cleaner dropped), Enchiridion (11). The 6 reviews used the cheap subagents and looked as good as batch 1.
 - Left for the user: Don Quijote `47:0:21` drops a stray `]` from the chapter XLIII heading; the app rejects it ("Heading and title differ in chapter 48") until the title changes too.
 - Resume: start the app, then `setsid nohup sh $S/lanes.sh $S/remaining.txt` (14 ids). App, lanes and codex are stopped.
+- 17:4x resumed. Decided: Emma (review found 0 edits in 55 chapters; source clean, cleaner already marks the charade verse), Erewhon (9), Everlasting Man (4), Farewell to Arms (89), Faust (993: verse marking; fixes "’It" to "’lt", "tune" to "tunc"). 11 of 20 done.
+- 18:11 out of credits again. `remaining.txt` now holds the 9 unreviewed ids. App, lanes and codex stopped.

@@ -1,0 +1,6 @@
+La cantine envoie aux parents des messages selon un modèle :
+"Bonjour {nom}, le repas de {enfant} pour {mois} coûte {montant} €."
+L'ordinateur remplace {nom} par le nom du parent, {enfant} par celui de l'élève et {montant} par le prix.
+Un jour, le modèle a planté et tous les parents ont reçu : "Le repas de {enfant} coûte {montant} €."
+Les mères ont appelé la cantine, les pères ont ri.
+Le lendemain, un nouveau message est arrivé : "Toutes nos excuses. {erreur} est corrigée."

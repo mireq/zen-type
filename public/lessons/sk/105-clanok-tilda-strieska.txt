@@ -1,0 +1,6 @@
+Tilda ~ často znamená približne. Na mape je napísané: ~ 3 km do chaty.
+To nie je presne tri kilometre, ale niečo okolo toho.
+Strieška ^ v matematike na počítači označuje mocninu. 2^3 znamená dva krát dva krát dva, teda 2^3 = 8.
+Na papieri by sme trojku napísali malú a hore.
+A ešte jedna zaujímavosť: 2^10 = 1024. Preto sa kilobajt kedysi počítal ako 1024 bajtov.
+Malé znaky, veľká práca.

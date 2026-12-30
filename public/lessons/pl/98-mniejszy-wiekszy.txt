@@ -1,0 +1,6 @@
+kkk <<< kkk <<< k<k <k< k<k <k<
+lll >>> lll >>> l>l >l> l>l >l>
+1 < 2 3 > 2 5 < 9 10 > 1
+a < b b > a x < y
+< > < > <> >< << >>
+<html> <p> 100 > 99

@@ -1,0 +1,7 @@
+Pedido #20417 de libros@lector.es
+Artículos: libro "Cuentos" 2 uds. a 8,90 €, calendario (de pared) 1 ud. a 5,20 €.
+Subtotal: 8,90 + 8,90 + 5,20 = 23,00 €.
+Descuento 10 % (código OTONO_10): -2,30 €. Envío: +2,50 €.
+Total: 23,00 - 2,30 + 2,50 = 23,20 €.
+Nota del cliente: 'Por favor, envolver para regalo.' [hecho]
+Estado: enviado | entrega ~2 días.

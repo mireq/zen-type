@@ -1,0 +1,6 @@
+" - ( ) / % € @ + = & * # ' $ _ º ª [ ] { } \ | < > ~ ^ `
+(a+b) [x=1] {nombre} <tag> 'palabra' "frase"
+5 € 10 $ 20 % 1.º 2.ª #2 *1
+C:\Datos | a_b ~5 2^3 `codigo` eva@mail.es
+García & Hijos - precio: (12 €) / unidad = 50 % de descuento
+1+1=2; 3<5; 7>4; ~10 km

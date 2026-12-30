@@ -1,0 +1,7 @@
+En su ordenador antiguo, el abuelo lo guardaba todo en la carpeta C:\Abuelo\Recetas.
+La receta de la paella estaba en el archivo C:\Abuelo\Recetas\paella.txt.
+La abuela llevaba una tabla de la compra:
+producto | cantidad | precio
+harina | 1 kg | 0,89 €
+arroz | 1 kg | 1,29 €
+Las barras verticales separan las columnas. Es sencillo y claro, incluso sin hoja de cálculo.

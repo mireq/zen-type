@@ -1,0 +1,6 @@
+fff $$$ fff $$$ f$f $f$ f$f $f$
+ßßß ``` ßßß ``` ß`ß `ß` ß`ß `ß`
+1 $ 5 $ 10 $ 99 $ 1.000 $
+`code` `print` `ls` `cd`
+$ ` $ ` $` `$ $$ ``
+Preis 20 $ Befehl `git status`

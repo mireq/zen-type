@@ -1,0 +1,6 @@
+www <<< www <<< w<w <w< w<w <w<
+www >>> www >>> w>w >w> w>w >w>
+1 < 2 3 > 2 5 < 9 10 > 1
+a < b b > a x < y
+< > < > <> >< << >>
+<html> <p> 100 > 99

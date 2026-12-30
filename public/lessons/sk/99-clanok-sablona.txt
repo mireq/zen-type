@@ -1,0 +1,6 @@
+Školská jedáleň posiela rodičom správy podľa šablóny:
+"Dobrý deň, {meno}, obed pre {dieťa} na {mesiac} stojí {suma} €."
+Počítač za {meno} dosadí meno rodiča, za {dieťa} meno žiaka a za {suma} cenu.
+Raz sa šablóna pokazila a všetci rodičia dostali správu: "Obed pre {dieťa} stojí {suma} €."
+Mamy volali do jedálne, otcovia sa smiali.
+Na druhý deň prišla nová správa: "Ospravedlňujeme sa. {chyba} je už opravená."

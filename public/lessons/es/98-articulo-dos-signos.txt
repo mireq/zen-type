@@ -1,0 +1,6 @@
+La virgulilla ~ suele significar aproximadamente. En el mapa pone: ~ 3 km hasta el refugio.
+No son tres kilómetros exactos, sino más o menos.
+El circunflejo ^ indica en el ordenador una potencia. 2^3 significa dos por dos por dos, es decir, 2^3 = 8.
+En papel escribiríamos el tres pequeño y arriba.
+Otra curiosidad: 2^10 = 1024. Por eso antes un kilobyte se contaba como 1024 bytes.
+Signos pequeños, gran trabajo.

@@ -1,0 +1,7 @@
+Na starom počítači mal dedko všetko v priečinku C:\Dedko\Recepty.
+Recept na halušky bol v súbore C:\Dedko\Recepty\halusky.txt.
+Babka si viedla tabuľku nákupov:
+tovar | množstvo | cena
+múka | 1 kg | 0,89 €
+bryndza | 250 g | 3,20 €
+Zvislé čiary oddeľujú stĺpce. Je to jednoduché a prehľadné aj bez tabuľkového programu.

@@ -1,0 +1,6 @@
+El periódico publicó una entrevista con la alcaldesa.
+"Arreglaremos el puente antes del verano [de este año]", dijo.
+"La gente pregunta por qué tarda tanto [risas]. Pero hacemos lo que podemos."
+Entre corchetes, la redacción escribe lo que la persona no dijo, pero el lector necesita saber.
+Los programadores los usan de otra forma: lista[0] es el primer elemento de una lista, lista[1] el segundo.
+El mismo signo, otro significado. Depende de quién escribe y para quién.

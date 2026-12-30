@@ -1,0 +1,9 @@
+Les échecs
+Les échecs sont l'un des plus anciens jeux de plateau encore pratiqués aujourd'hui.
+Ils viennent d'un jeu indien appelé chaturanga.
+Ce nom renvoie aux quatre parties d'une ancienne armée : l'infanterie, la cavalerie, les éléphants et les chars.
+Au fil des siècles, le jeu est passé en Perse, puis en Europe, et ses règles ont peu à peu changé.
+En 1997, à New York, un ordinateur appelé Deep Blue a affronté le champion du monde Garry Kasparov.
+Deep Blue a remporté le match 3,5 à 2,5.
+C'était la première fois qu'un champion du monde en titre perdait un match contre un ordinateur dans des conditions de tournoi.
+Aujourd'hui, on joue aux échecs dans les parcs, dans les clubs et sur internet, contre des amis, des inconnus et des machines.

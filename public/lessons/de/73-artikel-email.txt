@@ -1,0 +1,7 @@
+Von: martina@blumenladen.de
+An: bestellung@gaertnerei.de
+Guten Tag, ich bestelle 20 Tulpen zu je 1,50 € und 5 Blumentöpfe zu je 4 €.
+Das sind zusammen 50 €. Die Rechnung schicken Sie bitte an buchhaltung@blumenladen.de.
+Falls etwas nicht vorrätig ist, schreiben Sie mir an martina@blumenladen.de.
+Vielen Dank und einen schönen Tag.
+Martina

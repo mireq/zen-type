@@ -1,0 +1,6 @@
+Après la randonnée dans les Pyrénées, j'ai mis les photos sur l'ordinateur.
+J'ai nommé chacune pour la retrouver plus tard : matin_au_lac.jpg, sommet.jpg, coucher_soleil.jpg.
+Dans le dossier rando_pyrenees, j'ai aussi rangé la carte de l'itinéraire.
+J'ai partagé la plus belle photo avec un court texte et les mots-clés #montagne #ete #pyrenees.
+Mon amie a tout de suite répondu : "On va où la prochaine fois ? #hiver #ski"
+Je remplace les espaces des noms de fichiers par des tirets bas ; certains programmes n'aiment pas les espaces.

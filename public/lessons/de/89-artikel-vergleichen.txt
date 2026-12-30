@@ -1,0 +1,6 @@
+Das Zeichen < bedeutet kleiner, das Zeichen > größer. Die offene Seite zeigt immer zur größeren Zahl.
+Deshalb gilt 3 < 7 und auch 7 > 3. Beide sagen dasselbe.
+Kinder merken es sich als hungriges Krokodil: Es öffnet das Maul zum größeren Haufen Futter.
+Im Laden vergleichen wir Preise: 1,99 € < 2,10 €, also ist der erste Käse billiger.
+Programmierer schreiben zum Beispiel: wenn alter > 17, darfst du wählen.
+Webseiten verwenden Tags wie <p> und <h1>.

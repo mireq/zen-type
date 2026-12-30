@@ -1,0 +1,6 @@
+fff {{{ fff {{{ f{f {f{ f{f {f{
+mmm }}} mmm }}} m}m }m} m}m }m}
+{} {} {a} {b} {nom} {date}
+{ } { } {}{ }{ {{ }}
+{1, 2, 3} {a, b, c}
+Bonjour, {nom} !

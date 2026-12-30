@@ -1,0 +1,6 @@
+Programiści oznaczają kod w tekstach grawisami. Na przykład polecenie `ls` wyświetla pliki.
+Poleceniem `cd folder` wchodzimy do folderu, a `pwd` pokazuje, gdzie jesteśmy.
+W Markdownie słowo w `takich` znakach wyświetla się jako kod.
+Na polskiej klawiaturze grawis jest w lewym górnym rogu, na tym samym klawiszu co tylda.
+Na początku trzeba go poszukać, ale szybko wchodzi w nawyk.
+Kto raz go znajdzie, już go nie szuka.

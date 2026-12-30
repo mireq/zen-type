@@ -1,0 +1,6 @@
+V novinách vyšiel rozhovor so starostom obce.
+"Most opravíme do leta [tohto roka]," povedal starosta.
+"Ľudia sa pýtajú, prečo to trvá tak dlho [smiech]. Ale robíme, čo môžeme."
+Do hranatých zátvoriek redaktor píše to, čo hovoriaci nepovedal, ale čitateľ to potrebuje vedieť.
+Programátori ich používajú inak: zoznam[0] je prvá položka zoznamu, zoznam[1] druhá.
+Rovnaký znak, iný význam. Záleží na tom, kto píše a pre koho.

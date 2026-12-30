@@ -1,0 +1,6 @@
+In der Zeitung erschien ein Interview mit dem Bürgermeister.
+"Die Brücke reparieren wir bis zum Sommer [dieses Jahres]", sagte er.
+"Die Leute fragen, warum es so lange dauert [lacht]. Aber wir tun, was wir können."
+In eckige Klammern schreibt die Redaktion, was der Sprecher nicht gesagt hat, der Leser aber wissen muss.
+Programmierer nutzen sie anders: liste[0] ist das erste Element einer Liste, liste[1] das zweite.
+Gleiches Zeichen, andere Bedeutung. Es kommt darauf an, wer schreibt und für wen.

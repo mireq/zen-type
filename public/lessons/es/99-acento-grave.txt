@@ -1,0 +1,6 @@
+ppp ``` ppp ``` p`p `p` p`p `p`
+`codigo` `print` `ls` `cd`
+` ` `` ``` `a` `b`
+orden `git status`
+`uno` `dos` `tres`
+`ls` y `pwd`

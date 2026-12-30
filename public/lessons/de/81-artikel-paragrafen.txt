@@ -1,0 +1,6 @@
+In der Schulordnung steht: "§ 4 Schüler kommen pünktlich zum Unterricht."
+Darunter: "§ 5 Das Handy bleibt während der Stunde aus."
+Jemand schrieb an die Pinnwand: "§ 6 Am Freitag darf man ein bisschen zu spät kommen."
+Die Direktorin lachte, aber den § 6 wischte der Hausmeister wieder weg.
+Fotos benenne ich mit Unterstrichen: morgen_am_see.jpg, gipfel_kreuz.jpg.
+Leerzeichen in Dateinamen vermeide ich, weil manche Programme damit Probleme haben.

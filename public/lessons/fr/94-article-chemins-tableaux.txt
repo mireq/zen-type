@@ -1,0 +1,7 @@
+Sur son vieil ordinateur, papi rangeait tout dans le dossier C:\Papi\Recettes.
+La recette du gratin était dans le fichier C:\Papi\Recettes\gratin.txt.
+Mamie tenait un tableau des courses :
+article | quantité | prix
+farine | 1 kg | 0,89 €
+beurre | 250 g | 2,10 €
+Les barres verticales séparent les colonnes. C'est simple et clair, même sans tableur.

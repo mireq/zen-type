@@ -1,0 +1,6 @@
+Los programadores marcan el código en sus textos con acentos graves. Por ejemplo, la orden `ls` muestra los archivos.
+Con `cd carpeta` se entra en una carpeta y `pwd` muestra dónde estamos.
+En Markdown, una palabra entre `estos` signos aparece como código.
+En el teclado español el acento grave es una tecla muerta: se pulsa y después la barra espaciadora.
+Al principio cuesta, pero pronto sale solo.
+Quien lo encuentra una vez, ya no lo busca más.

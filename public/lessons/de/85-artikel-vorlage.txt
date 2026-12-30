@@ -1,0 +1,6 @@
+Die Schulkantine schickt den Eltern Nachrichten nach einer Vorlage:
+"Guten Tag, {name}, das Mittagessen für {kind} im {monat} kostet {betrag} €."
+Der Computer setzt für {name} den Namen der Eltern ein, für {kind} den Namen des Kindes und für {betrag} den Preis.
+Einmal ging die Vorlage kaputt, und alle Eltern bekamen: "Das Mittagessen für {kind} kostet {betrag} €."
+Die Mütter riefen in der Kantine an, die Väter lachten.
+Am nächsten Tag kam eine neue Nachricht: "Entschuldigung. {fehler} ist behoben."

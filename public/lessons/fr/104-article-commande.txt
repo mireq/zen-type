@@ -1,0 +1,7 @@
+Commande #20417 chez livres@lecture.fr
+Articles : livre "Contes" 2 ex. à 8,90 €, calendrier (mural) 1 ex. à 5,20 €.
+Sous-total : 8,90 + 8,90 + 5,20 = 23,00 €.
+Remise 10 % (code AUTOMNE_10) : - 2,30 €. Livraison : + 2,50 €.
+Total : 23,00 - 2,30 + 2,50 = 23,20 €.
+Note du client : "Merci de faire un paquet cadeau." [fait]
+Statut : expédié | livraison ~2 jours.

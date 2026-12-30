@@ -1,0 +1,6 @@
+bbb {{{ bbb {{{ b{b {b{ b{b {b{
+nnn }}} nnn }}} n}n }n} n}n }n}
+{} {} {a} {b} {meno} {datum}
+{ } { } {}{ }{ {{ }}
+{1, 2, 3} {a, b, c}
+Dobrý deň, {meno}!

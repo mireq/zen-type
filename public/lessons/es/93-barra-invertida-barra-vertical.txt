@@ -1,0 +1,6 @@
+aaa \\\ aaa \\\ a\a \a\ a\a \a\
+aaa ||| aaa ||| a|a |a| a|a |a|
+C:\ C:\Documentos C:\Fotos\Verano
+a | b | c nombre | edad | ciudad
+\ | \ | \| |\ \\ ||
+D:\Musica\Folk | 12 canciones

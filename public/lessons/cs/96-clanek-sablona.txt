@@ -1,0 +1,6 @@
+Školní jídelna posílá rodičům zprávy podle šablony:
+"Dobrý den, {jmeno}, obědy pro {dite} na {mesic} stojí {castka} Kč."
+Počítač za {jmeno} dosadí jméno rodiče, za {dite} jméno žáka a za {castka} cenu.
+Jednou se šablona pokazila a všichni rodiče dostali zprávu: "Obědy pro {dite} stojí {castka} Kč."
+Maminky volaly do jídelny, tatínkové se smáli.
+Druhý den přišla nová zpráva: "Omlouváme se. {chyba} je už opravena."

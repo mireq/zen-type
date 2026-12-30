@@ -1,0 +1,6 @@
+Po výlete do Tatier som nahral fotky do počítača.
+Každú som pomenoval tak, aby som ju neskôr našiel: rano_pri_plese.jpg, vrchol_hory.jpg, zapad_slnka.jpg.
+Do priečinka vylet_tatry dal aj mapu trasy.
+Najkrajšiu fotku som zdieľal s krátkym textom a značkami #tatry #hory #leto.
+Kamarátka hneď napísala: "Kam pôjdeme nabudúce? #zima #lyže"
+Medzery v názvoch súborov nahrádzam podčiarkovníkom. Niektoré programy s medzerami nevedia pracovať.

@@ -1,0 +1,6 @@
+Szkolna stołówka wysyła rodzicom wiadomości według szablonu:
+"Dzień dobry, {imie}, obiady dla {dziecko} w {miesiac} kosztują {kwota} zł."
+Komputer wstawia w miejsce {imie} imię rodzica, w {dziecko} imię ucznia, a w {kwota} cenę.
+Pewnego dnia szablon się zepsuł i wszyscy rodzice dostali: "Obiady dla {dziecko} kosztują {kwota} zł."
+Mamy dzwoniły do stołówki, ojcowie się śmiali.
+Następnego dnia przyszła nowa wiadomość: "Przepraszamy. {blad} został naprawiony."

@@ -1,0 +1,6 @@
+Znak < oznacza mniejszy, a znak > większy. Otwarta strona zawsze wskazuje większą liczbę.
+Dlatego 3 < 7 oraz 7 > 3. Oba zapisy mówią to samo.
+Dzieci zapamiętują to jako głodnego krokodyla: otwiera paszczę w stronę większej kupki jedzenia.
+W sklepie porównujemy ceny: 5,99 zł < 6,20 zł, więc pierwszy ser jest tańszy.
+Programiści piszą na przykład: jeśli wiek > 17, możesz głosować.
+Strony internetowe używają znaczników takich jak <p> i <h1>.

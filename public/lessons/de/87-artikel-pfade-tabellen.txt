@@ -1,0 +1,7 @@
+Auf seinem alten Computer hatte Opa alles im Ordner C:\Opa\Rezepte.
+Das Rezept für Kartoffelsalat lag in der Datei C:\Opa\Rezepte\kartoffelsalat.txt.
+Oma führte eine Einkaufstabelle:
+Ware | Menge | Preis
+Mehl | 1 kg | 0,89 €
+Quark | 250 g | 1,29 €
+Senkrechte Striche trennen die Spalten. Das ist einfach und übersichtlich, auch ohne Tabellenprogramm.

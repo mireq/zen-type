@@ -1,0 +1,6 @@
+Sur la place, deux magasins se trouvent côte à côte : Martin & Fils et Bernard & Filles.
+Martin & Fils vend des outils. Dans la vitrine, une affiche : "Tous les marteaux à 9 €*".
+En dessous, en petit : "* Le samedi seulement."
+Bernard & Filles tiennent un salon de thé. Sur l'ardoise, des étoiles : café *****, tarte ****, thé ***.
+Les gens achètent d'abord un marteau, puis prennent un café.
+Les deux patrons affirment que l'autre leur fait de la publicité.

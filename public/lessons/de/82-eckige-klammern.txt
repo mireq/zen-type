@@ -1,0 +1,6 @@
+kkk [[[ kkk [[[ k[k [k[ k[k [k[
+lll ]]] lll ]]] l]l ]l] l]l ]l]
+[] [] [a] [b] [1] [2] [3]
+[ja] [nein] [Anm.] [lacht]
+[ ] [ ] [][ ][ [[ ]]
+liste[0] liste[1] Text [sic]

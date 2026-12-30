@@ -1,0 +1,9 @@
+Schach
+Schach ist eines der ältesten Brettspiele, die heute noch gespielt werden.
+Es entwickelte sich aus einem indischen Spiel namens Chaturanga.
+Der Name bezieht sich auf die vier Teile eines alten Heeres: Fußsoldaten, Reiter, Elefanten und Streitwagen.
+Im Lauf der Jahrhunderte gelangte das Spiel nach Persien, dann nach Europa, und seine Regeln änderten sich nach und nach.
+1997 spielte in New York ein Computer namens Deep Blue gegen Weltmeister Garri Kasparow.
+Deep Blue gewann den Wettkampf mit 3,5 zu 2,5.
+Zum ersten Mal verlor damit ein amtierender Weltmeister einen Wettkampf unter Turnierbedingungen gegen einen Computer.
+Heute spielen Menschen Schach in Parks, in Vereinen und im Internet, gegen Freunde, Fremde und Maschinen.

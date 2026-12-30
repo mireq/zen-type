@@ -1,0 +1,6 @@
+Kasia kupuje drugie śniadanie: bułkę za 0,90 zł i jogurt za 2,10 zł.
+0,90 + 2,10 = 3,00. Razem płaci dokładnie trzy złote.
+Piotr kupuje 3 zeszyty po 2,50 zł i długopis za 4,50 zł.
+Zeszyty razem: 2,50 + 2,50 + 2,50 = 7,50.
+7,50 + 4,50 = 12,00. Piotr płaci 12 zł.
+Kasjerka się uśmiecha: "Ma pan odliczone? Świetnie!"

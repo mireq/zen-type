@@ -1,0 +1,6 @@
+Les programmeurs marquent le code avec des accents graves. Par exemple, la commande `ls` affiche les fichiers.
+Avec `cd dossier`, on entre dans un dossier, et `pwd` indique où l'on se trouve.
+En Markdown, un mot entre `ces` signes s'affiche comme du code.
+Sur le clavier français, l'accent grave est une touche morte : AltGr et 7, puis espace.
+La touche ² en haut à gauche sert à écrire les mètres carrés : un studio de 25 m², un jardin de 300 m².
+Petites touches, grandes surfaces.

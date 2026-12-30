@@ -1,0 +1,9 @@
+Šach
+Šach je jednou z najstarších stolových hier, ktoré ľudia hrajú dodnes.
+Vyvinul sa z indickej hry čaturanga.
+Jej názov odkazuje na štyri zložky starovekého vojska: pechotu, jazdu, slony a bojové vozy.
+Počas stáročí sa hra dostala do Perzie, potom do Európy a jej pravidlá sa postupne menili.
+V roku 1997 v New Yorku hral počítač Deep Blue proti majstrovi sveta Garrimu Kasparovovi.
+Deep Blue vyhral zápas 3,5 : 2,5.
+Prvý raz tak úradujúci majster sveta prehral s počítačom zápas za turnajových podmienok.
+Dnes ľudia hrajú šach v parkoch, v kluboch aj na internete, s priateľmi, s cudzími ľuďmi aj so strojmi.

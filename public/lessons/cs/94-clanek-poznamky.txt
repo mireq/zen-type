@@ -1,0 +1,6 @@
+V novinách vyšel rozhovor se starostou obce.
+"Most opravíme do léta [letošního roku]," řekl starosta.
+"Lidé se ptají, proč to trvá tak dlouho [smích]. Ale děláme, co můžeme."
+Do hranatých závorek redaktor píše to, co mluvčí neřekl, ale čtenář to potřebuje vědět.
+Programátoři je používají jinak: seznam[0] je první položka seznamu, seznam[1] druhá.
+Stejný znak, jiný význam. Záleží na tom, kdo píše a pro koho.

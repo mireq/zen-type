@@ -1,0 +1,6 @@
+In Amerika kostet ein Kaffee etwa 3 $, in Berlin um die 3 €.
+Programmierer markieren Code in Texten mit Gravis-Zeichen. Der Befehl `ls` zeigt zum Beispiel die Dateien an.
+Mit `cd ordner` wechselt man in einen Ordner, `pwd` zeigt, wo man gerade ist.
+In Markdown erscheint ein Wort in `solchen` Zeichen als Code.
+Auf der deutschen Tastatur ist der Gravis eine Tottaste: Umschalt und die Taste neben ß, dann Leertaste.
+Wer ihn einmal gefunden hat, sucht ihn nicht mehr.

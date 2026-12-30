@@ -1,0 +1,9 @@
+El ajedrez
+El ajedrez es uno de los juegos de tablero más antiguos que se siguen jugando hoy.
+Nació de un juego indio llamado chaturanga.
+Ese nombre hace referencia a las cuatro partes de un antiguo ejército: infantería, caballería, elefantes y carros.
+Con los siglos, el juego llegó a Persia y después a Europa, y sus reglas fueron cambiando poco a poco.
+En 1997, en Nueva York, un ordenador llamado Deep Blue se enfrentó al campeón del mundo Garri Kaspárov.
+Deep Blue ganó el encuentro por 3,5 a 2,5.
+Fue la primera vez que un campeón del mundo en ejercicio perdía un encuentro contra un ordenador en condiciones de torneo.
+Hoy la gente juega al ajedrez en parques, en clubes y por internet, contra amigos, desconocidos y máquinas.

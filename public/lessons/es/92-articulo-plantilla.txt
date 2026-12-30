@@ -1,0 +1,6 @@
+El comedor escolar envía mensajes a las familias con una plantilla:
+"Hola, {nombre}: la comida de {hijo} en {mes} cuesta {importe} €."
+El ordenador pone en {nombre} el nombre de la madre o el padre, en {hijo} el del alumno y en {importe} el precio.
+Un día la plantilla falló y todas las familias recibieron: "La comida de {hijo} cuesta {importe} €."
+Las madres llamaron al comedor y los padres se rieron.
+Al día siguiente llegó otro mensaje: "Disculpen. El {error} ya está corregido."

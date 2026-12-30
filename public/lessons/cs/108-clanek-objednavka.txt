@@ -1,0 +1,7 @@
+Objednávka #20417 z obchodu knihy@ctenar.cz
+Položky: kniha "Pohádky" 2 ks po 249 Kč, kalendář (nástěnný) 1 ks za 132 Kč.
+Mezisoučet: 249 + 249 + 132 = 630 Kč.
+Sleva 10 % (kód PODZIM_10): -63 Kč. Doprava: +79 Kč.
+Celkem: 630 - 63 + 79 = 646 Kč.
+Poznámka zákazníka: 'Prosím, zabalte jako dárek.' [splněno]
+Stav: odesláno | doručení ~2 dny.

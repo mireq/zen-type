@@ -1,0 +1,6 @@
+Le signe < veut dire plus petit que, le signe > plus grand que. Le côté ouvert regarde toujours le plus grand nombre.
+Donc 3 < 7 et aussi 7 > 3. Les deux disent la même chose.
+Les enfants s'en souviennent comme d'un crocodile affamé : il ouvre la gueule vers le plus gros tas de nourriture.
+Au magasin, on compare les prix : 1,99 € < 2,10 €, donc le premier fromage est moins cher.
+Les programmeurs écrivent par exemple : si age > 17, tu peux voter.
+Les pages web utilisent des balises comme <p> et <h1>.

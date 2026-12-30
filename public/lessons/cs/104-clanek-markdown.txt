@@ -1,0 +1,6 @@
+V Americe stojí káva asi 3 $, v Praze kolem 60 Kč.
+Programátoři v textech označují kód obrácenými apostrofy. Například příkaz `ls` vypíše soubory.
+Příkaz `cd slozka` přejde do složky a `pwd` ukáže, kde se nacházíme.
+V jazyce Markdown se slovo v `takových` znacích zobrazí jako kód.
+Na české klávesnici je tento znak na AltGr + 7.
+Kdo ho jednou najde, už ho nehledá.

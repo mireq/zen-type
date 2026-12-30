@@ -1,0 +1,6 @@
+Jana kupuje svačinu: rohlík za 4 Kč a jogurt za 16 Kč.
+4 + 16 = 20. Celkem platí přesně dvacet korun.
+Petr kupuje 3 sešity po 25 Kč a pero za 45 Kč.
+Sešity dohromady: 25 + 25 + 25 = 75.
+75 + 45 = 120. Petr zaplatí 120 Kč.
+Pokladní se usměje: "Máte to přesně? Výborně!"

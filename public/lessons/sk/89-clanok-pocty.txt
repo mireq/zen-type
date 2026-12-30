@@ -1,0 +1,6 @@
+Jana kupuje desiatu: rožok za 0,15 € a jogurt za 0,85 €.
+0,15 + 0,85 = 1,00. Spolu platí presne jedno euro.
+Peter kupuje 3 zošity po 1,20 € a pero za 2,40 €.
+Zošity spolu: 1,20 + 1,20 + 1,20 = 3,60.
+3,60 + 2,40 = 6,00. Peter zaplatí 6 €.
+Pokladníčka sa usmeje: "Máte to presne? Výborne!"

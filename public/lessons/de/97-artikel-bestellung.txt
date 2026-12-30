@@ -1,0 +1,7 @@
+Bestellung #20417 bei buecher@leseland.de
+Artikel: Buch "Märchen" 2 Stk. zu 8,90 €, Kalender (Wand) 1 Stk. zu 5,20 €.
+Zwischensumme: 8,90 + 8,90 + 5,20 = 23,00 €.
+Rabatt 10 % (Code HERBST_10): -2,30 €. Versand: +2,50 €.
+Gesamt: 23,00 - 2,30 + 2,50 = 23,20 €.
+Hinweis des Kunden: "Bitte als Geschenk verpacken." [erledigt]
+Status: versandt | Lieferung ~2 Tage.

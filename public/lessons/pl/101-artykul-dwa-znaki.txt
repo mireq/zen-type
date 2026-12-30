@@ -1,0 +1,6 @@
+Tylda ~ często oznacza około. Na mapie jest napisane: ~ 3 km do schroniska.
+To nie są dokładnie trzy kilometry, ale mniej więcej tyle.
+Daszek ^ oznacza w komputerze potęgę. 2^3 to dwa razy dwa razy dwa, czyli 2^3 = 8.
+Na papierze napisalibyśmy trójkę małą i u góry.
+Jeszcze jedna ciekawostka: 2^10 = 1024. Dlatego kiedyś kilobajt liczono jako 1024 bajty.
+Małe znaki, wielka praca.

@@ -1,0 +1,6 @@
+yyy <<< yyy <<< y<y <y< y<y <y<
+yyy >>> yyy >>> y>y >y> y>y >y>
+1 < 2 3 > 2 5 < 9 10 > 1
+a < b b > a x < y
+< > < > <> >< << >>
+<html> <p> 100 > 99

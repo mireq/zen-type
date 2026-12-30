@@ -1,0 +1,6 @@
+aaa °°° aaa °°° a°a °a° a°a °a°
+0 °C 10 °C 20 °C 30 °C
+90° 180° 270° 360°
+-5 °C +5 °C 37 °C
+° ° °° °°°
+Winkel 45° Temperatur 18 °C

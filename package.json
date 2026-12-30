@@ -10,7 +10,7 @@
 		"predev": "node scripts/fonts.ts",
 		"dev": "vite",
 		"dev:drive": "sh scripts/dev-drive.sh",
-		"prebuild": "node scripts/fonts.ts && node scripts/roadmap.ts && ./venv/bin/python python/landing.py && wuchale",
+		"prebuild": "node scripts/fonts.ts && node scripts/roadmap.ts && ./venv/bin/python python/landing.py && ./venv/bin/python python/lessons.py && wuchale",
 		"build": "tsc && vite build",
 		"preview": "vite preview",
 		"typecheck": "tsc",

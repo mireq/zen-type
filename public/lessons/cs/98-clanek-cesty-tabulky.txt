@@ -1,0 +1,7 @@
+Na starém počítači měl děda všechno ve složce C:\Deda\Recepty.
+Recept na knedlíky byl v souboru C:\Deda\Recepty\knedliky.txt.
+Babička si vedla tabulku nákupů:
+zboží | množství | cena
+mouka | 1 kg | 22 Kč
+tvaroh | 250 g | 29 Kč
+Svislé čáry oddělují sloupce. Je to jednoduché a přehledné i bez tabulkového programu.

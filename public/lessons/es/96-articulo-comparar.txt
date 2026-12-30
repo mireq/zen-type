@@ -1,0 +1,6 @@
+El signo < significa menor que y el signo > mayor que. El lado abierto mira siempre al número mayor.
+Por eso 3 < 7 y también 7 > 3. Las dos expresiones dicen lo mismo.
+Los niños lo recuerdan como un cocodrilo hambriento: abre la boca hacia el montón más grande de comida.
+En la tienda comparamos precios: 1,99 € < 2,10 €, así que el primer queso es más barato.
+Los programadores escriben, por ejemplo: si edad > 17, puedes votar.
+Las páginas web usan etiquetas como <p> y <h1>.

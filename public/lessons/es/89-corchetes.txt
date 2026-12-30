@@ -1,0 +1,6 @@
+ppp [[[ ppp [[[ p[p [p[ p[p [p[
+ppp ]]] ppp ]]] p]p ]p] p]p ]p]
+[] [] [a] [b] [1] [2] [3]
+[sí] [no] [nota] [risas]
+[ ] [ ] [][ ][ [[ ]]
+lista[0] lista[1] texto [sic]

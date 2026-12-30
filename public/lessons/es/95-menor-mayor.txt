@@ -1,0 +1,6 @@
+zzz <<< zzz <<< z<z <z< z<z <z<
+zzz >>> zzz >>> z>z >z> z>z >z>
+1 < 2 3 > 2 5 < 9 10 > 1
+a < b b > a x < y
+< > < > <> >< << >>
+<html> <p> 100 > 99

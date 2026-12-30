@@ -1,0 +1,6 @@
+" - ( ) / % € @ + = & * # ' _ § [ ] { } \ | < > ~ ^ $ ` °
+(a+b) [x=1] {name} <tag> "Satz" geht's
+5 € 10 $ 20 % 18 °C § 3 #2 *1
+C:\Daten | a_b ~5 2^3 `code` eva@mail.de
+Müller & Sohn - Preis: (12 €) / Stück = 50 % Rabatt!
+1+1=2; 3<5; 7>4; ~10 km

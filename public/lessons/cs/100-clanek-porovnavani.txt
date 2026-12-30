@@ -1,0 +1,6 @@
+Znak < znamená menší, znak > větší. Otevřená strana míří vždy k většímu číslu.
+Proto platí 3 < 7 i 7 > 3. Oba zápisy říkají totéž.
+Děti si to pamatují jako hladového krokodýla: otevírá tlamu k větší hromádce jídla.
+V obchodě porovnáváme ceny: 39,90 Kč < 42 Kč, takže levnější je první sýr.
+Programátoři píšou například: pokud věk > 17, smíš volit.
+Webové stránky zase používají značky jako <p> a <h1>.

@@ -1,0 +1,6 @@
+Jana kauft ein Frühstück: ein Brötchen für 0,45 € und einen Joghurt für 0,55 €.
+0,45 + 0,55 = 1,00. Zusammen zahlt sie genau einen Euro.
+Peter kauft 3 Hefte zu je 1,20 € und einen Stift für 2,40 €.
+Die Hefte zusammen: 1,20 + 1,20 + 1,20 = 3,60.
+3,60 + 2,40 = 6,00. Peter zahlt 6 €.
+Die Kassiererin lächelt: "Haben Sie es passend? Prima!"

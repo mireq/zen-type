@@ -1,0 +1,9 @@
+Szachy
+Szachy to jedna z najstarszych gier planszowych, w które ludzie grają do dziś.
+Wywodzą się z indyjskiej gry zwanej czaturanga.
+Jej nazwa odnosi się do czterech części dawnego wojska: piechoty, konnicy, słoni i rydwanów.
+Przez wieki gra dotarła do Persji, a potem do Europy, a jej zasady stopniowo się zmieniały.
+W 1997 roku w Nowym Jorku komputer o nazwie Deep Blue zagrał z mistrzem świata Garrim Kasparowem.
+Deep Blue wygrał mecz 3,5 do 2,5.
+Po raz pierwszy urzędujący mistrz świata przegrał mecz z komputerem w warunkach turniejowych.
+Dziś ludzie grają w szachy w parkach, w klubach i w internecie, z przyjaciółmi, z nieznajomymi i z maszynami.

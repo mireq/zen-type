@@ -1,0 +1,6 @@
+Po výletu do Krkonoš jsem nahrál fotky do počítače.
+Každou jsem pojmenoval tak, abych ji později našel: rano_na_boude.jpg, vrchol_snezky.jpg, zapad_slunce.jpg.
+Do složky vylet_krkonose jsem dal i mapu trasy.
+Nejhezčí fotku jsem sdílel s krátkým textem a značkami #krkonose #hory #leto.
+Kamarádka hned napsala: "Kam pojedeme příště? #zima #lyze"
+Mezery v názvech souborů nahrazuji podtržítkem. Některé programy s mezerami neumějí pracovat.

@@ -1,0 +1,9 @@
+Šachy
+Šachy jsou jednou z nejstarších deskových her, které lidé hrají dodnes.
+Vyvinuly se z indické hry čaturanga.
+Její název odkazuje na čtyři složky starověkého vojska: pěchotu, jízdu, slony a bojové vozy.
+Během staletí se hra dostala do Persie, potom do Evropy a její pravidla se postupně měnila.
+V roce 1997 v New Yorku hrál počítač Deep Blue proti mistru světa Garrimu Kasparovovi.
+Deep Blue vyhrál zápas 3,5 : 2,5.
+Poprvé tak úřadující mistr světa prohrál s počítačem zápas za turnajových podmínek.
+Dnes lidé hrají šachy v parcích, v klubech i na internetu, s přáteli, s cizími lidmi i se stroji.

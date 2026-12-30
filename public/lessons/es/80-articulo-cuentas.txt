@@ -1,0 +1,6 @@
+Lucía compra el desayuno: un bollo por 0,45 € y un yogur por 0,55 €.
+0,45 + 0,55 = 1,00. En total paga justo un euro.
+Pedro compra 3 cuadernos a 1,20 € y un bolígrafo por 2,40 €.
+Los cuadernos juntos: 1,20 + 1,20 + 1,20 = 3,60.
+3,60 + 2,40 = 6,00. Pedro paga 6 €.
+La cajera sonríe: "¿Lo tiene justo? ¡Estupendo!"

@@ -1,0 +1,6 @@
+" - ( ) / % € @ + = & * # _ ' § [ ] { } \ | < > ~ ^ $ ` °
+(a+b) [x=1] {jmeno} <tag> 'slovo' "věta"
+5 € 10 $ 20 % 18 °C § 3 #2 *1
+C:\Data | a_b ~5 2^3 `kod` eva@mail.cz
+Novák & syn - cena: (120 Kč) / kus = 50 % sleva!
+1+1=2; 3<5; 7>4; ~10 km

@@ -1,0 +1,6 @@
+qqq ``` qqq ``` q`q `q` q`q `q`
+`kod` `print` `ls` `cd`
+` ` `` ``` `a` `b`
+polecenie `git status`
+`raz` `dwa` `trzy`
+`ls` i `pwd`

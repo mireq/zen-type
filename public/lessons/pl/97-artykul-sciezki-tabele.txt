@@ -1,0 +1,7 @@
+Na starym komputerze dziadek trzymał wszystko w folderze C:\Dziadek\Przepisy.
+Przepis na pierogi był w pliku C:\Dziadek\Przepisy\pierogi.txt.
+Babcia prowadziła tabelę zakupów:
+towar | ilość | cena
+mąka | 1 kg | 3,20 zł
+twaróg | 250 g | 5,40 zł
+Pionowe kreski oddzielają kolumny. To proste i czytelne, nawet bez arkusza kalkulacyjnego.

@@ -1,0 +1,6 @@
+Le journal a publié un entretien avec la maire de la commune.
+"Nous réparerons le pont avant l'été [de cette année]", a-t-elle déclaré.
+"Les gens demandent pourquoi c'est si long [rires]. Mais nous faisons ce que nous pouvons."
+Entre crochets, la rédaction écrit ce que la personne n'a pas dit, mais que le lecteur doit savoir.
+Les programmeurs les utilisent autrement : liste[0] est le premier élément d'une liste, liste[1] le deuxième.
+Même signe, autre sens. Tout dépend de qui écrit et pour qui.

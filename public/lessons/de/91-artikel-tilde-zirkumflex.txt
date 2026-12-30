@@ -1,0 +1,6 @@
+Die Tilde ~ bedeutet oft ungefähr. Auf der Karte steht: ~ 3 km bis zur Hütte.
+Das sind nicht genau drei Kilometer, sondern ungefähr so viel.
+Der Zirkumflex ^ steht am Computer für die Potenz. 2^3 bedeutet zwei mal zwei mal zwei, also 2^3 = 8.
+Auf Papier würden wir die Drei klein und hochgestellt schreiben.
+Noch etwas: 2^10 = 1024. Darum rechnete man ein Kilobyte früher mit 1024 Byte.
+Kleine Zeichen, große Wirkung.

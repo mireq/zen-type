@@ -1,0 +1,6 @@
+" - ( ) / % € @ + = & * # _ ' $ [ ] { } \ | < > ~ ^ `
+(a+b) [x=1] {imie} <tag> 'słowo' "zdanie"
+5 € 10 $ 20% #2 *1 12 zł
+C:\Dane | a_b ~5 2^3 `kod` ewa@mail.pl
+Nowak & Syn - cena: (12 zł) / sztuka = 50% rabatu!
+1+1=2; 3<5; 7>4; ~10 km

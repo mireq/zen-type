@@ -1,0 +1,6 @@
+Vlnovka ~ často znamená přibližně. Na mapě je napsáno: ~ 3 km na chatu.
+To není přesně tři kilometry, ale něco kolem.
+Stříška ^ v matematice na počítači označuje mocninu. 2^3 znamená dvakrát dvakrát dvě, tedy 2^3 = 8.
+Na papíře bychom trojku napsali malou a nahoru.
+A ještě jedna zajímavost: 2^10 = 1024. Proto se kilobajt kdysi počítal jako 1024 bajtů.
+Malé znaky, velká práce.

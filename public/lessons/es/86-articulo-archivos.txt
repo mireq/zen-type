@@ -1,0 +1,6 @@
+En Estados Unidos un café cuesta unos 3 $; en Madrid, alrededor de 1,50 €.
+Las fotos del viaje las nombro con guiones bajos: playa_de_noche.jpg, cima_del_monte.jpg.
+En la carpeta viaje_norte guardé también el mapa de la ruta.
+Evito los espacios en los nombres de archivo porque algunos programas no los entienden.
+El guion bajo se escribe con mayúscula y la tecla del guion.
+Así, todo queda ordenado y fácil de encontrar.
