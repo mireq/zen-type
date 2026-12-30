@@ -55,3 +55,10 @@ Notes for the rest of the batch:
 - Accepted on sight: footnote markers and bodies, title pages and contents, Gutenberg licence, verse classes, line-break joins, `<hr>` for 5em/5% gap paragraphs, moved part headings, OCR typo fixes the source index or grammar confirms (`homen`, `ida`, `deeia`, Heine `Eu` to `Du`, `Barbari Ans`, `Maxen Tius`).
 - Codex out of credits again at 19:55: the reviews of the 3 Dante editions and Don Quixote failed. `remaining.txt` now holds those 4 ids. La divina comedia already has 136 undecided partial proposals.
 - Resume as above (start app, `lanes.sh remaining.txt`). The app, lanes and codex are stopped.
+
+## Session 3 (2026-12-30)
+
+- Credits back. The last 4 books ran 06:15 to 06:28 (per-chapter results were saved, so the runs only finished). All accepted: Spanish Dante 314 (initial joins, chapter-end rules, footnote markers), Longfellow 110 and Italian Commedia 102 (verse classes, canticle headings), Don Quixote 19 (poem labels, scene break, 261 "back" links).
+- Batch 1 done: all 20 reviewed and polished. Only the 21 changes listed in session 2 stay undecided (Braz Cubas 14, Gibbon 1, Devil's Dictionary 6). The app, lanes and codex are stopped.
+- Next: the user decides those, publishes, then runs `sh fixtures/staging/mv_to_finished.sh`.
+- French Alice (`lewis-carroll-aventures-dalice-au-pays-des-merveilles`, staging `alice-in-wonderland-fr.epub`, loaded before batch 1) had no review. Reviewed and polished; 21 changes decided. Title-page hunk `0:0:12` revised to keep only the `<h1>`: accepting the full removal fails with "Heading and title differ in chapter 1". `mv_to_finished.sh --dry-run` already lists its EPUB (same bytes).

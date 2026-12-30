@@ -225,5 +225,173 @@
 		"language": "fi",
 		"words": 18809,
 		"characters": 139623
+	},
+	{
+		"id": "ambrose-bierce-the-devils-dictionary",
+		"title": "The Devil's Dictionary",
+		"author": "Ambrose Bierce",
+		"language": "en",
+		"words": 60103,
+		"characters": 351458
+	},
+	{
+		"id": "charles-dickens-david-copperfield",
+		"title": "David Copperfield",
+		"author": "Charles Dickens",
+		"language": "en",
+		"words": 354490,
+		"characters": 1921200
+	},
+	{
+		"id": "dante-alighieri-divine-comedy-longfellows-translation-comple",
+		"title": "Divine Comedy, Longfellow's Translation, Complete",
+		"author": "Dante Alighieri",
+		"language": "en",
+		"words": 111936,
+		"characters": 608326
+	},
+	{
+		"id": "dante-alighieri-la-divina-comedia",
+		"title": "La Divina Comedia",
+		"author": "Dante Alighieri",
+		"language": "es",
+		"words": 115346,
+		"characters": 644155
+	},
+	{
+		"id": "dante-alighieri-la-divina-commedia-di-dante-complete",
+		"title": "La Divina Commedia di Dante: Complete",
+		"author": "Dante Alighieri",
+		"language": "it",
+		"words": 97569,
+		"characters": 526854
+	},
+	{
+		"id": "edward-gibbon-history-of-the-decline-and-fall-of-the-roman-e",
+		"title": "History of the Decline and Fall of the Roman Empire — Volume 1",
+		"author": "Edward Gibbon",
+		"language": "en",
+		"words": 180476,
+		"characters": 1088740
+	},
+	{
+		"id": "fyodor-dostoyevsky-crime-and-punishment",
+		"title": "Crime and Punishment",
+		"author": "Fyodor Dostoyevsky",
+		"language": "en",
+		"words": 203448,
+		"characters": 1129290
+	},
+	{
+		"id": "fyodor-dostoyevsky-el-crimen-y-el-castigo",
+		"title": "El crimen y el castigo",
+		"author": "Fyodor Dostoyevsky",
+		"language": "es",
+		"words": 175959,
+		"characters": 1040613
+	},
+	{
+		"id": "fyodor-dostoyevsky-the-possessed",
+		"title": "The possessed",
+		"author": "Fyodor Dostoyevsky",
+		"language": "en",
+		"words": 254310,
+		"characters": 1423061
+	},
+	{
+		"id": "graf-leo-tolstoy-anna-karenina-1-band",
+		"title": "Anna Karenina, 1. Band",
+		"author": "graf Leo Tolstoy",
+		"language": "de",
+		"words": 189981,
+		"characters": 1207029
+	},
+	{
+		"id": "graf-leo-tolstoy-anna-karenina-2-band",
+		"title": "Anna Karenina, 2. Band",
+		"author": "graf Leo Tolstoy",
+		"language": "de",
+		"words": 159167,
+		"characters": 1010155
+	},
+	{
+		"id": "graf-leo-tolstoy-anna-karenina-nl",
+		"title": "Anna Karenina",
+		"author": "graf Leo Tolstoy",
+		"language": "nl",
+		"words": 217016,
+		"characters": 1285495
+	},
+	{
+		"id": "hermann-hesse-demian",
+		"title": "Demian",
+		"author": "Hermann Hesse",
+		"language": "en",
+		"words": 52650,
+		"characters": 282148
+	},
+	{
+		"id": "lewis-carroll-le-avventure-dalice-nel-paese-delle-meraviglie",
+		"title": "Le avventure d'Alice nel paese delle meraviglie",
+		"author": "Lewis Carroll",
+		"language": "it",
+		"words": 23421,
+		"characters": 143172
+	},
+	{
+		"id": "machado-de-assis-memorias-posthumas-de-braz-cubas",
+		"title": "Memorias Posthumas de Braz Cubas",
+		"author": "Machado de Assis",
+		"language": "pt",
+		"words": 60895,
+		"characters": 357496
+	},
+	{
+		"id": "maurice-leblanc-arsene-lupin-gentleman-cambrioleur",
+		"title": "Arsène Lupin, gentleman-cambrioleur",
+		"author": "Maurice Leblanc",
+		"language": "fr",
+		"words": 54298,
+		"characters": 329789
+	},
+	{
+		"id": "miguel-de-cervantes-saavedra-don-quixote",
+		"title": "Don Quixote",
+		"author": "Miguel de Cervantes Saavedra",
+		"language": "en",
+		"words": 423323,
+		"characters": 2266595
+	},
+	{
+		"id": "nikolai-vasilevich-gogol-dead-souls",
+		"title": "Dead Souls",
+		"author": "Nikolai Vasilevich Gogol",
+		"language": "en",
+		"words": 141099,
+		"characters": 801700
+	},
+	{
+		"id": "voltaire-candide-ou-loptimisme",
+		"title": "Candide, ou l'optimisme",
+		"author": "Voltaire",
+		"language": "fr",
+		"words": 32033,
+		"characters": 188679
+	},
+	{
+		"id": "voltaire-candido-o-el-optimismo",
+		"title": "Candido, o El Optimismo",
+		"author": "Voltaire",
+		"language": "es",
+		"words": 31862,
+		"characters": 179393
+	},
+	{
+		"id": "lewis-carroll-aventures-dalice-au-pays-des-merveilles",
+		"title": "Aventures d'Alice au pays des merveilles",
+		"author": "Lewis Carroll",
+		"language": "fr",
+		"words": 26047,
+		"characters": 151898
 	}
 ]

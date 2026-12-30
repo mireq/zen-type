@@ -4,4 +4,4 @@
 - as of 2026-12-10: [Per-chapter source markup for review](diary/2026-12-10_review_source_chunks.md) — check on TOC-mode books, then style traits.
 - as of 2026-12-27: [Structure agent test loop](diary/2026-12-27_structure_agent_loop.md) — try a real codex run on the James Allen book.
 - as of 2026-12-29: [Server hardening](diary/2026-12-29_server_hardening.md) — deploy the nginx config, set up an uptime monitor, check Drive sync under the CSP.
-- as of 2026-12-29: [Staging batch 1](diary/2026-12-29_staging_batch1.md) — 20 books: 16 done, blocked on codex credits again; 4 reviews (3 Dante, Don Quixote) remain.
+- as of 2026-12-29: [Staging batch 1](diary/2026-12-29_staging_batch1.md) — 20 books reviewed and polished; user decides 21 held changes, publishes, runs `mv_to_finished.sh`.
