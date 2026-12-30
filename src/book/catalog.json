@@ -80,7 +80,10 @@
 		"author": "active 6th century B.C. Sunzi",
 		"language": "en",
 		"words": 53426,
-		"characters": 301547
+		"characters": 301547,
+		"freeFrom": {
+			"EU": 2029
+		}
 	},
 	{
 		"id": "james-allen-as-a-man-thinketh",
@@ -200,7 +203,10 @@
 		"author": "Bertrand Russell",
 		"language": "en",
 		"words": 57487,
-		"characters": 325260
+		"characters": 325260,
+		"freeFrom": {
+			"EU": 2041
+		}
 	},
 	{
 		"id": "alexandre-dumas-the-count-of-monte-cristo",
@@ -328,7 +334,10 @@
 		"author": "Hermann Hesse",
 		"language": "en",
 		"words": 52650,
-		"characters": 282148
+		"characters": 282148,
+		"freeFrom": {
+			"EU": 2033
+		}
 	},
 	{
 		"id": "lewis-carroll-le-avventure-dalice-nel-paese-delle-meraviglie",
@@ -456,7 +465,10 @@
 		"author": "Ernest Hemingway",
 		"language": "en",
 		"words": 88576,
-		"characters": 462882
+		"characters": 462882,
+		"freeFrom": {
+			"EU": 2032
+		}
 	},
 	{
 		"id": "f-scott-fitzgerald-the-great-gatsby",

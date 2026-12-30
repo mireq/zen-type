@@ -28,7 +28,6 @@ Ticks show finished epics. Counts include tasks and subtasks (2026-12-23).
 21. [x] U13.9–U13.11 Progress at the bottom, scrollbar progress, time left — small changes on the existing typing screen; they free the crowded top bar. — [diary](../diary/2026-12-30_time_left.md)
 22. [ ] U6.19, U6.20 Page counts and pasted text — small, independent library additions.
 23. [ ] U20 Finger guide, then U12.12 — finger statistics need the U20.2 finger map.
-24. [ ] U21 Levels — answer the open question first.
 
 ## U1. Project skeleton
 - [x] U1.1 Vite + TypeScript (strict) project, `base: './'` so the build runs from any subpath. — [diary](../diary/2026-12-14_project_skeleton.md)
@@ -318,9 +317,6 @@ Decision: no iOS-specific work.
 - [ ] U20.3 Optional on-screen keyboard while typing: finger colors, next key highlighted.
 - [ ] U20.4 Type the U20.1 lessons from the app.
 
-## U21. Levels
-- [ ] U21.1 Experience levels like Monkeytype, earned by typing and shown quietly. Constraint: personal only, no leaderboards (overview).
-
 ## Technical spec
 
 ### Framework
@@ -386,7 +382,6 @@ Decision: no iOS-specific work.
 - Desktop first; phones secondary with mobile layout, Bluetooth keyboards and PWA. 2026-12-09.
 
 ## Open questions
-- U21.1: what earns experience (typed chars, accuracy, finished chapters), where the level shows, and can it be hidden?
 - U6.20: does pasted text stay in the library like an upload, or is it typed once and dropped?
 
 ## Suggestions
