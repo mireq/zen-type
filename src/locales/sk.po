@@ -2213,7 +2213,9 @@ msgid "Active days"
 msgstr "Aktívne dni"
 
 #. 0: Math.ceil(tipDay.total.activeMs / 60_000)
+#. 0: Math.max(1, Math.round(minutes))
 #: src/ui/StatsPage.svelte
+#: src/ui/chapters.ts
 msgid "{0} min"
 msgstr "{0} min"
 
@@ -2564,3 +2566,26 @@ msgstr "Atmosféra"
 #: src/ui/SessionDialog.svelte
 msgid "Slips fixed by backspace before this version have no recorded kind."
 msgstr "Chyby opravené Backspacom pred touto verziou nemajú zaznamenaný druh."
+
+#. 0: Math.round(minutes / 60)
+#: src/ui/chapters.ts
+msgid "{0} h"
+msgstr "{0} h"
+
+#: src/ui/typing.ts
+msgid "Typing time left in the chapter and the book at your recent pace"
+msgstr "Zostávajúci čas písania kapitoly a knihy pri nedávnom tempe"
+
+#: src/ui/VisibilityField.svelte
+#: src/ui/typing.ts
+msgid "chapter"
+msgstr "kapitola"
+
+#: src/ui/VisibilityField.svelte
+#: src/ui/typing.ts
+msgid "book"
+msgstr "kniha"
+
+#: src/ui/SettingsPanel.svelte
+msgid "Time left"
+msgstr "Zostávajúci čas"

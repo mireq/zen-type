@@ -433,6 +433,7 @@
 					{#each SETTINGS.wpmWindow.choices as value (value)}<option {value}>{choiceLabel(value)}</option>{/each}
 				</select></span></label>
 			<VisibilityField {settings} key="showLiveErrors" label="Error count" />
+			<VisibilityField {settings} key="showTimeLeft" label="Time left" />
 			<h3>Pacing</h3>
 			<VisibilityField {settings} key="showGhost" label="Ghost cursor" />
 			{@render paceControl('ghostPace', 'Ghost pace', !$settings.showGhost)}

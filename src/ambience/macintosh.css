@@ -106,6 +106,9 @@
 :root[data-ambience="macintosh"] #chapter-name { font: inherit; }
 :root[data-ambience="macintosh"] .book-page__foot { background: #fff; backdrop-filter: none; }
 :root[data-ambience="macintosh"] .book-page__foot button:not(.button) { font-family: var(--mac-font); }
+/* The wide pixel font fits only the bare chapter time on tablets, and no time left on phones. */
+@media (max-width: 900px) { :root[data-ambience="macintosh"] :is(.time-left__label, .time-left__book) { display: none; } }
+@media (max-width: 30rem) { :root[data-ambience="macintosh"] #time-left { display: none; } }
 :root[data-ambience="macintosh"] .book-page__body { mask-image: none; }
 :root[data-ambience="macintosh"] #reader { text-shadow: none; }
 :root[data-ambience="macintosh"] #reader::highlight(correct) { text-shadow: none; }

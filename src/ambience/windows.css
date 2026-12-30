@@ -83,7 +83,7 @@
 :root[data-ambience="windows"] .typing__menu .app-bar__link[aria-pressed="true"] { background: transparent; box-shadow: inset 1px 1px #808080, inset -1px -1px #fff; }
 /* The scroll box of the edit control shows chapter progress, so the meter is not needed. */
 :root[data-ambience="windows"] .book-page__foot > .meter { display: none; }
-:root[data-ambience="windows"] #chapter-progress { padding: 2px 6px; box-shadow: var(--pane); }
+:root[data-ambience="windows"] :is(#chapter-progress, #time-left) { padding: 2px 6px; box-shadow: var(--pane); }
 :root[data-ambience="windows"] :is(#previous-page, #next-page) { margin: 0; }
 /* The edit control: a sunken white field across the window with a vertical scroll bar; the text column stays centered. */
 /* The scroll box runs from the up arrow to the down arrow; 100% in its offset is the page height minus the box's 40px. */

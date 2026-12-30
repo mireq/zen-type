@@ -1272,7 +1272,7 @@ main.wrap { padding-block: var(--space-12); }
 .book-page__body:has(.preview) { mask-image: none; touch-action: pan-y pinch-zoom; }
 .book-page__body:has(.preview) :is(#text, #overlay) { visibility: hidden; }
 [data-show-chapter-progress="false"] .book-page__foot :is(.meter, #chapter-progress),
-.book-page:has(.preview) .book-page__foot :is(.meter, #chapter-progress) { display: none; }
+.book-page:has(.preview) .book-page__foot :is(.meter, #chapter-progress, #time-left) { display: none; }
 /* Chapter progress for the Windows and Macintosh scroll boxes; not inherited, so a keystroke restyles only the page, not the text under it. */
 @property --chapter-progress { syntax: '<number>'; inherits: false; initial-value: 0; }
 /* Important beats the inline value the reader writes: with progress off, the scroll box rests at the top. */
@@ -1282,7 +1282,10 @@ main.wrap { padding-block: var(--space-12); }
 #previous-page { margin-right: auto; }
 #next-page { margin-left: auto; }
 /* Same inset as the chapter button, so both texts sit at the same distance from the gap. */
-#chapter-progress { padding-inline: var(--space-1); }
+#chapter-progress, #time-left { padding-inline: var(--space-1); }
+#time-left { white-space: nowrap; }
+/* Phones keep the bare chapter time, so the chapter button does not wrap. */
+@media (max-width: 30rem) { :is(.time-left__label, .time-left__book) { display: none; } }
 /* The foot's top rule doubles as the meter, so progress takes no space even on small screens; above the hint, which covers the foot. */
 .book-page__foot > .meter { position: absolute; z-index: 1; inset: -2px 0 auto; height: 3px; border-radius: 0; background: transparent; }
 .book-page__foot button:enabled:hover { color: var(--color-primary); }

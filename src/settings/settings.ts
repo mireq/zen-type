@@ -58,6 +58,7 @@ export const SETTINGS = {
 	showLiveStats: { type: 'boolean', group: 'text', label: 'WPM and accuracy', default: false },
 	wpmWindow: { type: 'choice', group: 'text', label: 'WPM', default: 'average', choices: ['average', 'last-minute'] },
 	showLiveErrors: { type: 'boolean', group: 'text', label: 'Error count', default: false },
+	showTimeLeft: { type: 'boolean', group: 'text', label: 'Time left', default: false },
 	showGhost: { type: 'boolean', group: 'caret', label: 'Ghost cursor', default: false },
 	ghostPace: { type: 'number', group: 'caret', label: 'Ghost pace', default: 60, min: 1, max: 300, step: 1, unit: 'WPM' },
 	showMetronome: { type: 'boolean', group: 'input', label: 'Metronome', default: false },

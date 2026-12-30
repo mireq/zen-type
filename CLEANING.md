@@ -108,7 +108,7 @@ $C status [ID...]             # chapters, agent, undecided changes, done steps
 
 Approve and publish stay in the page.
 
-Batches of staging books: load the next EPUBs in alphabetical order, and after publishing run `sh fixtures/staging/mv_to_finished.sh` (`--dry-run` lists only). It moves every staging EPUB that is byte-identical to a loaded `fixtures/books/<id>/book.epub` to `fixtures/staging/finished/`; `fetch.sh` does not download those again. Overrides are keyed by book id: copy `overrides/<staging name>.json` to `overrides/<review app id>.json` before loading.
+Batches of staging books: load the next EPUBs in alphabetical order, and after publishing run `sh fixtures/staging/mv_to_finished.sh` (`--dry-run` lists only). It moves every staging EPUB that is byte-identical to a loaded `fixtures/books/<id>/book.epub` to `fixtures/staging/epub/finished/`; `fetch.sh` does not download those again. Overrides are keyed by book id: copy `overrides/<staging name>.json` to `overrides/<review app id>.json` before loading.
 
 ## Agent review loop
 

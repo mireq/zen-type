@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { chapterRows, timeLeft } from './chapters.ts';
+import { chapterRows, timeLeft, typingTime } from './chapters.ts';
 
 const book = { textHash: 'hash', chapters: [{ title: 'One', start: 0, end: 100 }, { title: 'Two', start: 100, end: 400 }, { title: 'Three', start: 400, end: 500 }] };
 const stats = { bookId: 'b', chapter: 0, attempts: 200, errors: 10, matchedChars: 500, activeMs: 60_000, lastTypedDay: '2026-12-17' };
@@ -28,4 +28,11 @@ test('time left divides the remaining characters by the reader speed', () => {
 	assert.equal(timeLeft(3000, 200), '~ 15 min left');
 	assert.equal(timeLeft(10, 200), '~ 1 min left');
 	assert.equal(timeLeft(1000, 0), undefined);
+});
+
+test('typing time switches from minutes to hours at one hour', () => {
+	assert.equal(typingTime(11_800, 200), '59 min');
+	assert.equal(typingTime(12_000, 200), '1 h');
+	assert.equal(typingTime(0, 200), '1 min');
+	assert.equal(typingTime(1000, 0), undefined);
 });

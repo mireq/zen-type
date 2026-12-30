@@ -4,7 +4,7 @@
 	import PreviewToggle from './PreviewToggle.svelte';
 	import { settingPreviews, standInExamples } from './samples.ts';
 
-	type Key = 'errorDisplay' | 'wordPraise' | 'showLiveStats' | 'showLiveErrors' | 'showChapterProgress' | 'showReturns' | 'showSpaces' | 'showNextWord' | 'showPosition' | 'showGhost' | 'showMetronome' | 'keySound' | 'allowStandIns';
+	type Key = 'errorDisplay' | 'wordPraise' | 'showLiveStats' | 'showLiveErrors' | 'showTimeLeft' | 'showChapterProgress' | 'showReturns' | 'showSpaces' | 'showNextWord' | 'showPosition' | 'showGhost' | 'showMetronome' | 'keySound' | 'allowStandIns';
 	type Value = Settings[Key];
 	type Props = {
 		settings: SettingsStore;
@@ -29,7 +29,7 @@
 		key === 'errorDisplay' ? [['shown', show], ['recent', recent, 'Current and previous word'], ['hidden', hide]]
 		: key === 'wordPraise' ? [['shown', show], ['last', 'Last word', 'Last word only'], ['hidden', hide]]
 		: [[true, show], [false, hide]]);
-	const previews = $derived(settingPreviews({ chapter: 'Chapter 1', page: 'Page 3 of 12', wpm: /* @wc-include */ 'wpm', accuracy: /* @wc-include */ 'accuracy', errors: /* @wc-include */ 'errors' }));
+	const previews = $derived(settingPreviews({ chapter: 'Chapter 1', page: 'Page 3 of 12', wpm: /* @wc-include */ 'wpm', accuracy: /* @wc-include */ 'accuracy', errors: /* @wc-include */ 'errors', chapterTime: /* @wc-include */ 'chapter', bookTime: /* @wc-include */ 'book' }));
 	const samples = $derived(previews[key]);
 	const labelId = $derived(`${setup ? 'setup-' : ''}${key}-label`);
 

@@ -11,7 +11,7 @@ export const sampleMeter = '<span class="meter"><span class="meter__fill" style=
 export const praised = (word: string, speed: number) => `<span class="sample__praised">${word}<span class="sample__praise">${speed}<span class="praise__stars">★</span></span></span>`;
 
 /** Sample per setting value; `words` are the translated UI words the samples show. */
-export function settingPreviews(words: { chapter: string; page: string; wpm: string; accuracy: string; errors: string }): Partial<Record<string, [value: string | boolean, sample: string][]>> {
+export function settingPreviews(words: { chapter: string; page: string; wpm: string; accuracy: string; errors: string; chapterTime: string; bookTime: string }): Partial<Record<string, [value: string | boolean, sample: string][]>> {
 	return {
 		showReturns: [
 			[true, `${typed('in want of a wife.')}${sampleMark('↵')}<br>${sampleCaret}However little known`],
@@ -46,6 +46,7 @@ export function settingPreviews(words: { chapter: string; page: string; wpm: str
 			[false, sampleText],
 		],
 		showLiveErrors: [[true, sampleBar(sampleStat('3', words.errors))], [false, sampleText]],
+		showTimeLeft: [[true, `${sampleText}<span class="sample__bar">14 min ${words.chapterTime} · 9 h ${words.bookTime}</span>`], [false, sampleText]],
 	};
 }
 

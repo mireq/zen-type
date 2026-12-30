@@ -3,7 +3,7 @@ import type { PdfView } from './pdf-view.ts';
 import { remapOffset } from '../book/remap.ts';
 import { type Alternatives, Engine, ENGINE_VERSION, OP } from '../engine/engine.ts';
 import { bookHtml, parseBook, type ReaderBook } from '../book/html.ts';
-import { databaseEvents, flagsFromRecord, fromRecord, loadLastChapter, loadProgress, loadStoredPdf, loadTrainingNeeds, localDay, mirrorJson, PROGRESS_CONTEXT_CHARS, PROGRESS_MIRROR_KEY, pruneRawChunks, quotaExceeded, rebuildAggregates, remapProgress, requestPersistence, resetChapter, restartChapterAt, saveFlush, saveLastChapter, saveProgressOnly, SessionClock, skippedState, stateFromMirror, toRecord, WriteBuffer, type ProgressRecord } from '../store/storage.ts';
+import { databaseEvents, flagsFromRecord, fromRecord, loadChapterOffsets, loadLastChapter, loadProgress, loadSessions, loadStoredPdf, loadTrainingNeeds, localDay, mirrorJson, PROGRESS_CONTEXT_CHARS, PROGRESS_MIRROR_KEY, pruneRawChunks, quotaExceeded, rebuildAggregates, remapProgress, requestPersistence, resetChapter, restartChapterAt, saveFlush, saveLastChapter, saveProgressOnly, SessionClock, skippedState, stateFromMirror, toRecord, WriteBuffer, type ProgressRecord, type SessionHeader } from '../store/storage.ts';
 import { MARKER, PAUSE_REASON_BY_MARKER, type PauseMarker } from '../store/rawlog.ts';
 import { recordFlush, Recorder } from '../store/recorder.ts';
 import { CharStats, speed } from '../store/stats.ts';
@@ -12,6 +12,7 @@ import { type AccentMode, withAccents } from '../engine/accents.ts';
 import { InputAdapter } from '../reader/input.ts';
 import { announce, createReader } from '../reader/reader.ts';
 import { lastMinuteWpm, minuteMs, sessionSummary } from './session.ts';
+import { chapterRows, typingTime } from './chapters.ts';
 import { KeySound } from '../reader/sound.ts';
 import { loadSettings, saveSettings, SETTINGS_STORAGE_KEY, SettingsStore, type SettingsStorage } from '../settings/settings.ts';
 import { Ambience } from '../ambience/ambience.ts';
@@ -59,7 +60,7 @@ app.innerHTML = `<div class="typing"><header class="wrap typing__bar"><a class="
 <footer class="book-page__foot">
 <span class="meter" aria-hidden="true"><span class="meter__fill" id="chapter-meter"></span></span>
 <button id="previous-page" aria-label="${'Previous page'}" disabled>‹</button>
-<button id="chapter-number" aria-haspopup="dialog" title="${'Table of contents and page navigation'}" disabled></button><span id="chapter-progress"></span>
+<button id="chapter-number" aria-haspopup="dialog" title="${'Table of contents and page navigation'}" disabled></button><span id="chapter-progress"></span><span id="time-left" title="${'Typing time left in the chapter and the book at your recent pace'}" hidden><span id="chapter-time-left"></span><span class="time-left__label"> ${/* @wc-include */ 'chapter'}</span><span class="time-left__book"> · <span id="book-time-left"></span> ${/* @wc-include */ 'book'}</span></span>
 <button id="return-to-caret" hidden>${'Back to typing'}</button>
 <button id="start-here" aria-haspopup="dialog" hidden>${'Start typing here'}</button>
 <button id="next-page" aria-label="${'Next page'}" disabled>›</button>
@@ -487,6 +488,12 @@ const liveWpm = document.querySelector<HTMLElement>('#live-wpm')!;
 const liveAccuracy = document.querySelector<HTMLElement>('#live-accuracy')!;
 const liveErrors = document.querySelector<HTMLElement>('#live-errors')!;
 const errorLabel = document.querySelector<HTMLElement>('#error-label')!;
+const timeLeft = document.querySelector<HTMLElement>('#time-left')!;
+const chapterTimeLeft = document.querySelector<HTMLElement>('#chapter-time-left')!;
+const bookTimeLeft = document.querySelector<HTMLElement>('#book-time-left')!;
+const RECENT_PACE_DAYS = 14;
+let recentSessions: SessionHeader[] = [];
+let otherChaptersLeftChars = 0;
 const recentMatches: number[] = [];
 let recentWpm = 0;
 const charactersPerWord = 5;
@@ -558,7 +565,7 @@ function continueReading(): void {
 }
 
 function updateLiveAids(): void {
-	const { showLiveStats, showLiveErrors, showGhost, showMetronome, metronomeTempo } = settings.values;
+	const { showLiveStats, showLiveErrors, showTimeLeft, showGhost, showMetronome, metronomeTempo } = settings.values;
 	const session = sessions.current;
 	const started = session && sessionStartKeys !== undefined;
 	liveWpm.parentElement!.hidden = liveAccuracy.parentElement!.hidden = !showLiveStats;
@@ -578,6 +585,19 @@ function updateLiveAids(): void {
 	if (started && showLiveErrors) {
 		liveErrors.textContent = String(errors);
 		errorLabel.textContent = plural(errors, ['error', 'errors'], locale) ?? '';
+	}
+	const chapterLeftChars = engine ? engine.chapterEnd - engine.cursor() : 0;
+	// The open session counts live verdicts; its saved header lags until the next flush.
+	const current = started && !drilling ? [{ matchedChars: attempts - errors, activeMs: session.activeMs }] : [];
+	const cpm = speed([...recentSessions.filter(recent => recent.sessionId !== session?.sessionId), ...current]).cpm;
+	const chapterTime = typingTime(chapterLeftChars, cpm);
+	const timeLeftHidden = !showTimeLeft || drilling || readChapter !== undefined || chapterTime === undefined;
+	// Any DOM write under `.typing` invalidates its `:has()` rules, so skip unchanged writes.
+	if (timeLeft.hidden !== timeLeftHidden) timeLeft.hidden = timeLeftHidden;
+	if (!timeLeftHidden) {
+		const bookTime = typingTime(chapterLeftChars + otherChaptersLeftChars, cpm)!;
+		if (chapterTimeLeft.textContent !== chapterTime) chapterTimeLeft.textContent = chapterTime!;
+		if (bookTimeLeft.textContent !== bookTime) bookTimeLeft.textContent = bookTime;
 	}
 	clearTimeout(pacingTimer);
 	// Reader mode drops the stats so the header keeps no empty slot for them.
@@ -602,6 +622,16 @@ function updateLiveAids(): void {
 	tick();
 }
 settings.subscribe(updateLiveAids);
+
+async function loadTimeLeftBasis(forBook: ReaderBook, forBookId: string, index: number): Promise<void> {
+	const now = Date.now();
+	const [offsets, recent] = await Promise.all([loadChapterOffsets(forBookId), loadSessions(localDay(now - RECENT_PACE_DAYS * 86_400_000), localDay(now))]);
+	if (book !== forBook || chapterIndex !== index) return;
+	const { rows } = chapterRows(forBook, offsets, []);
+	otherChaptersLeftChars = rows.reduce((sum, row, rowIndex) => rowIndex === index ? sum : sum + (1 - row.progress) * (forBook.chapters[rowIndex]!.end - forBook.chapters[rowIndex]!.start), 0);
+	recentSessions = recent;
+	updateLiveAids();
+}
 
 /** Call before each input; starts a session and its recorder when the input opens one. */
 function touchSession(): void {
@@ -749,6 +779,7 @@ async function openChapter(next: ReaderBook, nextId: string, index: number, sync
 	bookId = nextId;
 	chapterIndex = index;
 	drilling = false;
+	void loadTimeLeftBasis(next, nextId, index).catch(console.error);
 	showBookControls(true);
 	localStorage.setItem('zen-type:book', bookId);
 	// replaceState fires no hashchange, so the shell does not route again.

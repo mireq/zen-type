@@ -16,6 +16,12 @@ export function timeLeft(remainingChars: number, cpm: number): string | undefine
 	return minutes < 60 ? /* @wc-include */ `~ ${Math.max(1, Math.round(minutes))} min left` : /* @wc-include */ `~ ${Math.round(minutes / 60)} h left`;
 }
 
+export function typingTime(remainingChars: number, cpm: number): string | undefined {
+	if (!(cpm > 0)) return undefined;
+	const minutes = remainingChars / cpm;
+	return minutes < 60 ? /* @wc-include */ `${Math.max(1, Math.round(minutes))} min` : /* @wc-include */ `${Math.round(minutes / 60)} h`;
+}
+
 /** Rows of the book page (U6.3) and the share of the whole book typed. */
 export function chapterRows(
 	book: { textHash: string; chapters: readonly { title: string; start: number; end: number }[] },
