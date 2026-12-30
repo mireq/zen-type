@@ -20,6 +20,9 @@ from refine import apply_html_review, export_html_review, merge_review, read_jso
 ROOT = Path(__file__).resolve().parents[1]
 GROUP_CHARS = 100_000
 OUTLINE_LINES = 60
+# Chapter comparison and split picking are routine work for a cheaper model; the main review agent, which judges every edit, keeps the default.
+CHEAP_MODEL = 'gpt-6.2-sol'
+STRUCTURE_OPTIONS = ('-m', CHEAP_MODEL, '-c', 'model_reasoning_effort="low"')
 # The structure agent's pick: {"chapters": "auto", a chapter mode or "selector", "selector": "<CSS>" for "selector", "reason": "..."}.
 STRUCTURE = 'structure.json'
 # Every split the structure agent tested with try_split.py, with its outline and failed code checks.
@@ -245,7 +248,7 @@ def prepare(input_path, book_id, chapters=None, selector=None):
 		groups[-1].append(chapter['index'])
 		size += length(chapter['html'])
 	prompt = (ROOT / 'scripts' / 'review-prompt.md').read_text(encoding='utf-8')
-	prompt = prompt.replace('{{groups}}', ', '.join(json.dumps(group) for group in groups)).replace('{{count}}', str(len(review['chapters'])))
+	prompt = prompt.replace('{{groups}}', ', '.join(json.dumps(group) for group in groups)).replace('{{count}}', str(len(review['chapters']))).replace('{{subagent_model}}', CHEAP_MODEL)
 	(directory / 'PROMPT.md').write_text(prompt, encoding='utf-8')
 	return directory
 
@@ -276,7 +279,7 @@ def run_structure_agent(directory, output=None):
 	(directory / 'STRUCTURE.md').write_text(prompt, encoding='utf-8')
 	(directory / STRUCTURE).unlink(missing_ok=True)
 	(directory / STRUCTURE_ATTEMPTS).unlink(missing_ok=True)
-	run_agent(directory, output, 'STRUCTURE.md')
+	run_agent(directory, output, 'STRUCTURE.md', STRUCTURE_OPTIONS)
 
 
 def main():

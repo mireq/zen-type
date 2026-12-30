@@ -12,7 +12,7 @@ import { type AccentMode, withAccents } from '../engine/accents.ts';
 import { InputAdapter } from '../reader/input.ts';
 import { announce, createReader } from '../reader/reader.ts';
 import { lastMinuteWpm, minuteMs, sessionSummary } from './session.ts';
-import { chapterRows, typingTime } from './chapters.ts';
+import { chapterRows, recentCpm, typingTime } from './chapters.ts';
 import { KeySound } from '../reader/sound.ts';
 import { loadSettings, saveSettings, SETTINGS_STORAGE_KEY, SettingsStore, type SettingsStorage } from '../settings/settings.ts';
 import { Ambience } from '../ambience/ambience.ts';
@@ -492,6 +492,9 @@ const timeLeft = document.querySelector<HTMLElement>('#time-left')!;
 const chapterTimeLeft = document.querySelector<HTMLElement>('#chapter-time-left')!;
 const bookTimeLeft = document.querySelector<HTMLElement>('#book-time-left')!;
 const RECENT_PACE_DAYS = 14;
+// Time left follows the newest half hour of typing and waits for a minute of it, so a few first keys or old sessions do not set the pace.
+const PACE_WINDOW_MS = 30 * 60_000;
+const PACE_MINIMUM_MS = 60_000;
 let recentSessions: SessionHeader[] = [];
 let otherChaptersLeftChars = 0;
 const recentMatches: number[] = [];
@@ -589,7 +592,7 @@ function updateLiveAids(): void {
 	const chapterLeftChars = engine ? engine.chapterEnd - engine.cursor() : 0;
 	// The open session counts live verdicts; its saved header lags until the next flush.
 	const current = started && !drilling ? [{ matchedChars: attempts - errors, activeMs: session.activeMs }] : [];
-	const cpm = speed([...recentSessions.filter(recent => recent.sessionId !== session?.sessionId), ...current]).cpm;
+	const cpm = recentCpm([...recentSessions.filter(recent => recent.sessionId !== session?.sessionId), ...current], PACE_WINDOW_MS, PACE_MINIMUM_MS);
 	const chapterTime = typingTime(chapterLeftChars, cpm);
 	const timeLeftHidden = !showTimeLeft || drilling || readChapter !== undefined || chapterTime === undefined;
 	// Any DOM write under `.typing` invalidates its `:has()` rules, so skip unchanged writes.
@@ -637,11 +640,14 @@ async function loadTimeLeftBasis(forBook: ReaderBook, forBookId: string, index: 
 function touchSession(): void {
 	previewBeat = false;
 	const inputTime = now();
+	const previous = sessions.current;
 	const header = sessions.input(inputTime, bookId, book.textHash, engine.cursor(), ENGINE_VERSION);
 	lastInput = performance.now();
 	const phase = keySound.beatPhase(inputTime);
 	if (phase !== undefined) sessions.beat(phase);
 	if (header) {
+		// The pace basis loads only on chapter open, so keep the session that just ended in it; a chapter opened mid-session loaded its older saved header.
+		if (previous && !drilling) recentSessions = [...recentSessions.filter(recent => recent.sessionId !== previous.sessionId), { ...previous, matchedChars: attempts - errors }];
 		attempts = errors = 0;
 		recentMatches.length = 0;
 	}

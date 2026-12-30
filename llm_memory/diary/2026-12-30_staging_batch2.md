@@ -11,3 +11,15 @@ Same workflow as [batch 1](2026-12-29_staging_batch1.md). Scratch dir `S=~/temp/
   - Hamlet: selector without the two scanner notes and the two multi-line entrance directions (`#id00410`, `#id00575`); 18 chapters, titles are Folio scene headings or entrances.
   - Franklin: the title page `div.start-of-book` is multi-line, so Part I runs on under "INTRODUCTORY NOTE (1/3..3/3)" and Parts III-IV under "Continuation ... (1/4..4/4)". 11 chapters. The user may retitle.
 - Review and polish: `lanes.sh batch.txt` started 07:5x, log `$S/lanes.log`.
+
+## Token optimization (user asked, after credits ran out at 07:52)
+
+- Measured from `~/.codex/sessions` (script `~/temp/-home-mirec-Documents-Praca-python-marathype-web/optimize/usage.py`): every task ran on `gpt-6.3-astra` medium (config default). Batch 1 review subagents: 300 sessions, 9.9M uncached + 79M cached input; main review agents 37 sessions, 1.4M uncached + 44M cached; structure 50 sessions, 1.2M uncached + 12M cached. Subagents inherited the parent model and full history (`spawn_agent` `fork_turns` default `all`).
+- Change: `add_book.py` `CHEAP_MODEL = 'gpt-6.2-sol'`; structure agent runs `-m gpt-6.2-sol -c model_reasoning_effort="low"`; `review-prompt.md` step 1 tells the main agent to spawn subagents with that model, `reasoning_effort` `low`, `fork_turns` `none`, and a self-contained message. Main review agent keeps astra medium (it judges every edit). `PROMPT.md` is written only at load, so the 20 batch 2 prompts were patched in place.
+- Test, Gatsby (9 chapters, 4 subagents): 89k uncached (64k on sol) vs 178k Demian and 197k Lupin of similar size in batch 1; cached about the same. Quality good: restored dedication/epigraph, lyrics as verse, and the schedule the cleaner had dropped.
+- Found U+2060 (word joiner) in Gatsby's schedule, an unmapped symbol: `cleaner.py` now strips it with the other invisible characters. Gatsby hunk `8:111:112` revised without it. Tests 41 OK, golden 34/34.
+- `review_client.py changes ID --summary` groups changes by first note with ids, replacing my ad-hoc awk triage.
+- Gatsby decided (0 undecided). Lanes restarted for the other 19 (`$S/rest.txt`).
+- 12:07 codex out of credits again. Decided before that (all sure changes accepted): Gatsby, Dracula (138), Don Quijote (75), Dubliners (9), Elements of Style (65, restored comparison tables the cleaner dropped), Enchiridion (11). The 6 reviews used the cheap subagents and looked as good as batch 1.
+- Left for the user: Don Quijote `47:0:21` drops a stray `]` from the chapter XLIII heading; the app rejects it ("Heading and title differ in chapter 48") until the title changes too.
+- Resume: start the app, then `setsid nohup sh $S/lanes.sh $S/remaining.txt` (14 ids). App, lanes and codex are stopped.

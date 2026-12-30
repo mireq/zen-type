@@ -689,12 +689,20 @@ export class Engine {
 		// Jump before the whole agreeing run, so keys typed while the tie lasted land on the chosen copy.
 		const [agreedRow, agreedPosition] = this.traceBackToRow(row, cursor, row - bestAgreement);
 		if (bestPosition - bestAgreement > agreedPosition) {
-			this.commit(agreedRow, agreedPosition, bestPosition - bestAgreement);
+			this.commit(agreedRow, this.beforeMissing(agreedRow, agreedPosition), bestPosition - bestAgreement);
 		}
 		else {
-			this.commit(commitRow, commitPosition, bestPosition - runLength);
+			this.commit(commitRow, this.beforeMissing(commitRow, commitPosition), bestPosition - runLength);
 		}
 		return true;
+	}
+
+	// Text the path marks missing right before a jump is part of the skipped passage, not omissions.
+	private beforeMissing(typedCount: number, position: number): number {
+		while (position > this.anchor && this.traceOperation(typedCount, position) === OP.DEL) {
+			position--;
+		}
+		return position;
 	}
 
 	// Count typed keys before `row` that match the text before `position`, stopping at the first mismatch.

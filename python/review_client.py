@@ -8,6 +8,7 @@ import argparse
 import difflib
 import json
 from pathlib import Path
+import re
 import sys
 import time
 import urllib.error
@@ -84,6 +85,7 @@ def main():
 	changes.add_argument('--type', help='only changes with this type')
 	changes.add_argument('--chapter', type=int)
 	changes.add_argument('--limit', type=int, default=50)
+	changes.add_argument('--summary', action='store_true', help='group changes by their first note: count, note, first change ids')
 	decide = commands.add_parser('decide', help='accept, reject or revise one change')
 	decide.add_argument('id')
 	decide.add_argument('changes', nargs='+', metavar='CHANGE', help='change ids from `changes`')
@@ -140,6 +142,14 @@ def main():
 			for kind in item['types']:
 				counts[kind] = counts.get(kind, 0) + 1
 		print(f"{len(items)} undecided: {json.dumps(counts, ensure_ascii=False)}")
+		if args.summary:
+			groups = {}
+			for item in items:
+				notes = [note.get('note') or '' for note in item['items'] if not (note.get('note') or '').startswith('Found in')]
+				groups.setdefault(re.split(r'[.<]', notes[0] if notes else '')[0][:70], []).append(item['id'])
+			for note, ids in sorted(groups.items(), key=lambda group: -len(group[1])):
+				print(f"{len(ids):4}  {note}  [{', '.join(ids[:3])}{', …' if len(ids) > 3 else ''}]")
+			return
 		for item in items[:args.limit]:
 			show_changes(item)
 	elif args.command == 'decide':

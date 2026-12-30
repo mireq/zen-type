@@ -68,7 +68,7 @@ npm run golden -- --update-golden   # accept the current output
 node scripts/add-book.ts path/to/book.epub [--id book-id]
 ```
 
-The command runs the shared cleaner (with `overrides/<id>.json` when present) and exports the review. It then runs one `codex exec` process with `scripts/review-prompt.md`. Codex spawns one subagent per group of chapters (about 100K characters each); subagents write proposals, and the main codex agent checks them against the source and writes the accepted ones to `accepted/`. Each edit must match exactly once in its chapter HTML. The command merges accepted proposals with `refine.ts merge`, validates them with `refine.ts apply`, and collects open issues. Everything goes to `fixtures/books/<id>/`, which must not exist yet. Read `issues.json`, fix what needs a per-book override, and rerun with a new directory. Copy `<id>.html` to `public/books/` and add it to `src/book/catalog.json` only after that review. The command also writes the EPUB cover as `<id>.jpg`, resized to fit 400x600 and never enlarged; copy it to `public/books/` with the book. Without a readable cover in the EPUB, no image is written.
+The command runs the shared cleaner (with `overrides/<id>.json` when present) and exports the review. It then runs one `codex exec` process with `scripts/review-prompt.md`. Codex spawns one subagent per group of chapters (about 100K characters each), on the cheaper `CHEAP_MODEL` of `add_book.py` with low reasoning effort and no parent history; the structure agent uses the same model. Subagents write proposals, and the main codex agent checks them against the source and writes the accepted ones to `accepted/`. Each edit must match exactly once in its chapter HTML. The command merges accepted proposals with `refine.ts merge`, validates them with `refine.ts apply`, and collects open issues. Everything goes to `fixtures/books/<id>/`, which must not exist yet. Read `issues.json`, fix what needs a per-book override, and rerun with a new directory. Copy `<id>.html` to `public/books/` and add it to `src/book/catalog.json` only after that review. The command also writes the EPUB cover as `<id>.jpg`, resized to fit 400x600 and never enlarged; copy it to `public/books/` with the book. Without a readable cover in the EPUB, no image is written.
 
 The Python version runs the same workflow using the Python cleaner and review tools. It requires the `codex` command and a configured Codex session:
 
@@ -101,6 +101,7 @@ $C split-ok ID...             # keep the current split
 $C review ID...               # review agent; needs split-ok
 $C polish ID...               # typography fixes and open issues
 $C changes ID [--type T] [--chapter N]   # undecided changes as diffs
+$C changes ID --summary                  # changes grouped by first note, with change ids
 $C decide ID CHANGE... --as accepted|rejected|revised|pending [--text LINES]
 $C decide-type ID TYPE accepted|rejected
 $C status [ID...]             # chapters, agent, undecided changes, done steps

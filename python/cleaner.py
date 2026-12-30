@@ -125,7 +125,7 @@ def read_blocks(node, index):
 
 	def add(value, styles):
 		value = unicodedata.normalize('NFC', value)
-		value = re.sub('[\u00ad\u200b-\u200d\ufeff]', '', value)
+		value = re.sub('[\u00ad\u200b-\u200d\u2060\ufeff]', '', value)
 		value = re.sub('[\ufb00-\ufb06]', lambda m: unicodedata.normalize('NFKC', m[0]), value)
 		value = re.sub(r'(?<!-)--(?!-)', '—', value)
 		# A line-break hyphen from a scanned page ("arm- chair") keeps its hyphen; "fore- and main-sails" keeps its space.

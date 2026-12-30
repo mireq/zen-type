@@ -16,6 +16,20 @@ export function timeLeft(remainingChars: number, cpm: number): string | undefine
 	return minutes < 60 ? /* @wc-include */ `~ ${Math.max(1, Math.round(minutes))} min left` : /* @wc-include */ `~ ${Math.round(minutes / 60)} h left`;
 }
 
+/** Matched characters per active minute over the newest `windowMs` of typing in `records` (oldest first); 0 under `minimumMs` of typing. */
+export function recentCpm(records: readonly { matchedChars: number; activeMs: number }[], windowMs: number, minimumMs: number): number {
+	let matchedChars = 0;
+	let activeMs = 0;
+	for (let index = records.length - 1; index >= 0 && activeMs < windowMs; index--) {
+		const record = records[index]!;
+		// Only the newest part of the session at the window edge counts.
+		const share = record.activeMs > 0 ? Math.min(1, (windowMs - activeMs) / record.activeMs) : 1;
+		matchedChars += share * record.matchedChars;
+		activeMs += share * record.activeMs;
+	}
+	return activeMs >= minimumMs ? speed([{ matchedChars, activeMs }]).cpm : 0;
+}
+
 export function typingTime(remainingChars: number, cpm: number): string | undefined {
 	if (!(cpm > 0)) return undefined;
 	const minutes = remainingChars / cpm;

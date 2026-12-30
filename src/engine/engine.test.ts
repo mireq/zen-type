@@ -117,6 +117,14 @@ test('resync marks the jumped text as skipped', () => {
 	assert.match(r.ops, /^\.+s{0,8}>{60,}\.+$/);
 });
 
+test('resync over a skipped title marks all of it skipped, not its first letters missing', () => {
+	// "Alice" first aligns to the "A" of "CHAPTER", after two missing letters.
+	const title = 'CHAPTER I. Down the Rabbit-Hole\n';
+	const paragraph = 'Alice was beginning to get very tired of sitting by her sister on the bank';
+	const r = run(title + paragraph, paragraph);
+	assert.equal(r.ops, '>'.repeat(title.length) + '.'.repeat(paragraph.length));
+});
+
 test('resync past a repeated phrase waits for keys that tell the copies apart', () => {
 	const refrain = 'Row, row, row your boat gently down the stream';
 	const prefix = 'Once upon a time the miller walked to town and sold his grain. ';

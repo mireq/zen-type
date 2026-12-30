@@ -25,7 +25,7 @@ Ticks show finished epics. Counts include tasks and subtasks (2026-12-23).
 18. [x] U14 Mobile layout (4 of 4) — — [diary](../diary/2026-12-24_touch_reader.md)
 19. [x] U9 Test automation (5 of 5) — grows with each epic; the full cross-browser matrix is last. — [diary](../diary/2026-12-28_test_automation.md)
 20. [x] U19 Translation support (7 of 7) — Wuchale chosen for the app. Checked 2026-12-27: `npx wuchale status` shows 0 untranslated in all six catalogs, and `npx wuchale check` reports no errors. — [diary](../diary/2026-12-24_landing_translations.md)
-21. [ ] U13.9–U13.11 Progress at the bottom, scrollbar progress, time left — small changes on the existing typing screen; they free the crowded top bar.
+21. [x] U13.9–U13.11 Progress at the bottom, scrollbar progress, time left — small changes on the existing typing screen; they free the crowded top bar. — [diary](../diary/2026-12-30_time_left.md)
 22. [ ] U6.19, U6.20 Page counts and pasted text — small, independent library additions.
 23. [ ] U20 Finger guide, then U12.12 — finger statistics need the U20.2 finger map.
 24. [ ] U21 Levels — answer the open question first.
@@ -257,7 +257,7 @@ Ticks show finished epics. Counts include tasks and subtasks (2026-12-23).
 - [x] U13.8 Error display option that shows errors only in the current and previous word; older errors go back to plain typed text (user, 2026-12-22). Decision: goal is to not irritate the user with old errors. — [diary](../diary/2026-12-22_recent_errors.md)
 - [x] U13.9 Move chapter progress from the top bar to the bottom of the typing screen; the top bar is too crowded. Decision: the foot's top rule is the meter, the percent sits beside the chapter button; Windows shows it as a status bar pane. — [diary](../diary/2026-12-29_chapter_progress_foot.md)
 - [x] U13.10 In the Windows and Macintosh ambiences, the fake scrollbar shows chapter progress instead of the progress bar. Decision: percent pane stays; with chapter progress off the scroll box rests at the top. — [diary](../diary/2026-12-29_chapter_progress_foot.md)
-- [x] U13.11 Time left in the chapter and the book at the user's recent pace. Decision: plain text in the foot beside the chapter percent, no tag box, behind its own setting; Windows shows it as a status bar pane (user, 2026-12-30). Unchecked: real typing pace. — [diary](../diary/2026-12-30_time_left.md)
+- [x] U13.11 Time left in the chapter and the book at the user's recent pace. Decision: plain text in the foot beside the chapter percent, no tag box, behind its own setting; Windows shows it as a status bar pane (user, 2026-12-30). Checked in browser at a scripted 74 WPM pace and across a 30 min idle gap. Decision: pace from the newest 30 min of typing, hidden under 1 min of it (user, 2026-12-30). — [diary](../diary/2026-12-30_time_left.md)
 
 ## U15. Word speed praise (optional, not in PoC)
 Idea from TypingClub per-word labels, cut down to stay calm (user, 2026-12-09). Only the word speed label; no other TypingClub UI.
