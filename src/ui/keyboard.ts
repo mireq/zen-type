@@ -6,11 +6,19 @@ export const KEYBOARD_PLATFORMS = ['windows', 'linux', 'osx', 'android', 'ios'] 
 export type KeyboardPlatform = typeof KEYBOARD_PLATFORMS[number];
 export const PLATFORM_NAMES: Record<KeyboardPlatform, string> = { windows: 'Windows', linux: 'Linux', osx: 'macOS', android: 'Android', ios: 'iOS' };
 
-/** One key: the char it types alone and with Shift; Enter is "\n", like the engine's typed char. */
+// Left to right across both hands.
+export const FINGERS = ['left-pinky', 'left-ring', 'left-middle', 'left-index', 'left-thumb', 'right-thumb', 'right-index', 'right-middle', 'right-ring', 'right-pinky'] as const;
+export type Finger = typeof FINGERS[number];
+
+/** One key: the char it types alone and with Shift, and the touch-typing finger; Enter is "\n", like the engine's typed char. */
 export interface KeyCap {
 	base: string;
 	shift: string;
+	finger: Finger;
 }
+
+// Fingers by column of the letter rows, from the leftmost letter key; columns past the table are the right pinky.
+const COLUMN_FINGERS: readonly Finger[] = ['left-pinky', 'left-ring', 'left-middle', 'left-index', 'left-index', 'right-index', 'right-index', 'right-middle', 'right-ring', 'right-pinky'];
 
 // A token is one key: its char and Shift char, or a lone letter whose Shift char is its uppercase.
 // Rows of the main block; the row index picks its stagger in CSS. Dead keys show their mark and never collect stats.
@@ -41,19 +49,29 @@ const IOS: Record<string, readonly string[]> = {
 	de: ['q w e r t z u i o p ü', 'a s d f g h j k l ö ä', 'y x c v b n m'],
 };
 
-const ENTER: KeyCap = { base: '\n', shift: '\n' };
-const SPACE: KeyCap = { base: ' ', shift: ' ' };
+const ENTER: KeyCap = { base: '\n', shift: '\n', finger: 'right-pinky' };
+// Either thumb presses Space; the right one is the common habit.
+const SPACE: KeyCap = { base: ' ', shift: ' ', finger: 'right-thumb' };
 
 export const isTouchPlatform = (platform: KeyboardPlatform): boolean => platform === 'android' || platform === 'ios';
+
+/** Desktop finger of a key. The number row sits half a key left, so its second key is the first letter column; ISO boards add a key left of the bottom row's first letter. */
+function desktopFinger(rowIndex: number, column: number, rowLength: number): Finger {
+	const shift = rowIndex === 0 ? 1 : rowIndex === 3 ? rowLength - 10 : 0;
+	return COLUMN_FINGERS[Math.min(Math.max(column - shift, 0), COLUMN_FINGERS.length - 1)]!;
+}
 
 /** Key rows of a layout; an unknown language falls back to English. */
 export function keyboardRows(language: string, platform: KeyboardPlatform): KeyCap[][] {
 	const touch = isTouchPlatform(platform);
 	const tables = touch ? (platform === 'ios' ? [IOS, TOUCH] : [TOUCH]) : (platform === 'osx' ? [MAC, DESKTOP] : [DESKTOP]);
 	const rows = tables.map(table => table[language]).find(Boolean) ?? (touch ? TOUCH : DESKTOP).en!;
-	const caps = rows.map(row => row.split(' ').map(token => {
+	// Touch keys take the thumb of the hand that types the same letter on the desktop layout.
+	const desktopFingers = touch ? new Map(keyboardRows(language, 'windows').flat().map(cap => [cap.base, cap.finger])) : undefined;
+	const caps = rows.map((row, rowIndex) => row.split(' ').map((token, column, tokens): KeyCap => {
 		const [base, shift] = Array.from(token);
-		return { base: base!, shift: shift ?? base!.toLocaleUpperCase(language) };
+		const finger = desktopFingers ? (desktopFingers.get(base!)!.startsWith('left') ? 'left-thumb' : 'right-thumb') : desktopFinger(rowIndex, column, tokens.length);
+		return { base: base!, shift: shift ?? base!.toLocaleUpperCase(language), finger };
 	}));
 	if (!touch) caps[2]!.push(ENTER);
 	return [...caps, [SPACE]];

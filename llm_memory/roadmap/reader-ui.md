@@ -314,7 +314,7 @@ Decision: no iOS-specific work.
 
 ## U20. Finger guide
 - [x] U20.1 Touch-typing lessons with a license that allows reuse (public domain, CC0, CC BY, GPL); sources and credits recorded. Decision: GPL lessons only as separate data files loaded at runtime, never bundled into the app JS. Decision: own lessons in `public/lessons/<lang>/`, one file per lesson; English uses British spelling unless untaught chars force another word. Decision: lessons are CC0 (`public/lessons/LICENSE`), sources in `public/lessons/SOURCES.md`; courses en, sk, cs, de, fr, es, pl approved by user. — [diary](../diary/2026-12-30_typing_lessons_sources.md)
-- [ ] U20.2 Finger map for each keyboard layout and platform, on the U12.6 layout tables.
+- [x] U20.2 Finger map for each keyboard layout and platform, on the U12.6 layout tables. Decision: desktop fingers come from the physical column; touch keys use the thumb of the hand that types the same letter on desktop; Space is the right thumb. — [diary](../diary/2026-12-30_finger_map.md)
 - [ ] U20.3 Optional on-screen keyboard while typing: finger colors, next key highlighted.
 - [ ] U20.4 Type the U20.1 lessons from the app.
 
