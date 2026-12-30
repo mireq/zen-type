@@ -876,7 +876,7 @@ export async function loadStoredBook(id: string): Promise<StoredBook | undefined
 }
 
 /** Ids and titles of uploaded books. */
-export async function listStoredBooks(includeSizes = false): Promise<{ id: string; title: string; language: string; bytes?: number }[]> {
+export async function listStoredBooks(includeSizes = false): Promise<{ id: string; title: string; language: string; characters?: number; bytes?: number }[]> {
 	// shortcut: reads every stored book text to list titles; keep a separate index store once the library (B4.3) lists many books.
 	const store = (await db()).transaction('books').objectStore('books');
 	const keys = store.getAllKeys();
@@ -886,6 +886,7 @@ export async function listStoredBooks(includeSizes = false): Promise<{ id: strin
 			id: String(keys.result[i]),
 			title: book.title,
 			language: 'html' in book ? headerLanguage(book.html) : book.language,
+			...(!('html' in book) && { characters: book.chapters.reduce((sum, chapter) => sum + chapter.end - chapter.start, 0) }),
 			...(includeSizes && { bytes: new Blob(['html' in book ? book.html : JSON.stringify(book)]).size }),
 		})));
 		values.onerror = () => reject(values.error);

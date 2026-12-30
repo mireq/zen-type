@@ -2722,3 +2722,18 @@ msgstr "Ostrzeżenia"
 #: src/ui/upload.ts
 msgid "Add book"
 msgstr "Dodaj książkę"
+
+#~ msgid "About # page"
+#~ msgid_plural "About # pages"
+#~ msgstr[0] "Około # strony"
+#~ msgstr[1] "Około # stron"
+#~ msgstr[2] "Około # stron"
+#~ msgstr[3] "Około # strony"
+
+#: src/ui/BookCard.svelte
+msgid "# page"
+msgid_plural "# pages"
+msgstr[0] "# strona"
+msgstr[1] "# strony"
+msgstr[2] "# stron"
+msgstr[3] "# strony"

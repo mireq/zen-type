@@ -10,6 +10,8 @@ export interface BookEntry {
 	/** Primary subtag, such as `en`; empty when the EPUB names none. */
 	language: string;
 	uploaded: boolean;
+	/** Typed characters of all chapters; missing for uploads stored as raw HTML. */
+	characters?: number;
 	bytes?: number;
 	cover?: string;
 	typed?: number; // share of the book typed, only for books in progress

@@ -1,6 +1,9 @@
 <script lang="ts">
 	import type { BookEntry } from './library.ts';
 	import { routeHash } from './router.ts';
+	import { PAGE_CHARS } from '../store/views.ts';
+	import type { Locale } from '../locales/data.js';
+	import plural from '../locales/plural.js';
 
 	let { entry, onremove }: { entry: BookEntry; onremove?: (entry: BookEntry) => void } = $props();
 </script>
@@ -20,6 +23,7 @@
 			{#if entry.uploaded}<span class="tag">Imported</span>{/if}
 			{#if entry.lastChapter !== undefined}Continue from chapter&nbsp;{entry.lastChapter + 1}{:else}Not started{/if}
 		</span>
+		{#if entry.characters}<span class="book-card__meta">{plural(Math.max(1, Math.round(entry.characters / PAGE_CHARS)), ['# page', '# pages'], document.documentElement.lang as Locale) ?? ''}</span>{/if}
 		{#if entry.typed !== undefined}<span class="book-card__meta"><span class="meter" aria-hidden="true"><span class="meter__fill" style:--value={entry.typed}></span></span>{Math.floor(entry.typed * 100)}%</span>{/if}
 		{#if entry.lastChapter !== undefined}
 			<a class="button button--small book-card__action" href={routeHash({ screen: 'typing', bookId: entry.id, chapter: entry.lastChapter })} aria-label="Continue {entry.title}, chapter {entry.lastChapter + 1}">Continue</a>

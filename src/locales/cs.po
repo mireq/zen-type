@@ -2625,3 +2625,18 @@ msgstr "Varování"
 #: src/ui/upload.ts
 msgid "Add book"
 msgstr "Přidat knihu"
+
+#~ msgid "About # page"
+#~ msgid_plural "About # pages"
+#~ msgstr[0] "Asi # strana"
+#~ msgstr[1] "Asi # strany"
+#~ msgstr[2] "Asi # strany"
+#~ msgstr[3] "Asi # stran"
+
+#: src/ui/BookCard.svelte
+msgid "# page"
+msgid_plural "# pages"
+msgstr[0] "# strana"
+msgstr[1] "# strany"
+msgstr[2] "# strany"
+msgstr[3] "# stran"

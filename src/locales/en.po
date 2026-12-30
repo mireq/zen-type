@@ -2617,3 +2617,14 @@ msgstr "Warnings"
 #: src/ui/upload.ts
 msgid "Add book"
 msgstr "Add book"
+
+#~ msgid "About # page"
+#~ msgid_plural "About # pages"
+#~ msgstr[0] "About # page"
+#~ msgstr[1] "About # pages"
+
+#: src/ui/BookCard.svelte
+msgid "# page"
+msgid_plural "# pages"
+msgstr[0] "# page"
+msgstr[1] "# pages"

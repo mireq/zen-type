@@ -2621,3 +2621,16 @@ msgstr "Advertencias"
 #: src/ui/upload.ts
 msgid "Add book"
 msgstr "Añadir libro"
+
+#~ msgid "About # page"
+#~ msgid_plural "About # pages"
+#~ msgstr[0] "Aprox. # página"
+#~ msgstr[1] "Aprox. # páginas"
+#~ msgstr[2] "Aprox. # páginas"
+
+#: src/ui/BookCard.svelte
+msgid "# page"
+msgid_plural "# pages"
+msgstr[0] "# página"
+msgstr[1] "# páginas"
+msgstr[2] "# páginas"
