@@ -920,7 +920,8 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 .settings-panel .segmented { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; min-width: 8.5rem; padding: 2px; background: var(--color-surface); }
 .settings-panel .segmented:has([data-mode], [data-colors]) { width: min(16rem, 100cqi - 4rem); }
 .settings-panel .field[hidden], .settings-panel [data-reset][hidden] { display: none; }
-#font-face { padding-block: 0; font-family: var(--reader-font-family); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* The label wraps instead of truncating, so wider user text spacing never hides it (WCAG 1.4.12). */
+#font-face { height: auto; min-height: 38px; padding-block: 0; font-family: var(--reader-font-family); overflow-wrap: anywhere; }
 :is([data-reader-font="serif"], [data-reader-font="opendyslexic"]) #font-face { padding-bottom: 2px; }
 :is([data-reader-font="georgia"], [data-reader-font="open-sans"]) #font-face { padding-bottom: 4px; }
 [data-reader-font="courier-prime"] #font-face { padding-top: 4px; }

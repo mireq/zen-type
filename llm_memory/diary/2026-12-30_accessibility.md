@@ -10,10 +10,15 @@ Follow-up to the [2026-12-23 audit](2026-12-23_accessibility.md), which left 2.4
 	- 1.4.12 Text Spacing: WCAG override values injected, then checked for text clipped by `overflow: hidden`. 1 failure.
 
 ## Failure
-- 1.4.12: the settings panel font picker button (`.navigation-select button`, `nowrap` plus `text-overflow: ellipsis`) shows "Literata (def…" with the spacing override (scrollWidth 210, clientWidth 182). Without the override, the full label fits. Other dropdown buttons in that panel can truncate the same way with longer labels, for example in German. Possible fix: let the label wrap and drop the fixed 38 px height. Not fixed yet; the user decides.
+- 1.4.12: the settings panel font picker button (`.navigation-select button`, `nowrap` plus `text-overflow: ellipsis`) shows "Literata (def…" with the spacing override (scrollWidth 210, clientWidth 182). Without the override, the full label fits. Fixed below.
 
 ## Still not checked
 - Real screen readers (NVDA, VoiceOver, Orca).
 - Firefox and Safari.
 - Drill screen and upload dialog: not in either script.
 - Manual-only criteria: 1.3.3, 2.5.1, 2.5.2, 3.2.x, 3.3.x (import errors), 1.4.13 (error popup, word-speed labels).
+
+## Fix
+- `src/style.css` `#font-face`: dropped `nowrap` and ellipsis, `height: auto; min-height: 38px; overflow-wrap: anywhere`. The label wraps to two lines under the WCAG spacing values. Without them it looks unchanged on one line (screenshots in the scratch folder).
+- Only `#font-face` truncated. The other settings dropdowns are native `select` elements, which the clip check does not inspect.
+- After the fix, `scripts/a11y.check.ts` passed and the scratch check reported 0 failures at both viewports.
