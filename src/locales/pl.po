@@ -8,7 +8,6 @@ msgstr ""
 "Plural-Forms: nplurals=4\n"
 "X-Plurals-Order: one, few, many, other\n"
 
-
 #: src/ui/App.svelte
 msgid "Page not found"
 msgstr "Nie znaleziono strony"
@@ -21,7 +20,12 @@ msgstr "zen-type"
 msgid "App"
 msgstr "Aplikacja"
 
-#: src/ui/App.svelte src/ui/BookPage.svelte src/ui/typing.ts
+#: src/ui/App.svelte
+#: src/ui/BookPage.svelte
+#: src/ui/typing.ts
+#: src/ui/typing.ts
+#: src/ui/typing.ts
+#: src/ui/upload.ts
 msgid "Chapters"
 msgstr "Rozdziały"
 
@@ -29,15 +33,26 @@ msgstr "Rozdziały"
 msgid "Install"
 msgstr "Zainstaluj"
 
-#: src/ui/App.svelte src/ui/typing.ts
+#: src/ui/App.svelte
+#: src/ui/typing.ts
+#: src/ui/typing.ts
+#: src/ui/typing.ts
 msgid "Home"
 msgstr "Start"
 
-#: src/ui/App.svelte src/ui/LibraryPage.svelte src/ui/typing.ts
+#: src/ui/App.svelte
+#: src/ui/LibraryPage.svelte
+#: src/ui/typing.ts
+#: src/ui/typing.ts
+#: src/ui/typing.ts
 msgid "Books"
 msgstr "Książki"
 
-#: src/ui/App.svelte src/ui/SettingsPanel.svelte src/ui/typing.ts
+#: src/ui/App.svelte
+#: src/ui/SettingsPanel.svelte
+#: src/ui/SettingsPanel.svelte
+#: src/ui/typing.ts
+#: src/ui/typing.ts
 msgid "Settings"
 msgstr "Ustawienia"
 
@@ -88,7 +103,8 @@ msgstr "Nic tu nie ma"
 msgid "Choose a book to type in the meantime."
 msgstr "W międzyczasie wybierz książkę do przepisywania."
 
-#: src/ui/App.svelte src/ui/StatsPage.svelte
+#: src/ui/App.svelte
+#: src/ui/StatsPage.svelte
 msgid "Choose a book"
 msgstr "Wybierz książkę"
 
@@ -106,7 +122,8 @@ msgstr "Zaimportowana"
 msgid "Continue from chapter {0}"
 msgstr "Kontynuuj od rozdziału {0}"
 
-#: src/ui/BookCard.svelte src/ui/BookPage.svelte
+#: src/ui/BookCard.svelte
+#: src/ui/BookPage.svelte
 msgid "Not started"
 msgstr "Nierozpoczęta"
 
@@ -142,7 +159,8 @@ msgstr "Usuń książkę: {0}"
 msgid "Stored · {0} KB"
 msgstr "Zapisana · {0} KB"
 
-#: src/ui/BookCard.svelte src/ui/LibraryPage.svelte
+#: src/ui/BookCard.svelte
+#: src/ui/LibraryPage.svelte
 msgid "Remove book"
 msgstr "Usuń książkę"
 
@@ -151,6 +169,8 @@ msgid "The chart could not load. Check the connection and reload the page."
 msgstr "Nie udało się załadować wykresu. Sprawdź połączenie i odśwież stronę."
 
 #. 0: book.chapters.length
+#. 0: book.chapters.length
+#: src/ui/BookPage.svelte
 #: src/ui/BookPage.svelte
 #, python-brace-format
 msgid "{0} chapters"
@@ -192,35 +212,57 @@ msgstr "Znaki: {0}"
 msgid "No."
 msgstr "Nr"
 
-#: src/ui/BookPage.svelte src/ui/typing.ts
+#: src/ui/BookPage.svelte
+#: src/ui/typing.ts
 msgid "Chapter"
 msgstr "Rozdział"
 
-#: src/ui/BookPage.svelte src/ui/GoogleSync.svelte src/ui/SettingsPanel.svelte
+#: src/ui/BookPage.svelte
+#: src/ui/GoogleSync.svelte
+#: src/ui/SettingsPanel.svelte
 #: src/ui/StatsPage.svelte
 msgid "Progress"
 msgstr "Postęp"
 
-#: src/ui/BookPage.svelte src/ui/SessionChart.svelte src/ui/StatsPage.svelte
+#: src/ui/BookPage.svelte
+#: src/ui/SessionChart.svelte
+#: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
 msgid "Speed"
 msgstr "Prędkość"
 
-#: src/ui/BookPage.svelte src/ui/SessionDialog.svelte src/ui/StatsPage.svelte
+#: src/ui/BookPage.svelte
+#: src/ui/SessionDialog.svelte
+#: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
 msgid "Accuracy"
 msgstr "Dokładność"
 
 #. 0: row.wpm
 #. 0: round(value)
+#. 0: round(value)
+#. 0: round(value)
 #. 0: Math.round(tipDay.total.wpm)
 #. 0: Math.round(chapter.totals.wpm)
 #. 0: Math.round(totals.wpm)
 #. 0: round(point.wpm)
-#: src/ui/BookPage.svelte src/ui/SessionChart.svelte src/ui/StatsPage.svelte
+#: src/ui/BookPage.svelte
+#: src/ui/SessionChart.svelte
+#: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
 #, python-brace-format
 msgid "{0} wpm"
 msgstr "{0} sł./min"
 
-#: src/ui/BookPage.svelte src/ui/typing.ts
+#: src/ui/BookPage.svelte
+#: src/ui/typing.ts
+#: src/ui/typing.ts
 msgid "Loading book…"
 msgstr "Wczytywanie książki…"
 
@@ -250,6 +292,7 @@ msgstr "Pobierz ponownie"
 msgid "Reconnect Google Drive to resume sync. Your changes are saved on this device."
 msgstr "Połącz ponownie z Dyskiem Google, aby wznowić synchronizację. Zmiany są zapisane na tym urządzeniu."
 
+#: src/ui/GoogleSync.svelte
 #: src/ui/GoogleSync.svelte
 msgid "Google Drive"
 msgstr "Dysk Google"
@@ -282,11 +325,13 @@ msgstr "Logowanie anulowane."
 msgid "· Sync paused"
 msgstr "· Synchronizacja wstrzymana"
 
-#: src/ui/App.svelte src/ui/typing.ts
+#: src/ui/App.svelte
+#: src/ui/typing.ts
 msgid "Log in"
 msgstr "Zaloguj się"
 
-#: src/ui/GoogleSync.svelte src/ui/SessionDialog.svelte
+#: src/ui/GoogleSync.svelte
+#: src/ui/SessionDialog.svelte
 msgid "Close"
 msgstr "Zamknij"
 
@@ -314,8 +359,7 @@ msgstr "Zaimportowane książki i okładki też są synchronizowane."
 msgid "Existing book copies stay in Drive."
 msgstr "Istniejące kopie książek zostają na Dysku."
 
-#. 0: books ? 'Imported books and covers sync too.' \\: 'Existing book copies
-#. stay in Drive.'
+#. 0: books ? 'Imported books and covers sync too.' \\: 'Existing book copies stay in Drive.'
 #: src/ui/GoogleSync.svelte
 #, python-brace-format
 msgid "Both sync typing history, stats and settings. {0}"
@@ -387,7 +431,8 @@ msgstr "Przepisz całą książkę, rozdział po rozdziale."
 msgid "All books"
 msgstr "Wszystkie książki"
 
-#: src/ui/HomePage.svelte src/ui/LibraryPage.svelte
+#: src/ui/HomePage.svelte
+#: src/ui/LibraryPage.svelte
 msgid "Recently opened"
 msgstr "Ostatnio otwierane"
 
@@ -395,13 +440,17 @@ msgstr "Ostatnio otwierane"
 msgid "Classics"
 msgstr "Klasyka"
 
-#: src/ui/HomePage.svelte src/ui/LibraryPage.svelte
+#: src/ui/HomePage.svelte
+#: src/ui/LibraryPage.svelte
 msgid "Loading books…"
 msgstr "Wczytywanie książek…"
 
 #: src/ui/SessionChart.svelte
 msgid "Time (min:sec)"
 msgstr "Czas (min:s)"
+
+#~ msgid "Speed (WPM)"
+#~ msgstr ""
 
 #: src/ui/SessionDialog.svelte
 msgid "Slip"
@@ -411,10 +460,18 @@ msgstr "Pomyłka"
 msgid "Speed over the last 30 seconds and slips during the session"
 msgstr "Prędkość z ostatnich 30 sekund i pomyłki w trakcie sesji"
 
-#: src/ui/SessionChart.svelte src/ui/SessionDialog.svelte
+#: src/ui/SessionChart.svelte
+#: src/ui/SessionChart.svelte
+#: src/ui/SessionDialog.svelte
+#: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 msgid "Slips"
 msgstr "Pomyłki"
+
+#~ msgid "Show as a table"
+#~ msgstr ""
 
 #. 0: entry.title
 #: src/ui/LibraryPage.svelte
@@ -452,8 +509,7 @@ msgstr "Przywracanie kopii zapasowej…"
 msgid "Could not restore {0}: {1}"
 msgstr "Nie udało się przywrócić {0}: {1}"
 
-#. 0: entries.length; 1: entries.filter(entry => entry.typed !==
-#. undefined).length
+#. 0: entries.length; 1: entries.filter(entry => entry.typed !== undefined).length
 #: src/ui/LibraryPage.svelte
 #, python-brace-format
 msgid "{0} books, {1} in progress"
@@ -499,8 +555,13 @@ msgstr "Zachowaj oryginalny plik lub kopię zapasową, aby zaimportować ją pon
 msgid "The book will stay in the catalog. You can download it again."
 msgstr "Książka zostanie w katalogu. Możesz pobrać ją ponownie."
 
-#: src/ui/GoogleSync.svelte src/ui/LibraryPage.svelte
-#: src/ui/SettingsPanel.svelte src/ui/typing.ts
+#: src/ui/GoogleSync.svelte
+#: src/ui/LibraryPage.svelte
+#: src/ui/LibraryPage.svelte
+#: src/ui/SettingsPanel.svelte
+#: src/ui/typing.ts
+#: src/ui/typing.ts
+#: src/ui/upload.ts
 msgid "Cancel"
 msgstr "Anuluj"
 
@@ -534,8 +595,7 @@ msgstr "Zastępuje też twoje ustawienia."
 msgid "Your settings stay unchanged."
 msgstr "Twoje ustawienia pozostaną bez zmian."
 
-#. 0: new Intl.DateTimeFormat(document.documentElement.lang, { dateStyle\\:
-#. 'medium', timeStyle\\: 'short' }).format(preview.exportedAt)
+#. 0: new Intl.DateTimeFormat(document.documentElement.lang, { dateStyle\\: 'medium', timeStyle\\: 'short' }).format(preview.exportedAt)
 #: src/ui/LibraryPage.svelte
 #, python-brace-format
 msgid "Saved {0}"
@@ -545,8 +605,7 @@ msgstr "Zapisano {0}"
 msgid "<0>Merge</0> combines books and history. It keeps the latest save per chapter and your current settings."
 msgstr "<0>Scal</0> łączy książki i historię. Zachowuje najnowszy zapis każdego rozdziału i twoje obecne ustawienia."
 
-#. 0: preview.hasSettings ? 'It also replaces your settings.' \\: 'Your
-#. settings stay unchanged.'
+#. 0: preview.hasSettings ? 'It also replaces your settings.' \\: 'Your settings stay unchanged.'
 #: src/ui/LibraryPage.svelte
 #, python-brace-format
 msgid "<0>Replace</0> overwrites your uploaded books, progress and statistics. {0}"
@@ -630,11 +689,14 @@ msgstr "Przejdź do rozdziału"
 msgid "Chapter statistics"
 msgstr "Statystyki rozdziału"
 
-#: src/ui/SessionDialog.svelte src/ui/StatsPage.svelte
+#: src/ui/SessionDialog.svelte
+#: src/ui/StatsPage.svelte
 msgid "All statistics"
 msgstr "Wszystkie statystyki"
 
-#: src/ui/SessionDialog.svelte src/ui/typing.ts
+#: src/ui/SessionDialog.svelte
+#: src/ui/typing.ts
+#: src/ui/typing.ts
 msgid "Session statistics"
 msgstr "Statystyki sesji"
 
@@ -645,6 +707,9 @@ msgstr "Brak sesji. Przepisz linijkę lub dwie, a potem otwórz to ponownie."
 #: src/ui/SessionDialog.svelte
 msgid "Summary"
 msgstr "Podsumowanie"
+
+#~ msgid "Minutes typed"
+#~ msgstr ""
 
 #: src/ui/SessionDialog.svelte
 msgid "Totals for the whole session."
@@ -673,6 +738,9 @@ msgstr "Udział"
 #: src/ui/SessionDialog.svelte
 msgid "What went wrong at each slip, compared with the book text."
 msgstr "Co poszło nie tak przy każdej pomyłce, w porównaniu z tekstem książki."
+
+#~ msgid "<0/>No slips in this session."
+#~ msgstr ""
 
 #: src/ui/SessionDialog.svelte
 msgid "Loading the session…"
@@ -706,8 +774,7 @@ msgstr "Wróć do rozdziału"
 msgid "Your <0>statistics</0>"
 msgstr "Twoje <0>statystyki</0>"
 
-#. 0: scope ? '' \\: /* @wc-include */ ' and keys'; 1: date.format(new
-#. Date(`${range.from}T00:00`)); 2: date.format(new Date(`${range.to}T00:00`))
+#. 0: scope ? '' \\: /* @wc-include */ ' and keys'; 1: date.format(new Date(`${range.from}T00:00`)); 2: date.format(new Date(`${range.to}T00:00`))
 #: src/ui/StatsPage.svelte
 #, python-brace-format
 msgid "Speed, accuracy{0} from {1} to {2}."
@@ -725,12 +792,14 @@ msgstr "Do"
 msgid "Characters typed per day; pick a day to show only that day"
 msgstr "Znaki przepisane dziennie; wybierz dzień, aby pokazać tylko ten dzień"
 
-#. 0: date.format(new Date(`${entry.day}T00:00`)); 1:
-#. entry.chars.toLocaleString()
+#. 0: date.format(new Date(`${entry.day}T00:00`)); 1: entry.chars.toLocaleString()
 #: src/ui/StatsPage.svelte
 #, python-brace-format
 msgid "{0}: {1} characters"
 msgstr "{0}: znaki: {1}"
+
+#~ msgid "Darker days have more characters typed. Pick a day to show only that day; pick it again for the whole year."
+#~ msgstr ""
 
 #. 0: percent(chapter.totals.accuracy)
 #: src/ui/StatsPage.svelte
@@ -757,14 +826,25 @@ msgid "Speed per session with its trend, and the accuracy trend"
 msgstr "Prędkość w każdej sesji z trendem oraz trend dokładności"
 
 #: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
 msgid "Session"
 msgstr "Sesja"
+
+#~ msgid "One session"
+#~ msgstr ""
+
+#~ msgid "{0} · {1} min"
+#~ msgstr ""
+
+#~ msgid "Session details"
+#~ msgstr ""
 
 #: src/ui/StatsPage.svelte
 msgid "Sessions count in the chapter where they started. Keys and combinations cover all books: see <0>all statistics</0>."
 msgstr "Sesje liczą się w rozdziale, w którym się zaczęły. Klawisze i połączenia obejmują wszystkie książki: zobacz <0>wszystkie statystyki</0>."
 
-#: src/ui/SettingsPanel.svelte src/ui/StatsPage.svelte
+#: src/ui/SettingsPanel.svelte
+#: src/ui/StatsPage.svelte
 msgid "Keyboard"
 msgstr "Klawiatura"
 
@@ -773,19 +853,31 @@ msgid "Shade keys by"
 msgstr "Cieniuj klawisze według"
 
 #: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
 msgid "Key"
 msgstr "Klawisz"
 
+#: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 msgid "Presses"
 msgstr "Naciśnięcia"
 
 #: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
 msgid "Median time"
 msgstr "Mediana czasu"
 
 #. 0: Math.round(key.medianMs)
+#. 0: Math.round(key.medianMs)
+#. 0: Math.round(key.medianMs)
 #. 0: Math.round(combo.medianMs)
+#: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #, python-brace-format
 msgid "{0} ms"
@@ -794,6 +886,12 @@ msgstr "{0} ms"
 #: src/ui/StatsPage.svelte
 msgid "Tricky combinations"
 msgstr "Trudne połączenia"
+
+#~ msgid "Letter combinations that trip you up most"
+#~ msgstr ""
+
+#~ msgid "{0} slips{1}"
+#~ msgstr ""
 
 #: src/ui/StatsPage.svelte
 msgid "Type a few more pages to find the letter pairs that slow you down."
@@ -811,7 +909,9 @@ msgstr "Wczytywanie statystyk…"
 msgid "Could not load statistics"
 msgstr "Nie udało się wczytać statystyk"
 
-#: src/ui/BookCard.svelte src/ui/BookPage.svelte src/ui/LibraryPage.svelte
+#: src/ui/BookCard.svelte
+#: src/ui/BookPage.svelte
+#: src/ui/LibraryPage.svelte
 msgid "Uploaded"
 msgstr "Przesłana"
 
@@ -851,7 +951,8 @@ msgstr "Data"
 msgid "Stats"
 msgstr "Statystyki"
 
-#: src/ui/LibraryPage.svelte src/ui/StatsPage.svelte
+#: src/ui/LibraryPage.svelte
+#: src/ui/StatsPage.svelte
 msgid "All"
 msgstr "Wszystkie"
 
@@ -883,6 +984,10 @@ msgstr "Ciemniejsze klawisze są wolniejsze."
 msgid "Darker keys slipped more often."
 msgstr "Ciemniejsze klawisze częściej sprawiały pomyłki."
 
+#~ msgid "{0} Keys with fewer than 20 presses stay plain."
+#~ msgstr ""
+
+#: src/ui/SettingsPanel.svelte
 #: src/ui/SettingsPanel.svelte
 msgid "Appearance"
 msgstr "Wygląd"
@@ -896,9 +1001,11 @@ msgid "Progress and pacing"
 msgstr "Postęp i tempo"
 
 #: src/ui/SettingsPanel.svelte
+#: src/ui/SettingsPanel.svelte
 msgid "Sound"
 msgstr "Dźwięk"
 
+#: src/ui/SettingsPanel.svelte
 #: src/ui/SettingsPanel.svelte
 msgid "Settings file"
 msgstr "Plik ustawień"
@@ -915,6 +1022,7 @@ msgstr "Ciemny"
 msgid "Light"
 msgstr "Jasny"
 
+#: src/ui/SettingsPanel.svelte
 #: src/ui/SettingsPanel.svelte
 msgid "Color scheme"
 msgstr "Schemat kolorów"
@@ -1110,6 +1218,7 @@ msgid "Close settings"
 msgstr "Zamknij ustawienia"
 
 #: src/ui/SettingsPanel.svelte
+#: src/ui/SettingsPanel.svelte
 msgid "Search settings"
 msgstr "Szukaj ustawień"
 
@@ -1179,15 +1288,19 @@ msgstr "Znaczniki spacji"
 msgid "Next word"
 msgstr "Następne słowo"
 
-#: src/ui/SettingsPanel.svelte src/ui/SetupDialog.svelte
+#: src/ui/SettingsPanel.svelte
+#: src/ui/SetupDialog.svelte
 msgid "Word speed praise"
 msgstr "Pochwała za prędkość słowa"
 
-#: src/ui/SettingsPanel.svelte src/ui/SetupDialog.svelte
+#: src/ui/SettingsPanel.svelte
+#: src/ui/SetupDialog.svelte
+#: src/ui/upload.ts
 msgid "Errors"
 msgstr "Błędy"
 
-#: src/ui/SettingsPanel.svelte src/ui/VisibilityField.svelte
+#: src/ui/SettingsPanel.svelte
+#: src/ui/VisibilityField.svelte
 msgid "ASCII stand-ins"
 msgstr "Zamienniki ASCII"
 
@@ -1203,7 +1316,8 @@ msgstr "Ruch kursora"
 msgid "Caret blink"
 msgstr "Miganie kursora"
 
-#: src/ui/SettingsPanel.svelte src/ui/typing.ts
+#: src/ui/SettingsPanel.svelte
+#: src/ui/typing.ts
 msgid "Typing"
 msgstr "Pisanie"
 
@@ -1215,19 +1329,23 @@ msgstr "Kursor"
 msgid "Page and chapter"
 msgstr "Strona i rozdział"
 
-#: src/ui/SettingsPanel.svelte src/ui/SetupDialog.svelte
+#: src/ui/SettingsPanel.svelte
+#: src/ui/SetupDialog.svelte
 msgid "Chapter progress"
 msgstr "Postęp rozdziału"
 
-#: src/ui/SettingsPanel.svelte src/ui/SetupDialog.svelte
+#: src/ui/SettingsPanel.svelte
+#: src/ui/SetupDialog.svelte
 msgid "WPM and accuracy"
 msgstr "WPM i dokładność"
 
-#: src/ui/SessionChart.svelte src/ui/SettingsPanel.svelte
+#: src/ui/SessionChart.svelte
+#: src/ui/SettingsPanel.svelte
 msgid "WPM"
 msgstr "WPM"
 
-#: src/ui/SettingsPanel.svelte src/ui/SetupDialog.svelte
+#: src/ui/SettingsPanel.svelte
+#: src/ui/SetupDialog.svelte
 msgid "Error count"
 msgstr "Liczba błędów"
 
@@ -1303,7 +1421,8 @@ msgstr "<0/> dokładności"
 msgid "<0/> errors"
 msgstr "<0/> błędów"
 
-#: src/ui/SetupDialog.svelte src/ui/VisibilityField.svelte
+#: src/ui/SetupDialog.svelte
+#: src/ui/VisibilityField.svelte
 msgid "Chapter 1"
 msgstr "Rozdział 1"
 
@@ -1339,11 +1458,14 @@ msgstr "Tylko ostatnie słowo"
 msgid "Page 3 of 12"
 msgstr "Strona 3 z 12"
 
-#: src/ui/StatsPage.svelte src/ui/VisibilityField.svelte src/ui/typing.ts
+#: src/ui/StatsPage.svelte
+#: src/ui/VisibilityField.svelte
+#: src/ui/typing.ts
 msgid "wpm"
 msgstr "WPM"
 
-#: src/ui/VisibilityField.svelte src/ui/typing.ts
+#: src/ui/VisibilityField.svelte
+#: src/ui/typing.ts
 msgid "accuracy"
 msgstr "dokładność"
 
@@ -1355,7 +1477,9 @@ msgstr "błędy"
 msgid "About ASCII stand-ins"
 msgstr "O zamiennikach ASCII"
 
-#: src/ui/SettingsPanel.svelte src/ui/VisibilityField.svelte
+#: src/ui/SettingsPanel.svelte
+#: src/ui/SettingsPanel.svelte
+#: src/ui/VisibilityField.svelte
 msgid "Help"
 msgstr "Pomoc"
 
@@ -1405,8 +1529,12 @@ msgstr "Ostatnie"
 msgid " or "
 msgstr " lub "
 
+#~ msgid "{0} WPM · {1} error rate"
+#~ msgstr ""
+
 #. 0: String(error)
 #. 0: String(failure)
+#: src/ui/typing.ts
 #: src/ui/typing.ts
 #, python-brace-format
 msgid "Could not save progress: {0}"
@@ -1418,7 +1546,8 @@ msgstr "Pamięć pełna. Postęp zapisany. Zwolnij miejsce, aby zapisać statyst
 
 #. 0: currentPage + 1; 1: pageCount
 #. 0: reader.currentPage(); 1: totalPages
-#: src/ui/StatsPage.svelte src/ui/typing.ts
+#: src/ui/StatsPage.svelte
+#: src/ui/typing.ts
 #, python-brace-format
 msgid "Page {0} of {1}"
 msgstr "Strona {0} z {1}"
@@ -1439,7 +1568,8 @@ msgstr "Rozdział {0} z {1}"
 msgid "Chapter {0} complete"
 msgstr "Rozdział {0} ukończony"
 
-#: src/ui/SessionDialog.svelte src/ui/typing.ts
+#: src/ui/SessionDialog.svelte
+#: src/ui/typing.ts
 msgid "Next chapter"
 msgstr "Następny rozdział"
 
@@ -1522,9 +1652,11 @@ msgid "Menu"
 msgstr "Menu"
 
 #: src/ui/typing.ts
+#: src/ui/typing.ts
 msgid "More"
 msgstr "Więcej"
 
+#: src/ui/typing.ts
 #: src/ui/typing.ts
 msgid "Fullscreen"
 msgstr "Pełny ekran"
@@ -1572,6 +1704,7 @@ msgid "Saving…"
 msgstr "Zapisywanie…"
 
 #: src/ui/typing.ts
+#: src/ui/typing.ts
 msgid "error"
 msgid_plural "errors"
 msgstr[0] "błąd"
@@ -1583,6 +1716,7 @@ msgstr[3] "błędu"
 msgid "Zen-type home"
 msgstr "Strona główna Zen-type"
 
+#: src/ui/typing.ts
 #: src/ui/typing.ts
 msgid "Start chapter over"
 msgstr "Zacznij rozdział od nowa"
@@ -1619,6 +1753,9 @@ msgstr "Przepisz tekst książki"
 msgid "Caps Lock is on."
 msgstr "Caps Lock jest włączony."
 
+#~ msgid "F2 reads the current sentence. Escape opens the menu."
+#~ msgstr ""
+
 #: src/ui/typing.ts
 msgid "Previous page"
 msgstr "Poprzednia strona"
@@ -1631,6 +1768,7 @@ msgstr "Spis treści i nawigacja po stronach"
 msgid "Back to typing"
 msgstr "Wróć do pisania"
 
+#: src/ui/typing.ts
 #: src/ui/typing.ts
 msgid "Start typing here"
 msgstr "Zacznij pisać tutaj"
@@ -1662,6 +1800,9 @@ msgstr "Następna ›"
 #: src/ui/typing.ts
 msgid "Go to"
 msgstr "Przejdź do"
+
+#~ msgid "Press any key or click to continue."
+#~ msgstr ""
 
 #: src/ui/typing.ts
 msgid "Start chapter over?"
@@ -1774,6 +1915,7 @@ msgid "Invalid book paragraph"
 msgstr "Nieprawidłowy akapit książki"
 
 #: src/book/html.ts
+#: src/book/html.ts
 msgid "Invalid book HTML"
 msgstr "Nieprawidłowy HTML książki"
 
@@ -1781,6 +1923,7 @@ msgstr "Nieprawidłowy HTML książki"
 msgid "Invalid book header"
 msgstr "Nieprawidłowy nagłówek książki"
 
+#: src/book/html.ts
 #: src/book/html.ts
 msgid "Invalid book section"
 msgstr "Nieprawidłowa sekcja książki"
@@ -1810,9 +1953,11 @@ msgid "This browser cannot unpack gzipped backups."
 msgstr "Ta przeglądarka nie potrafi rozpakować kopii zapasowych gzip."
 
 #: src/store/backup.ts
+#: src/store/backup.ts
 msgid "The file is not a Zen Type backup."
 msgstr "Ten plik nie jest kopią zapasową Zen Type."
 
+#: src/store/backup.ts
 #: src/store/backup.ts
 msgid "The backup header is damaged."
 msgstr "Nagłówek kopii zapasowej jest uszkodzony."
@@ -1833,6 +1978,7 @@ msgstr "Magazyn kopii zapasowej {0} jest uszkodzony."
 msgid "Bad key record header {0} at byte {1}"
 msgstr "Zły nagłówek rekordu klawisza {0} w bajcie {1}"
 
+#: src/store/rawlog.ts
 #: src/store/rawlog.ts
 msgid "Truncated key record"
 msgstr "Ucięty rekord klawisza"
@@ -1899,6 +2045,7 @@ msgstr "Nieprawidłowy rekord synchronizacji."
 msgid "Invalid sync time."
 msgstr "Nieprawidłowy czas synchronizacji."
 
+#: src/store/storage.ts
 #: src/store/storage.ts
 msgid "Invalid sync key."
 msgstr "Nieprawidłowy klucz synchronizacji."
@@ -2023,11 +2170,9 @@ msgstr "Plik nie jest czytelnym PDF"
 msgid "{0} ×{1} typed as {2}"
 msgstr "{0} ×{1} pisane jako {2}"
 
-#. 0: cleaned.chapters.length; 1: cleaned.text.length.toLocaleString()
-#: src/ui/upload.ts
 #, python-brace-format
-msgid "{0} chapters, {1} characters. Review the report, then add the book or cancel."
-msgstr "Rozdziały: {0}, znaki: {1}. Przejrzyj raport, a potem dodaj książkę lub anuluj."
+#~ msgid "{0} chapters, {1} characters. Review the report, then add the book or cancel."
+#~ msgstr "Rozdziały: {0}, znaki: {1}. Przejrzyj raport, a potem dodaj książkę lub anuluj."
 
 #: src/ui/upload.ts
 msgid "Typed with alternatives"
@@ -2048,12 +2193,15 @@ msgid "Only the writer tab may rebuild statistics"
 msgstr "Tylko karta zapisująca może odtwarzać statystyki"
 
 #. 0: index + 1
-#: src/ui/SessionDialog.svelte src/ui/StatsPage.svelte
+#. 0: index + 1
+#: src/ui/SessionDialog.svelte
+#: src/ui/StatsPage.svelte
 #, python-brace-format
 msgid "The book has no chapter {0}"
 msgstr "Książka nie ma rozdziału {0}"
 
-#: src/ui/SessionDialog.svelte src/ui/StatsPage.svelte
+#: src/ui/SessionDialog.svelte
+#: src/ui/StatsPage.svelte
 msgid "Consistency"
 msgstr "Równomierność"
 
@@ -2075,6 +2223,7 @@ msgstr "Usuwanie twoich danych z Dysku Google…"
 msgid "Deleted your data from Google Drive. Data on this device stays."
 msgstr "Usunięto twoje dane z Dysku Google. Dane na tym urządzeniu zostają."
 
+#: src/ui/GoogleSync.svelte
 #: src/ui/GoogleSync.svelte
 msgid "Delete Drive data"
 msgstr "Usuń dane z Dysku"
@@ -2115,6 +2264,9 @@ msgstr "Sumy dla zakresu dat"
 msgid "Average speed"
 msgstr "Średnia prędkość"
 
+#~ msgid "min"
+#~ msgstr ""
+
 #: src/ui/StatsPage.svelte
 msgid "Time typed"
 msgstr "Czas pisania"
@@ -2123,6 +2275,7 @@ msgstr "Czas pisania"
 msgid "Sessions"
 msgstr "Sesje"
 
+#: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 msgid "Characters typed"
 msgstr "Przepisane znaki"
@@ -2145,7 +2298,8 @@ msgstr "Aktywne dni"
 
 #. 0: Math.ceil(tipDay.total.activeMs / 60_000)
 #. 0: Math.max(1, Math.round(minutes))
-#: src/ui/StatsPage.svelte src/ui/chapters.ts
+#: src/ui/StatsPage.svelte
+#: src/ui/chapters.ts
 #, python-brace-format
 msgid "{0} min"
 msgstr "{0} min"
@@ -2178,6 +2332,9 @@ msgstr "Ostatnia"
 msgid "Duration"
 msgstr "Czas trwania"
 
+#~ msgid "Show all sessions"
+#~ msgstr ""
+
 #: src/ui/StatsPage.svelte
 msgid "Darker days mean more typing. Click a day to see only that day."
 msgstr "Ciemniejsze dni oznaczają więcej pisania. Kliknij dzień, aby zobaczyć tylko ten dzień."
@@ -2208,13 +2365,13 @@ msgstr "W słowach"
 msgid "Too few presses to rate. Shown as ideal until {0} presses."
 msgstr "Za mało naciśnięć, aby ocenić. Pokazywane jako idealne do {0} naciśnięć."
 
-#. 0: keyShade === 'speed' ? 'Darker keys are slower.' \\: 'Darker keys slipped
-#. more often.'; 1: MIN_KEY_SAMPLES
+#. 0: keyShade === 'speed' ? 'Darker keys are slower.' \\: 'Darker keys slipped more often.'; 1: MIN_KEY_SAMPLES
 #: src/ui/StatsPage.svelte
 #, python-brace-format
 msgid "{0} Keys with fewer than {1} presses show as ideal."
 msgstr "{0} Klawisze z mniej niż {1} naciśnięciami są pokazane jako idealne."
 
+#: src/ui/SettingsPanel.svelte
 #: src/ui/SettingsPanel.svelte
 msgid "Accents"
 msgstr "Znaki diakrytyczne"
@@ -2227,9 +2384,21 @@ msgstr "Niewymagane"
 msgid "Always required"
 msgstr "Zawsze wymagane"
 
+#~ msgid "App language only"
+#~ msgstr ""
+
 #: src/ui/SettingsPanel.svelte
 msgid "About accents"
 msgstr "O znakach diakrytycznych"
+
+#~ msgid "Accented letters of the app language: <0/>"
+#~ msgstr ""
+
+#~ msgid "The app language has no accented letters, so no accent is required."
+#~ msgstr ""
+
+#~ msgid "App language only: letters with accents of the app language need their accent. Other accented letters count without it, such as o for ø."
+#~ msgstr ""
 
 #: src/ui/SettingsPanel.svelte
 msgid "Not required: every accented letter counts without its accent."
@@ -2255,6 +2424,7 @@ msgstr "Wróć do statystyk"
 msgid "Practice done: {0} WPM, {1}% accuracy."
 msgstr "Ćwiczenie ukończone: {0} WPM, dokładność {1}%."
 
+#: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 msgid "Practice"
 msgstr "Ćwicz"
@@ -2289,6 +2459,7 @@ msgstr[3] "# słowa"
 msgid "About F2"
 msgstr "O F2"
 
+#: src/ui/SettingsPanel.svelte
 #: src/ui/SettingsPanel.svelte
 msgid "F2 reads"
 msgstr "F2 odczytuje"
@@ -2341,6 +2512,12 @@ msgstr "zostało ~ {0} godz."
 msgid "Sync paused"
 msgstr "Synchronizacja wstrzymana"
 
+#~ msgid "Paused"
+#~ msgstr ""
+
+#~ msgid " · "
+#~ msgstr ""
+
 #. 0: regionNames.of(region)
 #: src/ui/BookPage.svelte
 #, python-brace-format
@@ -2353,9 +2530,10 @@ msgstr "Ta książka może być nadal chroniona prawem autorskim w niektórych k
 msgid "This book may still be under copyright until {0} in some countries ({1})."
 msgstr "Ta książka może być chroniona prawem autorskim do {0} w niektórych krajach ({1})."
 
-#. 0: until === null ? `This book may still be under copyright in some
-#. countries (${regionNames.of(region)}).` \\: `This book may still be under
-#. copyright until ${until} in some countries (${regionNames.of(region)}).`
+#~ msgid "Check the copyright law where you live before you read or type it."
+#~ msgstr ""
+
+#. 0: until === null ? `This book may still be under copyright in some countries (${regionNames.of(region)}).` \\: `This book may still be under copyright until ${until} in some countries (${regionNames.of(region)}).`
 #: src/ui/BookPage.svelte
 #, python-brace-format
 msgid "{0} Check the copyright law where you live before you read or type it."
@@ -2384,6 +2562,12 @@ msgstr "Tabela"
 #: src/ui/StatsPage.svelte
 msgid "Key layer"
 msgstr "Warstwa klawiszy"
+
+#~ msgid "Lowercase"
+#~ msgstr ""
+
+#~ msgid "Uppercase"
+#~ msgstr ""
 
 #: src/ui/StatsPage.svelte
 msgid "Layout"
@@ -2449,6 +2633,9 @@ msgstr "Las"
 msgid "Pixel city"
 msgstr "Miasto pikseli"
 
+#~ msgid "Ambience (experimental)"
+#~ msgstr ""
+
 #: src/ui/SettingsPanel.svelte
 msgid "This ambience cannot run in this browser, so the usual colors show."
 msgstr "Ta atmosfera nie może działać w tej przeglądarce, więc pokazane są zwykłe kolory."
@@ -2487,11 +2674,13 @@ msgstr "{0} godz."
 msgid "Typing time left in the chapter and the book at your recent pace"
 msgstr "Pozostały czas pisania w rozdziale i w książce w twoim ostatnim tempie"
 
-#: src/ui/VisibilityField.svelte src/ui/typing.ts
+#: src/ui/VisibilityField.svelte
+#: src/ui/typing.ts
 msgid "chapter"
 msgstr "rozdział"
 
-#: src/ui/VisibilityField.svelte src/ui/typing.ts
+#: src/ui/VisibilityField.svelte
+#: src/ui/typing.ts
 msgid "book"
 msgstr "książka"
 
@@ -2499,3 +2688,37 @@ msgstr "książka"
 msgid "Time left"
 msgstr "Pozostały czas"
 
+#: src/ui/upload.ts
+msgid "Skip"
+msgstr "Pomiń"
+
+#. 0: paragraph + 1
+#: src/ui/upload.ts
+msgid "Skip paragraph {0}"
+msgstr "Pomiń akapit {0}"
+
+#: src/ui/upload.ts
+msgid "New chapter"
+msgstr "Nowy rozdział"
+
+#. 0: paragraph + 1
+#: src/ui/upload.ts
+msgid "Start a new chapter at paragraph {0}"
+msgstr "Zacznij nowy rozdział od akapitu {0}"
+
+#: src/ui/upload.ts
+msgid "Merge with next chapter"
+msgstr "Scal z następnym rozdziałem"
+
+#. 0: cleaned.chapters.length; 1: cleaned.text.length.toLocaleString()
+#: src/ui/upload.ts
+msgid "{0} chapters, {1} characters. Review the report, then add the book or cancel. Open a chapter to skip paragraphs, merge or split chapters."
+msgstr "Rozdziały: {0}, znaki: {1}. Przejrzyj raport, a potem dodaj książkę lub anuluj. Po otwarciu rozdziału można pominąć akapity, scalić lub podzielić rozdziały."
+
+#: src/ui/upload.ts
+msgid "Warnings"
+msgstr "Ostrzeżenia"
+
+#: src/ui/upload.ts
+msgid "Add book"
+msgstr "Dodaj książkę"

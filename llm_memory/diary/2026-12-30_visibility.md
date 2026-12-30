@@ -25,3 +25,10 @@
 - The generator lives outside the repo; regenerate with the script above after slogan changes.
 - Previews not checked in Facebook Sharing Debugger or LinkedIn Post Inspector; needs deploy.
 - Share image text is English in every locale; no generator source exists in the repo.
+
+## llms.txt rewrite
+
+Rewrote `public/llms.txt` (4.6 KB) from shipped roadmap features. New sections: Books, Typing, Statistics, Data and privacy, Accessibility, Optional links.
+- Facts checked against code: catalog has 49 entries (48 books plus demo) in 9 languages (en 34, de 3, es 3, fr 3, it 2, cs, fi, nl, pt); import accepts EPUB, PDF, TXT, Markdown (`src/ui/upload.ts`); sync labels "Progress" and "Progress + books" in `en.po`; landing anchors `#forgiving`, `#progress`, `#faq` exist; locale and about pages exist.
+- Offline claim added now that U8 and B4.2 are done.
+- Remaining: update the book count and languages when the catalog grows (staging batches 1 and 2, Polish books). Add per-book pages after A4.

@@ -1254,6 +1254,11 @@ dialog h2 { margin: 0 0 var(--space-4); font-size: var(--text-xl); }
 dialog h3 { margin: var(--space-6) 0 var(--space-2); font-size: var(--text-lg); }
 #review-body { min-height: 0; overflow: auto; font-size: var(--text-sm); overflow-wrap: anywhere; }
 #review-body ul ul { color: var(--color-ink-muted); font-size: var(--text-xs); }
+#review-body summary { cursor: pointer; }
+#review-body details > div { display: grid; justify-items: start; gap: var(--space-2); margin-block: var(--space-2); }
+#review-body ol li { display: flex; align-items: baseline; gap: var(--space-2); padding-block: var(--space-1); }
+#review-body ol li span { flex: 1; color: var(--color-ink-muted); }
+#review-body details button { padding-inline: var(--space-2); font-size: var(--text-xs); }
 dialog form { display: flex; justify-content: flex-end; gap: var(--space-3); margin-top: var(--space-6); padding-top: var(--space-4); border-top: var(--rule); }
 dialog button { padding-inline: var(--space-4); }
 dialog button[value="accept"] { border-color: var(--color-primary); background: var(--color-primary); color: var(--color-on-primary); }

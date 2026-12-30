@@ -5,10 +5,10 @@ One shared cleaner turns EPUB, TXT, Markdown and PDF into a simpler cleaned book
 The cleaner runs in the browser for user uploads and in an agent-assisted workflow for prebuilt books. The latter refines chunks against the source while reusing the shared cleaner and checks. Minimize differences between the two paths; some agent-only corrections may remain.
 
 ## Suggested order
-Done for now: B1–B4, B6, B11, B12, B5 except B5.3, B9.4, B9.8–B9.9, B10 except B10.3. — [diary](../diary/2026-12-23_roadmap.md)
+Done for now: B1–B4, B6, B11, B12, B5 except B5.3, B9.4, B9.8–B9.9, B10. — [diary](../diary/2026-12-23_roadmap.md)
 1. ~~B9.6–B9.7 quality rounds~~ — done 2026-12-28. — [diary](../diary/2026-12-28_quality_rounds.md)
 2. ~~B7.3 and B7.5 legal~~ — done, covers included.
-3. B10.3 upload quick fixes — B6 remap is ready, direct user value.
+3. ~~B10.3 upload quick fixes~~ — done 2026-12-30. — [diary](../diary/2026-12-30_upload_quick_fixes.md)
 4. B5.3 size fallback — only books without a usable TOC or headings need it.
 5. B7.1, B7.6, B7.7 scale and curation — explicitly late.
 6. ~~B8 Non-English books~~ — done 2026-12-28.
@@ -124,7 +124,7 @@ Done for now: B1–B4, B6, B11, B12, B5 except B5.3, B9.4, B9.8–B9.9, B10 exce
 ## B10. User uploads
 - [x] B10.1 Upload an EPUB in the browser; run the shared cleaner without agents; store the cleaned book in IndexedDB — [diary](../diary/2026-12-10_browser_upload.md).
 - [x] B10.2 Show the lint report: chapters found, replaced chars, suspicious paragraphs; the user accepts or cancels — [diary](../diary/2026-12-10_browser_upload.md). Decision: "replaced chars" = chars typed through map alternatives; errors do not block adding (user, 2026-12-10).
-- [ ] B10.3 Optional quick fixes: skip a paragraph, merge or split chapters. Each fix creates a new textHash with a remap (needs B6).
+- [x] B10.3 Optional quick fixes: skip a paragraph, merge or split chapters. Decision: only in the review dialog before adding, so no remap or progress re-keying (user, 2026-12-30). — [diary](../diary/2026-12-30_upload_quick_fixes.md)
 - [x] B10.4 Process imported books locally and keep them on the device unless the user enables book sync (S6.8). Decision: no data collection. — [diary](../diary/2026-12-21_drive_sync.md)
 - [x] B10.5 DRM-protected EPUBs are rejected with a clear message — [diary](../diary/2026-12-11_drm_message.md).
 

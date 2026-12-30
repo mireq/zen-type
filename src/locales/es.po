@@ -25,6 +25,7 @@ msgstr "Aplicación"
 #: src/ui/typing.ts
 #: src/ui/typing.ts
 #: src/ui/typing.ts
+#: src/ui/upload.ts
 msgid "Chapters"
 msgstr "Capítulos"
 
@@ -539,6 +540,7 @@ msgstr "El libro seguirá en el catálogo. Puede volver a descargarlo."
 #: src/ui/SettingsPanel.svelte
 #: src/ui/typing.ts
 #: src/ui/typing.ts
+#: src/ui/upload.ts
 msgid "Cancel"
 msgstr "Cancelar"
 
@@ -1257,6 +1259,7 @@ msgstr "Elogio de velocidad"
 
 #: src/ui/SettingsPanel.svelte
 #: src/ui/SetupDialog.svelte
+#: src/ui/upload.ts
 msgid "Errors"
 msgstr "Errores"
 
@@ -2085,10 +2088,8 @@ msgstr "El archivo no es un PDF legible"
 msgid "{0} ×{1} typed as {2}"
 msgstr "{0} ×{1} escrito como {2}"
 
-#. 0: cleaned.chapters.length; 1: cleaned.text.length.toLocaleString()
-#: src/ui/upload.ts
-msgid "{0} chapters, {1} characters. Review the report, then add the book or cancel."
-msgstr "{0} capítulos, {1} caracteres. Revise el informe y luego añada el libro o cancele."
+#~ msgid "{0} chapters, {1} characters. Review the report, then add the book or cancel."
+#~ msgstr "{0} capítulos, {1} caracteres. Revise el informe y luego añada el libro o cancele."
 
 #: src/ui/upload.ts
 msgid "Typed with alternatives"
@@ -2585,3 +2586,38 @@ msgstr "libro"
 #: src/ui/SettingsPanel.svelte
 msgid "Time left"
 msgstr "Tiempo restante"
+
+#: src/ui/upload.ts
+msgid "Skip"
+msgstr "Omitir"
+
+#. 0: paragraph + 1
+#: src/ui/upload.ts
+msgid "Skip paragraph {0}"
+msgstr "Omitir el párrafo {0}"
+
+#: src/ui/upload.ts
+msgid "New chapter"
+msgstr "Nuevo capítulo"
+
+#. 0: paragraph + 1
+#: src/ui/upload.ts
+msgid "Start a new chapter at paragraph {0}"
+msgstr "Empezar un capítulo nuevo en el párrafo {0}"
+
+#: src/ui/upload.ts
+msgid "Merge with next chapter"
+msgstr "Combinar con el capítulo siguiente"
+
+#. 0: cleaned.chapters.length; 1: cleaned.text.length.toLocaleString()
+#: src/ui/upload.ts
+msgid "{0} chapters, {1} characters. Review the report, then add the book or cancel. Open a chapter to skip paragraphs, merge or split chapters."
+msgstr "{0} capítulos, {1} caracteres. Revise el informe y luego añada el libro o cancele. Al abrir un capítulo se pueden omitir párrafos, combinar o dividir capítulos."
+
+#: src/ui/upload.ts
+msgid "Warnings"
+msgstr "Advertencias"
+
+#: src/ui/upload.ts
+msgid "Add book"
+msgstr "Añadir libro"

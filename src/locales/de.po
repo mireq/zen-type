@@ -25,6 +25,7 @@ msgstr "App"
 #: src/ui/typing.ts
 #: src/ui/typing.ts
 #: src/ui/typing.ts
+#: src/ui/upload.ts
 msgid "Chapters"
 msgstr "Kapitel"
 
@@ -539,6 +540,7 @@ msgstr "Das Buch bleibt im Katalog. Sie können es erneut herunterladen."
 #: src/ui/SettingsPanel.svelte
 #: src/ui/typing.ts
 #: src/ui/typing.ts
+#: src/ui/upload.ts
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -1257,6 +1259,7 @@ msgstr "Lob für Worttempo"
 
 #: src/ui/SettingsPanel.svelte
 #: src/ui/SetupDialog.svelte
+#: src/ui/upload.ts
 msgid "Errors"
 msgstr "Fehler"
 
@@ -2082,10 +2085,8 @@ msgstr "Die Datei ist kein lesbares PDF"
 msgid "{0} ×{1} typed as {2}"
 msgstr "{0} ×{1} getippt als {2}"
 
-#. 0: cleaned.chapters.length; 1: cleaned.text.length.toLocaleString()
-#: src/ui/upload.ts
-msgid "{0} chapters, {1} characters. Review the report, then add the book or cancel."
-msgstr "{0} Kapitel, {1} Zeichen. Prüfen Sie den Bericht, dann fügen Sie das Buch hinzu oder brechen ab."
+#~ msgid "{0} chapters, {1} characters. Review the report, then add the book or cancel."
+#~ msgstr "{0} Kapitel, {1} Zeichen. Prüfen Sie den Bericht, dann fügen Sie das Buch hinzu oder brechen ab."
 
 #: src/ui/upload.ts
 msgid "Typed with alternatives"
@@ -2581,3 +2582,38 @@ msgstr "Buch"
 #: src/ui/SettingsPanel.svelte
 msgid "Time left"
 msgstr "Restzeit"
+
+#: src/ui/upload.ts
+msgid "Skip"
+msgstr "Auslassen"
+
+#. 0: paragraph + 1
+#: src/ui/upload.ts
+msgid "Skip paragraph {0}"
+msgstr "Absatz {0} auslassen"
+
+#: src/ui/upload.ts
+msgid "New chapter"
+msgstr "Neues Kapitel"
+
+#. 0: paragraph + 1
+#: src/ui/upload.ts
+msgid "Start a new chapter at paragraph {0}"
+msgstr "Neues Kapitel bei Absatz {0} beginnen"
+
+#: src/ui/upload.ts
+msgid "Merge with next chapter"
+msgstr "Mit nächstem Kapitel zusammenführen"
+
+#. 0: cleaned.chapters.length; 1: cleaned.text.length.toLocaleString()
+#: src/ui/upload.ts
+msgid "{0} chapters, {1} characters. Review the report, then add the book or cancel. Open a chapter to skip paragraphs, merge or split chapters."
+msgstr "{0} Kapitel, {1} Zeichen. Prüfen Sie den Bericht, dann fügen Sie das Buch hinzu oder brechen ab. In einem geöffneten Kapitel lassen sich Absätze auslassen und Kapitel zusammenführen oder teilen."
+
+#: src/ui/upload.ts
+msgid "Warnings"
+msgstr "Warnungen"
+
+#: src/ui/upload.ts
+msgid "Add book"
+msgstr "Buch hinzufügen"

@@ -25,6 +25,7 @@ msgstr "Application"
 #: src/ui/typing.ts
 #: src/ui/typing.ts
 #: src/ui/typing.ts
+#: src/ui/upload.ts
 msgid "Chapters"
 msgstr "Chapitres"
 
@@ -539,6 +540,7 @@ msgstr "Le livre restera dans le catalogue. Vous pourrez le télécharger à nou
 #: src/ui/SettingsPanel.svelte
 #: src/ui/typing.ts
 #: src/ui/typing.ts
+#: src/ui/upload.ts
 msgid "Cancel"
 msgstr "Annuler"
 
@@ -1257,6 +1259,7 @@ msgstr "Félicitations de vitesse"
 
 #: src/ui/SettingsPanel.svelte
 #: src/ui/SetupDialog.svelte
+#: src/ui/upload.ts
 msgid "Errors"
 msgstr "Erreurs"
 
@@ -2085,10 +2088,8 @@ msgstr "Le fichier n’est pas un PDF lisible"
 msgid "{0} ×{1} typed as {2}"
 msgstr "{0} ×{1} tapé comme {2}"
 
-#. 0: cleaned.chapters.length; 1: cleaned.text.length.toLocaleString()
-#: src/ui/upload.ts
-msgid "{0} chapters, {1} characters. Review the report, then add the book or cancel."
-msgstr "{0} chapitres, {1} caractères. Vérifiez le rapport, puis ajoutez le livre ou annulez."
+#~ msgid "{0} chapters, {1} characters. Review the report, then add the book or cancel."
+#~ msgstr "{0} chapitres, {1} caractères. Vérifiez le rapport, puis ajoutez le livre ou annulez."
 
 #: src/ui/upload.ts
 msgid "Typed with alternatives"
@@ -2585,3 +2586,38 @@ msgstr "livre"
 #: src/ui/SettingsPanel.svelte
 msgid "Time left"
 msgstr "Temps restant"
+
+#: src/ui/upload.ts
+msgid "Skip"
+msgstr "Ignorer"
+
+#. 0: paragraph + 1
+#: src/ui/upload.ts
+msgid "Skip paragraph {0}"
+msgstr "Ignorer le paragraphe {0}"
+
+#: src/ui/upload.ts
+msgid "New chapter"
+msgstr "Nouveau chapitre"
+
+#. 0: paragraph + 1
+#: src/ui/upload.ts
+msgid "Start a new chapter at paragraph {0}"
+msgstr "Commencer un nouveau chapitre au paragraphe {0}"
+
+#: src/ui/upload.ts
+msgid "Merge with next chapter"
+msgstr "Fusionner avec le chapitre suivant"
+
+#. 0: cleaned.chapters.length; 1: cleaned.text.length.toLocaleString()
+#: src/ui/upload.ts
+msgid "{0} chapters, {1} characters. Review the report, then add the book or cancel. Open a chapter to skip paragraphs, merge or split chapters."
+msgstr "{0} chapitres, {1} caractères. Vérifiez le rapport, puis ajoutez le livre ou annulez. Un chapitre ouvert permet d’ignorer des paragraphes, de fusionner ou de diviser des chapitres."
+
+#: src/ui/upload.ts
+msgid "Warnings"
+msgstr "Avertissements"
+
+#: src/ui/upload.ts
+msgid "Add book"
+msgstr "Ajouter le livre"

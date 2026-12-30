@@ -25,6 +25,7 @@ msgstr "Aplikace"
 #: src/ui/typing.ts
 #: src/ui/typing.ts
 #: src/ui/typing.ts
+#: src/ui/upload.ts
 msgid "Chapters"
 msgstr "Kapitoly"
 
@@ -539,6 +540,7 @@ msgstr "Kniha zůstane v katalogu. Můžete si ji stáhnout znovu."
 #: src/ui/SettingsPanel.svelte
 #: src/ui/typing.ts
 #: src/ui/typing.ts
+#: src/ui/upload.ts
 msgid "Cancel"
 msgstr "Zrušit"
 
@@ -1257,6 +1259,7 @@ msgstr "Pochvala za rychlost slova"
 
 #: src/ui/SettingsPanel.svelte
 #: src/ui/SetupDialog.svelte
+#: src/ui/upload.ts
 msgid "Errors"
 msgstr "Chyby"
 
@@ -2088,10 +2091,8 @@ msgstr "Soubor není čitelné PDF"
 msgid "{0} ×{1} typed as {2}"
 msgstr "{0} ×{1} psáno jako {2}"
 
-#. 0: cleaned.chapters.length; 1: cleaned.text.length.toLocaleString()
-#: src/ui/upload.ts
-msgid "{0} chapters, {1} characters. Review the report, then add the book or cancel."
-msgstr "Kapitoly: {0}, znaky: {1}. Zkontrolujte zprávu, pak knihu přidejte nebo zrušte."
+#~ msgid "{0} chapters, {1} characters. Review the report, then add the book or cancel."
+#~ msgstr "Kapitoly: {0}, znaky: {1}. Zkontrolujte zprávu, pak knihu přidejte nebo zrušte."
 
 #: src/ui/upload.ts
 msgid "Typed with alternatives"
@@ -2589,3 +2590,38 @@ msgstr "kniha"
 #: src/ui/SettingsPanel.svelte
 msgid "Time left"
 msgstr "Zbývající čas"
+
+#: src/ui/upload.ts
+msgid "Skip"
+msgstr "Vynechat"
+
+#. 0: paragraph + 1
+#: src/ui/upload.ts
+msgid "Skip paragraph {0}"
+msgstr "Vynechat odstavec {0}"
+
+#: src/ui/upload.ts
+msgid "New chapter"
+msgstr "Nová kapitola"
+
+#. 0: paragraph + 1
+#: src/ui/upload.ts
+msgid "Start a new chapter at paragraph {0}"
+msgstr "Začít novou kapitolu odstavcem {0}"
+
+#: src/ui/upload.ts
+msgid "Merge with next chapter"
+msgstr "Sloučit s další kapitolou"
+
+#. 0: cleaned.chapters.length; 1: cleaned.text.length.toLocaleString()
+#: src/ui/upload.ts
+msgid "{0} chapters, {1} characters. Review the report, then add the book or cancel. Open a chapter to skip paragraphs, merge or split chapters."
+msgstr "Kapitoly: {0}, znaky: {1}. Zkontrolujte zprávu, pak knihu přidejte nebo zrušte. Po otevření kapitoly lze vynechat odstavce, sloučit nebo rozdělit kapitoly."
+
+#: src/ui/upload.ts
+msgid "Warnings"
+msgstr "Varování"
+
+#: src/ui/upload.ts
+msgid "Add book"
+msgstr "Přidat knihu"
