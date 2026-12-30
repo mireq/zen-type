@@ -5,7 +5,7 @@
 	import { loadSettings } from '../settings/settings.ts';
 	import { loadBookSessions, loadChapterResets, loadChapterStats, loadDaily, loadDayUnits, loadSessions, loadTrainingNeeds } from '../store/storage.ts';
 	import { ACTIVITY_LEVELS, activityCuts, activityDays, chapterRecordsSinceReset, charKeyMap, combinations, dayTotals, defaultRange, drillText, MIN_CHART_SESSION_MS, MIN_KEY_SAMPLES, progressPoints, sessionInChapter, sortKeys, sortProgress, type ActivityDay, type Combination, type DayRange, type KeyboardKey, type KeyColumn, type ProgressColumn } from '../store/views.ts';	import Chart, { axis, fromZero, round, speedFill, type ChartOptions } from './Chart.svelte';
-	import { detectPlatform, heatLevel, isTouchPlatform, KEYBOARD_LANGUAGES, KEYBOARD_PLATFORMS, keyboardRows, PLATFORM_NAMES, type KeyboardPlatform, type KeyCap } from './keyboard.ts';
+	import { heatLevel, isTouchPlatform, KEYBOARD_LANGUAGES, KEYBOARD_PLATFORMS, keyboardRows, LAYOUT_STORAGE_KEY, pickedLayout, PLATFORM_NAMES, type KeyCap } from './keyboard.ts';
 	import { routeHash } from './router.ts';
 	import { SESSION_STATS_EVENT, startDrill } from './typing.ts';
 
@@ -60,23 +60,7 @@
 	}
 	const keyName = (char: string) => char === ' ' ? /* @wc-include */ 'Space' : char === '\n' ? /* @wc-include */ 'Enter' : char;
 
-	// The picked layout stays across visits; the default follows the keyboard setting and the browser's platform.
-	const LAYOUT_STORAGE_KEY = 'zen-type:keymap-layout';
-	function initialLayout(): { language: string; platform: KeyboardPlatform } {
-		const keyboard = loadSettings(localStorage).keyboard;
-		const appLanguage = keyboard === 'app' ? document.documentElement.lang : keyboard;
-		const fallback = { language: KEYBOARD_LANGUAGES.includes(appLanguage as never) ? appLanguage : 'en', platform: detectPlatform() };
-		try {
-			const saved = JSON.parse(localStorage.getItem(LAYOUT_STORAGE_KEY) ?? 'null') as { language?: unknown; platform?: unknown } | null;
-			const language = KEYBOARD_LANGUAGES.find(choice => choice === saved?.language);
-			const platform = KEYBOARD_PLATFORMS.find(choice => choice === saved?.platform);
-			return language && platform ? { language, platform } : fallback;
-		}
-		catch {
-			return fallback;
-		}
-	}
-	let layout = $state(initialLayout());
+	let layout = $state(pickedLayout(loadSettings(localStorage).keyboard));
 	function pickLayout(change: Partial<typeof layout>) {
 		layout = { ...layout, ...change };
 		localStorage.setItem(LAYOUT_STORAGE_KEY, JSON.stringify(layout));

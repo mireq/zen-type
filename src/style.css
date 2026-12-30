@@ -827,6 +827,52 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 .keymap--touch .keymap__row { justify-content: center; }
 .keymap--touch .keymap__row > :first-child { margin-left: 0; }
 @media (max-width: 650px) { .keymap { --key-gap: 3px; } .keymap__key { font-size: .625rem; } }
+/* On-screen keyboard while typing (U20.3), drawn in SVG key units by `keyboard-guide.ts`.
+   Both hands share one tint per finger, as in touch-typing charts; keys and fingers use the same tint, so each key shows its finger.
+   Layers: key backgrounds, then the translucent hands, then the labels, so a finger never hides the char it reaches for. */
+.keyboard-guide {
+	--pinky-hue: #8a63c9;
+	--ring-hue: #3f7fd0;
+	--middle-hue: #3a9a5b;
+	--index-hue: #d9922b;
+	--finger-pinky: color-mix(in oklab, var(--pinky-hue) 32%, var(--color-surface));
+	--finger-ring: color-mix(in oklab, var(--ring-hue) 32%, var(--color-surface));
+	--finger-middle: color-mix(in oklab, var(--middle-hue) 32%, var(--color-surface));
+	--finger-index: color-mix(in oklab, var(--index-hue) 32%, var(--color-surface));
+	--finger-thumb: color-mix(in oklab, var(--color-ink) 10%, var(--color-surface));
+	flex: none; width: 100%; max-width: 36rem; margin: var(--space-3) auto 0;
+}
+.keyboard-guide--touch { max-width: 26rem; }
+.keyboard-guide[hidden] { display: none; }
+.keyboard-guide__drawing { display: block; width: 100%; height: auto; overflow: hidden; }
+.keyboard-guide__key { fill: var(--color-surface); stroke: var(--color-rule-strong); stroke-width: .03; }
+.keyboard-guide__key--pinky { fill: var(--finger-pinky); }
+.keyboard-guide__key--ring { fill: var(--finger-ring); }
+.keyboard-guide__key--middle { fill: var(--finger-middle); }
+.keyboard-guide__key--index { fill: var(--finger-index); }
+.keyboard-guide__key[data-state="active"] { fill: var(--color-primary); stroke: var(--color-primary-strong); }
+.keyboard-guide__key[data-state="later"] { stroke: var(--color-primary); stroke-width: .07; stroke-dasharray: .14 .08; }
+.keyboard-guide__label { font-family: var(--font-serif); font-weight: 600; fill: var(--color-ink); }
+.keyboard-guide__modifier, .keyboard-guide__altgr { font-family: var(--font-sans); font-weight: 500; fill: var(--color-ink-muted); }
+.keyboard-guide__label[data-state="active"] :is(.keyboard-guide__char, .keyboard-guide__modifier, .keyboard-guide__altgr) { fill: var(--color-on-primary); }
+/* Light, slightly see-through hands with a thin outline; each nail wears its finger's hue, so the finger for a key is found by color. */
+.keyboard-guide__hands { --hand-fill: color-mix(in oklab, var(--color-surface) 70%, #fff); --hand-line: color-mix(in oklab, var(--color-ink-muted) 80%, transparent); opacity: .86; }
+.keyboard-guide__palm, .keyboard-guide__finger { fill: var(--hand-fill); stroke: var(--hand-line); stroke-width: .035; stroke-linejoin: round; stroke-linecap: round; }
+.keyboard-guide__finger[data-active] { fill: color-mix(in oklab, var(--color-primary) 28%, var(--hand-fill)); stroke: var(--color-primary-strong); stroke-width: .05; }
+.keyboard-guide__crease { stroke: var(--hand-line); stroke-width: .02; stroke-linecap: round; opacity: .55; }
+.keyboard-guide__nail { stroke: var(--hand-line); stroke-width: .02; }
+.keyboard-guide__nail--pinky { fill: color-mix(in oklab, var(--pinky-hue) 60%, var(--hand-fill)); }
+.keyboard-guide__nail--ring { fill: color-mix(in oklab, var(--ring-hue) 60%, var(--hand-fill)); }
+.keyboard-guide__nail--middle { fill: color-mix(in oklab, var(--middle-hue) 60%, var(--hand-fill)); }
+.keyboard-guide__nail--index { fill: color-mix(in oklab, var(--index-hue) 60%, var(--hand-fill)); }
+.keyboard-guide__nail--thumb { fill: color-mix(in oklab, var(--color-ink) 12%, var(--hand-fill)); }
+.keyboard-guide__nail[data-active] { fill: var(--color-primary); }
+.keyboard-guide__badge circle { fill: var(--color-accent); }
+.keyboard-guide__badge-number { font-family: var(--font-sans); font-weight: 700; fill: var(--color-on-primary); }
+.keyboard-guide__badge[data-state="later"] circle { fill: var(--color-surface); stroke: var(--color-accent); stroke-width: .04; }
+.keyboard-guide__badge[data-state="later"] .keyboard-guide__badge-number { fill: var(--color-accent); }
+/* Too short for a keyboard; typing wins. */
+@media (max-height: 500px) { .keyboard-guide { display: none; } }
 
 /* ---------- Button and link ---------- */
 .button { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 44px; padding: var(--space-2) var(--space-5); border: 1px solid var(--color-primary); border-radius: var(--radius-sm); background: var(--color-primary); color: var(--color-on-primary); font: 600 var(--text-sm)/1.2 var(--font-sans); text-decoration: none; cursor: pointer; transition: background-color var(--duration-fast) ease-out, border-color var(--duration-fast) ease-out, color var(--duration-fast) ease-out; }

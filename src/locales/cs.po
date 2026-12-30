@@ -2657,3 +2657,7 @@ msgstr "Název"
 #: src/ui/EpubImport.svelte
 msgid "Paste text"
 msgstr "Vložit text"
+
+#: src/ui/SettingsPanel.svelte
+msgid "On-screen keyboard"
+msgstr "Klávesnice na obrazovce"

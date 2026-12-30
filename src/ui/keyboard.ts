@@ -15,6 +15,11 @@ export interface KeyCap {
 	base: string;
 	shift: string;
 	finger: Finger;
+	/** Char with AltGr (right Alt), and with Shift plus AltGr; desktop only. */
+	altgr?: string;
+	altgrShift?: string;
+	/** Which of the key's chars are dead keys: they type nothing and add their mark to the next letter. */
+	dead?: string;
 }
 
 // Fingers by column of the letter rows, from the leftmost letter key; columns past the table are the right pinky.
@@ -30,6 +35,20 @@ const DESKTOP: Record<string, readonly string[]> = {
 	fr: ['² &1 é2 "3 \'4 (5 -6 è7 _8 ç9 à0 )° =+', 'a z e r t y u i o p ^¨ $£ *µ', 'q s d f g h j k l m ù%', '<> w x c v b n ,? ;. :/ !§'],
 	es: ['ºª 1! 2" 3· 4$ 5% 6& 7/ 8( 9) 0= \'? ¡¿', 'q w e r t y u i o p `^ +* çÇ', 'a s d f g h j k l ñ ´¨', '<> z x c v b n m ,; .: -_'],
 };
+// Polish programmer layout: US keys, Polish letters on AltGr.
+DESKTOP.pl = DESKTOP.en!;
+// AltGr chars of the Windows layouts, as pairs of a key's base char and its AltGr char. Linux xkb puts the same chars there.
+// shortcut: written from memory and only the common chars; Mac Option layers are missing; check against the OS layouts when a user reports a wrong key.
+const ALTGR: Record<string, string> = {
+	cs: 'q\\ w| e€ f[ g] x# c& v@ b{ n} ,< .> -* ů$ ú÷ )× §ß',
+	sk: 'q\\ w| e€ f[ g] x# c& v@ b{ n} ,< .> -* ô$ ú÷ ä× §ß',
+	de: 'q@ e€ mµ 2² 3³ 7{ 8[ 9] 0} ß\\ +~ <|',
+	fr: 'é~ "# \'{ ([ -| è` _\\ ç^ à@ )] =} e€ $¤',
+	es: 'º\\ 1| 2@ 3# 4~ 6¬ e€ `[ +] ´{ ç}',
+	pl: 'aą cć eę lł nń oó sś xź zż',
+};
+// Dead chars per layout: pressing one, then a letter, types the letter with that mark.
+const DEAD: Record<string, string> = { cs: '´ˇ¨', sk: '´ˇ', de: '^´`', fr: '^¨~`', es: '`^´¨~' };
 // Linux keeps the Windows layouts; only the Mac layouts that differ are listed.
 // shortcut: Mac tables only for French; add others when a user reports a wrong key.
 const MAC: Record<string, readonly string[]> = {
@@ -68,13 +87,42 @@ export function keyboardRows(language: string, platform: KeyboardPlatform): KeyC
 	const rows = tables.map(table => table[language]).find(Boolean) ?? (touch ? TOUCH : DESKTOP).en!;
 	// Touch keys take the thumb of the hand that types the same letter on the desktop layout.
 	const desktopFingers = touch ? new Map(keyboardRows(language, 'windows').flat().map(cap => [cap.base, cap.finger])) : undefined;
+	const altgrChars = new Map((touch || platform === 'osx' ? '' : ALTGR[language] ?? '').split(' ').filter(Boolean).map(pair => Array.from(pair) as [string, string]));
+	const deadChars = touch ? '' : DEAD[language] ?? '';
 	const caps = rows.map((row, rowIndex) => row.split(' ').map((token, column, tokens): KeyCap => {
 		const [base, shift] = Array.from(token);
 		const finger = desktopFingers ? (desktopFingers.get(base!)!.startsWith('left') ? 'left-thumb' : 'right-thumb') : desktopFinger(rowIndex, column, tokens.length);
-		return { base: base!, shift: shift ?? base!.toLocaleUpperCase(language), finger };
+		const cap: KeyCap = { base: base!, shift: shift ?? base!.toLocaleUpperCase(language), finger };
+		const altgr = altgrChars.get(cap.base);
+		if (altgr) {
+			cap.altgr = altgr;
+			// Letters on AltGr (Polish ą) take Shift for their capital; other AltGr chars have no Shift level here.
+			if (altgr.toLocaleUpperCase(language) !== altgr) cap.altgrShift = altgr.toLocaleUpperCase(language);
+		}
+		const dead = [cap.base, cap.shift, cap.altgr ?? ''].join('').split('').filter(char => deadChars.includes(char)).join('');
+		if (dead) cap.dead = dead;
+		return cap;
 	}));
 	if (!touch) caps[2]!.push(ENTER);
 	return [...caps, [SPACE]];
+}
+
+// The picked layout stays across visits and is shared by the stats keyboard map and the typing keyboard.
+export const LAYOUT_STORAGE_KEY = 'zen-type:keymap-layout';
+
+/** The layout picked on the stats page; without a pick, the keyboard setting (or the app language) and the browser's platform. */
+export function pickedLayout(keyboardSetting: string): { language: string; platform: KeyboardPlatform } {
+	const appLanguage = keyboardSetting === 'app' ? document.documentElement.lang : keyboardSetting;
+	const fallback = { language: KEYBOARD_LANGUAGES.includes(appLanguage as never) ? appLanguage : 'en', platform: detectPlatform() };
+	try {
+		const saved = JSON.parse(localStorage.getItem(LAYOUT_STORAGE_KEY) ?? 'null') as { language?: unknown; platform?: unknown } | null;
+		const language = KEYBOARD_LANGUAGES.find(choice => choice === saved?.language);
+		const platform = KEYBOARD_PLATFORMS.find(choice => choice === saved?.platform);
+		return language && platform ? { language, platform } : fallback;
+	}
+	catch {
+		return fallback;
+	}
 }
 
 /** Platform of the browser, for the default layout. Android and iPadOS also claim Linux and Mac, so they go first. */

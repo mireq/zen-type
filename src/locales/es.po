@@ -2651,3 +2651,7 @@ msgstr "Título"
 #: src/ui/EpubImport.svelte
 msgid "Paste text"
 msgstr "Pegar texto"
+
+#: src/ui/SettingsPanel.svelte
+msgid "On-screen keyboard"
+msgstr "Teclado en pantalla"

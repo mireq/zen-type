@@ -4,7 +4,7 @@
 	import PreviewToggle from './PreviewToggle.svelte';
 	import { settingPreviews, standInExamples } from './samples.ts';
 
-	type Key = 'errorDisplay' | 'wordPraise' | 'showLiveStats' | 'showLiveErrors' | 'showTimeLeft' | 'showChapterProgress' | 'showReturns' | 'showSpaces' | 'showNextWord' | 'showPosition' | 'showGhost' | 'showMetronome' | 'keySound' | 'allowStandIns';
+	type Key = 'errorDisplay' | 'wordPraise' | 'showLiveStats' | 'showLiveErrors' | 'showTimeLeft' | 'showChapterProgress' | 'showReturns' | 'showSpaces' | 'showNextWord' | 'showPosition' | 'showGhost' | 'showMetronome' | 'showKeyboard' | 'keySound' | 'allowStandIns';
 	type Value = Settings[Key];
 	type Props = {
 		settings: SettingsStore;

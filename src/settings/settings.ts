@@ -62,6 +62,8 @@ export const SETTINGS = {
 	showGhost: { type: 'boolean', group: 'caret', label: 'Ghost cursor', default: false },
 	ghostPace: { type: 'number', group: 'caret', label: 'Ghost pace', default: 60, min: 1, max: 300, step: 1, unit: 'WPM' },
 	showMetronome: { type: 'boolean', group: 'input', label: 'Metronome', default: false },
+	// Finger colors and the next key, on the layout picked for the stats keyboard map (U20.3).
+	showKeyboard: { type: 'boolean', group: 'input', label: 'On-screen keyboard', default: false },
 	metronomeTempo: { type: 'number', group: 'input', label: 'Tempo', default: 120, min: 20, max: 600, step: 1, unit: 'BPM' },
 	caretColor: { type: 'color', group: 'caret', label: 'Caret color', default: '', cssVariable: '--caret-color-light' },
 	caretShape: { type: 'choice', group: 'caret', label: 'Caret shape', default: 'beam', choices: ['beam', 'block', 'underline'], dataAttribute: 'caretShape' },

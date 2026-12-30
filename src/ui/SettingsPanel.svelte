@@ -394,6 +394,7 @@
 			<VisibilityField {settings} key="wordPraise" label="Word speed praise" />
 			<VisibilityField {settings} key="errorDisplay" label="Errors" />
 			<VisibilityField {settings} key="allowStandIns" label="ASCII stand-ins" />
+			<VisibilityField {settings} key="showKeyboard" label="On-screen keyboard" />
 			<div class="field"><span class="field__label" id="keyboard-label">Keyboard</span>
 				<div class="field__control">
 					<span class="navigation-select"><select aria-labelledby="keyboard-label" value={$settings.keyboard} onchange={event => settings.set('keyboard', SETTINGS.keyboard.choices[event.currentTarget.selectedIndex]!)}>

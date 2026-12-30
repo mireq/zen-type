@@ -21,6 +21,8 @@ import SettingsPanel from './SettingsPanel.svelte';
 import SessionDialog from './SessionDialog.svelte';
 import SetupDialog from './SetupDialog.svelte';
 import { routeHash, type Route } from './router.ts';
+import { pickedLayout } from './keyboard.ts';
+import { KeyboardGuide } from './keyboard-guide.ts';
 import type { Locale } from '../locales/data.js';
 import plural from '../locales/plural.js';
 // Inlined, not an image, so the logo follows the theme colors.
@@ -57,6 +59,7 @@ app.innerHTML = `<div class="typing"><header class="wrap typing__bar"><a class="
 <p id="capslock" class="hint" role="status" hidden>${'Caps Lock is on.'}</p>
 <p id="announcer" class="visually-hidden" role="status"></p>
 <p id="typing-keys" class="visually-hidden">${'F2 reads the text ahead of the cursor. Escape opens the menu.'}</p>
+<div id="keyboard-guide" class="keyboard-guide" aria-hidden="true" hidden></div>
 <footer class="book-page__foot">
 <span class="meter" aria-hidden="true"><span class="meter__fill" id="chapter-meter"></span></span>
 <button id="previous-page" aria-label="${'Previous page'}" disabled>‹</button>
@@ -491,6 +494,12 @@ const errorLabel = document.querySelector<HTMLElement>('#error-label')!;
 const timeLeft = document.querySelector<HTMLElement>('#time-left')!;
 const chapterTimeLeft = document.querySelector<HTMLElement>('#chapter-time-left')!;
 const bookTimeLeft = document.querySelector<HTMLElement>('#book-time-left')!;
+const keyboardGuideElement = document.querySelector<HTMLElement>('#keyboard-guide')!;
+const keyboardGuide = new KeyboardGuide(keyboardGuideElement);
+// A dead key types nothing until its letter, so only its key event moves the guide to the letter.
+document.querySelector('#input')!.addEventListener('keydown', event => {
+	if ((event as KeyboardEvent).key === 'Dead') keyboardGuide.advance();
+});
 const RECENT_PACE_DAYS = 14;
 // Time left follows the newest half hour of typing and waits for a minute of it, so a few first keys or old sessions do not set the pace.
 const PACE_WINDOW_MS = 30 * 60_000;
@@ -623,6 +632,19 @@ function updateLiveAids(): void {
 		if (running) pacingTimer = window.setTimeout(tick, Math.ceil(delay));
 	}
 	tick();
+	updateKeyboardGuide();
+}
+
+/** Shows the on-screen keyboard with the keys and fingers for the next book char. */
+function updateKeyboardGuide(): void {
+	const hidden = !settings.values.showKeyboard || readChapter !== undefined || !engine;
+	if (keyboardGuideElement.hidden !== hidden) keyboardGuideElement.hidden = hidden;
+	if (hidden) return;
+	// Read on every call: the stats page can change the pick while this module stays loaded.
+	const { language, platform } = pickedLayout(settings.values.keyboard);
+	keyboardGuide.setLayout(language, platform);
+	const cursor = engine.cursor();
+	keyboardGuide.show(cursor < engine.chapterEnd ? engine.text[cursor] : undefined, cursor);
 }
 settings.subscribe(updateLiveAids);
 
