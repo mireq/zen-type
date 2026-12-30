@@ -120,7 +120,7 @@ export const SETTINGS = {
 	// `ignore-foreign` requires only the accents of the keyboard language.
 	accents: { type: 'choice', group: 'input', label: 'Accents', default: 'ignore-foreign', choices: ['ignore-foreign', 'ignore', 'require'] },
 	// `app` follows the app language; the others match the languages of `keyboard-letters.json`.
-	keyboard: { type: 'choice', group: 'input', label: 'Keyboard', default: 'app', choices: ['app', 'en', 'cs', 'sk', 'de', 'fr', 'es'] },
+	keyboard: { type: 'choice', group: 'input', label: 'Keyboard', default: 'app', choices: ['app', 'en', 'cs', 'sk', 'de', 'fr', 'es', 'pl'] },
 	// Off by default (U5.6); sounds only on correct keys, never on errors.
 	keySound: { type: 'boolean', group: 'input', label: 'Key sound', default: false },
 	readAhead: { type: 'choice', group: 'text', label: 'F2 reads', default: 'sentence', choices: ['sentence', '1', '2', '3', '5', '10'] },

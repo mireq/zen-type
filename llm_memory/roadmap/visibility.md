@@ -15,7 +15,10 @@ Help people who search for typing practice with books find Zen-type.
 - [ ] B1 Shareable result image when a chapter or book is finished (book title, words typed, WPM, accuracy, site link).
 
 ## C. Languages
-- [ ] C1 More locales for the landing pages and the app, each with prebuilt books in that language. Candidate: Polish (one `/pl` probe in access logs, 2026-12-30, likely a bot). Constraint: app and landing locale lists stay equal (`wuchale.config.js`).
+- [ ] C1 More locales for the landing pages and the app, each with prebuilt books in that language. Constraint: app and landing locale lists stay equal (`wuchale.config.js`).
+    - [x] Polish UI: app, landing pages, keyboard language, share image — [diary](../diary/2026-12-30_visibility.md). Unchecked: native speaker review.
+    - [ ] Polish prebuilt books in the catalog.
+    - [ ] Deploy: add `pl` to the Nginx 404 locale map on the server (INSTALL.md is updated).
 
 ## Suggestions
 - Launch posts (Show HN, r/typing, Product Hunt, AlternativeTo) — backlinks.

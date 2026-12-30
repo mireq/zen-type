@@ -125,7 +125,7 @@ map $uri $zen_type_script_src {
 }
 
 map $uri $zen_type_not_found {
-    ~^/(?<zen_type_locale>de|fr|es|cs|sk)/ /$zen_type_locale/404.html;
+    ~^/(?<zen_type_locale>de|fr|es|cs|sk|pl)/ /$zen_type_locale/404.html;
     default /404.html;
 }
 ```

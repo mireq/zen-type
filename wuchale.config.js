@@ -29,7 +29,7 @@ const heuristic = base => (text, file) => {
 
 // The locale list matches the landing page catalogs in `presentation/landing/locales/`.
 export default defineConfig({
-	locales: ['en', 'de', 'fr', 'es', 'cs', 'sk'],
+	locales: ['en', 'de', 'fr', 'es', 'cs', 'sk', 'pl'],
 	adapters: {
 		main: svelte({ loader: 'svelte', files: 'src/ui/**/*.svelte', heuristic: heuristic(svelteDefaultHeuristic) }),
 		// The default skips module-level strings, which run before a locale loads; `main.ts` imports these modules after

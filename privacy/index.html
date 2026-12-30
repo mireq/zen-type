@@ -19,7 +19,7 @@
 			}
 			// English pages follow the browser language; a language picked in the footer wins.
 			{
-				const locales = ["en", "de", "fr", "es", "cs", "sk"];
+				const locales = ["en", "de", "fr", "es", "cs", "sk", "pl"];
 				const wanted = pickedLocale ?? navigator.languages.map(tag => tag.split('-')[0].toLowerCase()).find(language => locales.includes(language));
 				if (wanted !== 'en' && locales.includes(wanted)) location.replace('../' + wanted + '/privacy/' + location.search + location.hash);
 			}
@@ -32,6 +32,7 @@
 	<link rel="alternate" hreflang="es" href="https://zen-type.com/es/privacy/">
 	<link rel="alternate" hreflang="cs" href="https://zen-type.com/cs/privacy/">
 	<link rel="alternate" hreflang="sk" href="https://zen-type.com/sk/privacy/">
+	<link rel="alternate" hreflang="pl" href="https://zen-type.com/pl/privacy/">
 	<link rel="alternate" hreflang="x-default" href="https://zen-type.com/privacy/">
 	<meta property="og:type" content="website">
 	<meta property="og:url" content="https://zen-type.com/privacy/">
@@ -124,6 +125,7 @@
 				<a href="../es/privacy/" hreflang="es" lang="es" data-locale="es">Español</a>
 				<a href="../cs/privacy/" hreflang="cs" lang="cs" data-locale="cs">Čeština</a>
 				<a href="../sk/privacy/" hreflang="sk" lang="sk" data-locale="sk">Slovenčina</a>
+				<a href="../pl/privacy/" hreflang="pl" lang="pl" data-locale="pl">Polski</a>
 			</nav>
 			<script>
 				// English pages follow the browser language, so a language picked here must be remembered.

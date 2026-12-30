@@ -21,7 +21,7 @@
 			if (resume?.startsWith('#/') && !new URLSearchParams(location.search).has('home')) location.replace('./app/' + resume);
 			// English pages follow the browser language; a language picked in the footer wins.
 			else {
-				const locales = ["en", "de", "fr", "es", "cs", "sk"];
+				const locales = ["en", "de", "fr", "es", "cs", "sk", "pl"];
 				const wanted = pickedLocale ?? navigator.languages.map(tag => tag.split('-')[0].toLowerCase()).find(language => locales.includes(language));
 				if (wanted !== 'en' && locales.includes(wanted)) location.replace('./' + wanted + '/' + location.search + location.hash);
 			}
@@ -35,6 +35,7 @@
 	<link rel="alternate" hreflang="es" href="https://zen-type.com/es/">
 	<link rel="alternate" hreflang="cs" href="https://zen-type.com/cs/">
 	<link rel="alternate" hreflang="sk" href="https://zen-type.com/sk/">
+	<link rel="alternate" hreflang="pl" href="https://zen-type.com/pl/">
 	<link rel="alternate" hreflang="x-default" href="https://zen-type.com/">
 	<meta property="og:type" content="website">
 	<meta property="og:url" content="https://zen-type.com/">
@@ -249,7 +250,7 @@
 				<article class="note-list__item"><h3 class="note-list__title">Can I practice typing with my own books?</h3><p class="note-list__text">Yes. Import an EPUB, PDF, TXT or Markdown file. Zen-type prepares it right in your browser, and it stays on your device.</p></article>
 				<article class="note-list__item"><h3 class="note-list__title">Can I use Zen-type without an internet connection?</h3><p class="note-list__text">Yes. Once the page has loaded, it works offline. Add it to your home screen or dock, and download the books you want to type.</p></article>
 				<article class="note-list__item"><h3 class="note-list__title">What happens when I make a typing mistake?</h3><p class="note-list__text">It counts as one mistake, and you keep typing. Fix it with Backspace or let it go. If you lose your place, Zen-type finds you again a few words later.</p></article>
-				<article class="note-list__item"><h3 class="note-list__title">Can I practice typing in different languages?</h3><p class="note-list__text">Yes. Choose a keyboard language: English, Czech, Slovak, German, French or Spanish. You also choose which accents you want to type. The app is available in the same six languages.</p></article>
+				<article class="note-list__item"><h3 class="note-list__title">Can I practice typing in different languages?</h3><p class="note-list__text">Yes. Choose a keyboard language: English, Czech, Slovak, German, French, Spanish or Polish. You also choose which accents you want to type. The app is available in the same seven languages.</p></article>
 				<article class="note-list__item"><h3 class="note-list__title">How does Zen-type calculate typing speed?</h3><p class="note-list__text">It counts correctly typed characters per minute of active typing, and five characters make one word. The timer starts with your first keystroke and pauses when you stop.</p></article>
 				<article class="note-list__item"><h3 class="note-list__title">Is Zen-type completely free?</h3><p class="note-list__text">Yes. Zen-type is free to use, and you need no account.</p></article>
 			</div>
@@ -282,6 +283,7 @@
 				<a href="./es/?home" hreflang="es" lang="es" data-locale="es">Español</a>
 				<a href="./cs/?home" hreflang="cs" lang="cs" data-locale="cs">Čeština</a>
 				<a href="./sk/?home" hreflang="sk" lang="sk" data-locale="sk">Slovenčina</a>
+				<a href="./pl/?home" hreflang="pl" lang="pl" data-locale="pl">Polski</a>
 			</nav>
 			<script>
 				// English pages follow the browser language, so a language picked here must be remembered.

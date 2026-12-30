@@ -370,8 +370,8 @@ msgstr "Cuenta como un solo error, y usted sigue escribiendo. Corríjalo con la 
 msgid "Can I practice typing in different languages?"
 msgstr "¿Puedo practicar en distintos idiomas?"
 
-msgid "Yes. Choose a keyboard language: English, Czech, Slovak, German, French or Spanish. You also choose which accents you want to type. The app is available in the same six languages."
-msgstr "Sí. Elija un idioma de teclado: inglés, checo, eslovaco, alemán, francés o español. También elige qué acentos quiere escribir. La aplicación está disponible en esos mismos seis idiomas."
+msgid "Yes. Choose a keyboard language: English, Czech, Slovak, German, French, Spanish or Polish. You also choose which accents you want to type. The app is available in the same seven languages."
+msgstr "Sí. Elija un idioma de teclado: inglés, checo, eslovaco, alemán, francés, español o polaco. También elige qué acentos quiere escribir. La aplicación está disponible en esos mismos siete idiomas."
 
 msgid "How does Zen-type calculate typing speed?"
 msgstr "¿Cómo calcula Zen-type la velocidad de escritura?"

@@ -43,6 +43,7 @@ LOCALES = [
 	('es', 'Español', 'es_ES'),
 	('cs', 'Čeština', 'cs_CZ'),
 	('sk', 'Slovenčina', 'sk_SK'),
+	('pl', 'Polski', 'pl_PL'),
 ]
 
 
