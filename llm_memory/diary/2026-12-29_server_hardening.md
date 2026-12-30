@@ -31,3 +31,12 @@ All five were launch gaps found by a review, not roadmap items.
 - Set up an uptime monitor. This needs the user's account.
 - Not checked in the browser: Drive sync (`www.googleapis.com`) and the sign-in redirect under the CSP. Ambience shaders were not opened under the CSP either.
 - Cover `.jpg` 404s in the local build are missing local covers, not a CSP problem. They are the same as the "3 unrelated 404s" in the ambience diary.
+
+## 2026-12-30: Production check
+- The user confirmed that Google Drive sync works on production under the CSP, and that Search Console is set up (Visibility A3 closed).
+- curl against zen-type.com: `/app/` sends the full CSP, `X-Content-Type-Options: nosniff` and `Cache-Control: no-cache`, so the nginx config is deployed. `/api/health` returns 200.
+- `/de/missing` returns the German 404 page, but `/pl/missing` returns the English one, although `/pl/404.html` exists with the Polish title. The server's nginx 404 locale map still lacks `pl` (Visibility C1 deploy step).
+- Remaining: uptime monitor; `pl` in the 404 map. Ambience shaders under the CSP were not opened.
+- Later the same day: after the user's server change, `/pl/missing` and `/pl/missing/deep` return 404 with the Polish title. The user set up the uptime monitor in GlitchTip. Server hardening is done, except that the ambience shaders were not opened under the CSP.
+- Correction: Bing Webmaster Tools is not set up yet, so A3 was reopened with Bing as the remaining subtask.
+- The user opened the ambience shaders on production: they work, with no errors in the console. Server hardening is fully done.

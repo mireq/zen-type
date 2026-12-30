@@ -393,5 +393,165 @@
 		"language": "fr",
 		"words": 26047,
 		"characters": 151898
+	},
+	{
+		"id": "alexander-hamilton-the-federalist-papers",
+		"title": "The Federalist Papers",
+		"author": "Alexander Hamilton",
+		"language": "en",
+		"words": 193571,
+		"characters": 1152463
+	},
+	{
+		"id": "benjamin-franklin-the-autobiography-of-benjamin-franklin",
+		"title": "The Autobiography of Benjamin Franklin",
+		"author": "Benjamin Franklin",
+		"language": "en",
+		"words": 66125,
+		"characters": 371840
+	},
+	{
+		"id": "bram-stoker-dracula",
+		"title": "Dracula",
+		"author": "Bram Stoker",
+		"language": "en",
+		"words": 160254,
+		"characters": 831985
+	},
+	{
+		"id": "charles-dickens-great-expectations",
+		"title": "Great Expectations",
+		"author": "Charles Dickens",
+		"language": "en",
+		"words": 184336,
+		"characters": 988704
+	},
+	{
+		"id": "edwin-abbott-abbott-flatland-a-romance-of-many-dimensions",
+		"title": "Flatland: A Romance of Many Dimensions",
+		"author": "Edwin Abbott Abbott",
+		"language": "en",
+		"words": 33288,
+		"characters": 189818
+	},
+	{
+		"id": "emile-zola-germinal",
+		"title": "Germinal",
+		"author": "Émile Zola",
+		"language": "en",
+		"words": 178071,
+		"characters": 996434
+	},
+	{
+		"id": "epictetus-the-enchiridion",
+		"title": "The Enchiridion",
+		"author": "Epictetus",
+		"language": "en",
+		"words": 9625,
+		"characters": 54689
+	},
+	{
+		"id": "ernest-hemingway-a-farewell-to-arms",
+		"title": "A farewell to arms",
+		"author": "Ernest Hemingway",
+		"language": "en",
+		"words": 88576,
+		"characters": 462882
+	},
+	{
+		"id": "f-scott-fitzgerald-the-great-gatsby",
+		"title": "The Great Gatsby",
+		"author": "F. Scott Fitzgerald",
+		"language": "en",
+		"words": 48108,
+		"characters": 266252
+	},
+	{
+		"id": "g-k-chesterton-the-everlasting-man",
+		"title": "The Everlasting Man",
+		"author": "G. K. Chesterton",
+		"language": "en",
+		"words": 107021,
+		"characters": 592726
+	},
+	{
+		"id": "jacob-grimm-grimms-fairy-tales",
+		"title": "Grimms' Fairy Tales",
+		"author": "Jacob Grimm",
+		"language": "en",
+		"words": 100649,
+		"characters": 515731
+	},
+	{
+		"id": "james-joyce-dubliners",
+		"title": "Dubliners",
+		"author": "James Joyce",
+		"language": "en",
+		"words": 67520,
+		"characters": 366887
+	},
+	{
+		"id": "jane-austen-emma",
+		"title": "Emma",
+		"author": "Jane Austen",
+		"language": "en",
+		"words": 157437,
+		"characters": 876136
+	},
+	{
+		"id": "johann-wolfgang-von-goethe-faust-part-1-translated-into-engl",
+		"title": "Faust [part 1]. Translated Into English in the Original Metres",
+		"author": "Johann Wolfgang von Goethe",
+		"language": "en",
+		"words": 36747,
+		"characters": 209510
+	},
+	{
+		"id": "jonathan-swift-gullivers-travels-into-several-remote-nations",
+		"title": "Gulliver's Travels into Several Remote Nations of the World",
+		"author": "Jonathan Swift",
+		"language": "en",
+		"words": 104861,
+		"characters": 579359
+	},
+	{
+		"id": "mary-wollstonecraft-shelley-frankenstein-or-the-modern-prome",
+		"title": "Frankenstein; or, The modern Prometheus",
+		"author": "Mary Wollstonecraft Shelley",
+		"language": "en",
+		"words": 74975,
+		"characters": 417794
+	},
+	{
+		"id": "miguel-de-cervantes-saavedra-don-quijote",
+		"title": "Don Quijote",
+		"author": "Miguel de Cervantes Saavedra",
+		"language": "es",
+		"words": 384288,
+		"characters": 2092089
+	},
+	{
+		"id": "samuel-butler-erewhon-or-over-the-range",
+		"title": "Erewhon; Or, Over the Range",
+		"author": "Samuel Butler",
+		"language": "en",
+		"words": 83767,
+		"characters": 458982
+	},
+	{
+		"id": "william-shakespeare-hamlet",
+		"title": "Hamlet",
+		"author": "William Shakespeare",
+		"language": "en",
+		"words": 29594,
+		"characters": 158918
+	},
+	{
+		"id": "william-strunk-the-elements-of-style",
+		"title": "The Elements of Style",
+		"author": "William Strunk",
+		"language": "en",
+		"words": 13355,
+		"characters": 78561
 	}
 ]

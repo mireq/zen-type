@@ -147,7 +147,7 @@ Write `{VERDICTS}` in the working directory: a JSON array with exactly {len(spot
 def run_codex(directory, prompt, answers, model_name):
 	"""Run codex on a prompt file with low reasoning effort; its answers by id."""
 	(directory / answers).unlink(missing_ok=True)
-	options = ['-c', 'model_reasoning_effort="low"'] + (['-m', model_name] if model_name else [])
+	options = ['-c', 'model_reasoning_effort="low"', '-m', model_name or add_book.AGENT_MODEL]
 	with open(directory / 'agent.log', 'a', encoding='utf-8') as log:
 		add_book.run_agent(directory, log, prompt, options)
 	try:
@@ -352,7 +352,7 @@ def main():
 	parser = argparse.ArgumentParser()
 	parser.add_argument('book', help='book id under fixtures/books/, or a work directory')
 	parser.add_argument('--dry-run', action='store_true', help='count the fixes, do not ask codex or write anything')
-	parser.add_argument('--model', help='codex model; default from the codex config')
+	parser.add_argument('--model', help='codex model; default add_book.AGENT_MODEL')
 	args = parser.parse_args()
 	directory = Path(args.book) if '/' in args.book else add_book.book_directory(args.book)
 	if not (directory / 'book.html').is_file():
