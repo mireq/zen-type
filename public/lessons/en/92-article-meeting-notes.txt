@@ -1,0 +1,7 @@
+Notes from a Meeting
+Date: 12/03; place: Room #2; people: ~8.
+Agenda: [1] budget, [2] new website, [3] summer trip.
+Budget: income > costs, so we are fine (+$250).
+Website: pages go in a folder like site\pages\home; the main file is home_page.
+Tasks: Priya | design, Tom | text, Anna | photos.
+Next meeting: same time & place.

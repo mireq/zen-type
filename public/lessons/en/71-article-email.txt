@@ -1,0 +1,7 @@
+Writing an Email
+Send it to anna@example.com, not anna@example.org.
+Copy in tom@example.com and the team@example.com list.
+Mark key points with stars: *Deadline: Friday.*
+Add a footnote mark* and explain it below.
+*Only if the room is free.
+Keep it short, polite and clear.

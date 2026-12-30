@@ -1,0 +1,6 @@
+lll ((( lll ((( l(l (l( l(l (l(
+;;; ))) ;;; ))) ;); );) ;); );)
+(a) (b) (c) (1) (2) (3)
+(yes) (no) (maybe)
+Bring a coat (it may rain).
+The answer (see page 12) is short.

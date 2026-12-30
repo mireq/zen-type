@@ -1,0 +1,6 @@
+Comparing Numbers
+The sign < means "less than": 3 < 5.
+The sign > means "greater than": 9 > 2.
+The open end always faces the bigger number.
+So 10 > 7 and 7 < 10 say the same thing.
+In emails, an address is sometimes written as <anna@example.com>.

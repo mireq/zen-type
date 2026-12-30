@@ -1,0 +1,6 @@
+A Simple Template
+Dear {name},
+Your order {number} is ready to collect.
+It will be kept for {days} days at the {shop} shop.
+Thank you, {sender}
+Filled in: Dear Anna, your order 2041 is ready to collect.

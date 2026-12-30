@@ -1,0 +1,5 @@
+Two Small Signs
+A ~ often means "about": the walk takes ~20 minutes.
+A ^ can mean "to the power of": 2^3 = 8.
+So 10^2 = 100, and 5^2 = 25.
+We met ~15 people there; ~10 stayed for tea.

@@ -1,0 +1,7 @@
+An Online Order
+Order #3047 [paid] was sent to sam@example.com.
+Items: 2 notebooks @ $4 each = $8; 1 pen set = $6.
+Subtotal: $14; discount: 10% = $1.40.
+Total: $12.60 (+ $3 postage = $15.60).
+Track it at <shop.example.com/track> using your order number.
+Delivery: ~3 to 5 days.

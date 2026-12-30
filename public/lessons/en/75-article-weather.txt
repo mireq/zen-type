@@ -1,0 +1,6 @@
+The Weather Today
+Morning: cloudy, with a 20% chance of rain.
+Afternoon: sunny spells, 14 degrees (+3 on yesterday).
+Evening: 80% chance of showers; take an umbrella.
+Wind: light, from the west.
+Tomorrow: cooler again, with a 60% chance of rain + strong winds.

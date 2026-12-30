@@ -1,0 +1,9 @@
+Chess
+Chess is one of the oldest board games that people still play today.
+It grew out of an Indian game called chaturanga.
+That name refers to the four parts of an ancient army: foot soldiers, horses, elephants and chariots.
+Over the centuries, the game travelled to Persia, then on to Europe, and its rules slowly changed.
+In 1997, in New York, a computer called Deep Blue played the world champion Garry Kasparov.
+Deep Blue won the match by three and a half points to two and a half.
+It was the first time a reigning world champion lost a match to a computer under tournament conditions.
+Today, people play chess in parks, in clubs and online, against friends, strangers and machines.

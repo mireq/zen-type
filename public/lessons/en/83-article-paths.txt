@@ -1,0 +1,6 @@
+Paths and Pipes
+On Windows, a file path might look like C:\Users\Anna\Notes.
+Each \ separates one folder from the next.
+In a Unix shell, the | sign joins two commands.
+For example, ls | sort sends a list of files to sort.
+Plain text tables can use | between columns: Name | Age | City.

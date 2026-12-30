@@ -1,0 +1,5 @@
+Code in Backticks
+In Markdown, backticks mark a piece of code.
+Type `ls` to list the files.
+Use `print` to show a message.
+Three backticks in a row, ```, start a block of code.

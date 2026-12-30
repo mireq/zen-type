@@ -1,0 +1,6 @@
+Simple Sums
+2 + 2 = 4, and 3 + 4 = 7.
+10 = 6 + 4 = 5 + 5.
+Fill in the gap: 8 + ___ = 12.
+The answer is 4, so 8 + 4 = 12.
+Some file names use underscores, like my_holiday_photos.
