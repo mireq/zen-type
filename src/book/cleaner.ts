@@ -65,6 +65,38 @@ function typedAncestor(element: Element | null, types: string[]): boolean {
 }
 
 /** A list item that is only one link inside the book is a contents entry, not book text. */
+const blockTags = new Set(['p', 'div', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'hr', 'blockquote', 'ul', 'ol', 'dl', 'li', 'table', 'pre']);
+const blockSelector = Array.from(blockTags).join(', ');
+
+/** Words in a wrapper child outside block children. Only bare text counts: inline elements there are side notes and line numbers, and stray marks like `>` have no letters. */
+function looseText(node: Node): string {
+	return node.nodeType === 3 && /\p{L}/u.test(node.textContent ?? '') ? node.textContent ?? '' : '';
+}
+
+/** Wrap text that sits beside blocks in a wrapper (verse lines between canto headings, "Item<ul>…</ul>") into a new div, which the block walk reads; returns the new divs. */
+function wrapLooseText(doc: Document): Element[] {
+	const wrappers: Element[] = [];
+	for (const node of Array.from(doc.querySelectorAll('div, li, dd, dt, blockquote'))) {
+		if (!node.querySelector(blockSelector) || !Array.from(node.childNodes).some((child) => looseText(child).trim())) continue;
+		let run: Node[] = [];
+		const flush = (): void => {
+			if (run.some((child) => looseText(child).trim())) {
+				const wrapper = doc.createElementNS(node.namespaceURI, 'div');
+				node.insertBefore(wrapper, run[0]!);
+				for (const child of run) wrapper.appendChild(child);
+				wrappers.push(wrapper);
+			}
+			run = [];
+		};
+		for (const child of Array.from(node.childNodes)) {
+			if (child.nodeType === 1 && blockTags.has((child as Element).localName)) flush();
+			else run.push(child);
+		}
+		flush();
+	}
+	return wrappers;
+}
+
 function isContentsEntry(item: Element): boolean {
 	const links = Array.from(item.querySelectorAll('a[href]'));
 	return links.length === 1 && !/^[a-z][a-z0-9+.-]*:/i.test(links[0]!.getAttribute('href')!) && links[0]!.textContent!.trim() === item.textContent!.trim();
@@ -140,8 +172,8 @@ function readBlocks(node: Element, doc: number): Block[] {
 		if (child.nodeType === 3) {
 			let value = (child.textContent ?? '').normalize('NFC').replace(/[­​-‍﻿]/g, '')
 				.replace(/[ﬀ-ﬆ]/g, (ligature) => ligature.normalize('NFKC')).replace(/(?<!-)--(?!-)/g, '—');
-			// A line-break hyphen from a scanned page ("arm- chair") keeps its hyphen; "fore- and main-sails" and German "Erd- und Himmel" keep their space.
-			if (!pre) value = value.replace(/(?<=\p{L})-\s+(?!(?:and|or|nor|und|oder|bis|sowie)\b)(?=\p{Ll})/gu, '-');
+			// A line-break hyphen from a scanned page ("arm- chair") keeps its hyphen; "fore- and main-sails" and "Erd- und Himmel" or "koel- en warm" in other languages keep their space.
+			if (!pre) value = value.replace(/(?<=\p{L})-\s+(?!(?:and|or|nor|und|oder|bis|sowie|en|of|et|ou)\b)(?=\p{Ll})/gu, '-');
 			for (const chunk of pre ? value.split(/(\n)/) : [value]) {
 				if (pre && chunk === '\n') { lineBreak(); continue; }
 				let text = chunk.replace(/\s+/gu, ' ');
@@ -489,6 +521,10 @@ export function cleanEpub(bytes: Uint8Array, parser: DOMParser, options: CleanOp
 		walk(child, [...path, i]);
 	});
 	if (sources) for (const doc of docs) walk(doc.documentElement, []);
+	for (const doc of docs) {
+		// The source has no such div; its source chunk starts at the wrapper around it.
+		for (const wrapper of wrapLooseText(doc)) if (sources) paths.set(wrapper, paths.get(wrapper.parentElement!)!);
+	}
 	// Gutenberg HTML marks note bodies with class `footnote`; links to ids inside them are note references.
 	// EPUB 3 notes carry `epub:type` or a role; a plain link to an id inside one is a note reference too.
 	const noteIds = new Set(docs.flatMap((doc) => Array.from(doc.querySelectorAll('[id]'))
@@ -574,7 +610,7 @@ export function cleanEpub(bytes: Uint8Array, parser: DOMParser, options: CleanOp
 			for (const node of Array.from(doc.querySelectorAll('p, h1, h2, h3, h4, h5, h6, hr, div, pre, li, dd, dt, blockquote'))) {
 				// The source block being read, recorded with each appended text.
 				// Only leaf containers hold paragraph text; wrappers are visited through their children.
-				// shortcut: text beside block children in a wrapper ("Item<ul>…</ul>") is lost; read mixed content if a book needs it.
+				// Text beside block children in a wrapper ("Item<ul>…</ul>") was moved into its own div by wrapLooseText.
 				if (/^(?:div|li|dd|dt|blockquote)$/.test(node.localName) && node.querySelector('p, div, h1, h2, h3, h4, h5, h6, hr, blockquote, ul, ol, dl, li, table, pre')) continue;
 				if (node.localName === 'li' && isContentsEntry(node)) continue;
 				// A target starts its chapter at the first text block that is, holds, or follows it.

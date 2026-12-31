@@ -161,9 +161,15 @@ class CleanerParityTest(unittest.TestCase):
 	def test_dash_normalization(self):
 		self.compare(['<h2>Chapter I</h2><p>One--two. Three---four. Five----six.</p>'])
 
+	def test_loose_text_beside_blocks(self):
+		book = self.compare(['<div><h2>Canto Primeiro</h2>\n<br/>\nAs armas e os barões assinalados,<br/>\nQue da ocidental praia Lusitana,<br/>\n<h2>Canto Segundo</h2>\nJá neste tempo o lúcido planeta<br/>\n</div>'])
+		self.assertIn('As armas e os barões assinalados,', book)
+		self.assertIn('Que da ocidental praia Lusitana,', book)
+		self.assertIn('Já neste tempo o lúcido planeta', book)
+
 	def test_line_break_hyphens(self):
-		book = self.compare(['<h2>Chapter I</h2><p>An arm-\nchair, the fore- and main-sails, two- or three-men, Anglo- Saxon, žltý- čierny, Erd- und Himmel, drei- oder vier.</p><pre>arm-\nchair</pre>'])
-		self.assertIn('An arm-chair, the fore- and main-sails, two- or three-men, Anglo- Saxon, žltý-čierny, Erd- und Himmel, drei- oder vier.', book)
+		book = self.compare(['<h2>Chapter I</h2><p>An arm-\nchair, the fore- and main-sails, two- or three-men, Anglo- Saxon, žltý- čierny, Erd- und Himmel, drei- oder vier, koel- en warm, aller- et retour.</p><pre>arm-\nchair</pre>'])
+		self.assertIn('An arm-chair, the fore- and main-sails, two- or three-men, Anglo- Saxon, žltý-čierny, Erd- und Himmel, drei- oder vier, koel- en warm, aller- et retour.', book)
 		self.assertIn('<p>arm-</p>\n<p>chair</p>', book)
 
 	def test_html_empty_attributes(self):

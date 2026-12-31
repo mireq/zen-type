@@ -565,5 +565,165 @@
 		"language": "en",
 		"words": 13355,
 		"characters": 78561
+	},
+	{
+		"id": "arnold-bennett-how-to-live-on-24-hours-a-day",
+		"title": "How to Live on 24 Hours a Day",
+		"author": "Arnold Bennett",
+		"language": "en",
+		"words": 12772,
+		"characters": 70374
+	},
+	{
+		"id": "arthur-conan-doyle-the-hound-of-the-baskervilles",
+		"title": "The Hound of the Baskervilles",
+		"author": "Arthur Conan Doyle",
+		"language": "en",
+		"words": 59151,
+		"characters": 316203
+	},
+	{
+		"id": "charles-dickens-a-christmas-carol-in-prose-being-a-ghost-sto",
+		"title": "A Christmas Carol in Prose; Being a Ghost Story of Christmas",
+		"author": "Charles Dickens",
+		"language": "en",
+		"words": 28489,
+		"characters": 157280
+	},
+	{
+		"id": "charles-dickens-der-weihnachtsabend-eine-geistergeschichte",
+		"title": "Der Weihnachtsabend / Eine Geistergeschichte",
+		"author": "Charles Dickens",
+		"language": "de",
+		"words": 27016,
+		"characters": 167353
+	},
+	{
+		"id": "charles-dickens-een-kerstlied-in-proza",
+		"title": "Een Kerstlied in Proza",
+		"author": "Charles Dickens",
+		"language": "nl",
+		"words": 31281,
+		"characters": 182149
+	},
+	{
+		"id": "charlotte-bronte-jane-eyre-an-autobiography",
+		"title": "Jane Eyre: An Autobiography",
+		"author": "Charlotte Brontë",
+		"language": "en",
+		"words": 185208,
+		"characters": 1016638
+	},
+	{
+		"id": "charlotte-bronte-jane-eyre-ou-les-memoires-dune-institutrice",
+		"title": "Jane Eyre; ou Les mémoires d'une institutrice",
+		"author": "Charlotte Brontë",
+		"language": "fr",
+		"words": 185619,
+		"characters": 1088710
+	},
+	{
+		"id": "h-g-wells-the-island-of-doctor-moreau",
+		"title": "The island of Doctor Moreau",
+		"author": "H. G. Wells",
+		"language": "en",
+		"words": 43387,
+		"characters": 239244
+	},
+	{
+		"id": "homer-the-iliad",
+		"title": "The Iliad",
+		"author": "Homer",
+		"language": "en",
+		"words": 152686,
+		"characters": 807812
+	},
+	{
+		"id": "jack-london-the-iron-heel",
+		"title": "The iron heel",
+		"author": "Jack London",
+		"language": "en",
+		"words": 87849,
+		"characters": 496950
+	},
+	{
+		"id": "joseph-conrad-heart-of-darkness",
+		"title": "Heart of Darkness",
+		"author": "Joseph Conrad",
+		"language": "en",
+		"words": 37907,
+		"characters": 209576
+	},
+	{
+		"id": "knut-hamsun-hunger",
+		"title": "Hunger",
+		"author": "Knut Hamsun",
+		"language": "en",
+		"words": 66662,
+		"characters": 352509
+	},
+	{
+		"id": "mark-twain-adventures-of-huckleberry-finn",
+		"title": "Adventures of Huckleberry Finn",
+		"author": "Mark Twain",
+		"language": "en",
+		"words": 110038,
+		"characters": 559182
+	},
+	{
+		"id": "oscar-wilde-the-happy-prince-and-other-tales",
+		"title": "The Happy Prince, and Other Tales",
+		"author": "Oscar Wilde",
+		"language": "en",
+		"words": 16165,
+		"characters": 85141
+	},
+	{
+		"id": "robert-louis-stevenson-el-caso-extrano-del-doctor-jekyll",
+		"title": "El caso extraño del Doctor Jekyll",
+		"author": "Robert Louis Stevenson",
+		"language": "es",
+		"words": 25936,
+		"characters": 153440
+	},
+	{
+		"id": "robert-louis-stevenson-the-strange-case-of-dr-jekyll-and-mr",
+		"title": "The strange case of Dr. Jekyll and Mr. Hyde",
+		"author": "Robert Louis Stevenson",
+		"language": "en",
+		"words": 25573,
+		"characters": 138064
+	},
+	{
+		"id": "rudyard-kipling-le-livre-de-la-jungle",
+		"title": "Le livre de la Jungle",
+		"author": "Rudyard Kipling",
+		"language": "fr",
+		"words": 53477,
+		"characters": 308721
+	},
+	{
+		"id": "rudyard-kipling-the-jungle-book",
+		"title": "The Jungle Book",
+		"author": "Rudyard Kipling",
+		"language": "en",
+		"words": 50787,
+		"characters": 269673
+	},
+	{
+		"id": "thomas-hardy-jude-the-obscure",
+		"title": "Jude the Obscure",
+		"author": "Thomas Hardy",
+		"language": "en",
+		"words": 144347,
+		"characters": 794205
+	},
+	{
+		"id": "sigmund-freud-the-interpretation-of-dreams",
+		"title": "The Interpretation of Dreams",
+		"author": "Sigmund Freud",
+		"language": "en",
+		"words": 186974,
+		"characters": 1090033
 	}
 ]

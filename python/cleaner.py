@@ -85,6 +85,54 @@ def append_text(parent, value):
 		parent.text = (parent.text or '') + value
 
 
+BLOCK_TAGS = ('p', 'div', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'hr', 'blockquote', 'ul', 'ol', 'dl', 'li', 'table', 'pre')
+
+
+def loose_text(piece):
+	"""Words in a wrapper piece outside block children. Only bare text counts: inline elements there are side notes and line numbers, and stray marks like `>` have no letters."""
+	return piece if isinstance(piece, str) and re.search(r'[^\W\d_]', piece) else ''
+
+
+def wrap_loose_text(doc):
+	"""Wrap text that sits beside blocks in a wrapper (verse lines between canto headings, "Item<ul>…</ul>") into a new div, which the block walk reads; returns the new divs."""
+	wrappers = []
+	for node in list(doc.iter()):
+		if local(node).lower() not in ('div', 'li', 'dd', 'dt', 'blockquote') or not any(local(child) in BLOCK_TAGS for child in node.iterdescendants()):
+			continue
+		pieces = [node.text or ''] + [piece for child in node for piece in (child, child.tail or '')]
+		if not any(loose_text(piece).strip() for piece in pieces):
+			continue
+		node.text = None
+		for child in list(node):
+			child.tail = None
+			node.remove(child)
+		run = []
+
+		def flush():
+			if any(loose_text(piece).strip() for piece in run):
+				wrapper = node.makeelement(node.tag[:len(node.tag) - len(local(node))] + 'div', {})
+				node.append(wrapper)
+				wrappers.append(wrapper)
+				target = wrapper
+			else:
+				target = node
+			for piece in run:
+				if isinstance(piece, str):
+					append_text(target, piece)
+				else:
+					target.append(piece)
+			run.clear()
+
+		for piece in pieces:
+			if not isinstance(piece, str) and local(piece) in BLOCK_TAGS:
+				flush()
+				node.append(piece)
+			else:
+				run.append(piece)
+		flush()
+	return wrappers
+
+
 def read_blocks(node, index):
 	blocks = []
 	name = local(node).lower()
@@ -128,9 +176,9 @@ def read_blocks(node, index):
 		value = re.sub('[\u00ad\u200b-\u200d\u2060\ufeff]', '', value)
 		value = re.sub('[\ufb00-\ufb06]', lambda m: unicodedata.normalize('NFKC', m[0]), value)
 		value = re.sub(r'(?<!-)--(?!-)', '—', value)
-		# A line-break hyphen from a scanned page ("arm- chair") keeps its hyphen; "fore- and main-sails" and German "Erd- und Himmel" keep their space.
+		# A line-break hyphen from a scanned page ("arm- chair") keeps its hyphen; "fore- and main-sails" and "Erd- und Himmel" or "koel- en warm" in other languages keep their space.
 		if name != 'pre':
-			value = re.sub(r'(?<=[^\W\d_])-\s+(?!(?:and|or|nor|und|oder|bis|sowie)\b)(?=[^\W\d_])', lambda match: '-' if value[match.end()].islower() else match[0], value)
+			value = re.sub(r'(?<=[^\W\d_])-\s+(?!(?:and|or|nor|und|oder|bis|sowie|en|of|et|ou)\b)(?=[^\W\d_])', lambda match: '-' if value[match.end()].islower() else match[0], value)
 		for chunk in re.split(r'(\n)', value) if name == 'pre' else [value]:
 			if name == 'pre' and chunk == '\n':
 				line_break()
@@ -437,6 +485,11 @@ def clean_epub(path, options=None, sources=None):
 	docs = [content(name) for name in spine]
 	# collect() removes nodes from docs, so record paths before it runs.
 	paths = {node: doc.getroottree().getpath(node) for doc in docs for node in doc.iter()} if sources is not None else {}
+	for doc in docs:
+		for wrapper in wrap_loose_text(doc):
+			# The source has no such div; its source chunk starts at the wrapper around it.
+			if sources is not None:
+				paths[wrapper] = paths[wrapper.getparent()]
 	note_ids = {node.get('id') for doc in docs for node in doc.iter() if node.get('id') and closest(node, lambda n: 'footnote' in (n.get('class') or '').split()) is not None}
 	skip = ', '.join(options.get('skip', []))
 	chapter_selector = options.get('chapterSelector')
