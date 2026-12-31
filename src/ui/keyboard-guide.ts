@@ -1,5 +1,7 @@
 // On-screen keyboard while typing (U20.3): the full key block with modifiers, the keys each book char needs, and two hands whose fingers reach for them.
 import typingMap from '../engine/typing-map.json' with { type: 'json' };
+import { creaseOutline, DIGITS, HAND, nailOutline, PALM_OUTLINE, placeSegments, segmentOutline, thumbWebOutline, type Digit } from './hand-art.ts';
+import { placementTransform, rigHand } from './hand-rig.ts';
 import { isTouchPlatform, keyboardRows, type Finger, type KeyboardPlatform, type KeyCap } from './keyboard.ts';
 
 const standIns: Record<string, string[]> = typingMap;
@@ -133,98 +135,25 @@ export function keyStrokes(layout: GuideLayout, char: string): Chord[] {
 const center = (key: GuideKey): Point => ({ x: key.x + key.width / 2, y: key.y + .5 });
 const fingerKind = (finger: Finger) => finger.split('-')[1] as 'pinky' | 'ring' | 'middle' | 'index' | 'thumb';
 const HAND_FINGERS = ['pinky', 'ring', 'middle', 'index'] as const;
-// Finger widths at the knuckle and at the pad, and how far below its home key each knuckle sits, in key units.
-// The middle finger is the longest, so its knuckle sits lowest; the pinky is short, so its knuckle sits highest.
-const FINGER_SHAPES = {
-	pinky: { base: .42, pad: .34, drop: 1.45 },
-	ring: { base: .48, pad: .4, drop: 1.72 },
-	middle: { base: .52, pad: .43, drop: 1.82 },
-	index: { base: .52, pad: .43, drop: 1.7 },
-	thumb: { base: .62, pad: .48, drop: 0 },
-};
 // The palms run past the bottom edge, so the hands enter the picture from the wrists.
 const DESKTOP_HEIGHT = 6.4;
 const THUMB_SPREAD = .75;
-// A reaching hand slides part of the way toward the key, mostly sideways, and further for far keys; the finger stretches or curls for the rest, as a typist's hand does.
+// A reaching hand leans a little toward the key, mostly sideways, and more for far keys. The rig turns the wrist and moves
+// the hand further only when the finger cannot reach, so this share stays small.
 function handFollow(reach: Point): Point {
-	const share = Math.min(.6, .12 + .12 * Math.hypot(reach.x, reach.y));
-	return { x: reach.x * share, y: reach.y * share * .6 };
+	const share = Math.min(.3, .08 * Math.hypot(reach.x, reach.y));
+	return { x: reach.x * share, y: reach.y * share * .5 };
 }
 
-const moved = (point: Point, x: number, y: number): Point => ({ x: point.x + x, y: point.y + y });
-const format = (point: Point) => `${point.x.toFixed(3)} ${point.y.toFixed(3)}`;
-
-/** Outline of a finger from its knuckle to its pad, tapered and slightly fuller at the middle joint. Open at the knuckle, so the palm edge is the only line there. */
-function fingerOutline(knuckle: Point, tip: Point, baseWidth: number, padWidth: number): { path: string; nail: { center: Point; angle: number }; crease: [Point, Point] } {
-	const length = Math.max(Math.hypot(tip.x - knuckle.x, tip.y - knuckle.y), padWidth);
-	const along = { x: (tip.x - knuckle.x) / length, y: (tip.y - knuckle.y) / length };
-	const across = { x: -along.y, y: along.x };
-	const at = (distance: number, side: number): Point => moved(knuckle,along.x * distance + across.x * side, along.y * distance + across.y * side);
-	const padRadius = padWidth / 2;
-	// The pad's round end reaches a little past the key center, so the fingertip covers it.
-	const padCenter = length - padRadius * .35;
-	const jointHalf = (baseWidth + padWidth) / 4 + .025;
-	const path = [
-		`M ${format(at(0, baseWidth / 2))}`,
-		`Q ${format(at(length * .5, jointHalf + .03))} ${format(at(padCenter, padRadius))}`,
-		`A ${padRadius} ${padRadius} 0 0 0 ${format(at(padCenter, -padRadius))}`,
-		`Q ${format(at(length * .5, -jointHalf - .03))} ${format(at(0, -baseWidth / 2))}`,
-	].join(' ');
-	return {
-		path,
-		nail: { center: at(padCenter - padRadius * .1, 0), angle: Math.atan2(along.y, along.x) * 180 / Math.PI + 90 },
-		crease: [at(length * .52, jointHalf * .55), at(length * .52, -jointHalf * .55)],
-	};
-}
-
-interface FingerDrawing {
-	knuckle: Point;
-	shape: { base: number; pad: number };
-	body: SVGPathElement;
-	crease: SVGLineElement;
-	nail: SVGEllipseElement;
-}
-
-function placeFinger(drawing: FingerDrawing, tip: Point): void {
-	const { path, nail, crease } = fingerOutline(drawing.knuckle, tip, drawing.shape.base, drawing.shape.pad);
-	drawing.body.setAttribute('d', path);
-	const [creaseStart, creaseEnd] = crease;
-	drawing.crease.setAttribute('x1', creaseStart.x.toFixed(3));
-	drawing.crease.setAttribute('y1', creaseStart.y.toFixed(3));
-	drawing.crease.setAttribute('x2', creaseEnd.x.toFixed(3));
-	drawing.crease.setAttribute('y2', creaseEnd.y.toFixed(3));
-	const nailWidth = drawing.shape.pad * .27;
-	drawing.nail.setAttribute('rx', nailWidth.toFixed(3));
-	drawing.nail.setAttribute('ry', (nailWidth * 1.25).toFixed(3));
-	drawing.nail.setAttribute('transform', `translate(${format(nail.center)}) rotate(${nail.angle.toFixed(1)})`);
-}
-
-/**
- * Palm outline in hand coordinates: from the wrist up the outer edge, along the knuckles with webbing between the fingers,
- * then down the inner edge past the thumb's root. `inward` is 1 for the left hand, whose index finger is on the right.
- */
-function palmOutline(knuckles: Point[], inward: number, bottom: number): string {
-	const [pinky, , , index] = knuckles as [Point, Point, Point, Point];
-	const half = (kind: number) => FINGER_SHAPES[HAND_FINGERS[kind]!].base / 2;
-	const parts = [
-		`M ${format({ x: pinky.x - inward * .5, y: bottom })}`,
-		`C ${format({ x: pinky.x - inward * .62, y: pinky.y + 1.2 })} ${format({ x: pinky.x - inward * .42, y: pinky.y + .35 })} ${format(moved(pinky, -inward * half(0), .02))}`,
-	];
-	for (let kind = 0; kind < 3; kind++) {
-		const from = moved(knuckles[kind]!, inward * half(kind), 0);
-		const to = moved(knuckles[kind + 1]!, -inward * half(kind + 1), 0);
-		// The web between two fingers dips below the knuckle line.
-		parts.push(`L ${format(from)}`, `Q ${format({ x: (from.x + to.x) / 2, y: Math.max(from.y, to.y) + .14 })} ${format(to)}`);
-	}
-	const indexEdge = moved(index, inward * half(3), 0);
-	parts.push(
-		`L ${format(indexEdge)}`,
-		`Q ${format(moved(indexEdge, inward * .1, .25))} ${format(moved(index, inward * .42, .7))}`,
-		// The ball of the thumb bulges out before the palm narrows to the wrist.
-		`C ${format(moved(index, inward * .78, 1.25))} ${format(moved(index, inward * .5, 1.9))} ${format({ x: index.x + inward * .12, y: bottom })}`,
-		'Z',
-	);
-	return parts.join(' ');
+interface HandDrawing {
+	side: 'left' | 'right';
+	/** The hand's group, moved and turned by the rig. */
+	placement: SVGGElement;
+	thumbWeb: SVGPathElement;
+	/** Per digit its group, and per segment the elements that share the segment's transform. */
+	digits: Map<Digit, { group: SVGGElement; segments: SVGElement[][] }>;
+	/** Rest keys in the rig's right-hand view of the keyboard, mirrored for the left hand. */
+	homes: Record<Digit, Point>;
 }
 
 /** Fingertips at rest: the home row keys, and both thumbs on Space. */
@@ -236,8 +165,9 @@ function homePositions(layout: GuideLayout): Map<Finger, Point> {
 		homes.set(`right-${kind}`, center(homeRow[9 - index]!));
 	});
 	const space = center(layout.keys.find(key => key.cap?.base === ' ')!);
-	homes.set('left-thumb', { x: space.x - THUMB_SPREAD, y: space.y });
-	homes.set('right-thumb', { x: space.x + THUMB_SPREAD, y: space.y });
+	// Thumbs rest on the near half of Space, closer to the palm.
+	homes.set('left-thumb', { x: space.x - THUMB_SPREAD, y: space.y + .2 });
+	homes.set('right-thumb', { x: space.x + THUMB_SPREAD, y: space.y + .2 });
 	return homes;
 }
 
@@ -274,7 +204,7 @@ export class KeyboardGuide {
 	private layout: GuideLayout | undefined;
 	// Each key's background and its labels; they sit below and above the hands.
 	private keyParts = new Map<GuideKey, SVGElement[]>();
-	private hands: { group: SVGGElement; fingers: Map<Finger, FingerDrawing> }[] = [];
+	private hands: HandDrawing[] = [];
 	private homes = new Map<Finger, Point>();
 	private badges: SVGGElement | undefined;
 	private chords: Chord[] = [];
@@ -350,40 +280,59 @@ export class KeyboardGuide {
 	private drawHands(parent: SVGGElement): void {
 		this.homes = homePositions(this.layout!);
 		this.hands = [];
+		const width = this.layout!.width;
 		for (const side of ['left', 'right'] as const) {
-			const group = svgElement('g', { class: 'keyboard-guide__hand' }, parent);
-			const inward = side === 'left' ? 1 : -1;
-			const tip = (kind: typeof HAND_FINGERS[number]) => this.homes.get(`${side}-${kind}`)!;
-			const handCenter = (tip('pinky').x + tip('index').x) / 2;
-			const knuckles = HAND_FINGERS.map(kind => ({ x: tip(kind).x + (handCenter - tip(kind).x) * .12, y: tip(kind).y + FINGER_SHAPES[kind].drop }));
-			const fingers = new Map<Finger, FingerDrawing>();
-			const drawFinger = (finger: Finger, knuckle: Point) => {
-				const kind = fingerKind(finger);
-				const drawing: FingerDrawing = {
-					knuckle,
-					shape: FINGER_SHAPES[kind],
-					body: svgElement('path', { class: 'keyboard-guide__finger' }, group),
-					crease: svgElement('line', { class: 'keyboard-guide__crease' }, group),
-					nail: svgElement('ellipse', { class: `keyboard-guide__nail keyboard-guide__nail--${kind}` }, group),
-				};
-				fingers.set(finger, drawing);
-				placeFinger(drawing, this.homes.get(finger)!);
+			// The artwork is a right hand; the left hand is the same drawing on a mirrored keyboard.
+			const mirror = side === 'left' ? { transform: `translate(${width} 0) scale(-1 1)` } : {};
+			const placement = svgElement('g', {}, svgElement('g', { class: 'keyboard-guide__hand', ...mirror }, parent));
+			const thumbWeb = svgElement('path', { class: 'keyboard-guide__palm' }, placement);
+			const digits: HandDrawing['digits'] = new Map();
+			const drawDigit = (digit: Digit) => {
+				const group = svgElement('g', { class: `keyboard-guide__digit keyboard-guide__digit--${digit}` }, placement);
+				// Under the skin layer, the outline layer shows only around the digit, so its segments read as one shape.
+				const outline = svgElement('g', { class: 'keyboard-guide__outline' }, group);
+				const skin = svgElement('g', { class: 'keyboard-guide__skin' }, group);
+				const segments = HAND[digit].segments.map((segment, index, all) => {
+					const last = index === all.length - 1;
+					const parts: SVGElement[] = [svgElement('path', { d: segmentOutline(segment, last) }, outline), svgElement('path', { d: segmentOutline(segment, last) }, skin)];
+					if (index > 0) parts.push(svgElement('path', { class: 'keyboard-guide__crease', d: creaseOutline(segment) }, group));
+					if (last) parts.push(svgElement('path', { class: `keyboard-guide__nail keyboard-guide__nail--${digit}`, d: nailOutline(segment) }, group));
+					return parts;
+				});
+				digits.set(digit, { group, segments });
 			};
-			// The thumb goes first, so the palm covers its root.
-			const index = knuckles[3]!;
-			// Its root sits low inside the palm, so the thumb leaves the palm's inner edge on a slant toward Space.
-			drawFinger(`${side}-thumb`, { x: index.x - inward * .05, y: index.y + 1.55 });
-			svgElement('path', { class: 'keyboard-guide__palm', d: palmOutline(knuckles, inward, DESKTOP_HEIGHT + 1) }, group);
-			HAND_FINGERS.forEach((kind, position) => drawFinger(`${side}-${kind}`, knuckles[position]!));
-			this.hands.push({ group, fingers });
+			drawDigit('thumb');
+			svgElement('path', { class: 'keyboard-guide__palm', d: PALM_OUTLINE }, placement);
+			DIGITS.filter(digit => digit !== 'thumb').forEach(drawDigit);
+			// The palm again without its outline hides the round finger bases, so the finger outlines run into the palm.
+			svgElement('path', { class: 'keyboard-guide__palm-cover', d: PALM_OUTLINE }, placement);
+			const homes = Object.fromEntries(DIGITS.map(digit => {
+				const home = this.homes.get(`${side}-${digit}`)!;
+				return [digit, side === 'left' ? { x: width - home.x, y: home.y } : home];
+			})) as Record<Digit, Point>;
+			const hand: HandDrawing = { side, placement, thumbWeb, digits, homes };
+			this.hands.push(hand);
+			this.placeHand(hand, {}, new Set());
 		}
+	}
+
+	/** Moves a hand for the keys its digits press now; `active` digits are highlighted, `targets` are mirrored like the hand. */
+	private placeHand(hand: HandDrawing, targets: Partial<Record<Digit, Point>>, active: Set<Digit>): void {
+		const leader = DIGITS.find(digit => digit !== 'thumb' && targets[digit]);
+		const follow = leader ? handFollow({ x: targets[leader]!.x - hand.homes[leader].x, y: targets[leader]!.y - hand.homes[leader].y }) : { x: 0, y: 0 };
+		const { placement, pose } = rigHand(hand.homes, targets, follow);
+		hand.placement.setAttribute('transform', placementTransform(placement));
+		const placed = placeSegments(pose);
+		for (const part of placed) for (const element of hand.digits.get(part.digit)!.segments[part.index]!) element.setAttribute('transform', part.transform);
+		hand.thumbWeb.setAttribute('d', thumbWebOutline(placed));
+		for (const [digit, { group }] of hand.digits) group.toggleAttribute('data-active', active.has(digit));
 	}
 
 	private paint(): void {
 		for (const element of this.marked) element.removeAttribute('data-state');
 		this.marked = [];
 		this.badges!.replaceChildren();
-		const reach = new Map<Finger, Point>();
+		const reach = new Map<Finger, GuideKey>();
 		// A key pressed in several steps (… as three dots) gets one badge with its count instead of stacked step numbers.
 		const presses = new Map<GuideKey, number>();
 		for (const chord of this.chords) presses.set(chord.at(-1)!, (presses.get(chord.at(-1)!) ?? 0) + 1);
@@ -396,7 +345,7 @@ export class KeyboardGuide {
 					if (part.getAttribute('data-state') !== 'active') part.setAttribute('data-state', state);
 					this.marked.push(part);
 				}
-				if (state === 'active') reach.set(key.finger, center(key));
+				if (state === 'active') reach.set(key.finger, key);
 			}
 			const key = chord.at(-1)!;
 			const count = presses.get(key)!;
@@ -407,17 +356,19 @@ export class KeyboardGuide {
 				svgText(badge, count > 1 ? `×${count}` : String(index + 1), key.x + key.width - .2, key.y + .21, count > 1 ? .2 : .24, 'middle', 'keyboard-guide__badge-number');
 			}
 		});
-		for (const { group, fingers } of this.hands) {
-			// The hand follows its reaching finger part of the way; thumbs reach without moving the hand.
-			const leader = [...fingers.keys()].find(finger => reach.has(finger) && fingerKind(finger) !== 'thumb');
-			const handShift = leader ? handFollow(moved(reach.get(leader)!, -this.homes.get(leader)!.x, -this.homes.get(leader)!.y)) : { x: 0, y: 0 };
-			group.setAttribute('transform', `translate(${handShift.x.toFixed(3)} ${handShift.y.toFixed(3)})`);
-			for (const [finger, drawing] of fingers) {
-				const target = reach.get(finger);
-				placeFinger(drawing, target ? moved(target, -handShift.x, -handShift.y) : this.homes.get(finger)!);
-				drawing.body.toggleAttribute('data-active', Boolean(target));
-				drawing.nail.toggleAttribute('data-active', Boolean(target));
+		for (const hand of this.hands) {
+			const targets: Partial<Record<Digit, Point>> = {};
+			const active = new Set<Digit>();
+			for (const [finger, key] of reach) {
+				const [side, digit] = finger.split('-') as ['left' | 'right', Digit];
+				if (side !== hand.side) continue;
+				active.add(digit);
+				// A thumb pressing Space stays where it rests on it.
+				if (key.cap?.base === ' ') continue;
+				const target = center(key);
+				targets[digit] = side === 'left' ? { x: this.layout!.width - target.x, y: target.y } : target;
 			}
+			this.placeHand(hand, targets, active);
 		}
 	}
 }

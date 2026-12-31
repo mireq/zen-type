@@ -31,7 +31,8 @@ export interface DigitArt {
 // from wrist crease to the tip of the middle finger and 8.5 cm across the knuckles.
 export const HAND: Record<Digit, DigitArt> = {
 	// The thumb's first segment is its metacarpal, which forms the ball of the thumb seen from above.
-	thumb: { root: { x: -21, y: -24 }, restAngle: -46, segments: [{ length: 44, baseWidth: 28, endWidth: 22 }, { length: 31, baseWidth: 21.5, endWidth: 20 }, { length: 18, baseWidth: 20, endWidth: 18.5 }] },
+	// It is at the long end of the usual range, so a thumb resting on Space reaches it while the fingers rest on the home row.
+	thumb: { root: { x: -21, y: -27 }, restAngle: -46, segments: [{ length: 47, baseWidth: 28, endWidth: 22 }, { length: 33, baseWidth: 21.5, endWidth: 20 }, { length: 18, baseWidth: 20, endWidth: 18.5 }] },
 	index: { root: { x: -25, y: -91 }, restAngle: -4, segments: [{ length: 43, baseWidth: 18.5, endWidth: 17 }, { length: 25, baseWidth: 17, endWidth: 16 }, { length: 15, baseWidth: 16, endWidth: 15 }] },
 	middle: { root: { x: -5.5, y: -95 }, restAngle: 0, segments: [{ length: 48, baseWidth: 18.5, endWidth: 17.5 }, { length: 29, baseWidth: 17.5, endWidth: 16.5 }, { length: 15.5, baseWidth: 16.5, endWidth: 15.5 }] },
 	ring: { root: { x: 13, y: -92 }, restAngle: 4, segments: [{ length: 45, baseWidth: 17, endWidth: 16 }, { length: 28, baseWidth: 16, endWidth: 15 }, { length: 15, baseWidth: 15, endWidth: 14 }] },

@@ -34,3 +34,29 @@ Connecting the fingers to the palm (after the user asked for better-connected ou
 - At real size the hands cover most of the keyboard and the palms run far below the space bar; the guide must crop them and keep the labels on top, as it does now.
 - In the preview's typing pose the thumbs point inward and cross under the other palm. The thumb pose belongs to the rig, but the rest angle and the joint limits must keep the thumb tips on the space bar.
 - The user approved the look after the palm connection fix (2026-12-31); U20.5 is done.
+
+# Hand rig (U20.6)
+
+## What was built
+
+- `src/ui/hand-rig.ts` (new, pure): places the right-hand artwork on the keyboard and solves each digit toward a key.
+	- Model: seen from above, a digit turns sideways only at its root (knuckle, or the thumb's wrist joint) within `SPREAD_LIMITS` (thumb −30..45°, index −25..15°, middle and ring ±15°, little finger −15..35°; positive turns toward the little finger). Curling is one value from 0 to 1 per digit that interpolates each segment's foreshortening between stretched (0.98, 0.92, 0.85; thumb 0.98, 0.95, 0.9) and curled (0.6, 0.3, 0.2; thumb 0.8, 0.6, 0.5). The shown length is linear in the curl, so the curl that fits a distance is solved directly.
+	- Rest: `restPlacement` puts the middle finger, straight and at curl 0.65, on its home key with the hand turned −10° (fingers lean toward the other hand). Every other digit is solved to its home key once; digits without a target keep that rest pose and move with the hand.
+	- Reaching (`rigHand`): the guide's `handFollow` first leans the hand a little toward the key (8% of the reach per key unit, at most 30%, half of it vertically). Then up to eight rounds: the wrist turns by the angle the reaching fingers miss at their joint limits (at most ±12° from rest, thumbs never turn the wrist), and the hand slides by the remaining tip miss.
+	- Coordinates: keyboard in key units, hand in millimetres; `toHand`, `toKeyboard` and `placementTransform` convert. The left hand is solved as a right hand on a keyboard mirrored around its width and drawn inside `translate(width 0) scale(-1 1)`.
+- `src/ui/hand-rig.test.ts`: fingers sit on their home keys at rest; a near key bends the finger without moving the hand; Backspace with the little finger moves the hand, respects the joint limit and leaves the other fingers in their rest pose.
+- `src/ui/keyboard-guide.ts`: the procedural hands (`FINGER_SHAPES`, `fingerOutline`, `placeFinger`, `palmOutline`) are gone. `drawHands` builds the U20.5 artwork once per hand (thumb web, thumb, palm, fingers, palm cover; per digit an outline layer under a skin layer) and `placeHand` updates only transforms and the thumb web path. A thumb pressing Space stays at its rest point on Space; thumbs rest 0.2 keys below the middle of Space.
+- `src/ui/hand-art.ts`: the thumb grew to the long end of the usual range (metacarpal 47 mm, proximal 33 mm, root 3 mm higher), because the thumbs ended about 0.3 keys below Space at rest.
+- `src/style.css`: hand widths are now millimetres (outline 1.4, active 2, crease 0.6, nail 0.4). The line color is opaque (`--hand-line` mixed into the surface instead of transparent), because the overlapping segments of a digit would darken a see-through line at the joints. The active finger is marked on its digit group.
+
+## Checks
+
+- `node --test src/ui/hand-rig.test.ts src/ui/hand-art.test.ts src/ui/keyboard-guide.test.ts`: 8 pass. `npx tsc --noEmit` is clean.
+- Visual: `~/temp/-home-mirec-Documents-Praca-python-marathype-web/hands/guide.ts` renders the real `KeyboardGuide` in Node through linkedom for a list of chars (`node guide.ts <repo> <out-dir> [language] [chars]`), with fixed colors for rsvg. I looked at a, ;, B, P, Y, Q, 1, Space, `\` and `+`, and at B and `|` in headless Chrome with the real `src/style.css` (light theme).
+
+## Problems and warnings
+
+- With the first `handFollow` (12% plus 12% per key, at most 60%) the hand slid a whole row for B and right Shift; the rig alone needed only a wrist turn. With a 20° wrist limit, right Shift swung all right fingers about two keys sideways; 12° plus a wider little-finger limit look natural.
+- Far keys (number row with the little finger, `\`, `+`) still move the whole hand a row up, which matches real typing.
+- Not checked: the dark theme, the app itself in a browser, the drill screen, and other layouts than US English.
+- The palms are cut off: at real size the knuckles sit near the bottom edge of the 6.4-key-high drawing, so the hands show mostly as fingers.

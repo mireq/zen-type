@@ -856,17 +856,22 @@ button.site-header__link, .link-button { padding: 0; border: 0; background: none
 .keyboard-guide__modifier, .keyboard-guide__altgr { font-family: var(--font-sans); font-weight: 500; fill: var(--color-ink-muted); }
 .keyboard-guide__label[data-state="active"] :is(.keyboard-guide__char, .keyboard-guide__modifier, .keyboard-guide__altgr) { fill: var(--color-on-primary); }
 /* Light, slightly see-through hands with a thin outline; each nail wears its finger's hue, so the finger for a key is found by color. */
-.keyboard-guide__hands { --hand-fill: color-mix(in oklab, var(--color-surface) 70%, #fff); --hand-line: color-mix(in oklab, var(--color-ink-muted) 80%, transparent); opacity: .86; }
-.keyboard-guide__palm, .keyboard-guide__finger { fill: var(--hand-fill); stroke: var(--hand-line); stroke-width: .035; stroke-linejoin: round; stroke-linecap: round; }
-.keyboard-guide__finger[data-active] { fill: color-mix(in oklab, var(--color-primary) 28%, var(--hand-fill)); stroke: var(--color-primary-strong); stroke-width: .05; }
-.keyboard-guide__crease { stroke: var(--hand-line); stroke-width: .02; stroke-linecap: round; opacity: .55; }
-.keyboard-guide__nail { stroke: var(--hand-line); stroke-width: .02; }
+/* The hands are drawn in millimetres (`hand-art.ts`), so their widths are millimetres. The line is opaque, because a digit's overlapping segments would darken a see-through one at the joints. */
+.keyboard-guide__hands { --hand-fill: color-mix(in oklab, var(--color-surface) 70%, #fff); --hand-line: color-mix(in oklab, var(--color-ink-muted) 80%, var(--color-surface)); opacity: .86; }
+/* Fill passes cover the inner half of every outline, so 1.4 mm shows as a 0.7 mm line. */
+.keyboard-guide__palm { fill: var(--hand-fill); stroke: var(--hand-line); stroke-width: 1.4; stroke-linejoin: round; }
+.keyboard-guide__palm-cover, .keyboard-guide__skin { fill: var(--hand-fill); }
+.keyboard-guide__outline { fill: var(--hand-line); stroke: var(--hand-line); stroke-width: 1.4; stroke-linejoin: round; }
+.keyboard-guide__digit[data-active] .keyboard-guide__skin { fill: color-mix(in oklab, var(--color-primary) 28%, var(--hand-fill)); }
+.keyboard-guide__digit[data-active] .keyboard-guide__outline { fill: var(--color-primary-strong); stroke: var(--color-primary-strong); stroke-width: 2; }
+.keyboard-guide__crease { fill: none; stroke: var(--hand-line); stroke-width: .6; stroke-linecap: round; opacity: .55; }
+.keyboard-guide__nail { stroke: var(--hand-line); stroke-width: .4; }
 .keyboard-guide__nail--pinky { fill: color-mix(in oklab, var(--pinky-hue) 60%, var(--hand-fill)); }
 .keyboard-guide__nail--ring { fill: color-mix(in oklab, var(--ring-hue) 60%, var(--hand-fill)); }
 .keyboard-guide__nail--middle { fill: color-mix(in oklab, var(--middle-hue) 60%, var(--hand-fill)); }
 .keyboard-guide__nail--index { fill: color-mix(in oklab, var(--index-hue) 60%, var(--hand-fill)); }
 .keyboard-guide__nail--thumb { fill: color-mix(in oklab, var(--color-ink) 12%, var(--hand-fill)); }
-.keyboard-guide__nail[data-active] { fill: var(--color-primary); }
+.keyboard-guide__digit[data-active] .keyboard-guide__nail { fill: var(--color-primary); }
 .keyboard-guide__badge circle { fill: var(--color-accent); }
 .keyboard-guide__badge-number { font-family: var(--font-sans); font-weight: 700; fill: var(--color-on-primary); }
 .keyboard-guide__badge[data-state="later"] circle { fill: var(--color-surface); stroke: var(--color-accent); stroke-width: .04; }
