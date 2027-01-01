@@ -60,3 +60,35 @@ Connecting the fingers to the palm (after the user asked for better-connected ou
 - Far keys (number row with the little finger, `\`, `+`) still move the whole hand a row up, which matches real typing.
 - Not checked: the dark theme, the app itself in a browser, the drill screen, and other layouts than US English.
 - The palms are cut off: at real size the knuckles sit near the bottom edge of the 6.4-key-high drawing, so the hands show mostly as fingers.
+
+# Linux keyboard tables (U20.3 follow-up)
+
+The user reported that some chars, such as `^`, have a problem on Linux, and asked whether `\|` on the key left of Y is standard on a Slovak keyboard.
+
+## Finding
+
+`keyboard.ts` said "Linux keeps the Windows layouts", which is wrong. On Linux Slovak and Czech, `^` had no chord at all (the guide showed nothing), because the from-memory AltGr tables had no number-row entries. The Linux xkb Slovak layout differs from our Windows table in many places: the key left of Y is `\ |` (AltGr `/`), the number row has the US symbols on AltGr (`! @ # $ % ^ & * { }`) and dead marks on Shift plus AltGr, and almost every letter has an AltGr char. Our Windows Slovak table has `& *` on that key, written from memory and not verified.
+
+## What was done
+
+- Compiled the default variant of each xkb layout without a display: `printf 'xkb_keymap { xkb_keycodes { include "evdev+aliases(qwerty)" }; xkb_types { include "complete" }; xkb_compat { include "complete" }; xkb_symbols { include "pc+sk+inet(evdev)" }; };' | xkbcomp -w0 -I/usr/share/X11/xkb -xkb - sk.xkb`. This resolves the `include` lines of the symbol files.
+- `~/temp/-home-mirec-Documents-Praca-python-marathype-web/xkb/tables.ts` turns compiled keymaps into `keyboard.ts` tables (`node tables.ts <dir> us pl de fr es sk cz`). Keysyms map to chars through `/usr/include/X11/keysymdef.h` (Latin-1 values, `U+` comments, `Uxxxx` names); dead keysyms map to spacing marks. A fourth level without a third level is dropped.
+- `src/ui/keyboard.ts`: new `LINUX` rows (only Slovak and French differ from Windows), `LINUX_ALTGR` and `LINUX_DEAD` for cs, sk, de, fr, es and pl. AltGr tokens may now carry a third char for Shift plus AltGr. Dead keys are now listed per key (base char plus its dead chars) instead of per layout, because Linux Slovak `^` is dead on Shift+AltGr+3 but plain on AltGr+6 and AltGr+M. The Windows dead tokens were converted so that every Windows key keeps exactly its previous dead chars (checked by printing them before and after).
+- `src/ui/keyboard-guide.test.ts`: a Linux test (Slovak `\`, `|`, `^`, `ŝ`, German `…`, and Windows Slovak `\` unchanged).
+
+## State
+
+- `node --test` on keyboard-guide, keyboard, hand-rig and hand-art: 12 pass. `npx tsc --noEmit` is clean. Rendered the Linux Slovak guide for `^`, `|` and `ŝ`.
+
+## Problems and warnings
+
+- Rig problem, which predates the Linux tables and shows with every AltGr char: a right thumb pressing AltGr turns toward the little finger under the palm, which is drawn over the thumb, so the thumb is hidden. With a second target in the same hand (AltGr+6), the averaged correction leaves the thumb short of the key.
+- Windows tables are still from memory; Windows Slovak `^` (AltGr+3, dead) is still missing.
+
+## Regenerated from upstream
+
+The user said this machine has a nonstandard layout and asked to regenerate the tables for the standard one. I downloaded the upstream xkeyboard-config master (version 2.49, released 2026-10-21) to `~/temp/-home-mirec-Documents-Praca-python-marathype-web/xkb/upstream/` and compiled the keymaps against it with `xkbcomp -I -I<upstream dir>` (the bare `-I` drops the system path) into `xkb/standard/`.
+
+- The installed xkb files (xkeyboard-config 2.48) are standard: `symbols/sk` and `symbols/cz` are byte-identical to upstream, and of the included files only `symbols/inet` (media keys) differs. Whatever the user sees as nonstandard does not come from the system xkb data; it is probably a session setting (another variant, an option, or a user keymap).
+- The only table change: Polish AltGr+8 is now `⋅` (U+22C5) and AltGr+M is `μ` (Greek), from the 2.49 change "pl: Replaced mu and periodcentered with same-looking but more appropriate characters". Distributions with 2.48 or older still type `·` and `µ` there.
+- Slovak `\ |` on the key left of Y stays: it is the upstream standard.

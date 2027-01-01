@@ -168,8 +168,8 @@ class CleanerParityTest(unittest.TestCase):
 		self.assertIn('Já neste tempo o lúcido planeta', book)
 
 	def test_line_break_hyphens(self):
-		book = self.compare(['<h2>Chapter I</h2><p>An arm-\nchair, the fore- and main-sails, two- or three-men, Anglo- Saxon, žltý- čierny, Erd- und Himmel, drei- oder vier, koel- en warm, aller- et retour.</p><pre>arm-\nchair</pre>'])
-		self.assertIn('An arm-chair, the fore- and main-sails, two- or three-men, Anglo- Saxon, žltý-čierny, Erd- und Himmel, drei- oder vier, koel- en warm, aller- et retour.', book)
+		book = self.compare(['<h2>Chapter I</h2><p>An arm-\nchair, the fore- and main-sails, two- or three-men, Anglo- Saxon, žltý- čierny, Erd- und Himmel, drei- oder vier, koel- en warm, aller- et retour, leipä- ja voi.</p><pre>arm-\nchair</pre>'])
+		self.assertIn('An arm-chair, the fore- and main-sails, two- or three-men, Anglo- Saxon, žltý-čierny, Erd- und Himmel, drei- oder vier, koel- en warm, aller- et retour, leipä- ja voi.', book)
 		self.assertIn('<p>arm-</p>\n<p>chair</p>', book)
 
 	def test_html_empty_attributes(self):

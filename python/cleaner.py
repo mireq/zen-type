@@ -178,7 +178,7 @@ def read_blocks(node, index):
 		value = re.sub(r'(?<!-)--(?!-)', '—', value)
 		# A line-break hyphen from a scanned page ("arm- chair") keeps its hyphen; "fore- and main-sails" and "Erd- und Himmel" or "koel- en warm" in other languages keep their space.
 		if name != 'pre':
-			value = re.sub(r'(?<=[^\W\d_])-\s+(?!(?:and|or|nor|und|oder|bis|sowie|en|of|et|ou)\b)(?=[^\W\d_])', lambda match: '-' if value[match.end()].islower() else match[0], value)
+			value = re.sub(r'(?<=[^\W\d_])-\s+(?!(?:and|or|nor|und|oder|bis|sowie|en|of|et|ou|ja|tai|och|eller)\b)(?=[^\W\d_])', lambda match: '-' if value[match.end()].islower() else match[0], value)
 		for chunk in re.split(r'(\n)', value) if name == 'pre' else [value]:
 			if name == 'pre' and chunk == '\n':
 				line_break()

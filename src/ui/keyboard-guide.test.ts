@@ -38,6 +38,17 @@ test('chars take Shift from the other hand, AltGr, or a dead key and then the le
 	assert.deepEqual(strokes('fr', 'ê'), [['^'], ['e']]);
 });
 
+test('Linux layouts have their own keys, AltGr levels and dead keys', () => {
+	const linuxStrokes = (language: string, char: string) => keyStrokes(guideLayout(language, 'linux'), char).map(chord => chord.map(keyName));
+	assert.deepEqual(linuxStrokes('sk', '\\'), [['\\']]);
+	assert.deepEqual(linuxStrokes('sk', '|'), [['shift-right', '\\']]);
+	// ^ is a plain char on AltGr+6 and a dead key on Shift+AltGr+3.
+	assert.deepEqual(linuxStrokes('sk', '^'), [['altgr', 'ž']]);
+	assert.deepEqual(linuxStrokes('sk', 'ŝ'), [['shift-right', 'altgr', 'š'], ['s']]);
+	assert.deepEqual(linuxStrokes('de', '…'), [['altgr', '.']]);
+	assert.deepEqual(strokes('sk', '\\'), [['altgr', 'q']]);
+});
+
 test('chars without keys fall back to their stand-ins, then to the letter without its accent', () => {
 	assert.deepEqual(strokes('de', '„'), [['shift-right', '2']]);
 	assert.deepEqual(strokes('en', '…'), [['.'], ['.'], ['.']]);

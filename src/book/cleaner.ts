@@ -173,7 +173,7 @@ function readBlocks(node: Element, doc: number): Block[] {
 			let value = (child.textContent ?? '').normalize('NFC').replace(/[­​-‍﻿]/g, '')
 				.replace(/[ﬀ-ﬆ]/g, (ligature) => ligature.normalize('NFKC')).replace(/(?<!-)--(?!-)/g, '—');
 			// A line-break hyphen from a scanned page ("arm- chair") keeps its hyphen; "fore- and main-sails" and "Erd- und Himmel" or "koel- en warm" in other languages keep their space.
-			if (!pre) value = value.replace(/(?<=\p{L})-\s+(?!(?:and|or|nor|und|oder|bis|sowie|en|of|et|ou)\b)(?=\p{Ll})/gu, '-');
+			if (!pre) value = value.replace(/(?<=\p{L})-\s+(?!(?:and|or|nor|und|oder|bis|sowie|en|of|et|ou|ja|tai|och|eller)\b)(?=\p{Ll})/gu, '-');
 			for (const chunk of pre ? value.split(/(\n)/) : [value]) {
 				if (pre && chunk === '\n') { lineBreak(); continue; }
 				let text = chunk.replace(/\s+/gu, ' ');

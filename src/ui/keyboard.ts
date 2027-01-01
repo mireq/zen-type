@@ -37,7 +37,8 @@ const DESKTOP: Record<string, readonly string[]> = {
 };
 // Polish programmer layout: US keys, Polish letters on AltGr.
 DESKTOP.pl = DESKTOP.en!;
-// AltGr chars of the Windows layouts, as pairs of a key's base char and its AltGr char. Linux xkb puts the same chars there.
+// AltGr chars of the Windows layouts. Each token is a key's base char, its AltGr char and optionally its Shift plus AltGr char;
+// without the third char, a letter on AltGr takes Shift for its capital.
 // shortcut: written from memory and only the common chars; Mac Option layers are missing; check against the OS layouts when a user reports a wrong key.
 const ALTGR: Record<string, string> = {
 	cs: 'q\\ w| e€ f[ g] x# c& v@ b{ n} ,< .> -* ů$ ú÷ )× §ß',
@@ -47,9 +48,32 @@ const ALTGR: Record<string, string> = {
 	es: 'º\\ 1| 2@ 3# 4~ 6¬ e€ `[ +] ´{ ç}',
 	pl: 'aą cć eę lł nń oó sś xź zż',
 };
-// Dead chars per layout: pressing one, then a letter, types the letter with that mark.
-const DEAD: Record<string, string> = { cs: '´ˇ¨', sk: '´ˇ', de: '^´`', fr: '^¨~`', es: '`^´¨~' };
-// Linux keeps the Windows layouts; only the Mac layouts that differ are listed.
+// Dead keys: pressing one, then a letter, types the letter with that mark. Each token is a key's base char and its dead chars,
+// because one char can be dead on one key and plain on another (Linux Slovak ^).
+const DEAD: Record<string, string> = { cs: '´´ˇ ¨¨', sk: '´´ˇ', de: '^^ ´´`', fr: 'é~ è` ç^ ^^¨', es: '4~ ``^ ´´¨' };
+// Linux xkb layouts (the default variant of each), generated from keymaps compiled from upstream xkeyboard-config 2.49;
+// only the rows that differ from Windows are listed.
+const LINUX: Record<string, readonly string[]> = {
+	sk: [';° +1 ľ2 š3 č4 ť5 ž6 ý7 á8 í9 é0 =% ´ˇ', 'q w e r t z u i o p ú/ ä( ň)', 'a s d f g h j k l ô" §!', '\\| y x c v b n m ,? .: -_'],
+	fr: ['²~ &1 é2 "3 \'4 (5 -6 è7 _8 ç9 à0 )° =+', 'a z e r t y u i o p ^¨ $£ *µ', 'q s d f g h j k l m ù%', '<> w x c v b n ,? ;. :/ !§'],
+};
+const LINUX_ALTGR: Record<string, string> = {
+	cs: ';`~ +!~ ě@ˇ š#^ č$˘ ř%° ž^˛ ý&` á*˙ í{´ é}˝ =\\¨ ´¯¸ q\\Ω w|§ e€E r¶® tŧ z←¥ u↓↑ i→ı oø pþ ú[÷ )]× ¨\\| a~Æ sđẞ dĐÐ f[ª g]Ŋ h`Ħ j\' kł& lŁ ů$˝ §\'ß \\/¦ y°< x#> c&© v@‚ b{‘ n}’ m^º ,<× .>÷ -*˙',
+	sk: ';`~ +!~ ľ@ˇ š#^ č$˘ ť%° ž^˛ ý&` á*˙ í{´ é}˝ =\\¨ ´¯¸ q\\Ω w|§ e€E r¶® tŧ z←¥ u↓↑ i→ı oø pþ ú[÷ ä]× ň\\| a~Æ sđẞ dĐÐ f[ª g]Ŋ h`Ħ j\' kł& lŁ ô$˝ §\'ß \\/¦ y°< x#> c&© v@‚ b{‘ n}’ m^º ,<× .>÷ -*˙',
+	de: '^′″ 1¹¡ 2²⅛ 3³£ 4¼¤ 5½⅜ 6¬⅝ 7{⅞ 8[™ 9]± 0}° ß\\¿ ´¸˛ q@Ω wſ§ e€ r¶® tŧ z←¥ u↓↑ i→ı oø pþ ü¨° +~¯ #’˘ aæ sſẞ dð fđª gŋ hħ kĸ& lł ö˝ ä^ˇ <| y»› x«‹ c¢© v„‚ b“‘ n”’ mµº ,·× .…÷ -–—',
+	fr: '²¬ &¹¡ é~⅛ "#£ \'{$ ([⅜ -|⅝ è`⅞ _\\™ ç^± à@° )]¿ =}˛ aæ z«< e€¢ r¶® tŧ y←¥ u↓↑ i→ı oø pþ ^¨° $¤¯ *`˘ q@Ω sßẞ dð fđª gŋ hħ kĸ& lł mµº ù^ˇ <|¦ wł x»> c¢© v„‚ b“‘ n”’ ,´˝ ;•× :·÷',
+	es: 'º\\ 1|¡ 2@⅛ 3#£ 4~$ 5½⅜ 6¬⅝ 7{⅞ 8[™ 9]± 0}° \'\\¿ ¡¸˛ q@Ω wſ§ e€¢ r¶® tŧ y←¥ u↓↑ i→ı oø pþ `[ˇ +]¯ ç}˘ aæ sßẞ dð fđª gŋ hħ kĸ& lł ñ~° ´{˝ <|¦ z«< x»> c¢© v„‚ b“‘ n”’ mµº ,•× .·÷',
+	pl: '`¬∨ 1≠¡ 2²¿ 3³£ 4¢¼ 5€‰ 6½∧ 7§≈ 8⋅¾ 9«± 0»° -–— =¸˛ qπΩ wœ eę r©® tß™ y←¥ u↓↑ i→↔ oó pþ [¨° ]~¯ \\`˘ aą sś dð fæ gŋ h’• jə k… lł ;´˝ \'^ˇ zż xź cć v„‘ b”“ nń mμ∞ ,≤× .≥÷',
+};
+const LINUX_DEAD: Record<string, string> = {
+	cs: ';° +~ ěˇ š^ č˘ ř° ž˛ ý` á˙ í´ é˝ =¨ ´´ˇ¯¸ ¨¨ ů˝ -˙',
+	sk: ';° +~ ľˇ š^ č˘ ť° ž˛ ý` á˙ í´ é˝ =¨ ´´ˇ¯¸ ô˝ -˙',
+	de: '^^ ´´`¸˛ ü¨° #˘ ö˝ ä^ˇ',
+	fr: '=˛ ^^¨¨° $¯ *`˘ ù^ˇ ,´˝',
+	es: '¡¸˛ ``^ˇ +¯ ç˘ ñ~° ´´¨˝',
+	pl: '=¸˛ [¨° ]~¯ \\`˘ ;´˝ \'^ˇ',
+};
+// Only the Mac layouts that differ from Windows are listed.
 // shortcut: Mac tables only for French; add others when a user reports a wrong key.
 const MAC: Record<string, readonly string[]> = {
 	fr: ['@# &1 é2 "3 \'4 (5 §6 è7 !8 ç9 à0 )° -_', 'a z e r t y u i o p ^¨ $* `£', 'q s d f g h j k l m ù%', '<> w x c v b n ,? ;. :/ =+'],
@@ -83,23 +107,29 @@ function desktopFinger(rowIndex: number, column: number, rowLength: number): Fin
 /** Key rows of a layout; an unknown language falls back to English. */
 export function keyboardRows(language: string, platform: KeyboardPlatform): KeyCap[][] {
 	const touch = isTouchPlatform(platform);
-	const tables = touch ? (platform === 'ios' ? [IOS, TOUCH] : [TOUCH]) : (platform === 'osx' ? [MAC, DESKTOP] : [DESKTOP]);
+	const tables = touch ? (platform === 'ios' ? [IOS, TOUCH] : [TOUCH]) : platform === 'osx' ? [MAC, DESKTOP] : platform === 'linux' ? [LINUX, DESKTOP] : [DESKTOP];
 	const rows = tables.map(table => table[language]).find(Boolean) ?? (touch ? TOUCH : DESKTOP).en!;
 	// Touch keys take the thumb of the hand that types the same letter on the desktop layout.
 	const desktopFingers = touch ? new Map(keyboardRows(language, 'windows').flat().map(cap => [cap.base, cap.finger])) : undefined;
-	const altgrChars = new Map((touch || platform === 'osx' ? '' : ALTGR[language] ?? '').split(' ').filter(Boolean).map(pair => Array.from(pair) as [string, string]));
-	const deadChars = touch ? '' : DEAD[language] ?? '';
+	const keyTokens = (table: Record<string, string>) => new Map((touch || platform === 'osx' ? '' : table[language] ?? '').split(' ').filter(Boolean).map(token => {
+		const [base, ...chars] = Array.from(token);
+		return [base!, chars];
+	}));
+	const linux = platform === 'linux';
+	const altgrChars = keyTokens(linux ? LINUX_ALTGR : ALTGR);
+	const deadChars = keyTokens(linux ? LINUX_DEAD : DEAD);
 	const caps = rows.map((row, rowIndex) => row.split(' ').map((token, column, tokens): KeyCap => {
 		const [base, shift] = Array.from(token);
 		const finger = desktopFingers ? (desktopFingers.get(base!)!.startsWith('left') ? 'left-thumb' : 'right-thumb') : desktopFinger(rowIndex, column, tokens.length);
 		const cap: KeyCap = { base: base!, shift: shift ?? base!.toLocaleUpperCase(language), finger };
-		const altgr = altgrChars.get(cap.base);
+		const [altgr, altgrShift] = altgrChars.get(cap.base) ?? [];
 		if (altgr) {
 			cap.altgr = altgr;
-			// Letters on AltGr (Polish ą) take Shift for their capital; other AltGr chars have no Shift level here.
-			if (altgr.toLocaleUpperCase(language) !== altgr) cap.altgrShift = altgr.toLocaleUpperCase(language);
+			// Letters on AltGr (Polish ą) take Shift for their capital unless the table names another char.
+			const capital = altgrShift ?? altgr.toLocaleUpperCase(language);
+			if (capital !== altgr) cap.altgrShift = capital;
 		}
-		const dead = [cap.base, cap.shift, cap.altgr ?? ''].join('').split('').filter(char => deadChars.includes(char)).join('');
+		const dead = deadChars.get(cap.base)?.join('');
 		if (dead) cap.dead = dead;
 		return cap;
 	}));
