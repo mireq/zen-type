@@ -27,7 +27,7 @@ Ticks show finished epics. Counts include tasks and subtasks (2026-12-23).
 20. [x] U19 Translation support (7 of 7) — Wuchale chosen for the app. Checked 2026-12-27: `npx wuchale status` shows 0 untranslated in all six catalogs, and `npx wuchale check` reports no errors. — [diary](../diary/2026-12-24_landing_translations.md)
 21. [x] U13.9–U13.11 Progress at the bottom, scrollbar progress, time left — small changes on the existing typing screen; they free the crowded top bar. — [diary](../diary/2026-12-30_time_left.md)
 22. [ ] U6.19, U6.20 Page counts and pasted text — small, independent library additions.
-23. [ ] U20 Finger guide, then U12.12 — finger statistics need the U20.2 finger map.
+23. [ ] U20 Finger guide — U12.12 finger statistics are done on the U20.2 finger map.
 
 ## U1. Project skeleton
 - [x] U1.1 Vite + TypeScript (strict) project, `base: './'` so the build runs from any subpath. — [diary](../diary/2026-12-14_project_skeleton.md)
@@ -240,7 +240,7 @@ Ticks show finished epics. Counts include tasks and subtasks (2026-12-23).
 - [x] U12.9 Chart style: value axes start at 0, smoothed lines, slips as dots, no legend (user, 2026-12-22). — [diary](../diary/2026-12-22_stats_page.md) — [diary](../diary/2026-12-22_stats_page.md)
 - [x] U12.10 Add a GitHub-style daily activity bar to Statistics. Color each day by the number of characters typed. Clicking a day filters all statistics to that day (user, 2026-12-22). Decision: the bar always shows the last year; a second click on the day restores it. Combinations stay all-time. — [diary](../diary/2026-12-22_stats_page.md)
 - [x] U12.11 Show typing consistency in Statistics, like Monkeytype (user, 2026-12-24). Decision: from keystroke rhythm, not speed over time; shown in the session and chapter popup and the progress table, not the progress chart. Unchecked: real browser. — [diary](../diary/2026-12-24_consistency.md)
-- [ ] U12.12 Finger statistics: speed and errors per finger, beside the per-key statistics (needs U20.2).
+- [x] U12.12 Finger statistics: speed and errors per finger, beside the per-key statistics (needs U20.2). Decision: a table under the keyboard map that follows the picked layout; a Shift or AltGr char counts for the finger of its key. Unchecked: chars typed through a dead key count for no finger. — [diary](../diary/2027-01-01_finger_stats.md)
 
 ## U13. Live aids while typing (all optional)
 - [x] U13.1 Timer starts at the first keystroke and pauses on idle; nothing is shown unless live statistics are on (user, 2026-12-09). — [diary](../diary/2026-12-17_settings_panel.md)

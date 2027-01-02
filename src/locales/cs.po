@@ -226,6 +226,7 @@ msgstr "Rychlost"
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
 msgid "Accuracy"
 msgstr "Přesnost"
 
@@ -832,9 +833,11 @@ msgstr "Klávesa"
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
 msgid "Presses"
 msgstr "Stisky"
 
+#: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
@@ -845,7 +848,9 @@ msgstr "Medián času"
 #. 0: Math.round(key.medianMs)
 #. 0: Math.round(key.medianMs)
 #. 0: Math.round(key.medianMs)
+#. 0: Math.round(key.medianMs)
 #. 0: Math.round(combo.medianMs)
+#: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
@@ -2661,3 +2666,51 @@ msgstr "Vložit text"
 #: src/ui/SettingsPanel.svelte
 msgid "On-screen keyboard"
 msgstr "Klávesnice na obrazovce"
+
+#: src/ui/StatsPage.svelte
+msgid "Left pinky"
+msgstr "Levý malíček"
+
+#: src/ui/StatsPage.svelte
+msgid "Left ring finger"
+msgstr "Levý prsteníček"
+
+#: src/ui/StatsPage.svelte
+msgid "Left middle finger"
+msgstr "Levý prostředníček"
+
+#: src/ui/StatsPage.svelte
+msgid "Left index finger"
+msgstr "Levý ukazováček"
+
+#: src/ui/StatsPage.svelte
+msgid "Left thumb"
+msgstr "Levý palec"
+
+#: src/ui/StatsPage.svelte
+msgid "Right thumb"
+msgstr "Pravý palec"
+
+#: src/ui/StatsPage.svelte
+msgid "Right index finger"
+msgstr "Pravý ukazováček"
+
+#: src/ui/StatsPage.svelte
+msgid "Right middle finger"
+msgstr "Pravý prostředníček"
+
+#: src/ui/StatsPage.svelte
+msgid "Right ring finger"
+msgstr "Pravý prsteníček"
+
+#: src/ui/StatsPage.svelte
+msgid "Right pinky"
+msgstr "Pravý malíček"
+
+#: src/ui/StatsPage.svelte
+msgid "Finger"
+msgstr "Prst"
+
+#: src/ui/StatsPage.svelte
+msgid "Fingers"
+msgstr "Prsty"

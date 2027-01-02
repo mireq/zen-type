@@ -725,5 +725,53 @@
 		"language": "en",
 		"words": 186974,
 		"characters": 1090033
+	},
+	{
+		"id": "dashiell-hammett-the-maltese-falcon",
+		"title": "The Maltese falcon",
+		"author": "Dashiell Hammett",
+		"language": "en",
+		"words": 66801,
+		"characters": 366119
+	},
+	{
+		"id": "e-m-forster-the-eternal-moment-and-other-stories",
+		"title": "The eternal moment, and other stories",
+		"author": "E. M. Forster",
+		"language": "en",
+		"words": 37013,
+		"characters": 206330
+	},
+	{
+		"id": "emperor-of-rome-marcus-aurelius-thoughts-of-marcus-aurelius",
+		"title": "Thoughts of Marcus Aurelius Antoninus",
+		"author": "Emperor of Rome Marcus Aurelius",
+		"language": "en",
+		"words": 63880,
+		"characters": 347922
+	},
+	{
+		"id": "g-k-chesterton-the-man-who-was-thursday-a-nightmare",
+		"title": "The Man Who Was Thursday: A Nightmare",
+		"author": "G. K. Chesterton",
+		"language": "en",
+		"words": 57905,
+		"characters": 318907
+	},
+	{
+		"id": "gustave-flaubert-madame-bovary",
+		"title": "Madame Bovary",
+		"author": "Gustave Flaubert",
+		"language": "en",
+		"words": 115509,
+		"characters": 647582
+	},
+	{
+		"id": "jack-london-martin-eden",
+		"title": "Martin Eden",
+		"author": "Jack London",
+		"language": "en",
+		"words": 138737,
+		"characters": 766503
 	}
 ]

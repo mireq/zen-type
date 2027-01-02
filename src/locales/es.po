@@ -226,6 +226,7 @@ msgstr "Velocidad"
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
 msgid "Accuracy"
 msgstr "Precisión"
 
@@ -832,9 +833,11 @@ msgstr "Tecla"
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
+#: src/ui/StatsPage.svelte
 msgid "Presses"
 msgstr "Pulsaciones"
 
+#: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
@@ -845,7 +848,9 @@ msgstr "Tiempo mediano"
 #. 0: Math.round(key.medianMs)
 #. 0: Math.round(key.medianMs)
 #. 0: Math.round(key.medianMs)
+#. 0: Math.round(key.medianMs)
 #. 0: Math.round(combo.medianMs)
+#: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
 #: src/ui/StatsPage.svelte
@@ -2655,3 +2660,51 @@ msgstr "Pegar texto"
 #: src/ui/SettingsPanel.svelte
 msgid "On-screen keyboard"
 msgstr "Teclado en pantalla"
+
+#: src/ui/StatsPage.svelte
+msgid "Left pinky"
+msgstr "Meñique izquierdo"
+
+#: src/ui/StatsPage.svelte
+msgid "Left ring finger"
+msgstr "Anular izquierdo"
+
+#: src/ui/StatsPage.svelte
+msgid "Left middle finger"
+msgstr "Corazón izquierdo"
+
+#: src/ui/StatsPage.svelte
+msgid "Left index finger"
+msgstr "Índice izquierdo"
+
+#: src/ui/StatsPage.svelte
+msgid "Left thumb"
+msgstr "Pulgar izquierdo"
+
+#: src/ui/StatsPage.svelte
+msgid "Right thumb"
+msgstr "Pulgar derecho"
+
+#: src/ui/StatsPage.svelte
+msgid "Right index finger"
+msgstr "Índice derecho"
+
+#: src/ui/StatsPage.svelte
+msgid "Right middle finger"
+msgstr "Corazón derecho"
+
+#: src/ui/StatsPage.svelte
+msgid "Right ring finger"
+msgstr "Anular derecho"
+
+#: src/ui/StatsPage.svelte
+msgid "Right pinky"
+msgstr "Meñique derecho"
+
+#: src/ui/StatsPage.svelte
+msgid "Finger"
+msgstr "Dedo"
+
+#: src/ui/StatsPage.svelte
+msgid "Fingers"
+msgstr "Dedos"

@@ -20,3 +20,11 @@ This batch follows the same workflow as [batch 3](2026-12-30_staging_batch3.md).
 - More books decided, all sure changes accepted: Madame Bovary (23), The Eternal Moment (14; hunk `0:0:15` revised to keep the `THE ETERNAL MOMENT` heading and the dedication, because removing the heading fails with "Heading and title differ in chapter 1"), The Man Who Was Thursday (2), The Maltese Falcon (84; chapter numbers moved to the start of their chapters), Martin Eden (2), Marcus Aurelius (121 accepted; the 3 agent titles were rejected because they no longer matched the headings), Leaves of Grass (378), KJV Bible (6, including the shorter Genesis titles), Os Lusíadas (10 hunks, 848 verse lines in Canto I and no stanza numbers; a rebuild with the approve code path passes lint).
 - After the app restart with the newer cleaner, Pikku Naisia's 6 hyphen hunks reset to undecided, as expected, and were accepted again.
 - 12:31 out of credits again. Only Les Misérables is left: its review failed before any chapter was done. `$S/remaining.txt` holds its id. Little Women `36:61:62` ("Devinely") is still left for the user. The app, lanes and codex are stopped.
+
+## 2027-01-01: Les Misérables
+
+- Credits returned. Review and polish of Les Misérables (367 chapters) finished at 21:54 with 75 open changes.
+- Accepted: the 3 restored tables (`2:26:27`, `2:40:41`, `101:4:5`), which keep their rows and ditto marks.
+- Rejected `227:49:50`, so the source text comes back. The cleaner had dropped the caption of the facsimile letter ("Q C D E … Health and Fraternity … L."), and the text before it says the facsimile is reproduced.
+- Left for the user: 71 footnote changes. There are 69 marker removals (digits glued to words such as `Germoniæ58`), the title `353:title` with its heading hunk `353:0:1` (marker `68`), and `366:20:168`, which removes the 70 translator endnotes. Iron Heel kept its footnotes, but those belong to the novel; these are translator notes, so removing all of them is the likely choice. `202:5:6` also carries a closed issue ("dans en"; the agent kept it).
+- The other 19 books of batch 4 kept their decisions after the app restart. The app, the lanes and codex are stopped.

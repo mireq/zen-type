@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { detectPlatform, KEYBOARD_LANGUAGES, KEYBOARD_PLATFORMS, keyboardRows, type KeyboardPlatform } from './keyboard.ts';
+import { LATENCY_BUCKETS } from '../store/stats.ts';
+import { detectPlatform, fingerStats, FINGERS, KEYBOARD_LANGUAGES, KEYBOARD_PLATFORMS, keyboardRows, type KeyboardPlatform } from './keyboard.ts';
 
 test('every layout types all 26 letters in both cases, once each, and desktop rows have full key counts', () => {
 	for (const language of KEYBOARD_LANGUAGES) for (const platform of KEYBOARD_PLATFORMS) {
@@ -38,4 +39,17 @@ test('platform detection checks touch systems before the desktop ones they mimic
 	assert.equal(detectPlatform('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari', 0), 'osx');
 	assert.equal(detectPlatform('Mozilla/5.0 (Windows NT 10.0; Win64; x64)', 0), 'windows');
 	assert.equal(detectPlatform('Mozilla/5.0 (X11; Linux x86_64)', 0), 'linux');
+});
+
+test('finger statistics sum each char on the finger of its key, Shift chars included', () => {
+	const histogram = new Array<number>(LATENCY_BUCKETS).fill(0);
+	const charDay = (gram: string, attempts: number, errors: number) => ({ day: '2027-01-01', order: 1, gram, attempts, errors, latencyHistogram: histogram });
+	const fingers = fingerStats([charDay('f', 30, 3), charDay('G', 10, 1), charDay('a', 5, 0), charDay('€', 4, 4)], keyboardRows('en', 'windows'));
+	assert.deepEqual(fingers.map(({ finger }) => finger), FINGERS.filter(finger => finger !== 'left-thumb'));
+	const leftIndex = fingers.find(({ finger }) => finger === 'left-index')!.key!;
+	assert.equal(leftIndex.n, 40);
+	assert.equal(leftIndex.errorRate, 0.1);
+	assert.equal(fingers.find(({ finger }) => finger === 'left-pinky')!.key!.n, 5);
+	assert.equal(fingers.find(({ finger }) => finger === 'right-pinky')!.key, undefined);
+	assert.deepEqual(fingerStats([], keyboardRows('en', 'ios')).map(({ finger }) => finger), ['left-thumb', 'right-thumb']);
 });

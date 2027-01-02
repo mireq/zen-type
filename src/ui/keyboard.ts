@@ -1,5 +1,7 @@
 // Keyboard map layouts (U12.4): the chars each key types, without and with Shift, per keyboard language and platform.
 import { SETTINGS } from '../settings/settings.ts';
+import type { DayUnitRecord } from '../store/stats.ts';
+import { charKeyMap, type KeyboardKey } from '../store/views.ts';
 
 export const KEYBOARD_LANGUAGES = SETTINGS.keyboard.choices.filter(choice => choice !== 'app');
 export const KEYBOARD_PLATFORMS = ['windows', 'linux', 'osx', 'android', 'ios'] as const;
@@ -135,6 +137,21 @@ export function keyboardRows(language: string, platform: KeyboardPlatform): KeyC
 	}));
 	if (!touch) caps[2]!.push(ENTER);
 	return [...caps, [SPACE]];
+}
+
+/**
+ * Finger statistics (U12.12): a Shift or AltGr char counts for the finger of its key, not for the finger holding the modifier.
+ * shortcut: chars typed through a dead key and chars off the layout count for no finger, upgrade when the U20.3 key combinations reach the statistics.
+ */
+export function fingerStats(charDays: readonly DayUnitRecord[], rows: readonly KeyCap[][]): { finger: Finger; key: KeyboardKey | undefined }[] {
+	const fingerOf = new Map<string, Finger>();
+	for (const cap of rows.flat()) for (const char of [cap.base, cap.shift, cap.altgr, cap.altgrShift]) if (char && !fingerOf.has(char)) fingerOf.set(char, cap.finger);
+	const keys = new Map(charKeyMap(charDays.flatMap(day => {
+		const finger = fingerOf.get(day.gram);
+		return finger ? [{ ...day, gram: finger }] : [];
+	})).map(key => [key.code, key]));
+	const used = new Set(fingerOf.values());
+	return FINGERS.filter(finger => used.has(finger)).map(finger => ({ finger, key: keys.get(finger) }));
 }
 
 // The picked layout stays across visits and is shared by the stats keyboard map and the typing keyboard.

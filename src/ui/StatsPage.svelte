@@ -5,7 +5,7 @@
 	import { loadSettings } from '../settings/settings.ts';
 	import { loadBookSessions, loadChapterResets, loadChapterStats, loadDaily, loadDayUnits, loadSessions, loadTrainingNeeds } from '../store/storage.ts';
 	import { ACTIVITY_LEVELS, activityCuts, activityDays, chapterRecordsSinceReset, charKeyMap, combinations, dayTotals, defaultRange, drillText, MIN_CHART_SESSION_MS, MIN_KEY_SAMPLES, progressPoints, sessionInChapter, sortKeys, sortProgress, type ActivityDay, type Combination, type DayRange, type KeyboardKey, type KeyColumn, type ProgressColumn } from '../store/views.ts';	import Chart, { axis, fromZero, round, speedFill, type ChartOptions } from './Chart.svelte';
-	import { heatLevel, isTouchPlatform, KEYBOARD_LANGUAGES, KEYBOARD_PLATFORMS, keyboardRows, LAYOUT_STORAGE_KEY, pickedLayout, PLATFORM_NAMES, type KeyCap } from './keyboard.ts';
+	import { fingerStats, heatLevel, isTouchPlatform, KEYBOARD_LANGUAGES, KEYBOARD_PLATFORMS, keyboardRows, LAYOUT_STORAGE_KEY, pickedLayout, PLATFORM_NAMES, type Finger, type KeyCap } from './keyboard.ts';
 	import { routeHash } from './router.ts';
 	import { SESSION_STATS_EVENT, startDrill } from './typing.ts';
 
@@ -58,6 +58,10 @@
 	function sortKeyTable(column: KeyColumn) {
 		keySort = { column, descending: keySort.column === column ? !keySort.descending : column !== 'key' };
 	}
+	const fingerNames = $derived<Record<Finger, string>>({
+		'left-pinky': 'Left pinky', 'left-ring': 'Left ring finger', 'left-middle': 'Left middle finger', 'left-index': 'Left index finger', 'left-thumb': 'Left thumb',
+		'right-thumb': 'Right thumb', 'right-index': 'Right index finger', 'right-middle': 'Right middle finger', 'right-ring': 'Right ring finger', 'right-pinky': 'Right pinky',
+	});
 	const keyName = (char: string) => char === ' ' ? /* @wc-include */ 'Space' : char === '\n' ? /* @wc-include */ 'Enter' : char;
 
 	let layout = $state(pickedLayout(loadSettings(localStorage).keyboard));
@@ -403,6 +407,17 @@
 						</table>
 					</div>
 				{:else}
+					<div class="stats__table">
+						<h3 class="stats__aside-title">Fingers</h3>
+						<table>
+							<thead><tr><th scope="col">Finger</th><th scope="col">Presses</th><th scope="col">Median time</th><th scope="col">Accuracy</th></tr></thead>
+							<tbody>
+								{#each fingerStats(charDays, keyRows) as { finger, key } (finger)}
+									<tr><th scope="row">{fingerNames[finger]}</th><td>{key ? key.n.toLocaleString() : 0}</td><td>{key?.medianMs === undefined ? '·' : `${Math.round(key.medianMs)} ms`}</td><td>{key ? percent(1 - key.errorRate) : '·'}</td></tr>
+								{/each}
+							</tbody>
+						</table>
+					</div>
 					<!-- The wrapper hides the table: overflow does not clip a table box, so a hidden table still widens the page. -->
 					<div class="visually-hidden"><table>
 						<thead><tr><th scope="col">Key</th><th scope="col">Presses</th><th scope="col">Median time</th><th scope="col">Slips</th></tr></thead>
